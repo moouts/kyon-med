@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+<style>html,body{font-size:18px;line-height:1.55}</style>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" profile="paciente" active="{{ section }}" collapsed="{{ collapsed }}" on-navigate="{{ onNav }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Clínica Vitta Cardio" user-name="Beatriz Nogueira" user-meta="Paciente desde 2024" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" profile="paciente" active="{{ section }}" full="{{ true }}" on-navigate="{{ onNav }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:960px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+
+      <div style="display:flex;flex-direction:column;gap:var(--s2)">
+        <h1 style="margin:0;font-size:33px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ title }}</h1>
+        <p style="margin:0;font-size:18px;color:var(--muted);text-wrap:pretty">{{ subtitle }}</p>
+      </div>
+
+      <sc-if value="{{ isInicio }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:var(--s5)">
+          <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:var(--s5)">
+            <div style="display:flex;flex-direction:column;gap:var(--s2)">
+              <span style="font-size:14px;color:var(--muted)">Sua próxima consulta</span>
+              <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em">Hoje, 09:40</span>
+              <span style="font-size:18px;color:var(--text)">Teleconsulta com Dra. Camila Rocha · Endocrinologia</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
+              <a href="Telemedicina Sala.dc.html" style="display:inline-flex;align-items:center;gap:var(--s3);height:52px;padding:0 26px;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:17px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">
+                <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/video.svg) center/18px 18px no-repeat;mask:url(icones/video.svg) center/18px 18px no-repeat"></span>Entrar na teleconsulta
+              </a>
+              <button style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:17px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Remarcar</button>
+            </div>
+            <span style="font-size:15px;color:var(--muted)">O link abre 10 minutos antes. Tenha à mão suas medições de glicemia da semana.</span>
+          </section>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s5)">
+            <button onClick="{{ goExames }}" data-rv="0" style="background:var(--surface);border:0;border-radius:var(--r-fr);padding:var(--s6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);text-align:left;cursor:pointer;transition:box-shadow .16s" style-hover="box-shadow:inset 0 0 0 1px var(--hair)">
+              <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em">1 exame novo</span>
+              <span style="font-size:16px;color:var(--text)">Hemoglobina glicada de 28/08 já está disponível</span>
+            </button>
+            <button onClick="{{ goPresc }}" data-rv=".06" style="background:var(--surface);border:0;border-radius:var(--r-fr);padding:var(--s6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);text-align:left;cursor:pointer;transition:box-shadow .16s" style-hover="box-shadow:inset 0 0 0 1px var(--hair)">
+              <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em">3 remédios</span>
+              <span style="font-size:16px;color:var(--text)">na sua receita ativa, válida até 02/03/2027</span>
+            </button>
+          </div>
+          <a href="CRM WhatsApp.dc.html" data-rv=".1" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s3);font-size:16px;font-weight:500">
+            <span style="width:20px;height:20px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/20px 20px no-repeat;mask:url(icones/whatsapp.png) center/20px 20px no-repeat"></span>Falar com a clínica pelo WhatsApp
+          </a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isConsultas }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:var(--s4)">
+          <h2 style="margin:0;font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Próximas</h2>
+          <sc-for list="{{ upcoming }}" as="c" hint-placeholder-count="2">
+            <article data-rv="{{ c.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6)">
+              <div style="display:flex;flex-direction:column;gap:var(--s1);min-width:0">
+                <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ c.when }}</span>
+                <span style="font-size:17px;color:var(--text)">{{ c.who }}</span>
+                <span style="font-size:15px;color:var(--muted)">{{ c.where }}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
+                <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:14px;font-weight:500;background:{{ c.bg }};color:{{ c.fg }}">{{ c.state }}</span>
+                <button style="height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">{{ c.action }}</button>
+              </div>
+            </article>
+          </sc-for>
+          <h2 style="margin:var(--s4) 0 0;font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Anteriores</h2>
+          <sc-for list="{{ past }}" as="c" hint-placeholder-count="3">
+            <article data-rv="{{ c.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+              <span style="font-size:15px;color:var(--muted)">{{ c.when }}</span>
+              <span style="font-size:18px;font-weight:500;color:var(--ink)">{{ c.who }}</span>
+              <span style="font-size:16px;color:var(--text);text-wrap:pretty">{{ c.summary }}</span>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isExames }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:var(--s4)">
+          <sc-for list="{{ exams }}" as="e" hint-placeholder-count="4">
+            <article data-rv="{{ e.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                  <span style="font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ e.name }}</span>
+                  <span style="font-size:15px;color:var(--muted)">{{ e.meta }}</span>
+                </div>
+                <sc-if value="{{ e.isNew }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:14px;font-weight:500;background:var(--new-bg);color:var(--blue-h);flex:none">Novo</span></sc-if>
+              </div>
+              <span style="font-size:16px;color:var(--text);text-wrap:pretty">{{ e.note }}</span>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
+                <button onClick="{{ e.onOpen }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
+                  <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/file-down.svg) center/18px 18px no-repeat;mask:url(icones/file-down.svg) center/18px 18px no-repeat"></span>Baixar resultado
+                </button>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isPresc }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:var(--s4)">
+          <sc-for list="{{ rx }}" as="r" hint-placeholder-count="2">
+            <article data-rv="{{ r.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+                <div style="display:flex;flex-direction:column;gap:2px">
+                  <span style="font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ r.title }}</span>
+                  <span style="font-size:15px;color:var(--muted)">{{ r.meta }}</span>
+                </div>
+                <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:14px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}">{{ r.state }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)">
+                <sc-for list="{{ r.items }}" as="it" hint-placeholder-count="3">
+                  <div style="display:flex;flex-direction:column;line-height:1.45">
+                    <span style="font-size:18px;font-weight:500;color:var(--ink)">{{ it.name }}</span>
+                    <span style="font-size:16px;color:var(--text)">{{ it.how }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ r.active }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
+                  <button style="display:inline-flex;align-items:center;gap:var(--s2);height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
+                    <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/file-down.svg) center/18px 18px no-repeat;mask:url(icones/file-down.svg) center/18px 18px no-repeat"></span>Baixar receita assinada
+                  </button>
+                  <span style="align-self:center;font-size:15px;color:var(--muted)">Mostre o PDF na farmácia ou o código {{ r.code }}</span>
+                </div>
+              </sc-if>
+            </article>
+          </sc-for>
+        </div>
+      </sc-if>
+    </main>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Seções" style="position:fixed;left:0;right:0;bottom:0;z-index:35;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+          <button onClick="{{ t.go }}" aria-current="{{ t.on }}" style="min-height:48px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:{{ t.color }};font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation;--fo:{{ t.fo }}"><span style="position:relative;width:24px;height:24px;flex:none"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span></span>{{ t.label }}</button>
+        </sc-for>
+      </nav>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;section&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;inicio&quot;,&quot;consultas&quot;,&quot;exames&quot;,&quot;prescricoes&quot;],&quot;default&quot;:&quot;inicio&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tela&quot;},&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const kyonCheio = n => (window.kyonIconeCheio ? window.kyonIconeCheio(n) : 'icones/' + n + '.svg');
+const SECTIONS = {
+  inicio: ['Olá, Beatriz', 'Sexta-feira, 20 de novembro'],
+  consultas: ['Minhas consultas', 'Suas consultas na Clínica Vitta Cardio'],
+  exames: ['Meus exames', 'Resultados liberados pela clínica'],
+  prescricoes: ['Minhas prescrições', 'Receitas assinadas digitalmente pelos seus médicos']
+};
+const UP = [
+  ['Hoje, 09:40','Dra. Camila Rocha · Endocrinologia','Teleconsulta pelo link enviado no WhatsApp','Confirmada','ok','Entrar'],
+  ['Quinta, 15/01, 10:30','Dra. Camila Rocha · Endocrinologia','Presencial · Av. Ibirapuera, 2120, conjunto 84','Aguardando sua confirmação','warn','Confirmar']
+];
+const PAST = [
+  ['02/09/2026','Dra. Camila Rocha · retorno','A doutora aumentou a metformina e pediu hemoglobina glicada para o próximo retorno.'],
+  ['10/06/2026','Dra. Helena Prado · cardiologia','Pressão controlada. Manter losartana pela manhã e caminhar 30 minutos por dia.'],
+  ['04/03/2026','Dra. Camila Rocha · primeira consulta','Início do acompanhamento do diabetes com dieta e metformina.']
+];
+const EXAMS = [
+  ['Hemoglobina glicada','Coletado em 28/08/2026 · Laboratório Vitta',true,'A Dra. Camila vai conversar sobre este resultado na consulta de hoje.'],
+  ['Glicemia de jejum','Coletado em 28/08/2026 · Laboratório Vitta',false,'Resultado já discutido na consulta de 02/09.'],
+  ['Perfil lipídico','Coletado em 28/08/2026 · Laboratório Vitta',false,'Resultado já discutido na consulta de 02/09.'],
+  ['Eletrocardiograma','Realizado em 10/06/2026 · Clínica Vitta Cardio',false,'Laudo assinado pela Dra. Helena Prado.']
+];
+const RX = [
+  { title: 'Receita de uso contínuo', meta: 'Dra. Camila Rocha, CRM-SP 172.055 · 02/09/2026', state: 'Ativa até 02/03/2027', k: 'ok', code: '7F3K-29QD', items: [['Metformina 850 mg','1 comprimido depois do almoço e 1 depois do jantar'],['Gliclazida MR 30 mg','1 comprimido no café da manhã'],['Losartana 50 mg','1 comprimido pela manhã']] },
+  { title: 'Receita simples', meta: 'Dra. Helena Prado, CRM-SP 148.392 · 10/06/2026', state: 'Vencida', k: 'off', code: '', items: [['Losartana 50 mg','1 comprimido pela manhã, por 90 dias']] }
+];
+const B = { ok: ['var(--ok-bg)','var(--ok-text)'], warn: ['var(--warn-bg)','var(--warn)'], off: ['var(--ice)','var(--muted)'] };
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, section: this.props.section ?? 'inicio', seen: {} };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+  }
+  componentDidUpdate(prev) {
+    if (prev.section !== this.props.section && this.props.section) this.setState({ section: this.props.section });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+  }
+  renderVals() {
+    const { w, menuOpen, section, seen } = this.state;
+    const isMobile = w < 768;
+    const go = k => SECTIONS[k] && this.setState({ section: k, menuOpen: false });
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '28px 20px calc(56px + 56px + env(safe-area-inset-bottom))' : '48px 32px 72px',
+      // telefone: barra de abas fixa no rodapé, ao alcance do polegar
+      tabs: [['inicio','Início','house'],['consultas','Consultas','calendar-check'],['exames','Exames','flask-conical'],['prescricoes','Receitas','pill'],['mais','Mais','menu']].map(([k, label, icon]) => ({ label, on: k === section, color: k === section ? 'var(--blue)' : 'var(--muted)', mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', maskF: 'url(' + kyonCheio(icon) + ') center/24px 24px no-repeat', fo: k === section ? 1 : 0, go: () => k === 'mais' ? this.setState({ menuOpen: true }) : go(k) })),
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      onNav: go, section,
+      title: SECTIONS[section][0], subtitle: SECTIONS[section][1],
+      isInicio: section === 'inicio', isConsultas: section === 'consultas', isExames: section === 'exames', isPresc: section === 'prescricoes',
+      goExames: () => go('exames'), goPresc: () => go('prescricoes'),
+      upcoming: UP.map(([when, who, where, state, k, action], i) => ({ when, who, where, state, action, bg: B[k][0], fg: B[k][1], delay: String(i * .06) })),
+      past: PAST.map(([when, who, summary], i) => ({ when, who, summary, delay: String(i * .06) })),
+      exams: EXAMS.map(([name, meta, isNew, note], i) => ({ name, meta, note, isNew: isNew && !seen[i], delay: String(i * .06), onOpen: () => this.setState(s => ({ seen: { ...s.seen, [i]: true } })) })),
+      rx: RX.map((r, i) => ({ ...r, active: r.k === 'ok', bg: B[r.k][0], fg: B[r.k][1], items: r.items.map(([name, how]) => ({ name, how })), delay: String(i * .06) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

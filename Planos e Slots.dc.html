@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" profile="gestor" active="slots" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Rede Vitta Saúde" user-name="Marcelo Andrade" user-meta="Gestor · Rede Vitta Saúde" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" profile="gestor" active="slots" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Planos</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">e</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">slots</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Cada slot é uma vaga de usuário contratada em uma policlínica.</p>
+        </div>
+        <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+          <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Contratar slots
+        </button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s5)">
+        <sc-for list="{{ summary }}" as="s" hint-placeholder-count="3">
+          <div data-rv="{{ s.delay }}" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ s.v }}</span>
+            <span style="font-size:15px;color:var(--text)">{{ s.k }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <section style="display:flex;flex-direction:column;gap:var(--s4)">
+        <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
+          <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="8">
+              <button onClick="{{ f.onClick }}" style="height:36px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}">
+                <span>{{ f.label }}</span><span style="font-variant-numeric:tabular-nums;color:{{ f.countFg }}">{{ f.count }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <span style="position:relative;display:block">
+            <select onChange="{{ onClinic }}" value="{{ clinic }}" style="height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+              <sc-for list="{{ clinicOptions }}" as="o" hint-placeholder-count="7"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+            <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+          </span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:var(--s5)">
+          <sc-for list="{{ slots }}" as="s" hint-placeholder-count="9">
+            <article data-rv="{{ s.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)">
+                <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ s.bg }};color:{{ s.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ s.state }}</span>
+                <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ s.code }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ s.type }}</span>
+                <span style="font-size:15px;color:var(--muted)">{{ s.clinic }}</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:var(--s2)">
+                <span style="font-size:32px;line-height:1.1;font-weight:600;color:{{ s.priceFg }};letter-spacing:-.025em;font-variant-numeric:tabular-nums;text-decoration:{{ s.strike }}">{{ s.price }}</span>
+                <span style="font-size:15px;color:var(--muted)">por mês</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:2px;padding-top:var(--s4);border-top:1px solid var(--line);line-height:1.4">
+                <span style="font-size:15px;color:{{ s.whoFg }}">{{ s.who }}</span>
+                <span style="font-size:13px;color:{{ s.noteFg }}">{{ s.note }}</span>
+              </div>
+              <sc-if value="{{ s.hasAction }}" hint-placeholder-val="{{ true }}">
+                <button style="align-self:flex-start;height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">{{ s.action }}</button>
+              </sc-if>
+            </article>
+          </sc-for>
+        </div>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)">
+            <p style="margin:0;font-size:17px;color:var(--muted)">Nenhum slot nesta situação para a policlínica escolhida.</p>
+            <button onClick="{{ clearFilters }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Ver todos os slots</button>
+          </div>
+        </sc-if>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const STATES = ['Disponível','Em Uso','Aguardando Pagamento','Cancelado','Inadimplente','Teste Grátis','Teste Expirado'];
+const ST = {
+  'Disponível': ['var(--new-bg)','var(--blue-h)','Atribuir usuário'],
+  'Em Uso': ['var(--ok-bg)','var(--ok-text)',''],
+  'Aguardando Pagamento': ['var(--warn-bg)','var(--warn)','Ver boleto'],
+  'Cancelado': ['var(--ice)','var(--muted)','Reativar'],
+  'Inadimplente': ['var(--danger-bg)','var(--danger-text)','Regularizar'],
+  'Teste Grátis': ['var(--new-bg)','var(--blue-h)','Contratar agora'],
+  'Teste Expirado': ['var(--warn-bg)','var(--warn)','Contratar']
+};
+const PRICE = { 'Médico': 189, 'Médico + Telemedicina': 249, 'Recepção': 89, 'IA de atendimento WhatsApp': 149 };
+// code, type, clinic, state, who, note
+const SLOTS = [
+  ['S-0412','Médico + Telemedicina','Vitta Cardio · Moema','Em Uso','Dra. Helena Prado · CRM-SP 148.392','Renova em 05/12'],
+  ['S-0413','Médico','Vitta Cardio · Moema','Em Uso','Dr. Paulo Arantes · CRM-SP 98.214','Renova em 05/12'],
+  ['S-0418','IA de atendimento WhatsApp','Vitta Cardio · Moema','Em Uso','Fila "Quer marcar" e confirmações','Renova em 05/12'],
+  ['S-0421','Médico','Vitta Cardio · Moema','Disponível','Sem usuário atribuído','Pago até 05/12'],
+  ['S-0433','Médico + Telemedicina','Vitta Cardio · Campinas','Aguardando Pagamento','Dra. Marina Coelho · CRM-SP 201.477','Boleto vence em 25/11'],
+  ['S-0434','Recepção','Vitta Cardio · Campinas','Em Uso','Juliana Martins · recepção','Renova em 05/12'],
+  ['S-0451','Médico','Clínica Santa Luzia','Em Uso','Dr. Otávio Rezende · CRM-SP 133.920','Renova em 10/12'],
+  ['S-0452','Médico','Clínica Santa Luzia','Inadimplente','Dr. Igor Sampaio · CRM-SP 187.316','Fatura de outubro em atraso há 12 dias'],
+  ['S-0460','Médico','OrtoVida','Disponível','Sem usuário atribuído','Pago até 12/12'],
+  ['S-0461','Médico + Telemedicina','OrtoVida','Cancelado','Antes: Dra. Lívia Carvalho · CRM-MG 64.205','Cancelado em 31/10'],
+  ['S-0470','Médico','Instituto Endócrino Paulista','Inadimplente','Dra. Tereza Gouveia · CRM-SP 119.884','Fatura de outubro em atraso há 5 dias'],
+  ['S-0480','Médico + Telemedicina','Clínica Bem Viver','Teste Grátis','Dr. Fábio Nunes · CRM-PR 42.118','Teste até 04/12'],
+  ['S-0481','Recepção','Clínica Bem Viver','Teste Grátis','Roberta Paiva · recepção','Teste até 04/12'],
+  ['S-0477','IA de atendimento WhatsApp','Clínica Bem Viver','Teste Expirado','Teste de 14 dias encerrado','Expirou em 18/11']
+];
+const CLINICS = ['Vitta Cardio · Moema','Vitta Cardio · Campinas','Clínica Santa Luzia','OrtoVida','Instituto Endócrino Paulista','Clínica Bem Viver'];
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, filter: 'todos', clinic: 'todas' };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+  }
+  renderVals() {
+    const { w, menuOpen, filter, clinic } = this.state;
+    const isMobile = w < 768;
+    const byClinic = SLOTS.filter(s => clinic === 'todas' || s[2] === clinic);
+    const list = byClinic.filter(s => filter === 'todos' || s[3] === filter);
+    const monthly = SLOTS.filter(s => ['Em Uso','Disponível','Aguardando Pagamento','Inadimplente'].includes(s[3])).reduce((a, s) => a + PRICE[s[1]], 0);
+    const filters = [['todos','Todos']].concat(STATES.map(s => [s, s]));
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      summary: [['64','slots contratados na rede'],[brl(11420),'por mês em slots'],['2','slots inadimplentes']].map(([v, k], i) => ({ v, k, delay: String(i * .06) })),
+      filters: filters.map(([k, label]) => {
+        const on = k === filter;
+        return { label, count: String(k === 'todos' ? byClinic.length : byClinic.filter(s => s[3] === k).length), bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ filter: k }) };
+      }),
+      clinic, onClinic: e => this.setState({ clinic: e.target.value }),
+      clinicOptions: [{ value: 'todas', label: 'Todas as policlínicas' }].concat(CLINICS.map(c => ({ value: c, label: c }))),
+      slots: list.map(([code, type, cl, state, who, note], i) => {
+        const [bg, fg, action] = ST[state];
+        const off = state === 'Cancelado' || state === 'Teste Expirado';
+        const free = state === 'Teste Grátis';
+        return {
+          code, type, clinic: cl, state, bg, fg, action, hasAction: !!action,
+          price: free ? 'R$ 0' : brl(PRICE[type]), priceFg: off ? 'var(--muted)' : 'var(--ink)', strike: state === 'Cancelado' ? 'line-through' : 'none',
+          who, whoFg: state === 'Disponível' || off ? 'var(--muted)' : 'var(--ink)',
+          note, noteFg: state === 'Inadimplente' ? 'var(--danger-text)' : state === 'Aguardando Pagamento' || state === 'Teste Expirado' ? 'var(--warn)' : 'var(--muted)',
+          delay: String(Math.min(i, 5) * .06)
+        };
+      }),
+      empty: list.length === 0,
+      clearFilters: () => this.setState({ filter: 'todos', clinic: 'todas' })
+    };
+  }
+}
+</script>
+</body>
+</html>

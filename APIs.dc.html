@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="apis" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="apis" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s5)">
+      <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6)">
+          <span style="display:flex;flex-direction:column;gap:var(--s1);max-width:640px"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">API e webhooks fazem parte do plano Scale</span><span style="font-size:17px;color:var(--muted);text-wrap:pretty">Com eles, o sistema do laboratório, do ERP ou do seu site conversa direto com a Kyon. Seu plano atual é o Growth.</span></span>
+          <a href="Planos.dc.html" style="height:52px;padding:0 26px;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">Ver planos</a>
+        </div>
+      </sc-if>
+      <div aria-hidden="{{ locked }}" style="opacity:{{ lockOp }};pointer-events:{{ lockPe }};filter:{{ lockFilter }}">
+        <sc-if value="{{ isKeys }}" hint-placeholder-val="{{ true }}">
+          <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" tabs="{{ tabs }}" primary="{{ keyPrimary }}" on-primary="{{ genKey }}" columns="{{ keyCols }}" rows="{{ keyRows }}" empty="{{ keyEmpty }}" hint-size="100%,520px"></dc-import>
+        </sc-if>
+        <sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:var(--s6)">
+            <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
+              <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">API e Integrações</h1>
+              <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação.</p>
+            </div>
+            <div role="tablist" style="display:flex;gap:var(--s1);border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none">
+              <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="6"><button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.onClick }}" style="flex:none;height:48px;padding:0 var(--s4);border:0;background:transparent;cursor:pointer;font-size:16px;font-weight:500;color:{{ tb.color }};box-shadow:{{ tb.line }};transition:color var(--t-micro)">{{ tb.label }}</button></sc-for>
+            </div>
+
+            <sc-if value="{{ isDocs }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:{{ docCols }};gap:var(--s6);align-items:start">
+                <nav aria-label="Seções da documentação" style="position:sticky;top:88px;display:flex;flex-direction:column;gap:2px">
+                  <sc-for list="{{ docNav }}" as="dn" hint-placeholder-count="6"><a href="{{ dn.href }}" onClick="{{ dn.go }}" style="height:40px;display:flex;align-items:center;padding:0 var(--s3);border-radius:var(--r-md);color:var(--text);font-size:15px">{{ dn.label }}</a></sc-for>
+                </nav>
+                <div style="display:flex;flex-direction:column;gap:var(--s5);min-width:0">
+                  <section id="doc-base" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);scroll-margin-top:88px"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink)">Endereço base</h2><pre style="margin:0;padding:var(--s4);border-radius:var(--r-md);background:var(--inverse,#111315);color:var(--on-inverse,#FFFFFF);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.6;overflow-x:auto;white-space:pre">https://api.kyonmed.com/v1</pre></section>
+                  <section id="doc-auth" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);scroll-margin-top:88px"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink)">Autenticação</h2><p style="margin:0;font-size:15px;color:var(--text)">Envie a chave no cabeçalho Authorization, com o prefixo Bearer.</p><pre style="margin:0;padding:var(--s4);border-radius:var(--r-md);background:var(--inverse,#111315);color:var(--on-inverse,#FFFFFF);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.6;overflow-x:auto;white-space:pre">Authorization: Bearer kyon_live_…</pre></section>
+                  <section id="doc-endpoints" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);scroll-margin-top:88px">
+                    <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink)">Endpoints</h2>
+                    <sc-for list="{{ endpoints }}" as="ep" hint-placeholder-count="4">
+                      <div style="display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-fr)">
+                        <span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)"><span style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s2);border-radius:var(--r-sm);background:{{ ep.bg }};color:{{ ep.fg }};font-size:13px;font-weight:600;font-family:ui-monospace,Menlo,monospace">{{ ep.m }}</span><span style="font-size:15px;color:var(--ink);font-family:ui-monospace,Menlo,monospace;word-break:break-all">{{ ep.path }}</span></span>
+                        <span style="font-size:15px;color:var(--text)">{{ ep.desc }}</span>
+                      </div>
+                    </sc-for>
+                  </section>
+                  <section id="doc-webhooks" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);scroll-margin-top:88px"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink)">Payload do webhook</h2><pre style="margin:0;padding:var(--s4);border-radius:var(--r-md);background:var(--inverse,#111315);color:var(--on-inverse,#FFFFFF);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.6;overflow-x:auto;white-space:pre">{
+  "event": "appointment.created",
+  "data": { "id": 928, "patient_name": "Antônio Carlos Ribeiro",
+            "doctor_name": "Dra. Helena Prado", "date": "2026-11-21T10:00:00",
+            "status": "scheduled" },
+  "timestamp": "2026-11-20T17:42:10Z",
+  "webhook_id": 1
+}</pre>
+                    <div role="note" style="display:flex;gap:var(--s3);padding:var(--s4);border-radius:var(--r-fr);background:var(--warn-bg);font-size:15px;color:var(--text)"><span style="text-wrap:pretty"><strong style="font-weight:600;color:var(--ink)">Segurança:</strong> confira o cabeçalho X-Webhook-Signature com o segredo do webhook antes de aceitar a requisição.</span></div>
+                  </section>
+                  <section id="doc-erros" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);scroll-margin-top:88px"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink)">Erros e limites</h2><p style="margin:0;font-size:15px;color:var(--text);text-wrap:pretty">401 para chave inválida ou revogada, 403 para permissão que a chave não tem, 429 acima de 120 requisições por minuto. O corpo do erro traz code e message.</p></section>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isDash }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--s5)">
+                <sc-for list="{{ apiKpis }}" as="k" hint-placeholder-count="4"><div data-rv="{{ k.d }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:13px;color:var(--muted)">{{ k.l }}</span><span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k.v }}</span></div></sc-for>
+              </div>
+              <dc-import name="Molde Lista" state="dados" columns="{{ actCols }}" rows="{{ actRows }}" dense="{{ true }}" hint-size="100%,320px"></dc-import>
+            </sc-if>
+
+            <sc-if value="{{ isMe }}" hint-placeholder-val="{{ false }}">
+              <section style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);max-width:880px">
+                <div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink)">Dados da conta para integração</h2><span style="font-size:14px;color:var(--muted)">Os identificadores que outro sistema precisa para falar com a sua clínica</span></div>
+                <div style="display:grid;grid-template-columns:{{ meCols }};gap:var(--s4)">
+                  <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">ID da clínica</span><input value="pc_8241" readonly="" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--ice);font-size:14px;color:var(--ink);outline:0;font-family:ui-monospace,Menlo,monospace"></input></label><label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">ID do usuário</span><input value="usr_kyon_31" readonly="" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--ice);font-size:14px;color:var(--ink);outline:0;font-family:ui-monospace,Menlo,monospace"></input></label><label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Nome da clínica</span><input value="Clínica Vitta Cardio" readonly="" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--ice);font-size:16px;color:var(--ink);outline:0"></input></label><label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Fuso horário</span><input value="America/Sao_Paulo" readonly="" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--ice);font-size:16px;color:var(--ink);outline:0"></input></label><label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">CNPJ</span><input value="59.436.203/0001-78" readonly="" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--ice);font-size:16px;color:var(--ink);outline:0"></input></label><label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Limite</span><input value="120 requisições por minuto" readonly="" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--ice);font-size:16px;color:var(--ink);outline:0"></input></label>
+                </div>
+              </section>
+            </sc-if>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isLogs }}" hint-placeholder-val="{{ false }}">
+          <dc-import name="Molde Lista" illus="busca" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" tabs="{{ tabs }}" pills="{{ logPills }}" filters="{{ logFilters }}" columns="{{ logCols }}" rows="{{ logRows }}" pagination="Mostrando 1 a 8 de 2.418 chamadas · 25 por página" dense="{{ true }}" hint-size="100%,760px"></dc-import>
+        </sc-if>
+        <sc-if value="{{ isHooks }}" hint-placeholder-val="{{ false }}">
+          <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" tabs="{{ tabs }}" primary="Novo webhook" columns="{{ hookCols }}" rows="{{ hookRows }}" empty="{{ hookEmpty }}" hint-size="100%,520px"></dc-import>
+          <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ true }}">
+            <section data-rv="1" style="margin-top:var(--s5);background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2)"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Últimas entregas · laboratorio.vitta.com.br</h2><span style="font-size:14px;color:var(--muted)">20 mais recentes</span></div>
+              <sc-for list="{{ deliveries }}" as="d" hint-placeholder-count="6">
+                <div style="display:grid;grid-template-columns:{{ delCols }};gap:var(--s1) var(--s4);align-items:center;min-height:48px;border-top:1px solid var(--line);font-size:15px">
+                  <span style="font-variant-numeric:tabular-nums;color:var(--muted)">{{ d.when }}</span>
+                  <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--ink)">{{ d.ev }}</span>
+                  <span style="display:inline-flex;align-items:center;justify-self:start;height:26px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ d.bg }};color:{{ d.fg }}">{{ d.code }}</span>
+                  <span style="text-align:right;font-variant-numeric:tabular-nums">{{ d.ms }}</span>
+                </div>
+              </sc-for>
+            </section>
+          </sc-if>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+
+  <sc-if value="{{ revoke }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div data-rv="2" role="alertdialog" aria-modal="true" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ revokeTitle }}</span>
+        <span style="font-size:15px;color:var(--text);text-wrap:pretty">{{ revokeText }}</span>
+        <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">
+          <button onClick="{{ closeRevoke }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
+          <button onClick="{{ closeRevoke }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">Revogar chave</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div role="dialog" aria-modal="true" aria-label="Chave gerada" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Chave gerada: Site institucional</span>
+        <div style="display:flex;gap:var(--s3);padding:var(--s4) var(--s4);border-radius:var(--r-md);background:var(--warn-bg);color:var(--warn);font-size:15px;font-weight:500;line-height:1.45">Copie agora. Por segurança, esta chave não será exibida de novo.</div>
+        <div style="display:flex;gap:var(--s2);flex-wrap:wrap">
+          <span style="flex:1 1 260px;min-width:0;min-height:48px;display:flex;align-items:center;padding:var(--s2) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--ink);word-break:break-all">kyon_live_8f2Kq7xRtW0mZp4LvN6cYb3H9sDa1EjU</span>
+          <button onClick="{{ copy }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ copyLabel }}</button>
+        </div>
+        <span style="font-size:14px;color:var(--muted)">Permissões: leitura de agenda e criação de consulta. Você pode revogar a qualquer momento.</span>
+        <div style="display:flex;justify-content:flex-end"><button onClick="{{ closeModal }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Já copiei a chave</button></div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;plano&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;scale&quot;,&quot;growth&quot;],&quot;default&quot;:&quot;scale&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;},&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;vazio&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, tab: 0, modal: false, copied: false };
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const { w, menuOpen, tab, modal, copied } = this.state, isMobile = w < 768;
+    const locked = (this.props.plano ?? 'scale') !== 'scale';
+    const T = { ok: 'ok', off: 'danger' };
+    return {
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      estado: this.props.estado ?? 'dados',
+      locked, lockOp: locked ? .5 : 1, lockPe: locked ? 'none' : 'auto', lockFilter: locked ? 'grayscale(1)' : 'none',
+      docs: { text: 'Endereço base: https://api.kyon.med/v1', tone: 'plain', cta: 'Abrir documentação' },
+      tabs: ['Chaves de API', 'Webhooks', 'Documentação', 'Painel', 'Registros', 'Meus dados'].map((label, i) => ({ label, on: i === tab, color: i === tab ? 'var(--ink)' : 'var(--muted)', line: i === tab ? 'inset 0 -2px 0 var(--blue)' : 'none', onClick: () => this.setState({ tab: i }) })),
+      isKeys: tab === 0, isHooks: tab === 1, isDocs: tab === 2, isDash: tab === 3, isLogs: tab === 4, isMe: tab === 5, isCustom: tab === 2 || tab === 3 || tab === 5,
+      docCols: w >= 1100 ? '200px minmax(0,1fr)' : 'minmax(0,1fr)', meCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      docNav: [['doc-base','Endereço base'],['doc-auth','Autenticação'],['doc-endpoints','Endpoints'],['doc-webhooks','Webhooks'],['doc-erros','Erros e limites']].map(([id, label]) => ({ label, href: '#' + id, go: e => { e.preventDefault(); const el = document.getElementById(id); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 88, behavior: 'smooth' }); } })),
+      endpoints: [['GET','/v1/appointments','Lista as consultas da clínica. Filtros: status, start e end.'],['POST','/v1/appointments','Cria uma consulta. Exige permissão de criação de consulta.'],['GET','/v1/patients','Lista pacientes com paginação por cursor.'],['POST','/v1/webhooks','Cadastra um endereço para receber eventos.']].map(([m, path, desc]) => ({ m, path, desc, bg: m === 'GET' ? 'var(--ok-bg)' : 'var(--new-bg)', fg: m === 'GET' ? 'var(--ok-text)' : 'var(--blue-h)' })),
+      apiKpis: [['Chaves de API','4'],['Chaves ativas','3'],['Chaves inativas','1'],['Usadas em 30 dias','3']].map(([l, v], i) => ({ l, v, d: String(i) })),
+      actCols: [{ label: 'Nome', w: 'minmax(0,1.4fr)', title: true, strong: true }, { label: 'Último uso', w: 'minmax(0,1fr)' }, { label: 'Estado', w: '120px', badge: true }],
+      actRows: [['Laboratório Vitta','há 4 minutos','Ativa','ok'],['ERP financeiro','hoje, 06:00','Ativa','ok'],['Site institucional','ontem, 18:22','Ativa','ok'],['Integração antiga do PEP','há 8 meses','Revogada','danger']].map(([n, u, st, t]) => ({ cells: [n, u, { text: st, badge: true, tone: t }] })),
+      logPills: [{ label: 'Todas', on: true }, { label: 'Com erro', count: 12 }],
+      logFilters: [{ label: 'Período', value: 'Últimas 24 horas' }, { label: 'Chave', value: 'Todas' }],
+      logCols: [{ label: 'Quando', w: '150px' }, { label: 'Chamada', w: 'minmax(0,1.6fr)', title: true }, { label: 'Chave', w: 'minmax(0,1fr)', hideBelow: 1000 }, { label: 'Tempo', w: '88px', align: 'right' }, { label: 'Resposta', w: '110px', badge: true }],
+      logRows: [['20/11 17:41:07','GET /v1/appointments','Site institucional','212 ms','200','ok'],['20/11 17:38:52','POST /v1/appointments','Site institucional','348 ms','201','ok'],['20/11 17:12:44','GET /v1/patients','Laboratório Vitta','187 ms','200','ok'],['20/11 16:58:02','POST /v1/exams','Laboratório Vitta','1.204 ms','422','warn'],['20/11 16:31:19','GET /v1/payments','ERP financeiro','265 ms','200','ok'],['20/11 15:02:10','GET /v1/records','Integração antiga do PEP','41 ms','401','danger'],['20/11 14:47:33','GET /v1/appointments','Site institucional','199 ms','200','ok'],['20/11 14:12:05','GET /v1/patients','Laboratório Vitta','176 ms','200','ok']].map(([q, c, k, ms, code, t]) => ({ cells: [{ text: q, size: '14px' }, { text: c, mono: true }, k, { text: ms, align: 'right' }, { text: code, badge: true, tone: t }] })), showHistory: (this.props.estado ?? 'dados') === 'dados',
+      keyPrimary: 'Gerar chave', genKey: () => this.setState({ modal: true, copied: false }),
+      keyCols: [
+        { label: 'Nome', w: 'minmax(0,1.2fr)', title: true, strong: true },
+        { label: 'Prefixo', w: '128px' },
+        { label: 'Permissões', w: 'minmax(0,1.3fr)', hideBelow: 1000 },
+        { label: 'Criada em', w: '104px', hideBelow: 1100 },
+        { label: 'Último uso', w: '120px' },
+        { label: 'Estado', w: '104px', badge: true }
+      ],
+      keyRows: [
+        ['Laboratório Vitta','kyon_live_3Qx…','Leitura de pacientes, envio de exames','02/09/2026','há 4 min','Ativa','ok'],
+        ['ERP financeiro','kyon_live_8Lm…','Leitura de pagamentos e repasses','14/07/2026','hoje, 06:00','Ativa','ok'],
+        ['Site institucional','kyon_live_1Zp…','Leitura de agenda, criação de consulta','18/11/2026','ontem','Ativa','ok'],
+        ['Integração antiga do PEP','kyon_live_7Rv…','Leitura de prontuário','03/2025','há 8 meses','Revogada','off']
+      ].map(([n, p, perm, c, u, s, k]) => ({ cells: [n, { text: p, mono: true }, perm, c, u, { text: s, badge: true, tone: T[k] }], action: s === 'Ativa' ? 'Revogar' : '', menu: true, onAction: () => this.setState({ revoke: { n, perm } }) })),
+      revoke: !!this.state.revoke, revokeTitle: this.state.revoke ? `Revogar a chave ${this.state.revoke.n}?` : '',
+      revokeText: this.state.revoke ? `O sistema que usa esta chave para de funcionar na hora: ${this.state.revoke.perm.toLowerCase()} deixam de responder. Não dá para desfazer; será preciso gerar uma chave nova.` : '',
+      closeRevoke: () => this.setState({ revoke: null }),
+      keyEmpty: { title: 'Nenhuma chave criada', text: 'Gere uma chave para o sistema do laboratório, do ERP ou do site consultar e criar dados na Kyon. Cada chave tem só as permissões que você escolher.', cta: 'Gerar chave' },
+      hookCols: [
+        { label: 'Endereço', w: 'minmax(0,1.4fr)', title: true, strong: true },
+        { label: 'Eventos', w: 'minmax(0,1.4fr)', hideBelow: 960 },
+        { label: 'Última entrega', w: '140px' },
+        { label: 'Estado', w: '120px', badge: true }
+      ],
+      hookRows: [
+        [{ text: 'laboratorio.vitta.com.br/kyon', mono: true }, 'consulta.criada, exame.solicitado', 'há 4 min · 200', 'Entregando', 'ok'],
+        [{ text: 'erp.vittacardio.com.br/hooks', mono: true }, 'pagamento.confirmado', 'hoje 06:00 · 200', 'Entregando', 'ok'],
+        [{ text: 'n8n.vittacardio.com.br/whatsapp', mono: true }, 'mensagem.recebida', 'ontem · 503', 'Falhando', 'danger']
+      ].map(([u, ev, last, s, tone]) => ({ cells: [u, ev, last, { text: s, badge: true, tone }], action: 'Testar', menu: true })),
+      hookEmpty: { title: 'Nenhum webhook configurado', text: 'Um webhook avisa outro sistema na hora em que algo acontece, como consulta criada ou pagamento confirmado.', cta: 'Novo webhook' },
+      delCols: isMobile ? 'minmax(0,1fr) auto' : '150px minmax(0,1fr) 96px 80px',
+      deliveries: [['20/11 10:41:07','consulta.criada','200','312 ms'],['20/11 10:12:44','exame.solicitado','200','287 ms'],['20/11 09:58:02','consulta.criada','200','295 ms'],['20/11 09:31:19','exame.solicitado','500','1.204 ms'],['20/11 09:31:49','exame.solicitado · nova tentativa','200','341 ms'],['20/11 08:47:30','consulta.criada','200','301 ms']].map(([when, ev, code, ms]) => ({ when, ev, code, ms, bg: code === '200' ? 'var(--ok-bg)' : 'var(--danger-bg)', fg: code === '200' ? 'var(--ok-text)' : 'var(--danger-text)' })),
+      modal, closeModal: () => this.setState({ modal: false }),
+      copy: () => { try { navigator.clipboard.writeText('kyon_live_8f2Kq7xRtW0mZp4LvN6cYb3H9sDa1EjU'); } catch (e) {} this.setState({ copied: true }); clearTimeout(this.cpT); this.cpT = setTimeout(() => this.setState({ copied: false }), 1200); },
+      copyLabel: copied ? 'Copiada' : 'Copiar'
+    };
+  }
+}
+</script>
+</body>
+</html>

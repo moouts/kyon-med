@@ -1,0 +1,317 @@
+/* Kyon Med · app-responsive.css
+   Carregar DEPOIS de css/app-base.css. Não redefine cor, tipo nem componente: só arranjo.
+   Tokens esperados do base: --blue #0064FF · --blue-h #0042AD · --active #E0E7FD · --ink #111315
+   --text #1F2937 · --muted #596079 · --ice #EEF1F8 · --ice-2 #E2E7F2 · --line #E7EBF3 · --hair #D8DADE
+   --r-card 24px · --r-fr 20px · --r-md 14px · --r-tag 8px · --wrap 1312px
+   Regras: @media só para o shell · @container para componente · pointer/hover para toque · JS só troca classe. */
+
+/* 1 · Escala fluida ------------------------------------------------------- */
+:root{
+  --fit-vw:  tan(atan2(100vw, 1px));
+  --fit-vwc: min(var(--fit-vw), 1920);
+
+  --fs-title: clamp(1.5rem, 2.4vw, 2rem);        /* 24 → 32 */
+  --fs-sub:   clamp(.9375rem, 1.2vw, 1.0625rem); /* 15 → 17 */
+  --fs-card:  clamp(1.0625rem, 1.3vw, 1.1875rem);/* 17 → 19 */
+  --fs-body:  clamp(1rem, 1.1vw, 1.0625rem);     /* 16 → 17 */
+  --fs-dense: clamp(.875rem, 1vw, .9375rem);     /* 14 → 15 */
+  --fs-kpi:   clamp(2rem, 3.4vw, 2.75rem);       /* 32 → 44 */
+  --fs-label: clamp(.8125rem, 1vw, .875rem);     /* 13 → 14 */
+  --fs-cap:   .8125rem;                          /* 13, não encolhe */
+
+  --pad:     clamp(16px, 2.2vw, 20px);
+  --gut:     clamp(16px, 1.8vw, 24px);
+  --bloc:    clamp(24px, 3vw, 32px);
+  --cardpad: clamp(16px, 1.8vw, 24px);
+
+  --topbar-h: 64px;
+  --tabbar-h: 56px;
+  --side-w:   72px;   /* trilho; 272px só na barra expandida, por cima do conteúdo */
+  --side-w-open: 272px;
+  --ease-shell: cubic-bezier(.2,.7,.2,1);
+}
+html{ font-size:100% }                 /* nunca px: respeita escala de fonte do Android/iOS */
+html, body{ overflow-x:clip }          /* garantia, não muleta: nada deve precisar disto */
+input, select, textarea, .inp{ font-size:max(1rem, 16px) } /* abaixo de 16px o Safari dá zoom */
+
+/* 2 · Shell -------------------------------------------------------------- */
+.app{ display:grid; grid-template-columns:auto minmax(0,1fr); min-height:100svh; background:var(--ice) }
+.app__main{ min-width:0; display:flex; flex-direction:column }
+.content{
+  width:100%; max-width:var(--wrap); margin-inline:auto;
+  padding:var(--bloc) var(--pad) calc(var(--bloc) * 2);
+  display:flex; flex-direction:column; gap:var(--bloc);
+}
+.content__cols{ display:grid; gap:var(--gut); grid-template-columns:minmax(0,1fr) }
+
+.sidebar{
+  position:sticky; top:0; height:100svh; width:var(--side-w);
+  display:flex; flex-direction:column; background:#fff; border-right:1px solid var(--line);
+  transition:width .24s var(--ease-shell); overflow:hidden;
+}
+.sidebar__nav{ flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain }
+.sidebar__clinic, .sidebar__collapse{ display:none }
+
+.topbar{
+  position:sticky; top:0; z-index:30;
+  height:calc(var(--topbar-h) + env(safe-area-inset-top));
+  padding-top:env(safe-area-inset-top);
+  background:#fff; border-bottom:1px solid var(--line);
+}
+.tabbar{ display:none }
+
+/* rótulo do trilho: tooltip por hover/foco após 400ms; no toque longo o JS só adiciona .is-tip */
+.nav__item{ position:relative }
+.nav__tip{
+  position:absolute; left:calc(100% + 8px); top:50%; translate:0 -50%;
+  height:32px; padding:0 10px; display:flex; align-items:center; white-space:nowrap;
+  border-radius:var(--r-tag); background:var(--ink); color:#fff; font-size:var(--fs-cap); font-weight:500;
+  opacity:0; pointer-events:none; transition:opacity .16s 0s;
+}
+
+/* ≤767 · telefone */
+@media (max-width:767px){
+  :root{ --topbar-h:56px; --r-card:20px; --r-fr:16px; --r-md:12px }
+  .app{ grid-template-columns:minmax(0,1fr) }
+  .sidebar{ display:none }
+  .topbar__search, .topbar__clinic, .topbar__user{ display:none }
+  .tabbar{
+    display:grid; grid-template-columns:repeat(5, minmax(0,1fr));
+    position:fixed; inset:auto 0 0 0; z-index:30;
+    height:calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background:#fff; border-top:1px solid var(--line);
+  }
+  .tabbar__item{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    min-height:48px; color:var(--muted); font-size:var(--fs-cap); font-weight:500;
+  }
+  .tabbar__item[aria-current="page"]{ color:var(--blue) }
+  .tabbar__icon{ width:24px; height:24px }
+  .content{ padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 16px) }
+  /* teclado aberto: a barra sai e o campo sobe (classe trocada por focusin/focusout) */
+  .kb-open .tabbar{ display:none }
+}
+@media (max-width:389px){ :root{ --fs-kpi:1.75rem } } /* SE: único degrau abaixo do piso do KPI */
+
+/* 768–1023 · tablet retrato: trilho de 72px */
+@media (min-width:768px) and (max-width:1023px){
+  :root{ --topbar-h:60px; --side-w:72px }
+  .sidebar .nav__label, .sidebar .nav__group-title, .sidebar__brand-word{ display:none }
+  .sidebar .nav__item{ justify-content:center; width:48px; margin-inline:auto }
+  .sidebar .nav__icon{ width:24px; height:24px }
+  .sidebar__clinic{ display:grid; place-items:center; width:40px; height:40px; margin:10px auto; border-radius:var(--r-tag) }
+  .topbar__clinic{ display:none }
+  .sidebar .nav__item:is(:hover, :focus-visible, .is-tip) .nav__tip{ opacity:1; transition-delay:.4s }
+}
+
+/* 1024–1279 · tablet paisagem e notebook pequeno: sidebar 240, recolhível */
+@media (min-width:1024px) and (max-width:1279px){
+  :root{ --side-w:240px }
+  .sidebar__collapse{ display:grid }
+  .app.is-rail{ --side-w:72px }
+  .app.is-rail .sidebar .nav__label, .app.is-rail .sidebar .nav__group-title{ display:none }
+  .app.is-rail .sidebar .nav__item:is(:hover, :focus-visible, .is-tip) .nav__tip{ opacity:1; transition-delay:.4s }
+  .content__cols{ grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) }
+}
+
+/* ≥1280 · desktop */
+@media (min-width:1280px){
+  :root{ --side-w:72px }
+  .content__cols{ grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) }
+  .content__cols--3{ grid-template-columns:repeat(3, minmax(0,1fr)) }
+}
+/* ≥1600 · não estica coluna: abre respiro e mostra mais coluna de tabela */
+@media (min-width:1600px){
+  :root{ --pad:clamp(20px, calc((var(--fit-vwc) - 1600) * .1px + 20px), 48px) }
+  .tbl .is-wide-only{ display:table-cell }
+}
+/* ≥1920 · nada cresce; o gelo preenche */
+@media (min-width:1920px){ .app{ max-width:1920px; margin-inline:auto } }
+
+/* dobrável aberto: nenhuma coluna sobre a dobra */
+@media (horizontal-viewport-segments:2){
+  .content__cols{
+    grid-template-columns:env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);
+    column-gap:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0));
+  }
+}
+
+/* 3 · Componentes (por contêiner) ---------------------------------------- */
+.card, .fr, .kpi, .tbl-wrap, .col{ container-type:inline-size }
+.tbl-wrap{ container-name:tbl }
+.kpi{ container-name:kpi }
+
+.kpi-grid{ display:grid; gap:var(--gut); grid-template-columns:repeat(2, minmax(0,1fr)) }
+@media (min-width:1280px){ .kpi-grid{ grid-template-columns:repeat(4, minmax(0,1fr)) } }
+.kpi__num{ font-size:var(--fs-kpi); white-space:nowrap }
+/* KPI estreito: a unidade sobe para o rótulo ("A receber, R$") e o número fica limpo */
+@container kpi (max-width:200px){ .kpi__unit{ display:none } .kpi__label-unit{ display:inline } }
+@container kpi (min-width:201px){ .kpi__label-unit{ display:none } }
+@container kpi (max-width:420px){ .kpi__body{ flex-direction:column; align-items:flex-start } }
+
+/* Tabela: some coluna secundária, depois vira lista. Nunca some estado nem valor. */
+@container tbl (max-width:760px){ .tbl .is-secondary{ display:none } }
+@container tbl (max-width:560px){
+  .tbl thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .tbl, .tbl tbody{ display:flex; flex-direction:column; gap:12px }
+  .tbl tr{
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 12px;
+    padding:16px; background:#fff; border-radius:var(--r-card);
+  }
+  .tbl td{ display:flex; justify-content:space-between; gap:12px; grid-column:1 / -1; padding:0; border:0; font-size:var(--fs-dense) }
+  .tbl td::before{ content:attr(data-label); color:var(--muted) }
+  .tbl td.is-title{ grid-column:1; grid-row:1; font-size:var(--fs-card); font-weight:600; color:var(--ink) }
+  .tbl td.is-status{ grid-column:2; grid-row:1; justify-self:end }
+  .tbl td:is(.is-title, .is-status, .is-action)::before{ content:none }
+  .tbl td.is-action .btn{ width:100% }
+  .tbl .is-secondary:not(.is-pair){ display:none }
+}
+
+/* Modal → folha de baixo para cima */
+.modal{ position:fixed; inset:0; z-index:60; display:grid; place-items:center; padding:var(--pad); background:rgb(17 19 21 / .4) }
+.modal__panel{
+  width:min(560px, 100%); max-height:calc(100svh - 2 * var(--pad)); overflow:auto; overscroll-behavior:contain;
+  background:#fff; border-radius:var(--r-card); padding:var(--cardpad);
+}
+@media (min-width:768px) and (max-width:1279px){ .modal__panel{ width:min(90vw, 720px) } }
+@media (max-width:767px){
+  .modal{ place-items:end stretch; padding:0 }
+  .modal__panel, .popover{
+    width:100%; max-height:92svh; border-radius:24px 24px 0 0;
+    padding-bottom:calc(var(--cardpad) + env(safe-area-inset-bottom));
+    animation:sheet-in .28s var(--ease-shell);
+  }
+  .modal__panel::before, .popover::before{
+    content:""; display:block; width:36px; height:5px; margin:0 auto 12px; border-radius:999px; background:var(--hair);
+  }
+  .popover{ position:fixed; inset:auto 0 0 0; z-index:60; background:#fff } /* dropdown vira folha */
+}
+@keyframes sheet-in{ from{ translate:0 100% } }
+
+/* Formulário */
+.form-grid{ display:grid; gap:20px var(--gut); grid-template-columns:repeat(2, minmax(0,1fr)) }
+.form-grid > .is-full{ grid-column:1 / -1 }
+@media (max-width:767px){
+  .form-grid{ grid-template-columns:minmax(0,1fr) }
+  .form-actions{
+    position:sticky; bottom:0; z-index:5; display:flex; gap:12px;
+    padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));
+    background:#fff; border-top:1px solid var(--line);
+  }
+  .form-actions .btn{ flex:1 }
+  .form-steps{ display:flex } /* formulário longo: etapas no topo, não rolagem infinita */
+}
+
+/* Planos → carrossel, recomendado primeiro */
+.plans{ display:grid; gap:var(--gut); grid-template-columns:repeat(3, minmax(0,1fr)) }
+@media (max-width:767px){
+  .plans{
+    grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:86%;
+    overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain;
+    scroll-padding-inline:var(--pad); margin-inline:calc(var(--pad) * -1); padding-inline:var(--pad);
+    scrollbar-width:none;
+  }
+  .plan{ scroll-snap-align:center }
+  .plan.is-recommended{ order:-1 }
+  .plans__dots{ display:flex; justify-content:center; gap:8px }
+}
+
+/* Gráfico */
+@media (max-width:767px){
+  .chart{ height:220px }
+  .chart__legend{ position:static; order:2; flex-wrap:wrap }
+}
+
+/* CRM WhatsApp: 3 colunas → 2 + gaveta → 3 telas. O JS só troca data-view. */
+.crm{ display:grid; grid-template-columns:320px minmax(0,1fr) 340px; height:calc(100svh - var(--topbar-h)) }
+@media (min-width:768px) and (max-width:1279px){
+  .crm{ grid-template-columns:300px minmax(0,1fr) }
+  .crm__ai{ position:fixed; inset:var(--topbar-h) 0 0 auto; width:min(380px, 90vw); translate:100% 0; transition:translate .24s var(--ease-shell) }
+  .crm.is-ai-open .crm__ai{ translate:0 0 }
+}
+@media (max-width:767px){
+  .crm{ grid-template-columns:minmax(0,1fr); height:auto }
+  .crm > *{ display:none }
+  .crm[data-view="list"] .crm__list,
+  .crm[data-view="chat"] .crm__chat,
+  .crm[data-view="panel"] .crm__ai{ display:flex }
+  .crm__assume{ position:sticky; bottom:calc(env(safe-area-inset-bottom) + 16px) } /* Assumir nunca some */
+}
+
+/* Prontuário: 2 colunas → gaveta → abas */
+.pront{ display:grid; gap:var(--gut); grid-template-columns:minmax(0,1fr) 360px }
+@media (min-width:768px) and (max-width:1279px){
+  .pront{ grid-template-columns:minmax(0,1fr) }
+  .pront__timeline{ position:fixed; inset:var(--topbar-h) auto 0 var(--side-w); width:min(360px, 85vw); translate:-110% 0; transition:translate .24s var(--ease-shell) }
+  .pront.is-timeline-open .pront__timeline{ translate:0 0 }
+  .pront__dictate{ width:64px; height:64px }
+}
+@media (max-width:767px){
+  .pront{ grid-template-columns:minmax(0,1fr) }
+  .pront__tabs{ display:flex }
+  .pront[data-tab="consulta"] .pront__timeline, .pront[data-tab="historico"] .pront__editor{ display:none }
+}
+
+/* Agenda: colunas por médico → 3 por vez com rolagem interna → 1 médico, dia */
+.agenda__grid{ display:grid; grid-template-columns:56px repeat(var(--docs, 4), minmax(160px, 1fr)) }
+@media (min-width:768px) and (max-width:1279px){
+  .agenda__grid{
+    grid-template-columns:56px; grid-auto-flow:column; grid-auto-columns:calc((100% - 56px) / 3);
+    overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; /* único caso de rolagem horizontal */
+  }
+  .agenda__col{ scroll-snap-align:start }
+  .agenda__hours{ position:sticky; left:0; z-index:2; background:#fff }
+}
+@media (max-width:767px){
+  .agenda__grid{ grid-template-columns:56px minmax(0,1fr) }
+  .agenda__col:not(.is-current){ display:none }
+  .agenda__doctors{ display:flex; overflow-x:auto; scroll-snap-type:x proximity; gap:8px } /* pílulas */
+  .agenda--week{ display:none } .agenda--week-list{ display:flex }
+}
+
+/* Telemedicina */
+.tele{ display:grid; gap:var(--gut); grid-template-columns:minmax(0,1fr) 380px }
+@media (min-width:768px) and (max-width:1279px){
+  .tele{ grid-template-columns:minmax(0,1fr) }
+  .tele__chart{ position:fixed; inset:var(--topbar-h) 0 0 auto; width:min(380px, 90vw); translate:100% 0; transition:translate .24s var(--ease-shell) }
+  .tele.is-chart-open .tele__chart{ translate:0 0 }
+}
+@media (max-width:767px), (orientation:landscape) and (max-height:500px){
+  .tele{ position:fixed; inset:0; z-index:50; grid-template-columns:minmax(0,1fr); background:#000 }
+  .tele__video{ width:100%; height:100svh; object-fit:cover }
+  .tele__chart{ position:fixed; inset:auto 0 0 0; height:60svh; border-radius:24px 24px 0 0; translate:0 100%; transition:translate .28s var(--ease-shell) }
+  .tele.is-chart-open .tele__chart{ translate:0 0 }
+  .tele__controls{
+    position:fixed; left:50%; translate:-50% 0;
+    bottom:calc(env(safe-area-inset-bottom) + 16px);
+    transition:opacity .2s, translate .2s;
+  }
+  .tele.is-idle .tele__controls{ opacity:0; translate:-50% 12px; pointer-events:none } /* some após 3s */
+}
+
+/* 4 · Toque e ponteiro --------------------------------------------------- */
+a, button, .btn, [role="button"]{ touch-action:manipulation }
+@media (pointer:coarse){
+  .btn{ min-height:48px }
+  .btn--sm{ height:48px }
+  .nav__item{ min-height:48px }
+  .tbl td, .list__row{ min-height:48px }
+  .icon-btn{ width:48px; height:48px }
+  .toolbar, .actions{ gap:8px }
+}
+/* ação só por hover existe apenas onde há hover */
+.row-actions{ display:flex; gap:8px }
+.row-more{ display:none }
+@media (hover:hover) and (pointer:fine){
+  .row .row-actions{ opacity:0; transition:opacity .16s }
+  .row:is(:hover, :focus-within) .row-actions{ opacity:1 }
+}
+@media (hover:none){
+  .row-actions{ display:none }
+  .row-more{ display:grid } /* três pontos sempre visível → folha de ações */
+}
+
+/* 5 · Teclado e foco ----------------------------------------------------- */
+/* anel de foco: definido em app-base.css (--ring, transição .16s) */
+:focus:not(:focus-visible){ outline:none }

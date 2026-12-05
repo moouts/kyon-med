@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div data-motion-root="" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="novidades" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="novidades" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:880px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3) var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+          <img src="ilustracoes/novidades.svg" alt="" aria-hidden="true" width="160" height="160" style="display:block;width:clamp(120px,12vw,160px);height:clamp(120px,12vw,160px)"></img>
+          <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Novidades</h1>
+          <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted)">O que mudou na Kyon e o que isso muda na rotina da clínica.</p>
+        </div>
+        <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}"><button onClick="{{ readAll }}" style="height:42px;padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer">Marcar todas como lidas</button></sc-if>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--s3)">
+        <sc-for list="{{ items }}" as="n" hint-placeholder-count="6">
+          <article data-rv="0" onClick="{{ n.open }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);cursor:pointer">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)">
+              <span style="font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">{{ n.date }}</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ n.bg }};color:{{ n.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ n.type }}</span>
+            </div>
+            <h2 style="margin:0;display:flex;align-items:center;gap:var(--s3);font-size:clamp(17px,1.3vw,19px);font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">
+              <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><span aria-label="Não lida" style="width:8px;height:8px;flex:none;border-radius:var(--r-pill);background:var(--blue)"></span></sc-if>{{ n.title }}
+            </h2>
+            <p style="margin:0;font-size:16px;color:var(--text);line-height:1.55;text-wrap:pretty;max-width:680px">{{ n.text }}</p>
+            <sc-if value="{{ n.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ n.href }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);min-height:32px;font-size:15px;font-weight:500">{{ n.link }}<span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></a></sc-if>
+          </article>
+        </sc-for>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const T = { Novo: ['var(--new-bg)','var(--blue-h)'], Melhoria: ['var(--ok-bg)','var(--ok-text)'], 'Correção': ['var(--ice)','var(--text)'] };
+const NEWS = [
+  ['18/11/2026','Novo','Conecte o WhatsApp da clínica em dois minutos','Agora a conexão é feita pelo próprio app, lendo um código com o celular da recepção. O número continua o mesmo e o agente começa a responder na hora.','Abrir WhatsApp','WhatsApp.dc.html',true],
+  ['12/11/2026','Novo','Formulários gerados por IA','Descreva o formulário em uma frase e receba um rascunho pronto para revisar no construtor. Nada é publicado sem a sua revisão.','Abrir Formulários IA','Formulários IA.dc.html',true],
+  ['05/11/2026','Melhoria','A agenda ficou mais fácil no celular','No telefone, a agenda mostra um médico por vez e a semana vira lista por dia. Trocar de médico é um toque nas pílulas do topo.','Abrir Agenda','Agenda.dc.html',false],
+  ['28/10/2026','Melhoria','Prontuário com ditado por voz no tablet','O botão de ditado ficou maior e a linha do tempo virou gaveta, para o editor ocupar a tela inteira do tablet no consultório.','Abrir Prontuário','Prontuário.dc.html',false],
+  ['21/10/2026','Correção','Lembrete de consulta no horário certo','Lembretes de consultas marcadas no sábado estavam saindo uma hora antes. Isso foi corrigido para todas as clínicas.','','',false]
+];
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, read: {} };
+  componentDidMount() {
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() {
+    this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const { w, menuOpen, read } = this.state, isMobile = w < 768;
+    const items = NEWS.map(([date, type, title, text, link, href, unread], i) => ({ date, type, title, text, link, href, hasLink: !!link, unread: unread && !read[i], bg: T[type][0], fg: T[type][1], open: () => this.setState(s => ({ read: { ...s.read, [i]: true } })) }));
+    return {
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      items, hasUnread: items.some(i => i.unread),
+      readAll: () => this.setState({ read: { 0: true, 1: true, 2: true, 3: true, 4: true } })
+    };
+  }
+}
+</script>
+</body>
+</html>

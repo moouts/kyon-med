@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:var(--ice);display:flex;flex-direction:column;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);padding-left:{{ insetL }};padding-right:{{ insetR }}">
+  <div style="flex:none;background:var(--surface);border-bottom:1px solid var(--line);padding-top:{{ insetT }};margin-left:{{ bleedL }};margin-right:{{ bleedR }};padding-left:{{ insetL }};padding-right:{{ insetR }}">
+    <div style="height:{{ topH }};display:flex;align-items:center;justify-content:space-between;padding:0 var(--s1) 0 var(--s4)">
+      <span style="font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ title }}</span>
+      <span style="position:relative;width:48px;height:48px;display:grid;place-items:center;color:var(--text)">
+        <span style="width:22px;height:22px;background:currentColor;-webkit-mask:url(icones/bell.svg) center/22px 22px no-repeat;mask:url(icones/bell.svg) center/22px 22px no-repeat"></span>
+        <span style="position:absolute;top:7px;right:7px;min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:18px;text-align:center">3</span>
+      </span>
+    </div>
+  </div>
+  <sc-if value="{{ offline }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="flex:none;height:36px;display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s4);background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:500;white-space:nowrap">
+      <span style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/wifi-off.svg) center/16px 16px no-repeat;mask:url(icones/wifi-off.svg) center/16px 16px no-repeat"></span>
+      Sem conexão. Enviaremos ao reconectar.
+    </div>
+  </sc-if>
+  <div style="flex:1;min-height:0;overflow:hidden;padding:var(--s6) var(--s4);display:flex;flex-direction:column;gap:var(--s6)">
+    <div style="display:flex;flex-direction:column;gap:var(--s1)">
+      <span style="font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em">Bom dia, Helena</span>
+      <span style="font-size:15px;color:var(--muted)">Quinta, 20 de novembro</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s1);min-width:0">
+          <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ k.label }}</span>
+          <span style="font-size:{{ kpiFs }};line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.num }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--s3)">
+      <span style="font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Próximas consultas</span>
+      <sc-for list="{{ appts }}" as="r" hint-placeholder-count="3">
+        <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s4);display:flex;align-items:center;justify-content:space-between;gap:var(--s3)">
+          <span style="display:flex;flex-direction:column;min-width:0;line-height:1.35">
+            <span style="font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ r.time }}</span>
+            <span style="font-size:15px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span>
+          </span>
+          <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <nav style="flex:none;background:var(--surface);border-top:1px solid var(--line);padding-bottom:{{ insetB }};margin-left:{{ bleedL }};margin-right:{{ bleedR }};padding-left:{{ insetL }};padding-right:{{ insetR }}">
+    <div style="height:56px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+        <span style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:{{ t.color }};--fo:{{ t.fo }};font-size:13px;font-weight:500;min-width:0">
+          <span style="position:relative;width:24px;height:24px;flex:none"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span></span>
+          <span style="white-space:nowrap">{{ t.label }}</span>
+        </span>
+      </sc-for>
+    </div>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:393,&quot;height&quot;:852},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Início&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;insetTop&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:47,&quot;tsType&quot;:&quot;number&quot;},&quot;insetBottom&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:34,&quot;tsType&quot;:&quot;number&quot;},&quot;insetLeft&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;tsType&quot;:&quot;number&quot;},&quot;insetRight&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;tsType&quot;:&quot;number&quot;},&quot;topbarHeight&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:56,&quot;tsType&quot;:&quot;number&quot;},&quot;offline&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;narrow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const kyonCheio = n => (window.kyonIconeCheio ? window.kyonIconeCheio(n) : 'icones/' + n + '.svg');
+const ICON = 'icones/';
+const ST = { ok: ['var(--ok-bg)','var(--ok-text)'], warn: ['var(--warn-bg)','var(--warn)'], new: ['var(--new-bg)','var(--blue-h)'] };
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, px = v => (v ?? 0) + 'px';
+    const narrow = !!p.narrow;
+    const l = p.insetLeft ?? 0, r = p.insetRight ?? 0;
+    return {
+      title: p.title ?? 'Início', offline: !!p.offline,
+      insetT: px(p.insetTop ?? 47), insetB: px(p.insetBottom ?? 34),
+      insetL: px(l), insetR: px(r), bleedL: px(-l), bleedR: px(-r),
+      topH: px(p.topbarHeight ?? 56),
+      kpiFs: narrow ? '28px' : '32px',
+      kpis: [['Consultas hoje','38'],['Ocupação','86%'],['Sem resposta','7'],['A receber, R$','12.480']].map(([label, num]) => ({ label, num })),
+      appts: [['08:30','Luciana Ferraz','Em atendimento','new'],['09:15','Antônio C. Ribeiro','Aguardando','warn'],['10:45','Marcos V. Teixeira','Confirmada','ok']].map(([time, name, status, k]) => ({ time, name, status, bg: ST[k][0], fg: ST[k][1] })),
+      tabs: [['Início','house'],['Agenda','calendar-days'],[narrow ? 'Chat' : 'Conversas','messages-square'],['Pacientes','users'],['Menu','menu']].map(([label, icon], i) => ({ label, mask: `url(${kyonIcone(icon)}) center/24px 24px no-repeat`, maskF: `url(${kyonCheio(icon)}) center/24px 24px no-repeat`, fo: i ? 0 : 1, color: i ? 'var(--muted)' : 'var(--blue)' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

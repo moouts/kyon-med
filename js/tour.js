@@ -1,0 +1,308 @@
+// Kyon Med · tour guiado. Um mecanismo, quatro roteiros (js/tour-roteiros.js). Mede, posiciona e anima o balão.
+// Movimento só com transform e opacity. Sem anel no alvo: véu .62 com vão no alvo + --elev-lg + um pulso único.
+// Um temporizador por passo (st.t); pular ou fechar cancela tudo.
+import { ROTEIROS } from './tour-roteiros.js';
+const KEY = p => 'kyon-tour:' + p;            // 'concluido' | 'pulado'
+const RUN = 'kyon-tour-andamento';
+const E = 'cubic-bezier(.2,.7,.2,1)';         // --e-soft
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const get = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
+const set = (s, k, v) => { try { s.setItem(k, v); } catch (e) {} };
+const sessao = {};
+export function visto(perfil) { return !!get(localStorage, KEY(perfil)) || !!get(sessionStorage, KEY(perfil)) || sessao[perfil]; }
+export function pulou(perfil) { return get(localStorage, KEY(perfil)) === 'pulado'; }
+export function pendente() { const r = get(sessionStorage, RUN); return r ? JSON.parse(r) : null; }
+const ilu = n => 'ilustracoes/' + n + '.svg';  // tema escuro troca por css/app-base.css, como no resto do produto
+let ui = null, st = null;
+async function montar() {
+ if (ui) return ui;
+ const html = await fetch(new URL('../partials/tour.html', import.meta.url)).then(r => r.text());
+ const t = new DOMParser().parseFromString(html, 'text/html').querySelector('#kyon-tour');
+ const frag = t.content.cloneNode(true);
+ ui = {};
+ 'veu balao cartao seta contador miolo b-ilu titulo frase barra pular voltar proximo c-ilu c-ilu-img check traco c-titulo c-frase c-primario c-secundario'.split(' ').forEach(n => { ui[n.replace(/-(\w)/g, (m, c) => c.toUpperCase())] = frag.querySelector(`[data-t="${n}"]`); });
+ ui.veu.addEventListener('click', e => e.stopPropagation());
+ ui.pular.onclick = () => fechar('pulado');
+ ui.voltar.onclick = () => ir(st.i - 1, -1);
+ ui.proximo.onclick = () => ir(st.i + 1, 1);
+ return ui;
+}
+// entra: fill backwards (segura o quadro inicial durante o atraso). sai: fill forwards; quem chama cancela depois.
+const entra = (el, frames, ms, delay = 0) => (!reduced() && el && el.animate) ? el.animate(frames, { duration: ms, delay, easing: E, fill: 'backwards' }) : null;
+const sai = (el, frames, ms, delay = 0) => (!reduced() && el && el.animate) ? el.animate(frames, { duration: ms, delay, easing: E, fill: 'forwards' }) : null;
+// finished não resolve com a aba ou o iframe estrangulados (rAF parado): o relógio garante que o fluxo segue
+const fim = a => {
+ if (!a) return Promise.resolve();
+ const ms = (a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming().endTime : 400) + 60;
+ return Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, ms))]);
+};
+const visivel = n => n && n.isConnected && n.style.display !== 'none';
+function mostrar(el, on) { el.style.display = on ? '' : 'none'; if (on && !el.isConnected) document.body.appendChild(el); }
+const vivo = s => st === s && !s.saindo;
+
+export async function start(perfil, { forcar = false, passo = -1 } = {}) {
+ const r = ROTEIROS[perfil];
+ if (!r || (!forcar && passo < 0 && visto(perfil))) return;
+ sessao[perfil] = true; set(sessionStorage, KEY(perfil), 'sessao');
+ await montar();
+ st = { perfil, r, i: passo, antes: document.activeElement, alvo: null, salvo: [], t: 0, pos: null, lado: null };
+ if (reduced()) { ui.barra.style.transition = 'none'; ui.balao.style.transition = 'none'; }
+ mostrar(ui.balao, false); mostrar(ui.cartao, false);
+ mostrar(ui.veu, true); entra(ui.veu, [{ opacity: 0 }, { opacity: 1 }], 240);
+ document.addEventListener('keydown', teclas, true);
+ addEventListener('resize', reposicionar);
+ addEventListener('scroll', furo, { passive: true });
+ if (passo < 0) abertura(); else ir(passo, 1);
+}
+
+// cartão de boas-vindas e de conclusão: escala .96 → 1 em 260ms, ilustração 40ms depois subindo 8px, textos a cada 40ms
+function cartao({ nome, check, titulo, frase, primario, onPrimario, secundario, onSecundario }) {
+ const s = st;
+ if (visivel(ui.balao)) { const t = st.pos ? st.pos.t : ''; const a = sai(ui.balao, [{ opacity: 1, transform: t + ' scale(1)' }, { opacity: 0, transform: t + ' scale(.96)' }], 140); fim(a).then(() => { if (st === s) { mostrar(ui.balao, false); a && a.cancel(); } }); }
+ soltar(true);
+ ui.cIluImg.src = ilu(nome);
+ ui.check.style.display = check ? '' : 'none';
+ ui.cTitulo.textContent = titulo; ui.cFrase.textContent = frase;
+ ui.cPrimario.textContent = primario; ui.cPrimario.onclick = onPrimario;
+ ui.cSecundario.textContent = secundario; ui.cSecundario.onclick = onSecundario;
+ mostrar(ui.cartao, true);
+ entra(ui.cartao, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.96)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], 260);
+ entra(ui.cIlu, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 260, 40);
+ // na conclusão o traço do check desenha primeiro (300ms) e o texto entra depois
+ const d0 = check ? 340 : 80;
+ if (check) entra(ui.traco, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 300, 40);
+ [ui.cTitulo, ui.cFrase, ui.cPrimario, ui.cSecundario].forEach((n, k) => entra(n, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 220, d0 + k * 40));
+ ui.cartao.focus();
+}
+function primeiroNome() { const n = document.querySelector('[data-tour-nome]'); return n ? n.getAttribute('data-tour-nome').replace(/^(Dra?\.\s)/, '').split(' ')[0] : ''; }
+function abertura() {
+ const a = st.r.abertura || {}, nome = primeiroNome();
+ cartao({ nome: a.ilu || 'boas-vindas', titulo: a.titulo || `Bem-vindo à Kyon Med${nome ? ', ' + nome : ''}.`, frase: a.frase, primario: 'Começar', onPrimario: () => ir(0, 1), secundario: 'Agora não', onSecundario: () => fechar('pulado') });
+}
+function conclusao() {
+ const c = st.r.conclusao;
+ cartao({ nome: c.ilu || 'concluido', check: true, titulo: 'Pronto.', frase: c.frase, primario: c.acao, onPrimario: () => { fechar('concluido'); location.href = c.href; }, secundario: 'Fechar', onSecundario: () => fechar('concluido') });
+}
+
+const aqui = tela => !tela || decodeURIComponent(location.pathname).endsWith('/' + tela) || decodeURIComponent(location.pathname).endsWith(tela);
+function esperar(sel, ms = 2000) {
+ return new Promise(res => { const t0 = performance.now(); const tick = () => { const el = document.querySelector(sel); if (el && el.getClientRects().length) return res(el); if (performance.now() - t0 > ms) return res(null); setTimeout(tick, 100); }; tick(); });
+}
+async function ir(i, dir) {
+ const s = st; if (!s || s.saindo) return;
+ clearTimeout(s.t);
+ const passos = s.r.passos;
+ if (i < 0) return;
+ if (i >= passos.length) return conclusao();
+ const p = passos[i];
+ if (!aqui(p.tela) || (!p.tela && i > 0 && passos[i - 1].tela && !aqui(s.r.inicio))) {
+  const destino = p.tela || s.r.inicio;
+  set(sessionStorage, RUN, JSON.stringify({ perfil: s.perfil, i }));
+  return void (location.href = destino);
+ }
+ const el = await esperar(`[data-tour="${p.alvo}"]`);
+ if (!vivo(s)) return;
+ if (!el) return ir(i + dir, dir);
+ s.i = i;
+ await rolarAte(el);           // a rolagem termina antes de o balão aparecer
+ if (!vivo(s) || s.i !== i) return;
+ destacar(el);
+ pintar(p, i);
+}
+function rolarAte(el) {
+ const r = el.getBoundingClientRect(), y = r.top + scrollY - innerHeight / 2 + r.height / 2;
+ if (r.top >= 80 && r.bottom <= innerHeight - 80) return Promise.resolve();
+ if (reduced()) { scrollTo({ top: Math.max(0, y), behavior: 'auto' }); return Promise.resolve(); }
+ return new Promise(res => {
+  let ok = false; const pronto = () => { if (ok) return; ok = true; removeEventListener('scrollend', pronto); clearTimeout(st && st.t); res(); };
+  addEventListener('scrollend', pronto, { once: true });
+  st.t = setTimeout(pronto, 700);
+  scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+ });
+}
+
+// destaque: o véu abre um vão do tamanho do alvo (raio do próprio elemento; sem raio, o --r-card) e o alvo ganha
+// --elev-lg e um pulso único de 420ms; o anterior volta em 160ms. Nada é desenhado em volta dele.
+// O vão resolve alvos presos no contexto de empilhamento da barra ou do topo: nenhum ancestral sobe junto.
+function furo() {
+ if (!ui) return;
+ const el = st && st.alvo;
+ if (!el || !el.isConnected) { ui.veu.style.clipPath = ''; return; }
+ const r = el.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+ const cs = getComputedStyle(el), base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--r-card')) || 16;
+ const k = Math.min(parseFloat(cs.borderTopLeftRadius) || base, r.width / 2, r.height / 2);
+ const x = Math.round(r.left), y = Math.round(r.top), w = Math.round(r.width), h = Math.round(r.height);
+ const a = (dx, dy) => `A${k} ${k} 0 0 1 ${dx} ${dy}`;
+ const vao = `M${x + k} ${y}H${x + w - k}${a(x + w, y + k)}V${y + h - k}${a(x + w - k, y + h)}H${x + k}${a(x, y + h - k)}V${y + k}${a(x + k, y)}Z`;
+ ui.veu.style.clipPath = `path(evenodd, "M0 0H${W}V${H}H0Z ${vao}")`;
+}
+const guardar = (lista, n, props) => lista.push([n, props.map(k => [k, n.style[k]])]);
+const restaurar = lista => lista.forEach(([n, ps]) => ps.forEach(([k, v]) => { n.style[k] = v; }));
+function destacar(el) {
+ const ant = st.alvo, salvoAnt = st.salvo;
+ if (ant === el) return;
+ st.salvo = []; st.alvo = el;
+ if (ant) {
+  ant.removeAttribute('aria-describedby');
+  restaurar(salvoAnt.filter(([n]) => n !== ant));
+  const proprio = salvoAnt.filter(([n]) => n === ant);
+  const a = sai(ant, [{ opacity: 1 }, { opacity: .5 }], 160);
+  const s = st;
+  fim(a).then(() => { a && a.cancel(); if (st === s && st.alvo === ant) return; restaurar(proprio); });
+ }
+ guardar(st.salvo, el, ['position', 'zIndex', 'boxShadow']);
+ if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+ el.style.zIndex = '1001'; el.style.boxShadow = 'var(--elev-lg)';
+ el.setAttribute('aria-describedby', 'kt-frase');
+ furo();
+ entra(el, [{ opacity: .5 }, { opacity: 1 }], 200);
+ if (!reduced() && el.animate) el.animate([{ scale: '1' }, { scale: '1.02' }, { scale: '1' }], { duration: 420, easing: E });
+}
+function soltar(suave) {
+ if (!st || !st.alvo) return;
+ const el = st.alvo, salvo = st.salvo;
+ st.salvo = []; st.alvo = null;
+ furo();
+ el.removeAttribute('aria-describedby');
+ if (!suave) return restaurar(salvo);
+ restaurar(salvo.filter(([n]) => n !== el));
+ const a = sai(el, [{ opacity: 1 }, { opacity: .5 }], 160);
+ fim(a).then(() => { a && a.cancel(); restaurar(salvo.filter(([n]) => n === el)); });
+}
+
+// balão: escreve o passo, mede e decide o movimento.
+function escrever(p, i) {
+ const n = st.r.passos.length;
+ ui.bIlu.style.display = p.ilu ? '' : 'none'; if (p.ilu) ui.bIlu.src = ilu(p.ilu);
+ ui.contador.textContent = `${i + 1} de ${n}`;
+ ui.titulo.textContent = p.titulo; ui.frase.textContent = p.frase;
+ ui.voltar.style.display = i ? '' : 'none';
+ ui.proximo.textContent = i === n - 1 ? 'Concluir' : 'Próximo';
+ ui.barra.style.transform = `scaleX(${(i + 1) / n})`;   // cresce em 300ms pela transição do partial
+}
+function fantasma(node) {
+ const g = node.cloneNode(true);
+ g.removeAttribute('data-t'); g.removeAttribute('id'); g.setAttribute('aria-hidden', 'true');
+ g.querySelectorAll('[id],[data-t]').forEach(x => { x.removeAttribute('id'); x.removeAttribute('data-t'); });
+ Object.assign(g.style, { position: 'absolute', left: node.offsetLeft + 'px', top: node.offsetTop + 'px', right: 'auto', width: node.offsetWidth + 'px', margin: '0', pointerEvents: 'none' });
+ node.parentNode.insertBefore(g, node.nextSibling);
+ return g;
+}
+function soltarWillChange(ms) { const s = st; clearTimeout(s.t); s.t = setTimeout(() => { ui.balao.style.willChange = ''; }, ms + 20); }
+async function pintar(p, i) {
+ const s = st, novo = !visivel(ui.balao), antes = s.pos;
+ if (visivel(ui.cartao)) {
+  const a = sai(ui.cartao, [{ opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.96)' }], 140);
+  await fim(a); if (!vivo(s)) return; mostrar(ui.cartao, false); a && a.cancel();
+ }
+ const estimado = novo ? null : medir(p);
+ const longe = !!(antes && estimado && Math.hypot(estimado.x - antes.x, estimado.y - antes.y) > innerHeight / 2);
+ let pos;
+ if (novo || reduced()) {
+  escrever(p, i); mostrar(ui.balao, true);
+  pos = medir(p);
+  ui.balao.style.transition = 'none'; ui.balao.style.transform = pos.t; seta(pos, false);
+  if (novo) { ui.balao.style.willChange = 'transform, opacity'; entra(ui.balao, [{ opacity: 0, transform: pos.t + ' scale(.96)' }, { opacity: 1, transform: pos.t + ' scale(1)' }], 240); soltarWillChange(240); }
+ } else if (longe) {
+  // mais de meia tela: sai em 140ms e reaparece no destino em 200ms
+  ui.balao.style.willChange = 'transform, opacity';
+  const a = sai(ui.balao, [{ opacity: 1, transform: antes.t + ' scale(1)' }, { opacity: 0, transform: antes.t + ' scale(.98)' }], 140);
+  await fim(a); if (!vivo(s) || s.i !== i) return;
+  escrever(p, i);
+  pos = medir(p);
+  ui.balao.style.transition = 'none'; ui.balao.style.transform = pos.t; seta(pos, false);
+  a && a.cancel();
+  entra(ui.balao, [{ opacity: 0, transform: pos.t + ' scale(.98)' }, { opacity: 1, transform: pos.t + ' scale(1)' }], 200);
+  soltarWillChange(200);
+ } else {
+  // distância curta: desliza 320ms; conteúdo em troca cruzada (sai 120ms, entra 160ms com 100ms de atraso)
+  const g = fantasma(ui.miolo), gc = fantasma(ui.contador);
+  escrever(p, i);
+  pos = medir(p);
+  ui.balao.style.willChange = 'transform';
+  ui.balao.style.transition = 'transform .32s ' + E; ui.balao.style.transform = pos.t;
+  seta(pos, true);
+  fim(sai(g, [{ opacity: 1 }, { opacity: 0 }], 120)).then(() => g.remove());
+  entra(ui.miolo, [{ opacity: 0 }, { opacity: 1 }], 160, 100);
+  // contador: o antigo sobe 8px e some, o novo entra por baixo, 180ms
+  fim(sai(gc, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], 180)).then(() => gc.remove());
+  entra(ui.contador, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 180);
+  soltarWillChange(320);
+ }
+ s.pos = pos; s.lado = pos.lado;
+ ui.proximo.focus({ preventScroll: true });
+}
+function medir(p) {
+ const b = ui.balao, el = st.alvo;
+ const r = el.getBoundingClientRect(), G = 16, D = 18, W = innerWidth, H = innerHeight;
+ const folha = st.r.folha || W < 768;
+ if (folha) {
+  b.style.width = 'calc(100vw - 32px)'; b.style.maxWidth = 'none';
+  const bh = b.offsetHeight, yb = H - bh - G, y = r.bottom > yb ? Math.max(G, r.top - bh - 12) : yb;
+  return { x: G, y, lado: 'folha', t: `translate(${G}px, calc(${Math.round(y)}px - env(safe-area-inset-bottom)))` };
+ }
+ b.style.width = '320px'; b.style.maxWidth = 'calc(100vw - 32px)';
+ const bw = b.offsetWidth, bh = b.offsetHeight;
+ const cabe = { baixo: r.bottom + D + bh <= H - G, cima: r.top - D - bh >= G, direita: r.right + D + bw <= W - G, esquerda: r.left - D - bw >= G };
+ const oposto = { baixo: 'cima', cima: 'baixo', direita: 'esquerda', esquerda: 'direita' };
+ let lado = p.lado || 'baixo';
+ if (!cabe[lado]) lado = cabe[oposto[lado]] ? oposto[lado] : ['baixo', 'cima', 'direita', 'esquerda'].find(k => cabe[k]) || 'baixo';
+ const lim = (v, a, z) => Math.max(a, Math.min(z, v));
+ let x, y, sx, sy;
+ if (lado === 'baixo' || lado === 'cima') { x = lim(r.left + r.width / 2 - bw / 2, G, W - bw - G); y = lado === 'baixo' ? r.bottom + D : r.top - D - bh; sx = lim(r.left + r.width / 2 - x - 10, 20, bw - 40); sy = lado === 'baixo' ? -10 : bh - 10; if (!cabe[lado]) { y = lim(y, G, H - bh - G); sx = null; } }
+ else { y = lim(r.top + r.height / 2 - bh / 2, G, H - bh - G); x = lado === 'direita' ? r.right + D : r.left - D - bw; sy = lim(r.top + r.height / 2 - y - 10, 20, bh - 40); sx = lado === 'direita' ? -10 : bw - 10; }
+ x = Math.round(x); y = Math.round(y);
+ return { x, y, lado, sx, sy, t: `translate(${x}px, ${y}px)` };
+}
+// seta por transform: acompanha o balão sem piscar; se o lado muda, some em 80ms e volta no lado novo em 120ms
+function seta(pos, animado) {
+ const s = ui.seta.style;
+ if (pos.lado === 'folha' || pos.sx == null) { s.display = 'none'; return; }   // sem lado que caiba, o balão cobre o alvo e não aponta
+ s.display = '';
+ const t = `translate(${pos.sx}px, ${pos.sy}px) rotate(45deg)`;
+ if (!animado || reduced()) { s.transition = 'none'; s.transform = t; return; }
+ if (st.lado && st.lado !== pos.lado) {
+  const a = sai(ui.seta, [{ opacity: 1 }, { opacity: 0 }], 80);
+  fim(a).then(() => { s.transition = 'none'; s.transform = t; a && a.cancel(); entra(ui.seta, [{ opacity: 0 }, { opacity: 1 }], 120); });
+ } else { s.transition = 'transform .32s ' + E; s.transform = t; }
+}
+let rt;
+function reposicionar() { furo(); clearTimeout(rt); rt = setTimeout(() => { furo(); if (!st || !st.alvo || !visivel(ui.balao)) return; const pos = medir(st.r.passos[st.i]); ui.balao.style.transition = 'none'; ui.balao.style.transform = pos.t; seta(pos, false); st.pos = pos; st.lado = pos.lado; }, 150); }
+function teclas(e) {
+ if (!st) return;
+ const aberto = [ui.balao, ui.cartao].find(visivel);
+ if (e.key === 'Escape') { e.preventDefault(); return fechar('pulado'); }
+ if (aberto === ui.balao && (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target.tagName !== 'BUTTON'))) { e.preventDefault(); return ir(st.i + 1, 1); }
+ if (aberto === ui.balao && e.key === 'ArrowLeft') { e.preventDefault(); return ir(st.i - 1, -1); }
+ if (e.key === 'Tab' && aberto) {
+  const f = [...aberto.querySelectorAll('button')].filter(b => b.style.display !== 'none');
+  if (!f.length) return;
+  const i = f.indexOf(document.activeElement), n = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i + 1) % f.length;
+  e.preventDefault(); f[n].focus();
+ }
+}
+// saída: balão ou cartão em 180ms para scale(.96); véu em 240ms com 60ms de atraso; o alvo volta junto com o véu
+export function fechar(como) {
+ const s = st;
+ if (!s || s.saindo) return;
+ s.saindo = true;
+ set(localStorage, KEY(s.perfil), como);
+ try { sessionStorage.removeItem(RUN); } catch (e) {}
+ clearTimeout(s.t);
+ document.removeEventListener('keydown', teclas, true);
+ removeEventListener('resize', reposicionar);
+ removeEventListener('scroll', furo);
+ const caixa = [ui.balao, ui.cartao].find(visivel);
+ const base = caixa === ui.cartao ? 'translate(-50%,-50%)' : (s.pos ? s.pos.t : '');
+ if (caixa) sai(caixa, [{ opacity: 1, transform: base + ' scale(1)' }, { opacity: 0, transform: base + ' scale(.96)' }], 180);
+ const v = sai(ui.veu, [{ opacity: 1 }, { opacity: 0 }], 240, 60);
+ fim(v).then(() => {
+  soltar(false);
+  [ui.veu, ui.balao, ui.cartao].forEach(n => { n.getAnimations && n.getAnimations({ subtree: true }).forEach(a => a.cancel()); n.remove(); });
+  ui.balao.style.willChange = '';
+  if (st === s) st = null;
+  s.antes && s.antes.focus && s.antes.focus();
+ });
+}
+const r = pendente();
+if (r && ROTEIROS[r.perfil]) start(r.perfil, { passo: r.i });

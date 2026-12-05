@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="pacientes" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="pacientes" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1440px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Pacientes</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">1.284 pacientes ativos · 38 com consulta hoje</p>
+        </div>
+        <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+          <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/user-plus.svg) center/18px 18px no-repeat;mask:url(icones/user-plus.svg) center/18px 18px no-repeat"></span>Novo paciente
+        </button>
+      </div>
+
+      <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
+        <label style="flex:1 1 340px;min-width:min(100%,340px);max-width:520px;height:48px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--surface);border-radius:var(--r-md);border:1px solid transparent;cursor:text">
+          <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
+          <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Nome, CPF ou telefone" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:16px;color:var(--text)"></input>
+        </label>
+        <div style="flex:1 1 auto;display:flex;flex-wrap:wrap;gap:var(--s2)">
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+            <button onClick="{{ f.onClick }}" style="flex:1 1 auto;min-width:max-content;height:48px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s5);white-space:nowrap;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:{{ layoutCols }};gap:var(--s5);align-items:start">
+        <div style="min-width:0;display:flex;flex-direction:column;gap:var(--s3)">
+          <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+            <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden">
+              <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
+                <span>Paciente</span><span style="text-align:right">Idade</span><span>Convênio</span><span>Última consulta</span><span>Próxima</span>
+              </div>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+                <button onClick="{{ r.onClick }}" style="width:100%;display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border:0;border-top:1px solid var(--line);background:{{ r.bg }};font-size:15px;color:var(--text);text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)">
+                  <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ r.cpf }}</span></span>
+                  <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.age }}</span>
+                  <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.plan }}</span>
+                  <span style="font-variant-numeric:tabular-nums;color:{{ r.lastFg }}">{{ r.last }}</span>
+                  <span style="font-variant-numeric:tabular-nums;color:{{ r.nextFg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.next }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ cardList }}" hint-placeholder-val="{{ false }}">
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+              <button onClick="{{ r.onClick }}" style="background:var(--surface);border:0;border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s1);text-align:left;cursor:pointer;box-shadow:{{ r.ring }};transition:box-shadow .16s">
+                <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.name }}</span>
+                <span style="font-size:15px;color:var(--muted)">{{ r.age }} anos · {{ r.plan }}</span>
+                <span style="font-size:15px;color:{{ r.nextFg }}">Próxima: {{ r.next }}</span>
+              </button>
+            </sc-for>
+          </sc-if>
+          <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)">
+              <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">{{ emptyText }}</p>
+              <button style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Cadastrar paciente</button>
+            </div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ showPanel }}" hint-placeholder-val="{{ true }}">
+          <aside style="{{ panelStyle }}">
+            <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                  <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ p.name }}</h2>
+                  <span style="font-size:15px;color:var(--muted)">{{ p.meta }}</span>
+                </div>
+                <sc-if value="{{ panelFloating }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ closePanel }}" aria-label="Fechar" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--ice)">
+                    <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span>
+                  </button>
+                </sc-if>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+                <sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="2">
+                  <span data-badge="" data-badge-ic="circle-alert-badge" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ t.label }}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="margin:0 var(--s6);padding:var(--s5);background:var(--ice);border-radius:var(--r-fr);display:flex;flex-direction:column;gap:var(--s1)">
+              <span style="font-size:13px;color:var(--muted)">Próxima consulta</span>
+              <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums">{{ p.next }}</span>
+              <span style="font-size:15px;color:var(--text)">{{ p.nextWho }}</span>
+            </div>
+            <div style="padding:var(--s5) var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
+              <sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="4">
+                <div style="display:flex;justify-content:space-between;gap:var(--s4);font-size:15px;line-height:1.4">
+                  <span style="color:var(--muted);flex:none">{{ f.k }}</span>
+                  <span style="color:var(--ink);text-align:right;min-width:0;overflow-wrap:anywhere">{{ f.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="padding:var(--s4) var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s3)">
+              <span style="font-size:14px;font-weight:500;color:var(--muted)">Últimos registros</span>
+              <sc-for list="{{ p.events }}" as="e" hint-placeholder-count="3">
+                <div style="display:flex;flex-direction:column;line-height:1.4">
+                  <span style="font-size:15px;color:var(--ink)">{{ e.title }}</span>
+                  <span style="font-size:13px;color:var(--muted)">{{ e.meta }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="padding:var(--s4) var(--s6) var(--s6);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--s2)">
+              <a href="Prontuário.dc.html" style="display:inline-flex;align-items:center;height:42px;padding:0 var(--s5);border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)">Abrir prontuário</a>
+              <a href="Agenda.dc.html" style="display:inline-flex;align-items:center;height:42px;padding:0 var(--s5);border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)">Agendar</a>
+              <a href="CRM WhatsApp.dc.html" aria-label="Conversar no WhatsApp" style="width:42px;height:42px;display:grid;place-items:center;border-radius:var(--r-pill);background:var(--ice);transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
+                <span style="width:18px;height:18px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/18px 18px no-repeat;mask:url(icones/whatsapp.png) center/18px 18px no-repeat"></span>
+              </a>
+            </div>
+          </aside>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const P = [
+  { name: 'Antônio Carlos Ribeiro', cpf: '***.482.117-**', age: 62, sex: 'Masculino', plan: 'Unimed Nacional', last: '11/11/2026', next: 'Hoje, 09:15', nextWho: 'Retorno · Dra. Helena Prado', tags: [['Alergia a dipirona','off'],['Hipertenso','warn']], phone: '+55 11 98123-4410', email: 'antonio.ribeiro@uol.com.br', birth: '03/04/1964', events: [['Ecocardiograma transtorácico','11/11/2026 · exame'],['Holter 24 horas','11/11/2026 · exame'],['Primeira consulta','14/10/2026 · Dra. Helena Prado']], f: ['hoje'] },
+  { name: 'Ana Beatriz Lopes', cpf: '***.019.554-**', age: 39, sex: 'Feminino', plan: 'Particular', last: 'Hoje', next: 'Nenhuma', nextWho: 'Sem retorno marcado', tags: [], phone: '+55 11 99402-1187', email: 'anabia.lopes@gmail.com', birth: '21/11/1986', events: [['Primeira consulta','20/11/2026 · Dra. Helena Prado']], f: ['aniversario'] },
+  { name: 'Beatriz Nogueira', cpf: '***.774.301-**', age: 71, sex: 'Feminino', plan: 'SulAmérica', last: '02/09/2026', next: 'Hoje, 09:40', nextWho: 'Teleconsulta · Dra. Camila Rocha', tags: [['Diabetes tipo 2','warn']], phone: '+55 11 97208-6634', email: 'bia.nogueira@terra.com.br', birth: '14/02/1955', events: [['Hemoglobina glicada','28/08/2026 · exame'],['Retorno','02/09/2026 · Dra. Camila Rocha']], f: ['hoje'] },
+  { name: 'Eduardo Lacerda', cpf: '***.330.928-**', age: 54, sex: 'Masculino', plan: 'Bradesco Saúde', last: '12/03/2026', next: 'Nenhuma', nextWho: 'Faltou ao retorno de hoje', tags: [], phone: '+55 11 98871-0042', email: 'eduardo.lacerda@empresa.com.br', birth: '30/07/1972', events: [['Faltou ao retorno','20/11/2026 · Dr. Paulo Arantes'],['Consulta','12/03/2026 · Dr. Paulo Arantes']], f: ['sumido'] },
+  { name: 'Fernanda Moura Lima', cpf: '***.645.210-**', age: 45, sex: 'Feminino', plan: 'Unimed Nacional', last: '18/05/2026', next: 'Hoje, 13:30', nextWho: 'Check-up · Dra. Camila Rocha', tags: [], phone: '+55 11 99317-5520', email: 'fe.mouralima@gmail.com', birth: '09/11/1981', events: [['Check-up','18/05/2026 · Dra. Camila Rocha']], f: ['hoje','aniversario'] },
+  { name: 'Gustavo Henrique Alves', cpf: '***.881.467-**', age: 58, sex: 'Masculino', plan: 'Bradesco Saúde', last: '02/10/2026', next: 'A confirmar', nextWho: 'Pediu retorno pelo WhatsApp', tags: [], phone: '+55 11 99130-5582', email: 'gustavo.alves@outlook.com', birth: '17/06/1968', events: [['Teste ergométrico','02/10/2026 · Dra. Helena Prado']], f: [] },
+  { name: 'Henrique Batista', cpf: '***.102.389-**', age: 66, sex: 'Masculino', plan: 'Particular', last: 'Hoje', next: '04/12/2026, 10:00', nextWho: 'Retorno · Dr. Ricardo Tanaka', tags: [['Anticoagulado','off']], phone: '+55 11 98554-7719', email: 'h.batista@gmail.com', birth: '25/01/1960', events: [['Infiltração de joelho','20/11/2026 · Dr. Ricardo Tanaka']], f: ['marcada'] },
+  { name: 'Juliana Siqueira', cpf: '***.517.044-**', age: 33, sex: 'Feminino', plan: 'Bradesco Saúde', last: 'Nenhuma', next: 'Hoje, 11:00', nextWho: 'Primeira consulta · Dra. Helena Prado', tags: [], phone: '+55 11 97645-2290', email: 'ju.siqueira@gmail.com', birth: '02/12/1992', events: [['Cadastro pelo WhatsApp','17/11/2026']], f: ['hoje'] },
+  { name: 'Marcos Vinícius Teixeira', cpf: '***.290.613-**', age: 41, sex: 'Masculino', plan: 'Particular', last: '22/10/2026', next: 'Hoje, 10:00', nextWho: 'Retorno · Dr. Ricardo Tanaka', tags: [], phone: '+55 11 99786-3305', email: 'marcos.teixeira@gmail.com', birth: '11/08/1985', events: [['Ressonância de ombro','15/10/2026 · exame'],['Primeira consulta','22/10/2026 · Dr. Ricardo Tanaka']], f: ['hoje'] },
+  { name: 'Roberto Farias', cpf: '***.438.725-**', age: 63, sex: 'Masculino', plan: 'Unimed Nacional', last: '11/11/2026', next: 'Nenhuma', nextWho: 'Sem retorno marcado', tags: [['Pós-angioplastia','warn']], phone: '+55 11 97765-0418', email: 'roberto.farias@bol.com.br', birth: '19/09/1963', events: [['Ecocardiograma','11/11/2026 · exame']], f: [] }
+];
+const FILTERS = [['todos','Todos','users'],['marcada','Com consulta marcada','calendar-check'],['sumido','Sem retorno há 6 meses','history'],['aniversario','Aniversariantes do mês','party-popper']];
+const TAG = { off: ['var(--danger-bg)','var(--danger-text)'], warn: ['var(--warn-bg)','var(--warn)'] };
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, query: '', filter: 'todos', sel: 0, open: false };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+  }
+  renderVals() {
+    const { w, menuOpen, query, filter, sel, open } = this.state;
+    const isMobile = w < 768;
+    const docked = w >= 1320;
+    const q = query.trim().toLowerCase().replace(/[.\-\s()+]/g, '');
+    const match = p => !q || p.name.toLowerCase().includes(query.trim().toLowerCase()) || p.cpf.replace(/\D/g, '').includes(q) || p.phone.replace(/\D/g, '').includes(q);
+    const inFilter = p => filter === 'todos' ? true : filter === 'marcada' ? p.f.includes('hoje') || p.f.includes('marcada') : p.f.includes(filter);
+    const list = P.map((p, i) => ({ p, i })).filter(({ p }) => match(p) && inFilter(p));
+    const cur = P[sel];
+    const panelStyle = docked
+      ? { position: 'sticky', top: 88, background: 'var(--surface)', borderRadius: 24, display: 'flex', flexDirection: 'column', minWidth: 0 }
+      : { position: 'fixed', top: 76, right: 12, bottom: 12, width: 'min(400px, calc(100vw - 24px))', zIndex: 35, overflowY: 'auto', background: 'var(--surface)', borderRadius: 24, boxShadow: '0 28px 64px rgba(16,24,40,.14)', display: 'flex', flexDirection: 'column' };
+    return {
+      rootRef: this.rootRef,
+      isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      query, onQuery: e => this.setState({ query: e.target.value }),
+      filters: FILTERS.map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
+      layoutCols: docked ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
+      cols: 'minmax(0,1.8fr) 56px minmax(0,1.1fr) 132px minmax(0,1.2fr)',
+      rows: list.map(({ p, i }) => {
+        const on = i === sel && (docked || open);
+        return {
+          name: p.name, cpf: p.cpf, age: String(p.age), plan: p.plan, last: p.last, next: p.next,
+          lastFg: p.f.includes('sumido') ? 'var(--warn)' : 'var(--text)',
+          nextFg: p.next.startsWith('Hoje') ? 'var(--blue-h)' : p.next === 'Nenhuma' ? 'var(--muted)' : 'var(--text)',
+          bg: on ? 'var(--ice)' : 'var(--surface)', ring: on ? 'inset 0 0 0 2px var(--blue)' : 'none',
+          onClick: () => this.setState({ sel: i, open: true })
+        };
+      }),
+      noRows: list.length === 0,
+      emptyText: query.trim() ? `Nenhum paciente encontrado para “${query.trim()}”. Confira a grafia ou cadastre um novo paciente.` : 'Nenhum paciente neste filtro.',
+      showPanel: docked || open, panelFloating: !docked, panelStyle,
+      closePanel: () => this.setState({ open: false }),
+      p: {
+        name: cur.name, meta: `${cur.age} anos, ${cur.sex.toLowerCase()} · ${cur.plan}`,
+        tags: cur.tags.map(([label, k]) => ({ label, bg: TAG[k][0], fg: TAG[k][1] })),
+        next: cur.next, nextWho: cur.nextWho,
+        facts: [['Telefone', cur.phone], ['E-mail', cur.email], ['Nascimento', cur.birth], ['Última consulta', cur.last]].map(([k, v]) => ({ k, v })),
+        events: cur.events.map(([title, meta]) => ({ title, meta }))
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

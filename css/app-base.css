@@ -1,0 +1,125 @@
+/* Kyon Med · app-base.css
+   Fonte única dos tokens e do reset. Carregar antes de app-responsive.css e app-platform.css.
+   As telas são Design Components com estilo inline: aqui ficam só tokens, reset e foco.
+   Componente (botão, card, badge) continua inline em cada tela, lendo estes tokens.
+   Tema: js/tema.js no <head> aplica data-theme antes de pintar. */
+
+:root{
+  /* marca */
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  /* neutros */
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  /* estado */
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  /* raio */
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  /* foco e elevação */
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  /* espaço */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  /* tipografia */
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  /* movimento */
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  /* nomes esperados por app-responsive.css e app-platform.css */
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+  /* texto e ícone sobre preenchimento colorido, e bloco invertido (toast, barra de seleção) */
+  --on-accent:#FFFFFF; --inverse:#111315; --on-inverse:#FFFFFF;
+  /* camadas: usar sempre estes nomes. A barra lateral fica abaixo de modal e toast. */
+  --z-content:0; --z-topbar:10; --z-veil:20; --z-sidebar:30; --z-tip:40; --z-sheet:50; --z-modal:60; --z-toast:70;
+  color-scheme:light;
+}
+
+/* Tema escuro: só para o Kyon Agents. O Kyon Med é sempre claro e não segue a preferência do sistema.
+   Ativa com data-theme="dark" na raiz do Kyon Agents. Só a cor muda; raio, espaço, peso e tamanho são os mesmos. */
+:root[data-theme="dark"],[data-theme="dark"]{
+  --blue:#3A86FF; --kyon:#3A86FF; --blue-h:#8AB6FF; --blue-2:#5A9BFF; --night:#1B2440;
+  --ink:#F4F6FF; --ink-soft:#8089A3; --text:#DCE2F2; --muted:#9AA4C2;
+  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --surface:#121829;
+  --ok:#3DD17A; --ok-text:#5BD08A; --ok-bg:#10301F;
+  --warn:#F2B84B; --warn-bg:#33270A;
+  --danger:#FF6B6B; --danger-text:#FF8A8A; --danger-bg:#3A1518;
+  --info:#6FA6FF; --new-bg:#17254A;
+  --whats-dark:#1E9E52; --whats-bg:#0F2A1B;
+  --inverse:#DCE2F2; --on-inverse:#111315;
+  --ring:0 0 0 3px rgba(58,134,255,.40);
+  --elev-lg:0 12px 32px rgba(0,0,0,.45);
+  --elev-xl:0 28px 64px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+:root[data-theme="dark"] a{color:var(--blue-h)}
+/* logo: as duas variantes no HTML, o tema mostra uma; ilustração troca de arquivo. Nunca filtro. */
+img[data-tema="escuro"]{display:none}
+img[data-tema="claro"]{display:block}
+:root[data-theme="dark"] img[data-tema="claro"]{display:none}
+:root[data-theme="dark"] img[data-tema="escuro"]{display:block}
+:root[data-theme="dark"] img[src^="marca/kyon-med-fundo-claro.png"]{content:url(../marca/kyon-med-fundo-escuro.png?v=20261121c)}
+:root[data-theme="dark"] img[src^="marca/kyon-pay-fundo-claro.png"]{content:url(../marca/kyon-pay-fundo-escuro.png?v=20261121c)}
+:root[data-theme="dark"] img[src="ilustracoes/agenda.svg"]{content:url(../ilustracoes/escuro/agenda.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/estoque.svg"]{content:url(../ilustracoes/escuro/estoque.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/whatsapp.svg"]{content:url(../ilustracoes/escuro/whatsapp.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/pacientes.svg"]{content:url(../ilustracoes/escuro/pacientes.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/consultas.svg"]{content:url(../ilustracoes/escuro/consultas.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/formularios.svg"]{content:url(../ilustracoes/escuro/formularios.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/chat.svg"]{content:url(../ilustracoes/escuro/chat.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/pagamentos.svg"]{content:url(../ilustracoes/escuro/pagamentos.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/faturamento.svg"]{content:url(../ilustracoes/escuro/faturamento.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/relatorios.svg"]{content:url(../ilustracoes/escuro/relatorios.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/exames.svg"]{content:url(../ilustracoes/escuro/exames.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/arquivos.svg"]{content:url(../ilustracoes/escuro/arquivos.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/busca.svg"]{content:url(../ilustracoes/escuro/busca.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/conexao.svg"]{content:url(../ilustracoes/escuro/conexao.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/concluido.svg"]{content:url(../ilustracoes/escuro/concluido.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/novidades.svg"]{content:url(../ilustracoes/escuro/novidades.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/boas-vindas.svg"]{content:url(../ilustracoes/escuro/boas-vindas.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/triagem.svg"]{content:url(../ilustracoes/escuro/triagem.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/agentes.svg"]{content:url(../ilustracoes/escuro/agentes.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/usuarios.svg"]{content:url(../ilustracoes/escuro/usuarios.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/clinica.svg"]{content:url(../ilustracoes/escuro/clinica.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/slots.svg"]{content:url(../ilustracoes/escuro/slots.svg)}
+
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+
+/* Esqueleto de carregamento. Único no produto: js/esqueleto.js monta o HTML, a forma é esta.
+   Geometria idêntica ao shell: trilho 72px com border-right --line, topbar 64px com border-bottom --line.
+   Blocos em --ice-2 sobre --ice; varredura branca a 28%, 1,4s, uma animação só (no contêiner, herdada pelos blocos). */
+@property --sk-x{syntax:"<length-percentage>";inherits:true;initial-value:-50vw}
+@keyframes kyon-sk-sweep{from{--sk-x:-50vw}to{--sk-x:150vw}}
+@keyframes kyon-sk-out{to{opacity:0;visibility:hidden}}
+.kyon-sk{position:fixed;inset:0;z-index:2147483000;display:flex;background:var(--ice);pointer-events:none;transition:opacity .2s;animation:kyon-sk-sweep 1.4s linear infinite,kyon-sk-out .2s linear 3s forwards}
+.kyon-sk.is-saindo{opacity:0}
+.kyon-sk i{display:block;flex:none}
+.kyon-sk__b{background-color:var(--ice-2);background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.28) 50%,rgba(255,255,255,0));background-size:50vw 100%;background-repeat:no-repeat;background-attachment:fixed;background-position:var(--sk-x) 0}
+.kyon-sk__rail{position:relative;flex:none;width:72px;height:100%;background:var(--surface);border-right:1px solid var(--line)}
+.kyon-sk__rail .kyon-sk__ico{position:absolute;left:26px;width:20px;height:20px;border-radius:6px}
+.kyon-sk__main{flex:1;min-width:0;display:flex;flex-direction:column}
+.kyon-sk .kyon-sk__top{height:64px;background:var(--surface);border-bottom:1px solid var(--line)}
+/* Cabeçalho igual ao das telas: h1 32/1.15 (37px) + 8 + subtítulo 17/1.5 (26px), botão pílula 52px à direita alinhado ao pé; 24px; painel. */
+.kyon-sk__body{flex:1;min-height:0;width:100%;max-width:1440px;margin:0 auto;padding:40px 32px 64px;display:flex;flex-direction:column;gap:24px}
+.kyon-sk__head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.kyon-sk__txt{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.kyon-sk .kyon-sk__title{height:37px;width:280px;max-width:70%;border-radius:var(--r-sm);box-sizing:border-box;border-block:3px solid var(--ice);background-clip:padding-box}
+.kyon-sk .kyon-sk__sub{height:26px;width:360px;max-width:90%;border-radius:var(--r-sm);box-sizing:border-box;border-block:5px solid var(--ice);background-clip:padding-box}
+.kyon-sk .kyon-sk__btn{width:180px;height:52px;border-radius:var(--r-pill)}
+.kyon-sk .kyon-sk__panel{flex:1;min-height:240px;border-radius:var(--r-card);background:var(--surface)}
+@media (max-width:767px){.kyon-sk__body{padding:24px 20px 48px}.kyon-sk .kyon-sk__btn{display:none}}
+@media (prefers-reduced-motion:reduce){.kyon-sk{animation:kyon-sk-out .2s linear 3s forwards}.kyon-sk__b{background-image:none}}

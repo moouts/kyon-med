@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<meta name="design_doc_mode" content="canvas"></meta>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style>
+html,body{margin:0;background:#E2E7F2;color:#1F2937;font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button{font:inherit}
+a{color:#0064FF;text-decoration:none}
+a:hover{color:#0042AD}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+</helmet>
+<div style="padding:64px;display:flex;flex-direction:column;gap:56px;width:max-content;background:#E2E7F2">
+  <header style="display:flex;flex-direction:column;gap:8px;max-width:860px">
+    <span style="font-size:14px;font-weight:500;color:#0064FF">Tour guiado · primeiro acesso</span>
+    <h1 style="margin:0;font-size:44px;line-height:1.1;font-weight:600;color:#111315;letter-spacing:-.025em">Tour guiado: sem anel, com ilustração e movimento novo</h1>
+    <p style="margin:0;font-size:17px;color:#596079;text-wrap:pretty">O alvo se destaca pelo véu a 62% e pela elevação do próprio elemento, com o raio original. Cada cartão tem ilustração à esquerda, acima do título. Textos e ilustrações vêm de js/tour-roteiros.js, o mesmo dado das telas reais.</p>
+  </header>
+
+  <sc-for list="{{ rows }}" as="row" hint-placeholder-count="3">
+    <section data-screen-label="{{ row.label }}" style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h2 style="margin:0;font-size:24px;font-weight:600;color:#111315;letter-spacing:-.02em">{{ row.title }}</h2>
+        <span style="font-size:15px;color:#596079">{{ row.sub }}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;max-width:3900px">
+        <sc-for list="{{ row.frames }}" as="f" hint-placeholder-count="5">
+          <div id="{{ f.id }}" style="display:flex;flex-direction:column;gap:12px;width:{{ f.w }}">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px">
+              <span style="display:inline-flex;align-items:center;min-height:26px;padding:2px 12px;border-radius:999px;background:#111315;color:#FFFFFF;font-size:13px;font-weight:600;line-height:1.3">{{ f.badge }}</span>
+              <span style="font-size:17px;font-weight:600;color:#111315">{{ f.title }}</span>
+              <sc-if value="{{ f.live }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:#596079">Clique em Começar, Próximo, Voltar e Pular</span></sc-if>
+            </div>
+            <div data-theme="{{ f.theme }}" style="position:relative;width:{{ f.w }};height:{{ f.h }};overflow:hidden;border-radius:16px;border:1px solid #D8DADE;background:var(--ice)">
+              <div style="position:absolute;left:0;top:0;width:1440px;height:900px;transform:scale({{ f.sc }});transform-origin:0 0;background:var(--ice);color:var(--text)">
+
+                <aside style="position:absolute;left:0;top:0;width:72px;height:900px;background:var(--surface);border-right:1px solid var(--line)">
+                  <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="31" height="22" style="position:absolute;left:20.5px;top:19px;display:block;width:31px;height:22px"></img>
+                  <sc-for list="{{ f.nav }}" as="n" hint-placeholder-count="8">
+                    <div style="position:absolute;left:12px;top:{{ n.y }};width:48px;height:44px;display:grid;place-items:center;border-radius:var(--r-md);background:{{ n.bg }};color:{{ n.fg }};z-index:{{ n.z }};box-shadow:{{ n.sh }}"><span style="width:20px;height:20px;background:currentColor;-webkit-mask:{{ n.mask }};mask:{{ n.mask }}"></span></div>
+                  </sc-for>
+                </aside>
+
+                <div style="position:absolute;left:72px;top:0;width:1368px;height:64px;background:var(--surface);border-bottom:1px solid var(--line)"></div>
+                <div style="position:absolute;left:104px;top:12px;width:420px;height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:var(--r-md);background:var(--ice);font-size:15px;color:var(--muted)"><span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>Buscar paciente, consulta ou documento</div>
+                <div style="position:absolute;left:1012px;top:12px;width:40px;height:40px;border-radius:999px;background:var(--surface);display:grid;place-items:center;z-index:{{ f.helpZ }};box-shadow:{{ f.helpSh }}"><span style="width:22px;height:22px;background:var(--text);-webkit-mask:url(icones/circle-help.svg) center/22px 22px no-repeat;mask:url(icones/circle-help.svg) center/22px 22px no-repeat"></span></div>
+                <span style="position:absolute;left:1064px;top:12px;width:40px;height:40px;border-radius:999px;background:var(--new-bg);color:var(--blue-h);display:grid;place-items:center;font-size:14px;font-weight:600">{{ f.initials }}</span>
+                <div style="position:absolute;left:1116px;top:12px;width:300px;height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;background:var(--ice);font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;z-index:{{ f.clinicZ }};box-shadow:{{ f.clinicSh }}"><span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/building-2.svg) center/18px 18px no-repeat;mask:url(icones/building-2.svg) center/18px 18px no-repeat"></span>{{ f.context }}</div>
+
+                <sc-if value="{{ f.banner }}" hint-placeholder-val="{{ false }}">
+                  <div role="status" style="position:absolute;left:104px;top:88px;width:1304px;min-height:52px;display:flex;align-items:center;gap:12px;padding:6px 8px 6px 20px;border-radius:var(--r-fr);background:var(--surface);font-size:15px;color:var(--text)">
+                    <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/compass.svg) center/18px 18px no-repeat;mask:url(icones/compass.svg) center/18px 18px no-repeat"></span>
+                    <span style="flex:1">Você pulou a apresentação. Refazer quando quiser.</span>
+                    <button onClick="{{ f.onRedo }}" style="min-height:40px;padding:6px 16px;border:0;border-radius:999px;background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Refazer o tour</button>
+                  </div>
+                </sc-if>
+
+                <div style="position:absolute;left:104px;top:{{ f.greetY }};display:flex;flex-direction:column;gap:8px">
+                  <span style="font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ f.greet }}</span>
+                  <span style="font-size:17px;color:var(--muted)">{{ f.greetSub }}</span>
+                </div>
+                <div style="position:absolute;left:104px;top:{{ f.kpiY }};width:1304px;height:140px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
+                  <sc-for list="{{ f.kpis }}" as="k" hint-placeholder-count="4">
+                    <div style="position:relative;z-index:{{ k.z }};box-shadow:{{ k.sh }};background:var(--surface);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;color:var(--muted)">{{ k.l }}</span><span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.v }}</span></div>
+                  </sc-for>
+                </div>
+                <div style="position:absolute;left:104px;top:{{ f.panelY }};width:700px;height:480px;z-index:{{ f.panelZ }};box-shadow:{{ f.panelSh }};background:var(--surface);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:16px">
+                  <span style="font-size:19px;font-weight:600;color:var(--ink)">{{ f.p1 }}</span>
+                  <sc-for list="{{ f.lines }}" as="l" hint-placeholder-count="5"><span style="min-height:44px;border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;font-size:15px;color:var(--ink)"><span style="width:72px;flex:none;color:var(--muted);font-variant-numeric:tabular-nums">{{ l.t }}</span>{{ l.n }}</span></sc-for>
+                </div>
+                <div style="position:absolute;left:824px;top:{{ f.panelY }};width:584px;height:480px;background:var(--surface);border-radius:var(--r-card);padding:24px"><span style="font-size:19px;font-weight:600;color:var(--ink)">{{ f.p2 }}</span></div>
+
+                <sc-if value="{{ f.veil }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;inset:0;z-index:3;background:rgba(17,19,21,.62)"></div>
+                </sc-if>
+
+                <sc-if value="{{ f.showB }}" hint-placeholder-val="{{ false }}">
+                  <div role="dialog" aria-modal="true" aria-label="{{ f.bTitle }}" style="position:absolute;left:0;top:0;z-index:6;width:320px;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:20px 20px 0;display:flex;flex-direction:column;transform:{{ f.bT }};transition:transform .32s cubic-bezier(.2,.7,.2,1)">
+                    <span style="position:absolute;width:20px;height:20px;background:var(--surface);transform:rotate(45deg);border-radius:3px;top:{{ f.aTop }};left:{{ f.aLeft }}"></span>
+                    <span style="position:absolute;top:20px;right:20px;font-size:13px;line-height:20px;color:var(--muted);font-variant-numeric:tabular-nums">{{ f.bCount }}</span>
+                    <div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+                      <span aria-hidden="true" style="display:block;flex:none;width:48px;height:48px;margin-bottom:6px;background:url({{ f.bIlu }}) center/48px 48px no-repeat"></span>
+                      <span style="font-size:19px;line-height:1.3;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">{{ f.bTitle }}</span>
+                      <span style="font-size:17px;line-height:1.5;color:var(--text);text-wrap:pretty">{{ f.bText }}</span>
+                    </div>
+                    <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 0 12px">
+                      <button onClick="{{ f.onSkip }}" style="min-height:44px;padding:8px 4px;margin-right:auto;border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;cursor:pointer">Pular</button>
+                      <sc-if value="{{ f.hasPrev }}" hint-placeholder-val="{{ true }}"><button onClick="{{ f.onPrev }}" style="min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button></sc-if>
+                      <button onClick="{{ f.onNext }}" style="min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:15px;font-weight:500;cursor:pointer">{{ f.nextLabel }}</button>
+                    </div>
+                    <span style="position:relative;display:block;height:3px;margin-bottom:16px;background:var(--ice-2);border-radius:999px;overflow:hidden"><span style="display:block;height:100%;background:var(--blue);border-radius:999px;transform-origin:left;transform:scaleX({{ f.prog }});transition:transform .3s cubic-bezier(.2,.7,.2,1)"></span></span>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ f.showOpen }}" hint-placeholder-val="{{ false }}">
+                  <div role="dialog" aria-modal="true" aria-label="Boas-vindas" style="position:absolute;left:510px;top:190px;z-index:6;width:420px;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+                    <span aria-hidden="true" style="display:block;flex:none;width:64px;height:64px;margin-bottom:6px;background:url({{ f.oIlu }}) center/64px 64px no-repeat"></span>
+                    <span style="font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ f.oTitle }}</span>
+                    <span style="font-size:17px;color:var(--text);text-wrap:pretty">{{ f.oText }}</span>
+                    <button onClick="{{ f.onStart }}" style="margin-top:12px;min-height:52px;padding:8px 24px;border:0;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:16px;font-weight:500;cursor:pointer">Começar</button>
+                    <button onClick="{{ f.onSkip }}" style="min-height:44px;padding:8px 4px;border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;cursor:pointer">Agora não</button>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ f.showDone }}" hint-placeholder-val="{{ false }}">
+                  <div role="dialog" aria-modal="true" aria-label="Tour concluído" style="position:absolute;left:510px;top:220px;z-index:6;width:420px;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+                    <span style="position:relative;display:block;width:64px;height:64px;margin-bottom:6px">
+                      <span aria-hidden="true" style="display:block;flex:none;width:64px;height:64px;background:url({{ f.dIlu }}) center/64px 64px no-repeat"></span>
+                      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true" style="position:absolute;right:-6px;bottom:-6px"><circle cx="14" cy="14" r="13" fill="var(--ok-bg)" stroke="var(--surface)" stroke-width="2"></circle><path pathLength="1" stroke-dasharray="1" stroke-dashoffset="{{ f.dash }}" d="M8.5 14.5l3.8 3.8L19.5 10.5" stroke="var(--ok)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transition:stroke-dashoffset .3s cubic-bezier(.2,.7,.2,1)"></path></svg>
+                    </span>
+                    <span style="font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em">Pronto.</span>
+                    <span style="font-size:17px;color:var(--text);text-wrap:pretty">{{ f.dText }}</span>
+                    <a href="WhatsApp.dc.html" style="margin-top:12px;min-height:52px;display:inline-flex;align-items:center;padding:8px 24px;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:16px;font-weight:500">{{ f.dCta }}</a>
+                    <button onClick="{{ f.onClose }}" style="min-height:44px;padding:8px 4px;border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;cursor:pointer">Fechar</button>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ f.closed }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ f.onRestart }}" style="position:absolute;right:32px;bottom:32px;z-index:6;min-height:52px;padding:8px 24px;border:0;border-radius:999px;background:var(--inverse,#111315);color:var(--on-inverse,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Ver o tour de novo</button>
+                </sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+
+  <section data-screen-label="Telefone" style="display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <h2 style="margin:0;font-size:24px;font-weight:600;color:#111315;letter-spacing:-.02em">No telefone, o balão vira folha</h2>
+      <span style="font-size:15px;color:#596079">Trilha paciente, passo 1 de 4, nos dois temas.</span>
+    </div>
+    <div style="display:flex;gap:40px;align-items:flex-start">
+      <sc-for list="{{ phones }}" as="ph" hint-placeholder-count="2">
+        <div style="display:flex;flex-direction:column;gap:12px;width:390px">
+          <div style="display:flex;align-items:center;gap:12px"><span style="display:inline-flex;align-items:center;min-height:26px;padding:2px 12px;border-radius:999px;background:#111315;color:#FFFFFF;font-size:13px;font-weight:600;line-height:1.3">{{ ph.badge }}</span><span style="font-size:17px;font-weight:600;color:#111315">{{ ph.title }}</span></div>
+          <div data-theme="{{ ph.theme }}" style="position:relative;width:390px;height:844px;overflow:hidden;border-radius:16px;border:1px solid #D8DADE;background:var(--ice);color:var(--text)">
+            <div style="position:absolute;left:0;right:0;top:0;height:103px;padding-top:47px;background:var(--surface);border-bottom:1px solid var(--line)"><span style="position:absolute;top:14px;left:32px;font-size:15px;font-weight:600;color:var(--ink)">9:41</span><div style="height:56px;display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:600;color:var(--ink)">Kyon Med</div></div>
+            <div style="position:absolute;left:16px;right:16px;top:127px;display:flex;flex-direction:column;gap:16px">
+              <span style="font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em">Olá, Beatriz</span>
+              <div style="background:var(--surface);border-radius:var(--r-fr);padding:20px;display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;color:var(--muted)">Hoje, 09:40</span><span style="font-size:19px;font-weight:600;color:var(--ink)">Teleconsulta com a Dra. Camila Rocha</span><span style="min-height:52px;display:grid;place-items:center;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:16px;font-weight:500">Entrar na consulta</span></div>
+            </div>
+            <div style="position:absolute;inset:0;z-index:3;background:rgba(17,19,21,.62)"></div>
+            <nav style="position:absolute;left:0;right:0;bottom:0;height:90px;padding-bottom:34px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+              <span style="position:absolute;inset:0;background:var(--surface);border-top:1px solid var(--line)"></span>
+              <sc-for list="{{ ph.tabs }}" as="t" hint-placeholder-count="5">
+                <span style="position:relative;margin:4px 2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:var(--r-md);background:var(--surface);color:{{ t.c }};font-size:13px;font-weight:500;z-index:{{ t.z }};box-shadow:{{ t.sh }}"><span style="width:24px;height:24px;background:currentColor;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.label }}</span>
+              </sc-for>
+            </nav>
+            <div role="dialog" aria-modal="true" aria-label="{{ ph.title }}" style="position:absolute;left:16px;right:16px;bottom:110px;z-index:6;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:20px 20px 0;display:flex;flex-direction:column">
+              <span style="position:absolute;top:20px;right:20px;font-size:13px;line-height:20px;color:var(--muted)">1 de 4</span>
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px">
+                <span aria-hidden="true" style="display:block;flex:none;width:48px;height:48px;margin-bottom:6px;background:url({{ ph.ilu }}) center/48px 48px no-repeat"></span>
+                <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ ph.title }}</span>
+                <span style="font-size:17px;color:var(--text);text-wrap:pretty">{{ ph.text }}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;padding:16px 0 12px"><span style="min-height:44px;display:inline-flex;align-items:center;margin-right:auto;color:var(--muted);font-size:15px;font-weight:500">Pular</span><span style="min-height:44px;display:inline-flex;align-items:center;padding:8px 20px;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:15px;font-weight:500">Próximo</span></div>
+              <span style="display:block;height:3px;margin-bottom:16px;background:var(--ice-2);border-radius:999px;overflow:hidden"><span style="display:block;width:25%;height:100%;background:var(--blue);border-radius:999px"></span></span>
+            </div>
+            <span style="position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:999px;background:var(--ink);z-index:7"></span>
+          </div>
+        </div>
+      </sc-for>
+      <div style="display:flex;flex-direction:column;width:420px;padding-top:40px">
+        <span style="padding-bottom:12px;font-size:17px;font-weight:600;color:#111315">Movimento</span>
+        <sc-for list="{{ notes }}" as="n" hint-placeholder-count="8">
+          <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #D8DADE;font-size:15px"><span style="color:#596079">{{ n.k }}</span><span style="color:#111315;text-wrap:pretty">{{ n.v }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const mk = (n, s) => `url(${n === 'wa' ? 'icones/whatsapp.png' : kyonIcone(n)}) center/${s}px ${s}px no-repeat`;
+const SH = 'var(--elev-lg)';
+const lim = (v, a, z) => Math.max(a, Math.min(z, v));
+// maquete de 1440 × 900 com o shell real: trilho de 72px, topbar de 64px, conteúdo a partir de 104px
+const TRACK = {
+  clinica: {
+    initials: 'HP', context: 'Clínica Vitta Cardio · Moema', greet: 'Bom dia, Helena', sub: 'Sexta-feira, 20 de novembro. A clínica tem 38 consultas em 4 salas hoje.',
+    kpis: [['Consultas hoje','38'],['Taxa de ocupação','86%'],['Pacientes sem resposta','7'],['A receber','R$ 12.480']],
+    p1: 'Agenda de hoje', p2: 'Fila do WhatsApp',
+    lines: [['08:00','Rafael Mendes'],['08:30','Luciana Ferraz'],['09:15','Antônio Carlos Ribeiro'],['09:40','Beatriz Nogueira'],['10:20','Marcos Vinícius Teixeira']],
+    nav: [['inicio','layout-dashboard'],['nav-agenda','calendar-days'],['pacientes','users'],['sala','armchair'],['nav-whatsapp','wa'],['crm','messages-square'],['nav-medical-ai','rede-neural'],['pay','wallet']]
+  },
+  gestor: {
+    initials: 'RA', context: 'Carteira · 4 clínicas', greet: 'Bom dia, Rodrigo', sub: 'Sua carteira tem 4 clínicas ativas e 2 slots livres.',
+    kpis: [['Slots em uso','4 de 6'],['Clínicas ativas','4'],['Médicos na carteira','31'],['Receita estimada','R$ 48.900']],
+    p1: 'Carteira', p2: 'Pagamento dos slots',
+    lines: [['Ativa','Clínica Vitta Cardio · Moema'],['Ativa','Instituto Ortopédico Paulista'],['Teste','Clínica Sorriso · Campinas'],['Ativa','Centro de Imagem Leste'],['Livre','Slot 5']],
+    nav: [['inicio','layout-dashboard'],['policlinicas','hospital'],['nav-planos','layers'],['agenda','calendar-days'],['usuarios','users'],['pay','wallet']]
+  },
+  admin: {
+    initials: 'KM', context: 'Plataforma Kyon Med', greet: 'Painel administrativo', sub: 'Plataforma Kyon Med, hoje às 09:32.',
+    kpis: [['Contas ativas','1.284'],['Receita recorrente','R$ 386 mil'],['Em teste','57'],['Inadimplência','2,1%']],
+    p1: 'Contas em atenção', p2: 'Integrações',
+    lines: [['Atraso','Clínica Bem Viver · 32 dias'],['Teste','OdontoMais · expira em 2 dias'],['Falha','Clínica Aurora · WhatsApp desconectado'],['Atraso','Instituto Vida · 12 dias'],['Teste','Clínica Lumen · expira amanhã']],
+    nav: [['inicio','layout-dashboard'],['contas','building-2'],['usuarios','users'],['auditoria','scroll-text'],['nav-agente-plataforma','bot'],['config','settings']]
+  }
+};
+const NAVY = i => 70 + i * 46;
+function rect(alvo, t, ky, py) {
+  const ni = TRACK[t].nav.findIndex(([k]) => k === alvo);
+  if (ni >= 0) return [12, NAVY(ni), 48, 44];
+  return { 'clinica-seletor': [1116, 12, 300, 40], ajuda: [1012, 12, 40, 40], kpis: [104, ky, 1304, 140], 'painel-kpis': [104, ky, 1304, 140], 'kpi-slots': [104, ky, 311, 140], 'contas-atencao': [104, py, 700, 480], carteira: [104, py, 700, 480] }[alvo] || [104, ky, 1304, 140];
+}
+
+class Component extends DCLogic {
+  state = { rot: null, live: -1, closed: false, done: false, skipped: false, drawn: true };
+  componentDidMount() { import('./js/tour-roteiros.js').then(m => this.setState({ rot: m.ROTEIROS })).catch(() => {}); }
+  frame(o) {
+    const rot = this.state.rot, tk = o.track || 'clinica', T = TRACK[tk];
+    const passos = rot ? rot[tk].passos : [];
+    const p = o.step >= 0 && o.step < passos.length ? passos[o.step] : null;
+    const alvo = p ? p.alvo : '';
+    const dark = o.theme === 'dark', sc = o.sc || .5;
+    const ky = o.banner ? 256 : 200, py = o.banner ? 428 : 372;
+    const ilu = n => (dark ? 'ilustracoes/escuro/' : 'ilustracoes/') + n + '.svg';
+    const up = k => k === alvo;
+    const kpiAll = alvo === 'kpis' || alvo === 'painel-kpis';
+    const noop = () => {};
+    const f = {
+      id: o.id, badge: o.badge, title: o.title, live: !!o.live, theme: dark ? 'dark' : 'light',
+      sc: String(sc), w: Math.round(1440 * sc) + 'px', h: Math.round(900 * sc) + 'px',
+      veil: !!(p || o.open || o.done), banner: !!o.banner, closed: !!o.closed,
+      initials: T.initials, context: T.context, greet: T.greet, greetSub: T.sub,
+      greetY: o.banner ? '160px' : '104px', kpiY: ky + 'px', panelY: py + 'px',
+      kpis: T.kpis.map(([l, v], i) => { const on = kpiAll || (alvo === 'kpi-slots' && i === 0); return { l, v, z: on ? '5' : 'auto', sh: on ? SH : 'none' }; }),
+      p1: T.p1, p2: T.p2, lines: T.lines.map(([t, n]) => ({ t, n })),
+      panelZ: up('contas-atencao') || up('carteira') ? '5' : 'auto', panelSh: up('contas-atencao') || up('carteira') ? SH : 'none',
+      clinicZ: up('clinica-seletor') ? '5' : 'auto', clinicSh: up('clinica-seletor') ? SH : 'none',
+      helpZ: up('ajuda') ? '5' : 'auto', helpSh: up('ajuda') ? SH : 'none',
+      nav: T.nav.map(([k, icon], i) => { const on = up(k), act = i === 0; return { mask: mk(icon, 20), y: NAVY(i) + 'px', bg: act ? 'var(--new-bg)' : on ? 'var(--surface)' : 'transparent', fg: act ? 'var(--blue-h)' : 'var(--muted)', z: on ? '5' : 'auto', sh: on ? SH : 'none' }; }),
+      hasO: true, hasD: true, showB: !!p, showOpen: !!o.open, showDone: !!o.done, dash: o.drawn === false ? '1' : '0',
+      oIlu: ilu((rot && rot[tk].abertura.ilu) || 'boas-vindas'), oTitle: tk === 'clinica' ? 'Bem-vindo à Kyon Med, Helena.' : (rot && rot[tk].abertura.titulo) || 'Bem-vindo à Kyon Med.', oText: rot ? rot[tk].abertura.frase : '',
+      dIlu: ilu((rot && rot[tk].conclusao.ilu) || 'concluido'), dText: rot ? rot[tk].conclusao.frase : '', dCta: rot ? rot[tk].conclusao.acao : '',
+      onStart: o.onStart || noop, onSkip: o.onSkip || noop, onPrev: o.onPrev || noop, onNext: o.onNext || noop,
+      onClose: o.onClose || noop, onRestart: o.onRestart || noop, onRedo: o.onRedo || noop
+    };
+    if (p) {
+      const [x0, y0, w, h] = rect(alvo, tk, ky, py), cx = x0 + w / 2, cy = y0 + h / 2;
+      const lado = p.lado || 'baixo';
+      let bT, aTop, aLeft;
+      if (lado === 'direita') { bT = `translate(${x0 + w + 18}px, ${cy}px) translateY(-50%)`; aTop = 'calc(50% - 10px)'; aLeft = '-10px'; }
+      else { const x = lim(cx - 160, 16, 1440 - 336); aLeft = lim(cx - x - 10, 20, 280) + 'px'; if (lado === 'cima') { bT = `translate(${x}px, ${y0 - 18}px) translateY(-100%)`; aTop = 'calc(100% - 10px)'; } else { bT = `translate(${x}px, ${y0 + h + 18}px)`; aTop = '-10px'; } }
+      Object.assign(f, { bT, aTop, aLeft, hasB: true, bIlu: ilu(p.ilu || 'boas-vindas'), bCount: `${o.step + 1} de ${passos.length}`, bTitle: p.titulo, bText: p.frase, hasPrev: o.step > 0, nextLabel: o.step === passos.length - 1 ? 'Concluir' : 'Próximo', prog: String((o.step + 1) / passos.length) });
+    } else Object.assign(f, { bT: 'none', aTop: '0', aLeft: '0', hasB: false, bIlu: '', bCount: '', bTitle: '', bText: '', hasPrev: false, nextLabel: '', prog: '0' });
+    return f;
+  }
+  renderVals() {
+    const { rot, live, closed, done, skipped, drawn } = this.state;
+    const n = rot ? rot.clinica.passos.length : 6;
+    const go = i => this.setState({ live: i, closed: false, done: false });
+    const reset = () => this.setState({ live: -1, closed: false, done: false, skipped: false });
+    const liveFrame = this.frame({
+      id: 'ao-vivo', badge: 'Ao vivo', title: 'Trilha clínica', live: true, sc: .75, track: 'clinica', step: closed || done ? -1 : live,
+      open: !closed && !done && live === -1, done: done && !closed, closed, banner: closed && skipped, drawn,
+      onStart: () => go(0), onSkip: () => this.setState({ closed: true, skipped: true }),
+      onPrev: () => go(Math.max(0, live - 1)),
+      onNext: () => live >= n - 1 ? this.setState({ done: true, drawn: false }, () => requestAnimationFrame(() => setTimeout(() => this.setState({ drawn: true }), 30))) : go(live + 1),
+      onClose: () => this.setState({ closed: true, skipped: false }), onRestart: reset, onRedo: reset
+    });
+    const set = theme => [
+      this.frame({ id: 'abertura-' + theme, badge: 'A', title: 'Boas-vindas', theme, track: 'clinica', step: -1, open: true }),
+      this.frame({ id: 'clinica-4-' + theme, badge: 'Clínica 4', title: 'A agenda que confirma sozinha', theme, track: 'clinica', step: 3 }),
+      this.frame({ id: 'gestor-1-' + theme, badge: 'Gestor 1', title: 'Cada slot é uma clínica', theme, track: 'gestor', step: 0 }),
+      this.frame({ id: 'admin-2-' + theme, badge: 'Administração 2', title: 'Onde olhar primeiro', theme, track: 'admin', step: 1 }),
+      this.frame({ id: 'conclusao-' + theme, badge: 'C', title: 'Conclusão', theme, track: 'clinica', step: -1, done: true })
+    ];
+    const pac = rot && rot.paciente.passos[0];
+    const phone = theme => ({
+      theme: theme === 'dark' ? 'dark' : 'light', badge: theme === 'dark' ? 'Escuro' : 'Claro',
+      hasIlu: true, title: pac ? pac.titulo : '', text: pac ? pac.frase : '',
+      ilu: (theme === 'dark' ? 'ilustracoes/escuro/' : 'ilustracoes/') + ((pac && pac.ilu) || 'consultas') + '.svg',
+      tabs: [['Início','house'],['Consultas','calendar-check',1],['Exames','flask-conical'],['Receitas','pill'],['Perfil','user-round']].map(([label, icon, on]) => ({ label, mask: mk(icon, 24), c: on ? 'var(--blue)' : 'var(--muted)', z: on ? '5' : 'auto', sh: on ? SH : 'none' }))
+    });
+    return {
+      rows: [
+        { label: 'Ao vivo', title: 'Ao vivo', sub: 'O balão desliza entre passos próximos. O movimento completo, com troca cruzada e pulso, está em js/tour.js.', frames: [liveFrame] },
+        { label: 'Tema claro', title: 'Tema claro', sub: 'Boas-vindas, um passo de cada trilha e a conclusão. Todos alinhados à esquerda, com a ilustração acima do título.', frames: set('light') },
+        { label: 'Tema escuro', title: 'Tema escuro', sub: 'As mesmas telas. A ilustração troca para ilustracoes/escuro/, o véu continua a 62%.', frames: set('dark') },
+        { label: 'Depois de pular', title: 'Quem pulou vê, uma vez, a faixa no Dashboard', sub: 'Refazer o tour reabre a partir das boas-vindas.', frames: [this.frame({ id: 'pulou', badge: 'F', title: 'Faixa no Dashboard', track: 'clinica', step: -1, banner: true })] }
+      ],
+      phones: rot ? [phone('light'), phone('dark')] : [],
+      notes: [
+        ['Abertura', 'Véu em 240ms. Cartão de .96 a 1 em 260ms. Ilustração 40ms depois, subindo 8px. Título e texto a cada 40ms.'],
+        ['Passo perto', 'Até meia tela: o balão desliza em 320ms. O texto antigo sai em 120ms, o novo entra em 160ms com 100ms de atraso.'],
+        ['Passo longe', 'Mais de meia tela: sai em 140ms para .98 e reaparece no destino em 200ms.'],
+        ['Seta', 'Move por transform junto com o balão. Se o lado muda, some em 80ms e volta no lado novo em 120ms.'],
+        ['Contador', 'O número antigo sobe 8px e some, o novo entra por baixo, em 180ms. A barra cresce em 300ms.'],
+        ['Destaque', 'O alvo sobe acima do véu em 200ms, com --elev-lg e um pulso único de 1 a 1,02 em 420ms. O anterior volta em 160ms.'],
+        ['Rolagem', 'Suave, e termina antes de o balão aparecer.'],
+        ['Conclusão', 'O traço do check desenha em 300ms. O texto entra depois.'],
+        ['Saída', 'Balão em 180ms para .96. Véu em 240ms com 60ms de atraso. O alvo volta junto com o véu.'],
+        ['Reduzido', 'Com prefers-reduced-motion nada se move: sem pulso, sem deslize, sem traço, rolagem instantânea.']
+      ].map(([k, v]) => ({ k, v }))
+    };
+  }
+}
+</script>
+</body>
+</html>

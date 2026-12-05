@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="consultas" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="consultas" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s12)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:720px">
+          <h1 data-tfa="0" style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Fundação</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">do</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">sistema</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Tokens, componentes e movimento que todas as telas da plataforma usam a partir do v2. Nenhuma tela redefine estes valores.</p>
+        </div>
+        <button onClick="{{ replay }}" style="min-height:42px;padding:var(--s2) var(--s5);line-height:1.25;display:inline-flex;align-items:center;gap:10px;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+          <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/rotate-ccw.svg) center/18px 18px no-repeat;mask:url(icones/rotate-ccw.svg) center/18px 18px no-repeat"></span>
+          Rever animações
+        </button>
+      </div>
+
+      <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Cores</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">Cor só onde há ação ou estado. O resto é branco, gelo e tinta.</p>
+        </div>
+        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s8)">
+          <sc-for list="{{ swatchGroups }}" as="sg" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:var(--s3)">
+              <span style="font-size:14px;font-weight:500;color:var(--muted)">{{ sg.label }}</span>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--s5)">
+                <sc-for list="{{ sg.items }}" as="s" hint-placeholder-count="4">
+                  <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+                    <div style="min-height:72px;border-radius:var(--r-md);background:{{ s.hex }};border:1px solid var(--line)"></div>
+                    <div style="display:flex;flex-direction:column;line-height:1.35">
+                      <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ s.name }}</span>
+                      <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ s.hex }}</span>
+                      <span style="font-size:13px;color:var(--muted)">{{ s.note }}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Tipografia</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">Inter variável, peso máximo 600. Hierarquia por tamanho e peso, não por cor.</p>
+        </div>
+        <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) var(--s6)">
+          <sc-for list="{{ typeRows }}" as="t" hint-placeholder-count="8">
+            <div style="display:grid;grid-template-columns:{{ typeCols }};gap:var(--s2) var(--s6);align-items:baseline;padding:var(--s4) 0;border-top:{{ t.border }}">
+              <div style="display:flex;flex-direction:column;line-height:1.35">
+                <span style="font-size:14px;font-weight:500;color:var(--ink)">{{ t.role }}</span>
+                <span style="font-size:13px;color:var(--muted)">{{ t.meta }}</span>
+              </div>
+              <span style="font-size:{{ t.fs }};font-weight:{{ t.fw }};color:{{ t.color }};letter-spacing:{{ t.ls }};line-height:1.2;font-variant-numeric:tabular-nums;min-width:0;text-wrap:pretty">{{ t.sample }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section data-rv="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s5)">
+          <div style="display:flex;flex-direction:column;gap:var(--s1)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Raios</h2>
+            <p style="margin:0;font-size:15px;color:var(--muted)">Exatamente quatro valores e a pílula.</p>
+          </div>
+          <div data-rv="2" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s3);flex:1">
+            <div style="display:flex;flex-direction:column;gap:10px"><div style="min-height:72px;background:var(--ice);border-radius:var(--r-card)"></div><span style="font-size:13px;color:var(--muted);line-height:1.35"><span style="color:var(--ink);font-weight:500">24</span><br></br>Card</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px"><div style="min-height:72px;background:var(--ice);border-radius:var(--r-fr)"></div><span style="font-size:13px;color:var(--muted);line-height:1.35"><span style="color:var(--ink);font-weight:500">20</span><br></br>Fragmento</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px"><div style="min-height:72px;background:var(--ice);border-radius:var(--r-md)"></div><span style="font-size:13px;color:var(--muted);line-height:1.35"><span style="color:var(--ink);font-weight:500">14</span><br></br>Campo</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px"><div style="min-height:72px;background:var(--ice);border-radius:var(--r-sm)"></div><span style="font-size:13px;color:var(--muted);line-height:1.35"><span style="color:var(--ink);font-weight:500">8</span><br></br>Tag</span></div>
+            <div style="display:flex;flex-direction:column;gap:10px"><div style="min-height:72px;background:var(--ice);border-radius:var(--r-pill)"></div><span style="font-size:13px;color:var(--muted);line-height:1.35"><span style="color:var(--ink);font-weight:500">Pílula</span><br></br>Botão</span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--s5)">
+          <div style="display:flex;flex-direction:column;gap:var(--s1)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Badges e tags</h2>
+            <p style="margin:0;font-size:15px;color:var(--muted)">O badge já é o estado. Sem bolinha antes do texto.</p>
+          </div>
+          <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);flex:1">
+            <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Confirmada</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Aguardando</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Cancelada</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--new-bg);color:var(--blue-h)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Em atendimento</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--s2);padding-top:var(--s5);border-top:1px solid var(--line)">
+              <span style="display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;line-height:1.3;border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ice);color:var(--text)">Cardiologia</span>
+              <span style="display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;line-height:1.3;border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ice);color:var(--text)">Unimed Nacional</span>
+              <span style="display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;line-height:1.3;border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ice);color:var(--text)">Retorno</span>
+              <span style="display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;line-height:1.3;border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ice);color:var(--text)">Sala 2</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Botões</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">Botão cheio só na ação principal da tela. Na barra de ferramentas, o pequeno.</p>
+        </div>
+        <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s6)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
+            <button style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:var(--s2) 26px;line-height:1.25;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Confirmar consulta</button>
+            <button style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:var(--s2) 26px;line-height:1.25;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;background:var(--ice);color:var(--ink);transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Remarcar</button>
+            <span style="font-size:13px;color:var(--muted)">52px · ação principal</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);padding-top:var(--s6);border-top:1px solid var(--line)">
+            <button style="display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:52px;padding:var(--s2) 26px;line-height:1.25;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+              <span style="width:20px;height:20px;flex:none;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova consulta
+            </button>
+            <button style="display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:42px;padding:var(--s2) var(--s5);line-height:1.25;border-radius:var(--r-pill);border:0;font-size:15px;font-weight:500;cursor:pointer;background:var(--ice);color:var(--ink);transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+              <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>Exportar
+            </button>
+            <button style="display:inline-flex;align-items:center;min-height:42px;padding:0 var(--s1);border:0;background:transparent;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer;transition:color var(--t-micro)" style-hover="color:var(--blue-h)">Ver histórico</button>
+            <button aria-label="Mais ações" style="width:42px;height:42px;display:grid;place-items:center;border-radius:var(--r-pill);border:0;background:var(--ice);color:var(--ink);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+              <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/ellipsis.svg) center/18px 18px no-repeat;mask:url(icones/ellipsis.svg) center/18px 18px no-repeat"></span>
+            </button>
+            <span style="font-size:13px;color:var(--muted)">42px · barra de ferramentas e terciário</span>
+          </div>
+        </div>
+      </section>
+
+      <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ícones</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted);text-wrap:pretty">Contorno por padrão, em icones/. O preenchido, em icones/preenchido/, é sinal de estado: só aparece no ponteiro sobre o item e no item ativo, na barra lateral, em abas, pílulas de filtro, ações de linha e na barra de abas do telefone. A troca é por opacidade entre duas camadas do mesmo tamanho, em .16s. A cor vem do contexto: --muted no menu, --blue-h no ativo, branco no botão azul, a cor do texto no badge.</p>
+        </div>
+        <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) var(--s6)">
+          <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--s2) var(--s6);padding:var(--s4) 0;align-items:baseline">
+            <span style="font-size:15px;font-weight:500;color:var(--ink)">Linha por natureza</span>
+            <span style="font-size:15px;color:var(--text);text-wrap:pretty">Chevrons, setas (inclusive download, upload, encaminhar, histórico, refazer, tendência), mais, fechar, check, sair, clipe, wi-fi, mover, menu, lista, texto, código e atividade. Não têm área para preencher: ficam de contorno.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--s2) var(--s6);padding:var(--s4) 0;border-top:1px solid var(--line);align-items:baseline">
+            <span style="font-size:15px;font-weight:500;color:var(--ink)">32px ou maior</span>
+            <span style="font-size:15px;color:var(--text);text-wrap:pretty">Estado vazio e ilustração de apoio. Sólido nesse tamanho vira mancha.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--s2) var(--s6);padding:var(--s4) 0;border-top:1px solid var(--line);align-items:baseline">
+            <span style="font-size:15px;font-weight:500;color:var(--ink)">Dentro de campo</span>
+            <span style="font-size:15px;color:var(--text);text-wrap:pretty">Lupa da busca e ícone de campo de arquivo. O sólido compete com o texto digitado. A lupa fica de contorno também no botão de buscar, para a mesma função não ter dois desenhos.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--s2) var(--s6);padding:var(--s4) 0;border-top:1px solid var(--line);align-items:baseline">
+            <span style="font-size:15px;font-weight:500;color:var(--ink)">Controle de formulário</span>
+            <span style="font-size:15px;color:var(--text);text-wrap:pretty">Quadrado e círculo vazios de seleção. O vazio é o estado.</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--s2) var(--s6);padding:var(--s4) 0;border-top:1px solid var(--line);align-items:baseline">
+            <span style="font-size:15px;font-weight:500;color:var(--ink)">Exceção de marca</span>
+            <span style="font-size:15px;color:var(--text);text-wrap:pretty">WhatsApp em #25D366, sempre o arquivo de marca.</span>
+          </div>
+        </div>
+      </section>
+
+      <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Campos</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">Rótulo sempre acima, ajuda abaixo. Nunca rótulo flutuante.</p>
+        </div>
+        <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s6) var(--s5)">
+          <label style="display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:14px;font-weight:500;color:var(--muted)">Nome completo</span>
+            <input defaultValue="Mariana Albuquerque Costa" style="width:100%;min-height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>
+            <span style="font-size:13px;color:var(--muted)">Como aparece no documento</span>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:14px;font-weight:500;color:var(--muted)">CPF</span>
+            <input defaultValue="352.817.640-21" style="width:100%;min-height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-variant-numeric:tabular-nums"></input>
+            <span style="font-size:13px;color:var(--muted)">Estado em foco</span>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:14px;font-weight:500;color:var(--muted)">Convênio</span>
+            <span style="position:relative;display:block">
+              <select defaultValue="bradesco" style="width:100%;min-height:48px;padding:0 44px 0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)">
+                <option value="particular">Particular</option>
+                <option value="bradesco">Bradesco Saúde</option>
+                <option value="unimed">Unimed Nacional</option>
+                <option value="sulamerica">SulAmérica</option>
+              </select>
+              <span style="position:absolute;right:16px;top:16px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+            </span>
+            <span style="font-size:13px;color:var(--muted)">Carteirinha validada em 12/11</span>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:14px;font-weight:500;color:var(--muted)">E-mail</span>
+            <input defaultValue="mariana.costa@" style="width:100%;min-height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--danger);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0"></input>
+            <span style="font-size:13px;color:var(--danger-text)">Informe um e-mail completo</span>
+          </label>
+        </div>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:var(--s5)">
+        <div data-rv="" style="display:flex;flex-direction:column;gap:var(--s1)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">KPI e fragmento</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">Um dado principal por card. Sem tint de fundo, sem ícone em quadro colorido, sem sombra.</p>
+        </div>
+        <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s5)">
+          <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:13px;color:var(--muted)">Consultas hoje</span>
+            <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k1 }}</span>
+            <span style="font-size:13px;color:var(--ok)">+6 em relação a ontem</span>
+          </div>
+          <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:13px;color:var(--muted)">Taxa de ocupação</span>
+            <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k2 }}</span>
+            <span style="font-size:13px;color:var(--muted)">Meta da semana: 80%</span>
+          </div>
+          <div data-rv=".12" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:13px;color:var(--muted)">Pacientes sem resposta</span>
+            <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k3 }}</span>
+            <span style="font-size:13px;color:var(--danger)">+3 desde as 9h</span>
+          </div>
+          <div data-rv=".18" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:13px;color:var(--muted)">A receber</span>
+            <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k4 }}</span>
+            <span style="font-size:13px;color:var(--muted)">14 cobranças em aberto</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s5)">
+          <div data-rv="0" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)">
+            <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">14:30</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)">
+              <span style="min-width:0;font-size:15px;color:var(--text)">Rafael Mendes, retorno</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Confirmada</span>
+            </div>
+          </div>
+          <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)">
+            <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 380,00</span>
+            <span style="font-size:15px;color:var(--text)">Pix recebido de Luciana Ferraz</span>
+          </div>
+          <div data-rv=".12" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)">
+            <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">7 min</span>
+            <div style="display:flex;flex-direction:column;gap:var(--s2)">
+              <span style="font-size:15px;color:var(--text)">Espera média na sala virtual</span>
+              <div style="height:6px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar=".2" style="width:35%;height:100%;border-radius:var(--r-pill);background:var(--blue);transform-origin:left center"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Tabela</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">Cabeçalho claro, números à direita, ações em ícone. Abaixo de 768px vira lista de cards.</p>
+        </div>
+        <sc-if value="{{ tableWide }}" hint-placeholder-val="{{ true }}">
+          <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0">
+            <div style="display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,1.4fr) minmax(96px,1fr) 156px 112px 52px;gap:var(--s4);align-items:center;min-height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
+              <span>Horário</span><span>Paciente</span><span>Profissional</span><span>Convênio</span><span>Estado</span><span style="text-align:right">Valor</span><span></span>
+            </div>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,1.4fr) minmax(96px,1fr) 156px 112px 52px;gap:var(--s4);align-items:center;min-height:60px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;line-height:1.3;color:var(--text);transition:background .16s" style-hover="background:var(--ice)">
+                <span style="font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;white-space:nowrap">{{ r.time }}</span>
+                <span style="min-width:0;overflow-wrap:break-word">{{ r.patient }}</span>
+                <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="overflow-wrap:break-word">{{ r.doctor }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap">{{ r.crm }}</span></span>
+                <span style="min-width:0;overflow-wrap:break-word">{{ r.plan }}</span>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.value }}</span>
+                <span style="display:flex;justify-content:flex-end"><button aria-label="Abrir prontuário" style="width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--surface);color:var(--blue)"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/file-text.svg) center/18px 18px no-repeat;mask:url(icones/file-text.svg) center/18px 18px no-repeat"></span></button></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:var(--s3)">
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+              <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)">
+                  <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.time }}</span>
+                  <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span>
+                </div>
+                <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.patient }}</span>
+                <div style="display:flex;justify-content:space-between;gap:var(--s3);font-size:15px;color:var(--muted)"><span style="min-width:0">{{ r.doctor }} · {{ r.plan }}</span><span style="color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.value }}</span></div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </section>
+
+      <section data-rv="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s5)">
+          <div style="display:flex;flex-direction:column;gap:var(--s1)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Estado vazio</h2>
+            <p style="margin:0;font-size:15px;color:var(--muted)">Uma frase e uma ação. Sem ilustração.</p>
+          </div>
+          <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5);flex:1;justify-content:center">
+            <p style="margin:0;font-size:17px;color:var(--muted);max-width:380px;text-wrap:pretty">Nenhuma consulta marcada para amanhã. Abra a agenda para liberar os primeiros horários.</p>
+            <button style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:var(--s2) 26px;line-height:1.25;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Abrir agenda</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--s5)">
+          <div style="display:flex;flex-direction:column;gap:var(--s1)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Carregamento</h2>
+            <p style="margin:0;font-size:15px;color:var(--muted)">Esqueleto em gelo com varredura de 1,4s. Nunca spinner.</p>
+          </div>
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);flex:1">
+            <sc-for list="{{ skeletons }}" as="sk" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:64px minmax(0,1fr) 96px;gap:var(--s4);align-items:center">
+                <div style="height:20px;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+                <div style="display:flex;flex-direction:column;gap:var(--s2)">
+                  <div style="height:14px;width:{{ sk.w1 }};border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+                  <div style="height:12px;width:{{ sk.w2 }};border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+                </div>
+                <div style="min-height:26px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Movimento</h2>
+          <p style="margin:0;font-size:15px;color:var(--muted)">Entradas por rolagem, barras que crescem da esquerda, abas com sublinhado que desliza.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--s5)">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s6)">
+            <div style="position:relative;display:flex;border-bottom:1px solid var(--line);width:max-content;max-width:100%">
+              <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3">
+                <button onClick="{{ tb.onClick }}" style="width:112px;height:44px;border:0;background:transparent;cursor:pointer;font-size:15px;font-weight:500;color:{{ tb.color }};transition:color var(--t-micro)">{{ tb.label }}</button>
+              </sc-for>
+              <span style="position:absolute;left:0;bottom:-1px;width:112px;height:2px;border-radius:2px;background:var(--blue);transform:{{ tabX }};transition:transform .22s var(--e-soft)"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--s4)">
+              <span style="font-size:14px;font-weight:500;color:var(--muted)">{{ barsTitle }}</span>
+              <sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:64px minmax(0,1fr) 48px;gap:var(--s4);align-items:center;font-size:15px">
+                  <span style="color:var(--text)">{{ b.label }}</span>
+                  <div style="height:8px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar="{{ b.delay }}" style="height:100%;width:{{ b.w }};border-radius:var(--r-pill);background:var(--blue);opacity:{{ b.op }};transform-origin:left center;transition:width .6s var(--e-soft)"></div></div>
+                  <span style="text-align:right;color:var(--ink);font-variant-numeric:tabular-nums">{{ b.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) var(--s6)">
+            <sc-for list="{{ curves }}" as="c" hint-placeholder-count="6">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s4);padding:14px 0;border-top:{{ c.border }};font-size:15px">
+                <span style="color:var(--ink)">{{ c.name }}</span>
+                <span style="color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:22px">{{ c.value }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const SWATCHES = [
+  { label: 'Marca', items: [['Kyon','#0064FF','Única cor de ação'],['Azul hover','#0042AD','Hover e item ativo'],['Azul 2','#2E7DFF','Apoio em gráfico'],['Símbolo','#1A72FF','Só no símbolo'],['Ativo','#E0E7FD','Fundo de item ativo'],['Noite','#16224A','Fundo escuro pontual']] },
+  { label: 'Neutros', items: [['Tinta','#111315','Títulos'],['Texto','#1F2937','Corpo'],['Apoio','#596079','Legendas e rótulos'],['Gelo','#EEF1F8','Fundo do conteúdo'],['Gelo 2','#E2E7F2','Hover de superfície'],['Linha','#E7EBF3','Divisórias'],['Fio','#D8DADE','Fio fino'],['Superfície','#FFFFFF','Cards']] },
+  { label: 'Estado', items: [['Sucesso','#1F9D55','Variação positiva'],['Atenção','#C27A00','Pendência'],['Perigo','#EF4444','Erro e variação negativa'],['Informação','#3B82F6','Aviso neutro'],['Sucesso fundo','#DCFCE7','Badge'],['Atenção fundo','#FEF3C7','Badge'],['Perigo fundo','#FEE2E2','Badge']] }
+];
+const TYPE = [
+  ['Título de tela','32px, peso 600 · tinta','Agenda de hoje','32px',600,'#111315','-.025em'],
+  ['Subtítulo de tela','17px, peso 400 · apoio','38 consultas em 4 salas','17px',400,'#596079','0'],
+  ['Título de card','19px, peso 600 · tinta','Fila do WhatsApp','19px',600,'#111315','-.02em'],
+  ['Corpo','17px, peso 400 · texto','Paciente relata dor torácica aos esforços há duas semanas.','17px',400,'#1F2937','0'],
+  ['Corpo denso','15px, peso 400 · texto','Retorno, Unimed Nacional · Sala 2','15px',400,'#1F2937','0'],
+  ['Rótulo de campo','14px, peso 500 · apoio','Data de nascimento','14px',500,'#596079','0'],
+  ['Número grande','44px, peso 600 · tabular','R$ 12.480','44px',600,'#111315','-.025em'],
+  ['Legenda','13px, peso 400 · apoio','Atualizado há 2 min','13px',400,'#596079','0']
+];
+const ST = { ok: ['#DCFCE7','#15803D'], warn: ['#FEF3C7','#C27A00'], off: ['#FEE2E2','#B91C1C'], new: ['#E0E7FD','#0042AD'] };
+const ROWS = [
+  ['08:00','Rafael Mendes','Dr. Paulo Arantes','CRM-SP 98.214','Unimed Nacional','Confirmada','ok','R$ 280,00'],
+  ['08:30','Luciana Ferraz','Dra. Helena Prado','CRM-SP 148.392','Particular','Em atendimento','new','R$ 450,00'],
+  ['09:15','Antônio Carlos Ribeiro','Dra. Helena Prado','CRM-SP 148.392','Bradesco Saúde','Aguardando','warn','R$ 280,00'],
+  ['10:00','Beatriz Nogueira','Dr. Paulo Arantes','CRM-SP 98.214','SulAmérica','Cancelada','off','R$ 0'],
+  ['10:45','Marcos Vinícius Teixeira','Dra. Camila Rocha','CRM-SP 172.055','Particular','Confirmada','ok','R$ 450,00']
+];
+const BARS = {
+  0: [['Sala 1',92],['Sala 2',78],['Sala 3',64],['Sala 4',41]],
+  1: [['Sala 1',84],['Sala 2',81],['Sala 3',70],['Sala 4',52]],
+  2: [['Sala 1',79],['Sala 2',76],['Sala 3',68],['Sala 4',58]]
+};
+const CURVES = [
+  ['Entrada padrão','cubic-bezier(.2,.75,.15,1)'],
+  ['Entrada suave longa','cubic-bezier(.2,.7,.2,1)'],
+  ['Máscara de palavra','cubic-bezier(.16,.84,.24,1)'],
+  ['Saída acelerada','cubic-bezier(.5,0,.9,.4)'],
+  ['Leve overshoot','cubic-bezier(.2,.9,.25,1.3)'],
+  ['Micro-interação','.16s a .2s ease']
+];
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, tab: 0 };
+
+  componentDidMount() {
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion, onHide: () => this.setState({ kpiT: 0 }), onCount: k => k === 'print' ? this.setState({ kpiT: 1 }) : this.count() }); }).catch(() => {});
+    this.onResize = () => {
+      const w = window.innerWidth;
+      if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 ? s.menuOpen : false }));
+    };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    requestAnimationFrame(() => this.setupMotion());
+  }
+  componentWillUnmount() {
+    this.motion && this.motion.destroy();
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.sio && this.sio.disconnect();
+    cancelAnimationFrame(this.raf);
+  }
+  reduced() {
+    return !!this.props.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  count() {
+    if (this.counting) return;
+    this.counting = true;
+    const t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / 1200);
+      this.setState({ kpiT: 1 - Math.pow(1 - p, 4) });
+      if (p < 1) this.raf = requestAnimationFrame(step); else this.counting = false;
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  setupMotion() {
+    const root = this.rootRef.current;
+    if (!root || this.reduced()) return;
+    this.sio = new IntersectionObserver(es => es.forEach(e => {
+      const a = e.target._sweep;
+      if (a) e.isIntersecting ? a.play() : a.pause();
+    }));
+    root.querySelectorAll('[data-sweep]').forEach(el => {
+      el._sweep = el.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(260%)' }], { duration: 1400, iterations: Infinity, easing: 'cubic-bezier(.4,0,.2,1)' });
+      this.sio.observe(el);
+    });
+  }
+  replay = () => {
+    if (this.reduced()) return;
+    this.setState({ kpiT: 0 });
+    this.counting = false;
+    this.motion && this.motion.replay();
+  };
+
+  renderVals() {
+    const { w, menuOpen, kpiT, tab } = this.state;
+    const isMobile = w < 768;
+    const t = kpiT;
+    const tabLabels = ['Dia', 'Semana', 'Mês'];
+    return {
+      rootRef: this.rootRef,
+      isMobile, tableWide: !isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      typeCols: w < 640 ? 'minmax(0,1fr)' : '200px minmax(0,1fr)',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      replay: this.replay,
+      swatchGroups: SWATCHES.map(g => ({ label: g.label, items: g.items.map(([name, hex, note]) => ({ name, hex, note })) })),
+      typeRows: TYPE.map(([role, meta, sample, fs, fw, color, ls], i) => ({ role, meta, sample, fs, fw, color, ls, border: i ? '1px solid #E7EBF3' : '0' })),
+      k1: String(Math.round(38 * t)),
+      k2: Math.round(86 * t) + '%',
+      k3: String(Math.round(7 * t)),
+      k4: 'R$ ' + Math.round(12480 * t).toLocaleString('pt-BR'),
+      rows: ROWS.map(([time, patient, doctor, crm, plan, status, k, value]) => ({ time, patient, doctor, crm, plan, status, value, bg: ST[k][0], fg: ST[k][1] })),
+      skeletons: [{ w1: '72%', w2: '44%' }, { w1: '58%', w2: '36%' }, { w1: '66%', w2: '50%' }],
+      tabs: tabLabels.map((label, i) => ({ label, color: i === tab ? '#111315' : '#596079', onClick: () => this.setState({ tab: i }) })),
+      tabX: `translateX(${tab * 112}px)`,
+      barsTitle: ['Ocupação por sala hoje', 'Ocupação por sala nesta semana', 'Ocupação por sala em novembro'][tab],
+      bars: BARS[tab].map(([label, v], i) => ({ label, v: v + '%', w: v + '%', op: 1 - i * .18, delay: String(i * .06) })),
+      curves: CURVES.map(([name, value], i) => ({ name, value, border: i ? '1px solid #E7EBF3' : '0' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="configuracoes" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+      <sc-if value="{{ offline }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s2) var(--s4);min-height:44px;padding:var(--s2) var(--s5);background:var(--warn-bg);color:var(--text);font-size:15px;text-align:center">
+          <span>Sem conexão. Suas alterações ficam salvas neste aparelho e são enviadas quando a internet voltar.</span>
+          <button onClick="{{ retry }}" style="border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--blue-h);cursor:pointer">Tentar agora</button>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="configuracoes" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s12)">
+
+      <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:720px">
+        <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+          <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Estados</span></span>
+          <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">do</span></span>
+          <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">sistema</span></span>
+        </h1>
+        <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Carregamento, vazio, erro, confirmação, avisos e sessão expirada. Todos interativos.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--s12) var(--s5);align-items:start">
+
+        <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s4)">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s3)">
+            <div style="display:flex;flex-direction:column;gap:var(--s1)">
+              <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Carregamento</h2>
+              <p style="margin:0;font-size:15px;color:var(--muted)">Esqueleto em gelo com varredura de 1,4 s. Nunca spinner.</p>
+            </div>
+            <button onClick="{{ reload }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Recarregar</button>
+          </div>
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;min-height:292px">
+            <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{ skel }}" as="s" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:56px minmax(0,1fr) 96px;gap:var(--s4);align-items:center;min-height:68px;padding:0 var(--s6);border-top:{{ s.border }}">
+                  <div style="height:18px;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-loop="sweep" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+                  <div style="display:flex;flex-direction:column;gap:var(--s2)">
+                    <div style="height:14px;width:{{ s.w1 }};border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-loop="sweep" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+                    <div style="height:12px;width:{{ s.w2 }};border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-loop="sweep" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+                  </div>
+                  <div style="height:26px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden;position:relative"><span data-loop="sweep" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{ loaded }}" hint-placeholder-val="{{ false }}">
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+                <div data-rv="{{ r.delay }}" style="display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:var(--s4);align-items:center;min-height:68px;padding:0 var(--s6);border-top:{{ r.border }}">
+                  <span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ r.time }}</span>
+                  <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted)">{{ r.detail }}</span></span>
+                  <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.state }}</span>
+                </div>
+              </sc-for>
+            </sc-if>
+          </div>
+        </section>
+
+        <section data-rv=".06" style="display:flex;flex-direction:column;gap:var(--s4)">
+          <div style="display:flex;flex-direction:column;gap:var(--s1)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Estado vazio</h2>
+            <p style="margin:0;font-size:15px;color:var(--muted)">Uma frase dizendo o que fazer e uma ação. Sem ilustração.</p>
+          </div>
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);min-height:292px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s5)">
+            <p style="margin:0;font-size:17px;color:var(--muted);max-width:420px;text-wrap:pretty">Nenhum formulário criado ainda. Crie uma anamnese para o paciente preencher pelo WhatsApp antes da consulta.</p>
+            <button style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Criar formulário</button>
+          </div>
+        </section>
+
+        <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s4)">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s3)">
+            <div style="display:flex;flex-direction:column;gap:var(--s1)">
+              <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Erro de conexão</h2>
+              <p style="margin:0;font-size:15px;color:var(--muted)">No bloco que falhou e como faixa no topo.</p>
+            </div>
+            <button onClick="{{ toggleOffline }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">{{ offlineLabel }}</button>
+          </div>
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s3)">
+            <img src="ilustracoes/conexao.svg" alt="" aria-hidden="true" width="160" height="160" style="display:block;width:120px;height:120px"></img>
+            <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Falha ao carregar</span>
+            <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Não conseguimos buscar as transações do Kyon Pay</span>
+            <p style="margin:0;font-size:15px;color:var(--muted);max-width:460px;text-wrap:pretty">O restante da tela continua funcionando. Nenhum pagamento foi afetado.</p>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s2)">
+              <button onClick="{{ retry }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Tentar de novo</button>
+              <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ retryNote }}</span>
+            </div>
+          </div>
+        </section>
+
+        <section data-rv=".06" style="display:flex;flex-direction:column;gap:var(--s4)">
+          <div style="display:flex;flex-direction:column;gap:var(--s1)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Confirmação e avisos</h2>
+            <p style="margin:0;font-size:15px;color:var(--muted)">Modal entra em 0,24 s. Avisos sobem 12 px e saem em 0,18 s.</p>
+          </div>
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:var(--s4)">
+            <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
+              <button onClick="{{ openModal }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Cancelar uma consulta</button>
+              <button onClick="{{ toastOk }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Aviso de sucesso</button>
+              <button onClick="{{ toastErr }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Aviso de erro</button>
+            </div>
+            <span style="font-size:13px;color:var(--muted)">Os avisos somem sozinhos depois de 5 segundos.</span>
+          </div>
+        </section>
+
+        <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s4);grid-column:1 / -1">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--s3)">
+            <div style="display:flex;flex-direction:column;gap:var(--s1)">
+              <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Sessão expirada</h2>
+              <p style="margin:0;font-size:15px;color:var(--muted)">Cobre a tela sem perder o trabalho em andamento.</p>
+            </div>
+            <button onClick="{{ openSession }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Ver na tela</button>
+          </div>
+          <div style="background:var(--night);border-radius:var(--r-card);padding:{{ sessPad }};display:grid;place-items:center">
+            <div style="width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4)">
+              <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Sua sessão expirou</span>
+              <p style="margin:0;font-size:15px;color:var(--muted);text-wrap:pretty">Por segurança, saímos depois de 30 minutos sem uso. O rascunho do prontuário de Antônio Carlos Ribeiro foi salvo.</p>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Senha de Dra. Helena Prado</span><input type="password" tabindex="-1" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;outline:0"></input></label>
+              <button tabindex="-1" style="height:52px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Entrar de novo</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModal }}" data-fade="" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.45);display:grid;place-items:center;padding:var(--s5)">
+      <div role="dialog" aria-modal="true" aria-labelledby="dlg-t" onClick="{{ stop }}" data-pop="" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:28px;box-shadow:0 28px 64px rgba(16,24,40,.14);display:flex;flex-direction:column;gap:var(--s4)">
+        <h2 id="dlg-t" style="margin:0;font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">Cancelar a consulta de Joana Pires?</h2>
+        <p style="margin:0;font-size:15px;color:var(--muted);text-wrap:pretty">A paciente recebe o aviso pelo WhatsApp e o horário de hoje às 10:00 volta a ficar livre para encaixe.</p>
+        <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Motivo</span>
+          <span style="position:relative;display:block"><select defaultValue="paciente" style="width:100%;height:48px;padding:0 44px 0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer"><option value="paciente">Pedido da paciente</option><option value="medico">Indisponibilidade do médico</option><option value="convenio">Problema com o convênio</option></select><span style="position:absolute;right:16px;top:16px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span></span>
+        </label>
+        <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--s3);margin-top:var(--s2)">
+          <button onClick="{{ closeModal }}" style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Manter consulta</button>
+          <button onClick="{{ confirmCancel }}" style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--danger-text)" style-active="transform:scale(.98)">Cancelar consulta</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ sessionOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-fade="" style="position:fixed;inset:0;z-index:var(--z-modal,60);background:var(--night);display:grid;place-items:center;padding:var(--s5)">
+      <form onSubmit="{{ relogin }}" data-pop="" style="width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4)">
+        <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Sua sessão expirou</span>
+        <p style="margin:0;font-size:15px;color:var(--muted);text-wrap:pretty">Por segurança, saímos depois de 30 minutos sem uso. O rascunho do prontuário de Antônio Carlos Ribeiro foi salvo.</p>
+        <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Senha de Dra. Helena Prado</span><input type="password" autofocus="" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+        <button type="submit" style="height:52px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Entrar de novo</button>
+        <button type="button" onClick="{{ closeSession }}" style="align-self:center;border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--muted);cursor:pointer" style-hover="color:var(--ink)">Sair e entrar com outra conta</button>
+      </form>
+    </div>
+  </sc-if>
+
+  <div aria-live="polite" style="position:fixed;right:20px;bottom:20px;left:{{ toastLeft }};z-index:var(--z-toast,70);display:flex;flex-direction:column;align-items:flex-end;gap:var(--s3);pointer-events:none">
+    <sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0">
+      <div data-toast="{{ t.id }}" style="pointer-events:auto;width:min(420px,100%);background:var(--surface);border-radius:var(--r-fr);padding:var(--s4) var(--s3) var(--s4) var(--s5);box-shadow:0 12px 32px rgba(16,24,40,.10);display:flex;align-items:flex-start;gap:var(--s3)">
+        <span style="width:20px;height:20px;flex:none;margin-top:1px;background:{{ t.color }};-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.4">
+          <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ t.title }}</span>
+          <span style="font-size:14px;color:var(--muted)">{{ t.text }}</span>
+        </div>
+        <button onClick="{{ t.onAction }}" style="flex:none;border:0;background:transparent;padding:0 var(--s1);font-size:15px;font-weight:500;color:var(--blue);cursor:pointer;line-height:21px" style-hover="color:var(--blue-h)">{{ t.action }}</button>
+        <button onClick="{{ t.onClose }}" aria-label="Fechar aviso" style="width:28px;height:28px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer" style-hover="background:var(--ice)">
+          <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/x.svg) center/16px 16px no-repeat;mask:url(icones/x.svg) center/16px 16px no-repeat"></span>
+        </button>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const I = n => `url(${kyonIcone(n)}) center/20px 20px no-repeat`;
+const ROWS = [['08:00','Rafael Mendes','Retorno · Dra. Helena Prado','Finalizada','var(--ice)','var(--muted)'],['09:15','Antônio Carlos Ribeiro','ECG e consulta · Dra. Helena Prado','Em atendimento','var(--new-bg)','var(--blue-h)'],['10:00','Joana Pires','Retorno · Dra. Helena Prado','Confirmada','var(--ok-bg)','var(--ok-text)'],['11:00','Juliana Siqueira','Primeira consulta · Dra. Helena Prado','Sem confirmação','var(--warn-bg)','var(--warn)']];
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, loading: true, offline: false, retryIn: 12, modal: false, session: false, toasts: [] };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    this.onKey = e => { if (e.key === 'Escape') this.setState({ modal: false }); };
+    window.addEventListener('keydown', this.onKey);
+    this.loadT = setTimeout(() => this.setState({ loading: false }), 2400);
+    this.retryT = setInterval(() => this.setState(s => ({ retryIn: s.retryIn <= 1 ? 12 : s.retryIn - 1 })), 1000);
+    import('./motion.js?v=20261122b').then(m => { this.reduced = !!this.props.reduceMotion || m.prefersReduced(); this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('keydown', this.onKey);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+    clearTimeout(this.loadT); clearInterval(this.retryT);
+    (this.toastTimers || []).forEach(clearTimeout);
+  }
+  componentDidUpdate(_, prev) {
+    const root = this.rootRef.current;
+    if (!root || this.reduced) return;
+    if ((this.state.modal && !prev.modal) || (this.state.session && !prev.session)) {
+      root.querySelectorAll('[data-fade]').forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'linear' }));
+      root.querySelectorAll('[data-pop]').forEach(el => el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 240, easing: 'cubic-bezier(.16,1,.3,1)' }));
+    }
+    this.state.toasts.forEach(t => {
+      if (t.shown) return;
+      const el = root.querySelector(`[data-toast="${t.id}"]`);
+      if (el) { t.shown = true; el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 240, easing: 'cubic-bezier(.2,.75,.15,1)' }); }
+    });
+  }
+  pushToast(kind) {
+    const id = Date.now() + Math.random();
+    const t = kind === 'ok'
+      ? { id, kind, title: 'Consulta remarcada', text: 'Joana Pires recebeu o novo horário pelo WhatsApp.', action: 'Desfazer' }
+      : { id, kind, title: 'Receita não foi assinada', text: 'O certificado não respondeu. Nada foi enviado ao paciente.', action: 'Tentar de novo' };
+    this.setState(s => ({ toasts: s.toasts.concat(t).slice(-3) }));
+    this.toastTimers = (this.toastTimers || []).concat(setTimeout(() => this.dismiss(id), 5000));
+  }
+  dismiss(id) {
+    const root = this.rootRef.current;
+    const el = root && root.querySelector(`[data-toast="${id}"]`);
+    const remove = () => this.setState(s => ({ toasts: s.toasts.filter(t => t.id !== id) }));
+    if (!el || this.reduced) return remove();
+    const a = el.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(12px)' }], { duration: 180, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards' });
+    a.onfinish = remove;
+  }
+  renderVals() {
+    const { w, menuOpen, loading, offline, retryIn, modal, session, toasts } = this.state;
+    const isMobile = w < 768;
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 96px' : '40px 32px 96px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      loading, loaded: !loading,
+      reload: () => { clearTimeout(this.loadT); this.setState({ loading: true }); this.loadT = setTimeout(() => this.setState({ loading: false }), 2400); },
+      skel: [['70%','42%'],['58%','36%'],['64%','48%'],['52%','30%']].map(([w1, w2], i) => ({ w1, w2, border: i ? '1px solid var(--line)' : '0' })),
+      rows: ROWS.map(([time, name, detail, state, bg, fg], i) => ({ time, name, detail, state, bg, fg, border: i ? '1px solid var(--line)' : '0', delay: String(i * .06) })),
+      offline, offlineLabel: offline ? 'Voltar a ficar online' : 'Simular queda',
+      toggleOffline: () => this.setState(s => ({ offline: !s.offline })),
+      retry: () => this.setState({ offline: false, retryIn: 12 }),
+      retryNote: `Nova tentativa automática em ${retryIn} s`,
+      modalOpen: modal, openModal: () => this.setState({ modal: true }), closeModal: () => this.setState({ modal: false }),
+      stop: e => e.stopPropagation(),
+      confirmCancel: () => { this.setState({ modal: false }); this.pushToast('ok'); },
+      sessionOpen: session, openSession: () => this.setState({ session: true }), closeSession: () => this.setState({ session: false }),
+      relogin: e => { e.preventDefault(); this.setState({ session: false }); },
+      sessPad: isMobile ? '24px 16px' : '48px 24px',
+      toastOk: () => this.pushToast('ok'), toastErr: () => this.pushToast('err'),
+      toastLeft: isMobile ? '20px' : 'auto',
+      toasts: toasts.map(t => ({
+        id: String(t.id), title: t.title, text: t.text, action: t.action,
+        color: t.kind === 'ok' ? 'var(--ok)' : 'var(--danger)', mask: I(t.kind === 'ok' ? 'circle-check' : 'circle-alert'),
+        onAction: () => this.dismiss(t.id), onClose: () => this.dismiss(t.id)
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div data-motion-root="" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="clinica" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="clinica" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:1160px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+      <a href="Planos.dc.html" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:32px;font-size:15px;font-weight:500"><span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/16px 16px no-repeat;mask:url(icones/chevron-left.svg) center/16px 16px no-repeat"></span>Planos</a>
+      <div style="display:flex;flex-direction:column;gap:var(--s2)">
+        <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ heading }}</h1>
+        <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted)">Revise o que muda e como vai pagar. Nada é cobrado antes de você confirmar.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s5);align-items:start">
+        <section data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)"><span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Growth</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Recomendado</span></div>
+          <span style="font-size:15px;color:var(--muted);text-wrap:pretty">Para clínica que atende convênio e precisa de fila e telemedicina.</span>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 88px 88px;gap:var(--s3);font-size:13px;font-weight:500;color:var(--muted);padding-bottom:var(--s2)"><span></span><span style="text-align:right">{{ currentName }}</span><span style="text-align:right;color:var(--blue-h)">Growth</span></div>
+            <sc-for list="{{ limits }}" as="l" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) 88px 88px;gap:var(--s3);align-items:center;min-height:48px;border-top:1px solid var(--line);font-size:15px">
+                <span style="color:var(--text)">{{ l.k }}</span><span style="text-align:right;color:var(--muted)">{{ l.a }}</span><span style="text-align:right;color:var(--ink);font-weight:{{ l.w }}">{{ l.b }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+
+        <section data-rv="1" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column">
+          <sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+              <div role="radiogroup" aria-label="Cobrança" style="display:grid;grid-template-columns:1fr 1fr;padding:var(--s1);border-radius:var(--r-pill);background:var(--ice)">
+                <sc-for list="{{ billing }}" as="b" hint-placeholder-count="2">
+                  <button role="radio" aria-checked="{{ b.on }}" onClick="{{ b.pick }}" style="height:44px;border:0;border-radius:var(--r-pill);background:{{ b.bg }};color:{{ b.fg }};font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro)">{{ b.label }}</button>
+                </sc-for>
+              </div>
+              <sc-if value="{{ yearly }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:500;color:var(--ok-text)">Você economiza R$ 1.078,80 por ano · 10%</span></sc-if>
+              <div style="display:flex;flex-direction:column;gap:var(--s2)">
+                <span style="font-size:14px;font-weight:500;color:var(--muted)">Forma de pagamento</span>
+                <div role="radiogroup" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)">
+                  <sc-for list="{{ methods }}" as="m" hint-placeholder-count="3">
+                    <button role="radio" aria-checked="{{ m.on }}" onClick="{{ m.pick }}" style="height:48px;border:{{ m.border }};border-radius:var(--r-md);background:{{ m.bg }};color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ m.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+              <sc-if value="{{ isCard }}" hint-placeholder-val="{{ true }}">
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)">
+                  <label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Número do cartão</span><input inputmode="numeric" autocomplete="cc-number" defaultValue="•••• •••• •••• 4412" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+                  <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Validade</span><input inputmode="numeric" data-field="exp" aria-invalid="{{ expBad }}" onInput="{{ clearErr }}" autocomplete="cc-exp" defaultValue="08/29" style="height:48px;padding:0 var(--s4);border:1px solid {{ expBorder }};border-radius:var(--r-md);font-size:16px;outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+                  <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">CVV</span><input inputmode="numeric" data-field="csc" aria-invalid="{{ cscBad }}" onInput="{{ clearErr }}" autocomplete="cc-csc" placeholder="3 dígitos" style="height:48px;padding:0 var(--s4);border:1px solid {{ cscBorder }};border-radius:var(--r-md);font-size:16px;outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+                </div>
+                <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:13px;color:var(--danger-text)">Preencha a validade e o CVV do cartão.</span></sc-if>
+              </sc-if>
+              <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:var(--text);padding:var(--s4) var(--s4);border-radius:var(--r-md);background:var(--ice);text-wrap:pretty">{{ otherText }}</span></sc-if>
+              <div style="display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:var(--s2)">
+                <sc-for list="{{ lines }}" as="ln" hint-placeholder-count="3">
+                  <div style="display:flex;justify-content:space-between;gap:var(--s4);min-height:44px;align-items:center;font-size:{{ ln.fs }};font-weight:{{ ln.fw }};color:{{ ln.color }};border-top:{{ ln.border }}"><span style="display:flex;flex-direction:column;line-height:1.3"><span>{{ ln.k }}</span><sc-if value="{{ ln.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:400;color:var(--muted)">{{ ln.note }}</span></sc-if></span><span style="font-variant-numeric:tabular-nums;white-space:nowrap">{{ ln.v }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="position:sticky;bottom:0;padding:var(--s4) var(--s6);border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 var(--r-card) var(--r-card)">
+              <button onClick="{{ pay }}" style="width:100%;height:52px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Confirmar e pagar {{ total }}</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isProc }}" hint-placeholder-val="{{ false }}">
+            <div aria-busy="true" style="padding:var(--s10) var(--s8);display:flex;flex-direction:column;gap:var(--s3)">
+              <span style="font-size:19px;font-weight:600;color:var(--ink)">Processando o pagamento…</span>
+              <span style="font-size:17px;color:var(--muted)">Não feche esta tela. Leva alguns segundos.</span>
+              <span style="height:6px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--blue);border-radius:var(--r-pill)"></span></span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isOk }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="padding:var(--s10) var(--s8);display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start">
+          <svg width="120" height="120" viewBox="0 0 160 160" fill="none" aria-hidden="true"><rect x="8" y="8" width="144" height="144" rx="40" fill="var(--ice-2)"></rect><circle cx="80" cy="80" r="44" fill="var(--surface)"></circle><path data-draw=".3" data-draw-dur="300" pathLength="1" stroke-dasharray="1" d="M62 81l12 12 24-26" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Pagamento aprovado</span>
+              <span style="font-size:19px;font-weight:600;color:var(--ink)">Bem-vindo ao Growth</span>
+              <span style="font-size:17px;color:var(--muted);text-wrap:pretty">O plano já está ativo. A equipe de implantação liga em até 1 dia útil para marcar o início. O recibo foi para o e-mail da clínica.</span>
+              <a href="Dashboard Clínica.dc.html" style="margin-top:var(--s2);height:52px;padding:0 26px;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Voltar ao início</a>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isFail }}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="padding:var(--s10) var(--s8);display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start">
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Pagamento recusado</span>
+              <span style="font-size:19px;font-weight:600;color:var(--ink)">O banco recusou o cartão final 4412</span>
+              <span style="font-size:17px;color:var(--muted);text-wrap:pretty">Motivo informado: limite insuficiente para R$ 6.899,00. Nada foi cobrado e o plano atual continua ativo.</span>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s2)">
+                <button onClick="{{ retryPix }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Pagar com Pix</button>
+                <button onClick="{{ retry }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Usar outro cartão</button>
+              </div>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;formulario&quot;,&quot;processando&quot;,&quot;aprovado&quot;,&quot;recusado&quot;],&quot;default&quot;:&quot;formulario&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;},&quot;primeiraContratacao&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, yearly: false, method: 0, phase: null };
+  componentDidMount() {
+    import('./motion.js?v=20261122b').then(m => { this.m = m; this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() {
+    this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); clearTimeout(this.t); }
+  renderVals() {
+    const { w, menuOpen, yearly, method } = this.state, isMobile = w < 768;
+    const phase = this.state.phase ?? (this.props.estado ?? 'formulario');
+    if (phase === 'processando') requestAnimationFrame(() => document.querySelectorAll('[data-sweep]').forEach(s => { if (!s._a && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) s._a = s.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(260%)' }], { duration: 1400, iterations: Infinity }); }));
+    const first = this.props.primeiraContratacao ?? true;
+    const plan = yearly ? 899 * 12 * .9 : 899;
+    const impl = first ? 6000 : 0;
+    const total = brl(plan + impl);
+    const lines = [{ k: yearly ? 'Growth anual' : 'Growth mensal', note: yearly ? 'Equivale a R$ 809,10 por mês' : 'Renova todo dia 20', v: brl(plan) }];
+    if (first) lines.push({ k: 'Taxa de implementação', note: 'Cobrada uma vez, na primeira contratação', v: brl(impl) });
+    lines.push({ k: 'Total hoje', v: total, total: true });
+    return {
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '24px 20px 48px' : '32px 32px 64px',
+      heading: first ? 'Contratar o Growth' : 'Trocar para o Growth',
+      cols: w >= 1000 ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)',
+      currentName: first ? 'Teste' : 'Starter',
+      limits: [['Médicos','2','até 8',600],['Recepções','1','até 3',600],['CRM WhatsApp com IA','Não incluído','Incluído',600],['Telemedicina','Não incluída','Incluída',600],['Faturamento TISS','Não incluído','Incluído',600]].map(([k, a, b, wt]) => ({ k, a, b, w: wt })),
+      isForm: phase === 'formulario', isProc: phase === 'processando', isOk: phase === 'aprovado', isFail: phase === 'recusado',
+      billing: [['Mensal', false], ['Anual', true]].map(([label, y]) => ({ label, on: y === yearly, bg: y === yearly ? 'var(--surface)' : 'transparent', fg: 'var(--ink)', pick: () => this.setState({ yearly: y }) })), yearly,
+      methods: ['Cartão', 'Pix', 'Boleto'].map((label, i) => ({ label, on: i === method, border: i === method ? '2px solid var(--blue)' : '1px solid var(--line)', bg: i === method ? 'var(--ice)' : 'var(--surface)', pick: () => this.setState({ method: i }) })),
+      isCard: method === 0, isOther: method !== 0,
+      otherText: method === 1 ? 'O código Pix aparece depois de confirmar e vale por 30 minutos. O plano ativa assim que o pagamento cair.' : 'O boleto vence em 3 dias úteis. O plano ativa até 1 dia útil depois da compensação.',
+      lines: lines.map((l, i) => ({ k: l.k, v: l.v, note: l.note || '', hasNote: !!l.note, fs: l.total ? '19px' : '15px', fw: l.total ? 600 : 400, color: l.total ? 'var(--ink)' : 'var(--text)', border: i ? '1px solid var(--line)' : '0' })),
+      total,
+      // campo com erro: borda --danger e deslocamento de 3px, ida e volta, uma vez
+      expBorder: (this.state.err || {}).exp ? 'var(--danger)' : 'var(--line)', cscBorder: (this.state.err || {}).csc ? 'var(--danger)' : 'var(--line)',
+      expBad: !!(this.state.err || {}).exp, cscBad: !!(this.state.err || {}).csc, hasErr: !!((this.state.err || {}).exp || (this.state.err || {}).csc),
+      clearErr: e => { const k = e.target.dataset.field; if (k && (this.state.err || {})[k]) this.setState(s => ({ err: { ...s.err, [k]: false } })); },
+      pay: () => {
+        if (this.state.method === 0 || this.state.method == null) {
+          const root = document.querySelector('[data-motion-root]') || document;
+          const bad = {}; root.querySelectorAll('[data-field]').forEach(el => { if (!el.value.trim()) bad[el.dataset.field] = el; });
+          if (Object.keys(bad).length) { this.setState({ err: Object.fromEntries(Object.keys(bad).map(k => [k, true])) }); Object.values(bad).forEach(el => this.m && this.m.shake(el)); return; }
+        }
+        this.setState({ phase: 'processando' }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ phase: 'aprovado' }), 1800); },
+      retry: () => this.setState({ phase: 'formulario', method: 0 }), retryPix: () => this.setState({ phase: 'formulario', method: 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

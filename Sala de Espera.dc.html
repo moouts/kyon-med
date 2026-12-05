@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="sala" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="sala" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Sala</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">de</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">espera</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">{{ subtitle }}</p>
+        </div>
+        <div data-tfa=".45" style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+          <sc-for list="{{ modes }}" as="md" hint-placeholder-count="3">
+            <button onClick="{{ md.onClick }}" style="height:42px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5) 0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;background:{{ md.bg }};color:{{ md.fg }};transition:background .16s" style-hover="background:{{ md.hover }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ md.mask }};mask:{{ md.mask }}"></span>{{ md.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{ showViews }}" hint-placeholder-val="{{ false }}">
+        <div role="radiogroup" aria-label="Visão" style="align-self:flex-start;display:flex;padding:var(--s1);border-radius:var(--r-pill);background:var(--surface);margin-top:calc(-1 * var(--s4))">
+          <sc-for list="{{ views }}" as="v" hint-placeholder-count="2">
+            <button role="radio" aria-checked="{{ v.on }}" onClick="{{ v.pick }}" style="height:44px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5) 0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ v.bg }};color:{{ v.fg }};font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ v.mask }};mask:{{ v.mask }}"></span>{{ v.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isRoom }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:var(--s6);max-width:760px">
+          <div ref="{{ cardRef }}" role="status" aria-live="polite" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s5)">
+            <span style="font-size:15px;font-weight:500;color:var(--blue)">{{ roomKicker }}</span>
+            <sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-direction:column;gap:var(--s2)">
+                <span style="font-size:40px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ next.name }}</span>
+                <span style="font-size:17px;color:var(--text)">{{ next.detail }}</span>
+                <span style="font-size:15px;color:var(--muted)">Aguardando há {{ next.wait }}</span>
+              </div>
+              <div style="display:flex;gap:var(--s3);flex-wrap:wrap">
+                <button onClick="{{ next.onCall }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;touch-action:manipulation;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Chamar no painel</button>
+                <a href="Prontuário.dc.html" style="height:52px;display:inline-flex;align-items:center;padding:0 var(--s6);border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500">Abrir prontuário</a>
+              </div>
+            </sc-if>
+          </div>
+          <sc-if value="{{ hasLater }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:var(--s3)">
+              <h2 style="margin:0;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Depois</h2>
+              <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s1) var(--s6)">
+                <sc-for list="{{ later }}" as="l" hint-placeholder-count="2">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:64px;border-top:{{ l.border }}">
+                    <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:16px;font-weight:500;color:var(--ink)">{{ l.name }}</span><span style="font-size:14px;color:var(--muted)">{{ l.detail }}</span></span>
+                    <span style="font-size:15px;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap">{{ l.wait }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDesk }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ hasCalled }}" hint-placeholder-val="{{ false }}">
+        <section style="display:flex;flex-direction:column;gap:var(--s4)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Chamados</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:var(--s5)">
+            <sc-for list="{{ called }}" as="c" hint-placeholder-count="1">
+              <div data-pop="" data-pulse-once="" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);box-shadow:inset 0 0 0 2px var(--blue)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)">
+                  <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ c.badge }}</span>
+                  <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ c.calledAt }}</span>
+                </div>
+                <div style="display:flex;flex-direction:column;line-height:1.4">
+                  <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ c.name }}</span>
+                  <span style="font-size:15px;color:var(--muted)">{{ c.detail }}</span>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)">
+                  <a href="{{ c.href }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">{{ c.start }}</a>
+                  <button onClick="{{ c.onUndo }}" style="border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer" style-hover="color:var(--blue-h)">Devolver à fila</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <section style="display:flex;flex-direction:column;gap:var(--s4)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Aguardando</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+            <sc-for list="{{ docs }}" as="d" hint-placeholder-count="5">
+              <button onClick="{{ d.onClick }}" style="height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 var(--s4) 0 var(--s3);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ d.bg }};color:{{ d.fg }};transition:background .16s" style-hover="background:{{ d.hover }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ d.mask }};mask:{{ d.mask }}"></span>{{ d.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--s5)">
+          <sc-for list="{{ waiting }}" as="p" hint-placeholder-count="6">
+            <div data-rv="{{ p.delay }}" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+                <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.15">
+                  <span style="font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ p.wait }}</span>
+                  <span style="font-size:13px;color:{{ p.waitFg }};margin-top:var(--s1);white-space:nowrap">{{ p.waitNote }}</span>
+                </div>
+                <span style="display:inline-flex;align-items:center;gap:var(--s2);height:28px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ice);color:var(--text);white-space:nowrap">
+                  <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:{{ p.chMask }};mask:{{ p.chMask }};-webkit-mask-size:16px 16px;mask-size:16px 16px"></span>{{ p.channel }}
+                </span>
+              </div>
+              <div style="display:flex;flex-direction:column;line-height:1.4">
+                <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ p.name }}</span>
+                <span style="font-size:15px;color:var(--muted)">{{ p.detail }}</span>
+              </div>
+              <button onClick="{{ p.onCall }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+                <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/bell.svg) center/16px 16px no-repeat;mask:url(icones/bell.svg) center/16px 16px no-repeat"></span>Chamar
+              </button>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)">
+            <img src="ilustracoes/consultas.svg" alt="" aria-hidden="true" width="160" height="160" style="display:block;width:{{ illusSize }};height:{{ illusSize }}"></img>
+            <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Ninguém aguardando agora. Os pacientes aparecem aqui quando fazem check-in na recepção ou entram pelo link da teleconsulta.</p>
+            <a href="Agenda.dc.html" style="display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">Ver agenda de hoje</a>
+          </div>
+        </sc-if>
+      </section>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;emptyRoom&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Estados&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const I = n => `url(${kyonIcone(n)}) center/14px 14px no-repeat`;
+// name, detail, doc, channel, waited minutes, scheduled
+const QUEUE = [
+  ['Beatriz Nogueira','Teleconsulta · Dra. Camila Rocha','camila','virtual',14,'09:40'],
+  ['Marcos Vinícius Teixeira','Retorno · Dr. Ricardo Tanaka','ricardo','presencial',22,'10:00'],
+  ['Joana Pires','Retorno · Dra. Helena Prado','helena','presencial',9,'10:00'],
+  ['Thiago Moreira','Retorno · Dr. Paulo Arantes','paulo','presencial',6,'10:30'],
+  ['Renata Vasconcelos','Primeira consulta · Dra. Camila Rocha','camila','presencial',4,'10:30'],
+  ['Pedro Lucas Ramos','Primeira consulta · Dr. Ricardo Tanaka','ricardo','virtual',2,'11:00'],
+  ['Juliana Siqueira','Primeira consulta · Dra. Helena Prado','helena','presencial',1,'11:00']
+];
+const DOCS = [['todos','Todos','users'],['helena','Dra. Helena','stethoscope'],['paulo','Dr. Paulo','stethoscope'],['camila','Dra. Camila','stethoscope'],['ricardo','Dr. Ricardo','stethoscope']];
+const MODES = [['todos','Todos','users'],['presencial','Presencial','hospital'],['virtual','Teleconsulta','video']];
+const ROOM = { helena: 'Sala 1', paulo: 'Sala 2', camila: 'Sala 3', ricardo: 'Sala 4' };
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  cardRef = React.createRef();
+  state = { view: null, w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, doc: 'todos', mode: 'todos', called: {}, tick: 0 };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    this.clock = setInterval(() => this.setState(s => ({ tick: s.tick + 1 })), 60000);
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+    clearInterval(this.clock);
+  }
+  renderVals() {
+    const { w, menuOpen, doc, mode, called, tick } = this.state;
+    // tablet do consultório (768 a 1179): abre na visão do médico, uma decisão por vez
+    const view = this.state.view ?? (w >= 768 && w < 1180 ? 'room' : 'desk');
+    const isMobile = w < 768;
+    const queue = this.props.emptyRoom ? [] : QUEUE.map((q, i) => ({ q, i }));
+    const pass = ({ q }) => (doc === 'todos' || q[2] === doc) && (mode === 'todos' || q[3] === mode);
+    const waiting = queue.filter(x => !called[x.i] && pass(x));
+    const calledList = queue.filter(x => called[x.i]);
+    const all = queue.filter(x => !called[x.i]);
+    const avg = all.length ? Math.round(all.reduce((s, x) => s + x.q[4] + tick, 0) / all.length) : 0;
+    const chip = (list, cur, key) => list.map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/100% 100% no-repeat', bg: k === cur ? 'var(--new-bg)' : 'var(--surface)', fg: k === cur ? 'var(--blue-h)' : 'var(--text)', hover: k === cur ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ [key]: k }) }));
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      subtitle: all.length ? `${all.length} pacientes aguardando · espera média de ${avg} min` : 'Ninguém aguardando',
+      modes: chip(MODES, mode, 'mode'),
+      docs: chip(DOCS, doc, 'doc'),
+      waiting: waiting.map(({ q: [name, detail, d, ch, min, at], i }, j) => {
+        const m = min + tick;
+        const late = m >= 15;
+        return {
+          name, detail, wait: `${m} min`,
+          waitNote: late ? `Esperando além do horário das ${at}` : `Check-in para as ${at}`,
+          waitFg: late ? 'var(--warn)' : 'var(--muted)',
+          channel: ch === 'virtual' ? 'Teleconsulta' : 'Presencial',
+          chMask: I(ch === 'virtual' ? 'video' : 'armchair'),
+          delay: String(Math.min(j, 5) * .06),
+          onCall: () => this.setState(s => ({ called: { ...s.called, [i]: new Date() } }))
+        };
+      }),
+      showViews: !isMobile, isRoom: !isMobile && view === 'room', isDesk: isMobile || view === 'desk',
+      views: [['desk','Recepção','users'],['room','Meu consultório','stethoscope']].map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat', on: k === view, bg: k === view ? 'var(--blue)' : 'transparent', fg: k === view ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', pick: () => this.setState({ view: k }) })),
+      cardRef: this.cardRef,
+      roomKicker: waiting.length ? 'Próximo paciente na sua sala' : 'Ninguém aguardando para você agora',
+      hasNext: waiting.length > 0,
+      next: waiting.length ? (() => { const { q: [name, detail, , , min], i } = waiting[0]; return { name, detail, wait: (min + tick) + ' min', onCall: () => this.setState(s => ({ called: { ...s.called, [i]: new Date() } }), () => { const el = this.cardRef.current; if (el && el.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.75,.15,1)' }); }) }; })() : { name: '', detail: '', wait: '', onCall: () => {} },
+      hasLater: waiting.length > 1,
+      later: waiting.slice(1, 3).map(({ q: [name, detail, , , min] }, k) => ({ name, detail, wait: (min + tick) + ' min', border: k ? '1px solid var(--line)' : '0' })),
+      empty: waiting.length === 0, illusSize: isMobile ? '120px' : '160px',
+      hasCalled: calledList.length > 0,
+      called: calledList.map(({ q: [name, detail, d, ch], i }) => {
+        const t = called[i];
+        return {
+          name, detail,
+          badge: ch === 'virtual' ? 'Link de vídeo enviado' : `Chamado para a ${ROOM[d]}`,
+          calledAt: `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`,
+          start: ch === 'virtual' ? 'Entrar na teleconsulta' : 'Abrir prontuário',
+          href: ch === 'virtual' ? 'Telemedicina Sala.dc.html' : 'Prontuário.dc.html',
+          onUndo: () => this.setState(s => { const c = { ...s.called }; delete c[i]; return { called: c }; })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

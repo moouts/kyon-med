@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="whatsapp" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="whatsapp" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+      <div style="display:flex;flex-direction:column;gap:var(--s2);min-width:0">
+        <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">WhatsApp</h1>
+        <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Conecte o número da clínica, teste o agente antes de publicar e diga quem ele nunca deve atender.</p>
+      </div>
+      <div role="tablist" aria-label="WhatsApp" style="display:flex;gap:var(--s1);border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none;margin-top:calc(-1 * var(--s4))">
+        <sc-for list="{{ wtabs }}" as="tb" hint-placeholder-count="3"><button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.pick }}" style="flex:none;height:48px;padding:0 var(--s4);border:0;background:transparent;cursor:pointer;font-size:16px;font-weight:500;color:{{ tb.color }};box-shadow:{{ tb.line }};transition:color var(--t-micro)">{{ tb.label }}</button></sc-for>
+      </div>
+      <sc-if value="{{ isConn }}" hint-placeholder-val="{{ true }}">
+      <dc-import name="Molde Conexão" title="" sub="" state="{{ estado }}" primary="Conectar número" items="{{ items }}" empty="{{ empty }}" error="{{ error }}" on-connect="{{ openFlow }}" hint-size="100%,520px"></dc-import>
+
+      <sc-if value="{{ showHours }}" hint-placeholder-val="{{ true }}">
+        <section data-rv="0" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column">
+          <div style="padding:var(--s6) var(--s6) 0;display:flex;flex-direction:column;gap:var(--s1)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Horário de atendimento</h2>
+            <span style="font-size:15px;color:var(--muted);text-wrap:pretty">Dentro do horário, o agente marca e a equipe assume quando precisa. Fora dele, o agente avisa e deixa a conversa na fila de amanhã.</span>
+          </div>
+          <div style="padding:var(--s5) var(--s6) var(--s6);display:grid;grid-template-columns:{{ hoursCols }};gap:var(--s6)">
+            <div style="border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden">
+              <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) auto 48px;gap:var(--s4);align-items:center;min-height:56px;padding:var(--s2) var(--s4);border-top:{{ d.border }}">
+                  <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ d.day }}</span>
+                  <span style="font-size:15px;color:{{ d.color }};font-variant-numeric:tabular-nums">{{ d.range }}</span>
+                  <button onClick="{{ d.toggle }}" role="switch" aria-checked="{{ d.on }}" aria-label="Atender {{ d.day }}" style="width:48px;height:28px;border:0;border-radius:var(--r-pill);padding:3px;background:{{ d.track }};cursor:pointer;display:flex;justify-content:{{ d.justify }};transition:background var(--t-micro)"><span style="width:22px;height:22px;border-radius:var(--r-pill);background:var(--surface)"></span></button>
+                </div>
+              </sc-for>
+            </div>
+            <label style="display:flex;flex-direction:column;gap:var(--s2)">
+              <span style="font-size:14px;font-weight:500;color:var(--muted)">O que o agente responde fora do horário</span>
+              <textarea rows="6" defaultValue="Oi! A Clínica Vitta Cardio atende de segunda a sexta, das 7h às 19h, e aos sábados até o meio-dia. Já deixei sua mensagem na fila e a equipe responde assim que abrir. Em caso de emergência, ligue 192." style="width:100%;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;line-height:1.5;color:var(--text);outline:0;resize:vertical;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></textarea>
+              <span style="font-size:13px;color:var(--muted)">A menção ao 192 não pode ser removida da mensagem.</span>
+            </label>
+          </div>
+          <div style="display:flex;justify-content:flex-end;padding:var(--s4) var(--s6);border-top:1px solid var(--line)">
+            <button style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Salvar horário</button>
+          </div>
+        </section>
+      </sc-if>
+    </sc-if>
+
+      <sc-if value="{{ isSandbox }}" hint-placeholder-val="{{ false }}">
+        <section style="background:var(--surface);border-radius:var(--r-card);display:grid;grid-template-columns:{{ sbCols }};min-height:520px;overflow:hidden">
+          <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);border-right:{{ sbBorder }};border-bottom:{{ sbBorderB }}">
+            <div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ambiente de teste</h2><span style="font-size:14px;color:var(--muted);text-wrap:pretty">Converse com o agente como se fosse um paciente. Nada sai pelo WhatsApp real.</span></div>
+            <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Agente</span><select onChange="{{ pickAgent }}" value="{{ agent }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);font-size:16px;color:var(--ink)"><option value="">Escolha um agente</option><option value="ana">Ana, Vitta Cardio Moema</option><option value="joao">João, Vitta Cardio Campinas</option></select></label>
+            <sc-if value="{{ hasAgent }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--s2);font-size:14px;color:var(--text)"><span>Tom: formal e profissional</span><span>Marca consulta sozinho, 24 horas por dia</span><span>2 regras e 1 mídia automática</span></div></sc-if>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:auto">
+              <button onClick="{{ clearChat }}" disabled="{{ noMsgs }}" style="height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;opacity:{{ toolOp }}">Limpar conversa</button>
+              <button disabled="{{ noMsgs }}" style="height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;opacity:{{ toolOp }}">Exportar PNG</button>
+              <button disabled="{{ noMsgs }}" style="height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;opacity:{{ toolOp }}">Exportar PDF</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;min-height:0;background:var(--ice)">
+            <div style="flex:1;min-height:320px;overflow-y:auto;padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)">
+              <sc-if value="{{ noAgent }}" hint-placeholder-val="{{ true }}"><div style="margin:auto;max-width:320px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s3)"><img src="ilustracoes/agentes.svg" alt="" aria-hidden="true" width="120" height="120" style="display:block;width:120px;height:120px"></img><span style="font-size:15px;color:var(--muted);text-wrap:pretty">Escolha um agente ao lado para começar a conversa de teste.</span></div></sc-if>
+              <sc-for list="{{ sbMsgs }}" as="m" hint-placeholder-count="0">
+                <div data-pop="" style="align-self:{{ m.align }};max-width:80%;padding:var(--s3) var(--s4);border-radius:var(--r-fr);background:{{ m.bg }};font-size:15px;line-height:1.45;color:var(--text);text-wrap:pretty">{{ m.text }}</div>
+              </sc-for>
+            </div>
+            <form onSubmit="{{ send }}" style="display:flex;gap:var(--s2);padding:var(--s3);border-top:1px solid var(--line);background:var(--surface)">
+              <input value="{{ draft }}" onChange="{{ onDraft }}" disabled="{{ noAgent }}" placeholder="{{ draftPh }}" enterkeyhint="send" style="flex:1;min-width:0;height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-pill);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue)"></input>
+              <button type="submit" disabled="{{ cantSend }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ sendBg }};color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">Enviar</button>
+            </form>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ isExcl }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Molde Lista" illus="whatsapp" title="" state="{{ exclState }}" primary="Adicionar número" on-primary="{{ openExcl }}" banner="{{ exclBanner }}" columns="{{ exclCols }}" rows="{{ exclRows }}" empty="{{ exclEmpty }}" dense="{{ true }}" hint-size="100%,520px"></dc-import>
+      </sc-if>
+    </main>
+  </div>
+
+  <sc-if value="{{ flowOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeFlow }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:{{ flowPlace }};padding:{{ flowPad }}">
+      <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="Conectar número" style="width:100%;max-width:{{ flowMax }};max-height:{{ flowMaxH }};overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:{{ flowRadius }};padding:24px 24px {{ flowPadB }};display:flex;flex-direction:column;gap:var(--s6)">
+        <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><span style="width:36px;height:5px;margin:-12px auto 0;border-radius:var(--r-pill);background:var(--hair)"></span></sc-if>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4)">
+          <div style="display:flex;flex-direction:column;gap:var(--s1)">
+            <span style="font-size:13px;font-weight:500;color:var(--muted)">Passo {{ stepNum }} de 3</span>
+            <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ stepTitle }}</span>
+          </div>
+          <button onClick="{{ closeFlow }}" aria-label="Fechar" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;cursor:pointer"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)">
+          <sc-for list="{{ stepBars }}" as="sb" hint-placeholder-count="3"><span style="height:4px;border-radius:var(--r-pill);background:{{ sb }}"></span></sc-for>
+        </div>
+
+        <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+          <div role="radiogroup" aria-label="Tipo de conexão" style="display:grid;grid-template-columns:{{ typeCols }};gap:var(--s3)">
+            <sc-for list="{{ types }}" as="t" hint-placeholder-count="2">
+              <button onClick="{{ t.pick }}" role="radio" aria-checked="{{ t.on }}" style="text-align:left;padding:var(--s5);border:{{ t.border }};border-radius:var(--r-fr);background:{{ t.bg }};cursor:pointer;display:flex;flex-direction:column;gap:var(--s2)">
+                <span style="font-size:17px;font-weight:600;color:var(--ink)">{{ t.label }}</span>
+                <span style="font-size:15px;color:var(--text);text-wrap:pretty">{{ t.desc }}</span>
+                <span style="font-size:13px;color:var(--muted)">{{ t.meta }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display:flex;justify-content:flex-end"><button onClick="{{ next }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;width:{{ btnW }}">Continuar</button></div>
+        </sc-if>
+
+        <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:{{ qrCols }};gap:var(--s6);align-items:start">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:var(--s3)">
+              <div style="width:272px;padding:var(--s4);border-radius:var(--r-fr);background:var(--surface);border:1px solid var(--line);position:relative">
+                <canvas ref="{{ qrRef }}" width="240" height="240" aria-label="Código para conectar o WhatsApp" style="display:block;width:240px;height:240px;opacity:{{ qrOp }}"></canvas>
+                <sc-if value="{{ expired }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:16px;display:grid;place-items:center;background:rgba(255,255,255,.92);border-radius:var(--r-sm)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Código expirado</span></div></sc-if>
+              </div>
+              <span style="font-size:14px;color:{{ expColor }};font-variant-numeric:tabular-nums">{{ expLabel }}</span>
+              <button onClick="{{ regen }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Gerar novo código</button>
+            </div>
+            <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--s4)">
+              <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+                <li style="display:grid;grid-template-columns:32px minmax(0,1fr);gap:var(--s3);align-items:start">
+                  <span style="width:32px;height:32px;border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);display:grid;place-items:center;font-size:15px;font-weight:600">{{ s.n }}</span>
+                  <span style="font-size:16px;color:var(--text);line-height:1.45;padding-top:var(--s1);text-wrap:pretty">{{ s.text }}</span>
+                </li>
+              </sc-for>
+            </ol>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap">
+            <button onClick="{{ back }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Voltar</button>
+            <button onClick="{{ next }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-size:15px;font-weight:500;cursor:pointer">Simular leitura do código</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s5);border-radius:var(--r-fr);background:var(--ok-bg)">
+            <span style="width:40px;height:40px;flex:none;border-radius:var(--r-pill);background:var(--ok-text);display:grid;place-items:center"><span style="width:20px;height:20px;background:var(--on-accent,#FFFFFF);-webkit-mask:url(icones/check.svg) center/20px 20px no-repeat;mask:url(icones/check.svg) center/20px 20px no-repeat"></span></span>
+            <span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">+55 11 3051-7720 conectado</span><span style="font-size:15px;color:var(--text)">Perfil: Clínica Vitta Cardio</span></span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--s3)">
+            <span style="font-size:16px;font-weight:500;color:var(--ink)">Qual agente de IA responde neste número?</span>
+            <sc-for list="{{ agents }}" as="a" hint-placeholder-count="3">
+              <button onClick="{{ a.pick }}" role="radio" aria-checked="{{ a.on }}" style="text-align:left;min-height:64px;padding:var(--s3) var(--s4);border:{{ a.border }};border-radius:var(--r-md);background:{{ a.bg }};cursor:pointer;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ a.label }}</span>
+                <span style="font-size:14px;color:var(--muted)">{{ a.desc }}</span>
+              </button>
+            </sc-for>
+            <span style="font-size:13px;color:var(--muted);text-wrap:pretty">Emergência, resultado de exame, reclamação e pergunta clínica sempre passam para uma pessoa da equipe.</span>
+          </div>
+          <div style="display:flex;justify-content:flex-end"><button onClick="{{ finish }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;width:{{ btnW }}">Concluir</button></div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ exclModal }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeExcl }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4)"></div>
+    <div data-pop="" role="dialog" aria-modal="true" aria-labelledby="excl-t" style="position:fixed;z-index:61;left:{{ mL }};top:{{ mT }};right:{{ mR }};bottom:{{ mB }};transform:{{ mX }};width:{{ mW }};max-height:calc(100svh - 32px);overflow-y:auto;background:var(--surface);border-radius:{{ mRad }};box-shadow:var(--elev-xl);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+      <div style="display:flex;flex-direction:column;gap:2px"><span id="excl-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Adicionar à lista de exclusão</span><span style="font-size:14px;color:var(--muted);text-wrap:pretty">O agente nunca responde este número. A equipe continua vendo a conversa no CRM.</span></div>
+      <div style="display:grid;grid-template-columns:88px 96px minmax(0,1fr);gap:var(--s2)">
+        <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">País</span><input value="+55" style="height:48px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label>
+        <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">DDD</span><input inputmode="numeric" placeholder="11" style="height:48px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label>
+        <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">Número</span><input inputmode="tel" placeholder="98765-4321" style="height:48px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label>
+      </div>
+      <span style="font-size:13px;color:var(--muted)">Aceita com ou sem o 9 adicional, e com ou sem o +55.</span>
+      <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Motivo</span><textarea rows="2" maxlength="100" placeholder="Ex: fornecedor, não é paciente" style="padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);resize:vertical;outline:0"></textarea></label>
+      <div style="display:flex;justify-content:flex-end;gap:var(--s2)"><button onClick="{{ closeExcl }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Cancelar</button><button onClick="{{ closeExcl }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Adicionar à lista</button></div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;desconectado&quot;,&quot;conectado&quot;,&quot;erro&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;conectado&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+const DAYS = [['Segunda','07:00 – 19:00',true],['Terça','07:00 – 19:00',true],['Quarta','07:00 – 19:00',true],['Quinta','07:00 – 19:00',true],['Sexta','07:00 – 19:00',true],['Sábado','08:00 – 12:00',true],['Domingo','08:00 – 12:00',false]];
+const AGENTS = [['Lia · agendamento e dúvidas','Marca, remarca e responde preço, convênio e preparo'],['Lia Financeiro','Só cobranças e segunda via de boleto'],['Nenhum agente','Só a equipe responde neste número']];
+class Component extends DCLogic {
+  waTabs() {
+    const st = this.state, tab = st.wtab ?? (this.props.aba ?? 'conexao'), w = st.w || 1440, isMobile = w < 768;
+    const msgs = st.sb || [], agent = st.agent || '';
+    const REPLY = ['Olá, aqui é a Ana, da Clínica Vitta Cardio. Posso marcar sua consulta. Qual o seu nome completo?', 'Obrigada. Temos horário com a Dra. Helena na terça, 25/11, às 9h ou às 14h30. Qual prefere?', 'Pronto, ficou marcado. Você recebe o lembrete um dia antes.'];
+    const excl = this.props.listaVazia ? [] : [['+55 11 98765-4321','Fornecedor de material','20/11/2026'],['+55 11 3051-8800','Número fixo da própria clínica','02/09/2026'],['+55 21 99812-0045','Pediu para não receber mensagens','14/10/2026']];
+    return {
+      wtabs: [['conexao','Conexão'],['sandbox','Testar agente'],['exclusao','Lista de exclusão']].map(([k, label]) => ({ label, on: k === tab, color: k === tab ? 'var(--ink)' : 'var(--muted)', line: k === tab ? 'inset 0 -2px 0 var(--blue)' : 'none', pick: () => this.setState({ wtab: k }) })),
+      isConn: tab === 'conexao', isSandbox: tab === 'sandbox', isExcl: tab === 'exclusao',
+      sbCols: w >= 900 ? '320px minmax(0,1fr)' : 'minmax(0,1fr)', sbBorder: w >= 900 ? '1px solid var(--line)' : '0', sbBorderB: w >= 900 ? '0' : '1px solid var(--line)',
+      agent, hasAgent: !!agent, noAgent: !agent, pickAgent: e => this.setState({ agent: e.target.value, sb: [] }),
+      sbMsgs: msgs.map(([who, text]) => ({ text, align: who === 'p' ? 'flex-end' : 'flex-start', bg: who === 'p' ? 'var(--new-bg)' : 'var(--surface)' })),
+      noMsgs: !msgs.length, toolOp: msgs.length ? '1' : '.5', clearChat: () => this.setState({ sb: [] }),
+      draft: st.draft || '', onDraft: e => this.setState({ draft: e.target.value }), draftPh: agent ? 'Escreva como se fosse o paciente' : 'Escolha um agente primeiro',
+      cantSend: !agent || !(st.draft || '').trim(), sendBg: agent && (st.draft || '').trim() ? 'var(--blue)' : 'var(--hair)',
+      send: e => { e.preventDefault(); const d = (this.state.draft || '').trim(); if (!d || !agent) return; const n = (this.state.sb || []).filter(m => m[0] === 'a').length; this.setState(x => ({ draft: '', sb: (x.sb || []).concat([['p', d]]) })); setTimeout(() => this.setState(x => ({ sb: (x.sb || []).concat([['a', REPLY[Math.min(n, REPLY.length - 1)]]]) })), 700); },
+      exclState: excl.length ? 'dados' : 'vazio',
+      exclBanner: { text: 'Vale para todos os agentes desta conta. Dá para remover um número a qualquer momento.', tone: 'plain' },
+      exclCols: [{ label: 'Número', w: 'minmax(0,1fr)', title: true, strong: true }, { label: 'Motivo', w: 'minmax(0,1.4fr)' }, { label: 'Desde', w: '120px', hideBelow: 760 }],
+      exclRows: excl.map(([n, m, d]) => ({ cells: [{ text: n, mono: true }, m, d], action: 'Remover' })),
+      exclEmpty: { title: 'Nenhum número na lista', text: 'Adicione aqui fornecedores, o fixo da clínica ou quem pediu para não receber mensagens do agente.', cta: 'Adicionar número' },
+      openExcl: () => this.setState({ exclModal: true }), closeExcl: () => this.setState({ exclModal: false }), exclModal: !!st.exclModal,
+      mL: isMobile ? '0' : '50%', mT: isMobile ? 'auto' : '50%', mR: isMobile ? '0' : 'auto', mB: isMobile ? '0' : 'auto', mX: isMobile ? 'none' : 'translate(-50%,-50%)', mW: isMobile ? '100%' : 'min(520px, calc(100vw - 32px))', mRad: isMobile ? 'var(--r-card) var(--r-card) 0 0' : 'var(--r-card)'
+    };
+  }
+  qrRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, flow: false, step: 1, type: 0, agent: 0, exp: 60, seed: 1, days: {}, connected: false };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.onKey = e => { if (e.key === 'Escape' && this.state.flow) this.setState({ flow: false }); };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); clearInterval(this.tick); }
+  enterQr() { requestAnimationFrame(() => requestAnimationFrame(() => { this.drawQr(); this.startTimer(); })); }
+  startTimer() {
+    clearInterval(this.tick);
+    this.tick = setInterval(() => this.setState(s => ({ exp: Math.max(0, s.exp - 1) })), 1000);
+  }
+  drawQr() {
+    const c = this.qrRef.current; if (!c) return;
+    const ctx = c.getContext('2d'), n = 29, m = 240 / n;
+    let x = this.state.seed * 9301 + 49297;
+    const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 240, 240); ctx.fillStyle = '#111315';
+    const finder = (fx, fy) => { for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) { const e = i === 0 || i === 6 || j === 0 || j === 6 || (i >= 2 && i <= 4 && j >= 2 && j <= 4); if (e) ctx.fillRect((fx + i) * m, (fy + j) * m, m + .5, m + .5); } };
+    const inF = (i, j) => (i < 8 && j < 8) || (i > n - 9 && j < 8) || (i < 8 && j > n - 9);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!inF(i, j) && rnd() > .52) ctx.fillRect(i * m, j * m, m + .5, m + .5);
+    finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+  }
+  renderVals() {
+    const { w, menuOpen, flow, step, type, agent, exp, days } = this.state;
+    const isMobile = w < 768;
+    const estado = this.state.connected ? 'conectado' : (this.props.estado ?? 'conectado');
+    const desc = { title: 'Desconectar este número?', text: 'O agente para de responder e as mensagens novas deixam de entrar no CRM. O histórico de conversas continua guardado.', cta: 'Desconectar' };
+    return {
+      ...this.waTabs(),
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      estado,
+      items: [
+        { title: '+55 11 3051-7720', meta: 'Clínica Vitta Cardio · recepção', badge: 'Conectado', tone: 'ok', errorBadge: 'Desconectado', errorTone: 'danger',
+          facts: [{ k: 'Agente vinculado', v: 'Lia · agendamento' }, { k: 'Mensagens em 7 dias', v: '1.284' }, { k: 'Conexão', v: 'QR Code' }, { k: 'Conectado desde', v: '02/09/2026' }],
+          actions: ['Reconectar', 'Trocar agente', { label: 'Desconectar', tone: 'danger', confirm: desc }] },
+        { title: '+55 11 98742-1100', meta: 'Clínica Vitta Cardio · financeiro', badge: 'Sincronizando', tone: 'warn',
+          facts: [{ k: 'Agente vinculado', v: 'Lia Financeiro' }, { k: 'Mensagens em 7 dias', v: '212' }, { k: 'Conexão', v: 'API oficial' }, { k: 'Conectado desde', v: '18/11/2026' }],
+          actions: ['Reconectar', 'Trocar agente', { label: 'Desconectar', tone: 'danger', confirm: desc }] }
+      ],
+      empty: { title: 'Conecte o WhatsApp da clínica', text: 'Com o número conectado, o agente de IA começa a responder, marcar consultas e passar para a equipe o que precisa de uma pessoa. O número continua o mesmo.', cta: 'Conectar número' },
+      error: { title: 'O número +55 11 3051-7720 caiu hoje às 08:42', text: 'As mensagens que chegarem ficam no celular e entram no CRM assim que você reconectar. O agente não responde enquanto isso.', cta: 'Reconectar' },
+      showHours: estado === 'conectado' || estado === 'erro',
+      hoursCols: w >= 1100 ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)',
+      days: DAYS.map(([day, range, on0], i) => { const on = days[i] ?? on0; return { day, range: on ? range : 'Sem atendimento', color: on ? 'var(--text)' : 'var(--muted)', on, track: on ? 'var(--blue)' : 'var(--hair)', justify: on ? 'flex-end' : 'flex-start', border: i ? '1px solid var(--line)' : '0', toggle: () => this.setState(s => ({ days: { ...s.days, [i]: !on } })) }; }),
+      openFlow: () => this.setState({ flow: true, step: 1, exp: 60 }),
+      closeFlow: () => { clearInterval(this.tick); this.setState({ flow: false }); }, stop: e => e.stopPropagation(),
+      flowOpen: flow, flowPlace: isMobile ? 'end stretch' : 'center', flowPad: isMobile ? '0' : '24px', flowMax: isMobile ? '100%' : '760px',
+      flowMaxH: isMobile ? '92svh' : 'calc(100svh - 48px)', flowRadius: isMobile ? '24px 24px 0 0' : '24px', flowPadB: isMobile ? 'calc(24px + env(safe-area-inset-bottom))' : '24px',
+      btnW: isMobile ? '100%' : 'auto',
+      stepNum: step, stepTitle: ['Como conectar o número', 'Leia o código com o celular da clínica', 'Pronto, número conectado'][step - 1],
+      stepBars: [1, 2, 3].map(i => i <= step ? 'var(--blue)' : 'var(--ice)'),
+      isStep1: step === 1, isStep2: step === 2, isStep3: step === 3,
+      typeCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      types: [['Número da clínica por QR Code','Usa o WhatsApp que a recepção já tem. Leva dois minutos e não muda o número.','Recomendado para começar'],['API oficial do WhatsApp','Para volume alto e selo de empresa verificada. Exige conta Meta Business.','Aprovação da Meta em até 3 dias úteis']].map(([label, d, meta], i) => ({ label, desc: d, meta, on: i === type, border: i === type ? '2px solid var(--blue)' : '1px solid var(--line)', bg: i === type ? 'var(--ice)' : 'var(--surface)', pick: () => this.setState({ type: i }) })),
+      next: () => this.setState(s => ({ step: Math.min(3, s.step + 1), exp: 60 }), () => { if (this.state.step === 2) this.enterQr(); else clearInterval(this.tick); }),
+      back: () => this.setState(s => ({ step: Math.max(1, s.step - 1) }), () => { if (this.state.step === 2) this.enterQr(); else clearInterval(this.tick); }),
+      qrRef: this.qrRef, qrCols: isMobile ? 'minmax(0,1fr)' : '272px minmax(0,1fr)',
+      expired: exp === 0, qrOp: exp === 0 ? .15 : 1,
+      expLabel: exp === 0 ? 'O código expirou' : `Expira em ${Math.floor(exp / 60)}:${String(exp % 60).padStart(2, '0')}`, expColor: exp <= 10 ? 'var(--warn)' : 'var(--muted)',
+      regen: () => this.setState(s => ({ seed: s.seed + 1, exp: 60 }), () => this.enterQr()),
+      steps: ['Abra o WhatsApp no celular da clínica.','Toque em Mais opções no Android ou em Configurações no iPhone.','Toque em Aparelhos conectados e depois em Conectar aparelho.','Aponte a câmera para este código e espere a confirmação.'].map((text, i) => ({ n: i + 1, text })),
+      agents: AGENTS.map(([label, d], i) => ({ label, desc: d, on: i === agent, border: i === agent ? '2px solid var(--blue)' : '1px solid var(--line)', bg: i === agent ? 'var(--ice)' : 'var(--surface)', pick: () => this.setState({ agent: i }) })),
+      finish: () => { clearInterval(this.tick); this.setState({ flow: false, connected: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="padding:16px;background:#FFFFFF;border:2px dashed #0064FF;font-family:system-ui,-apple-system,sans-serif;font-size:15px;color:#111315;display:flex;flex-direction:column;gap:6px">
+<div style="font-weight:700;font-size:18px">MOLDE OK</div>
+<div>title: [{{ vTitle }}]</div>
+<div>sub: [{{ vSub }}]</div>
+<div>state: [{{ vState }}]</div>
+<div>primary: [{{ vPrimary }}]</div>
+<div>items: {{ vItems }}</div>
+<div>empty: {{ vEmpty }}</div>
+<div>error: {{ vError }}</div>
+<div>onConnect: {{ vOnConnect }}</div>
+<div style="margin-top:8px;font-weight:700">Rede (unpkg search.svg): {{ net }}</div>
+<div style="display:flex;align-items:center;gap:8px">ícone via mask: <span style="width:20px;height:20px;background:#111315;-webkit-mask:url(https://unpkg.com/lucide-static@0.469.0/icons/search.svg) center/20px 20px no-repeat;mask:url(https://unpkg.com/lucide-static@0.469.0/icons/search.svg) center/20px 20px no-repeat"></span> via img: <img src="https://unpkg.com/lucide-static@0.469.0/icons/search.svg" width="20" height="20" alt="x" onLoad="{{ imgOk }}" onError="{{ imgErr }}"></img> {{ img }}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:600,&quot;height&quot;:400},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;sub&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;desconectado&quot;,&quot;conectado&quot;,&quot;erro&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;conectado&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;primary&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;items&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;any[]&quot;},&quot;empty&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;},&quot;error&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;},&quot;onConnect&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+class Component extends DCLogic {
+  state = { net: 'testando…', img: 'testando…' };
+  componentDidMount() {
+    const t0 = performance.now();
+    fetch('https://unpkg.com/lucide-static@0.469.0/icons/search.svg', { cache: 'no-store' })
+      .then(r => r.text().then(b => this.setState({ net: (r.ok ? 'OK' : 'FALHOU') + ' · HTTP ' + r.status + ' · ' + b.length + ' bytes · ' + Math.round(performance.now() - t0) + ' ms' })))
+      .catch(e => this.setState({ net: 'FALHOU · ' + (e && e.name) + ': ' + (e && e.message) }));
+  }
+  renderVals() {
+    const p = this.props, j = v => v === undefined ? 'undefined' : Array.isArray(v) ? 'array(' + v.length + ')' : typeof v === 'object' && v ? 'objeto {' + Object.keys(v).join(', ') + '}' : String(v);
+    return {
+      vTitle: j(p.title), vSub: j(p.sub), vState: j(p.state), vPrimary: j(p.primary),
+      vItems: j(p.items), vEmpty: j(p.empty), vError: j(p.error), vOnConnect: typeof p.onConnect,
+      net: this.state.net, img: this.state.img,
+      imgOk: () => this.setState({ img: 'img OK' }), imgErr: () => this.setState({ img: 'img FALHOU' })
+    };
+  }
+}
+</script>
+</body>
+</html>

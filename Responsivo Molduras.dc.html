@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<meta name="design_doc_mode" content="canvas"></meta>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+<style>html,body{background:var(--ice-2)}</style>
+</helmet>
+<div data-motion-root="" style="padding:var(--s16);display:flex;flex-direction:column;gap:72px;width:max-content">
+
+  <header style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
+    <span style="font-size:14px;font-weight:500;color:var(--blue)">Responsivo · 3 de 5</span>
+    <h1 data-tfa="0" style="margin:0;font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em">Molduras e áreas seguras</h1>
+    <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Entalhe, Ilha Dinâmica, barra de gestos, multitarefa do iPad e app instalado. Áreas seguras em azul; zona proibida para controle em vermelho. Regras em <span style="color:var(--ink);font-weight:500">css/app-platform.css</span>.</p>
+  </header>
+
+  <section data-screen-label="iOS" style="display:flex;flex-direction:column;gap:28px">
+    <span style="font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.025em">iOS</span>
+    <div style="display:flex;gap:var(--s16);align-items:flex-start">
+
+      <div style="display:flex;flex-direction:column;gap:var(--s5);width:417px">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">iPhone com Ilha Dinâmica</span>
+          <span style="font-size:14px;color:var(--muted)">393 × 852 · inset 59 em cima, 34 embaixo</span>
+        </div>
+        <div style="width:417px;height:876px;padding:var(--s3);border-radius:60px;background:var(--inverse,#111315)">
+          <div style="position:relative;width:393px;height:852px;border-radius:48px;overflow:hidden">
+            <dc-import name="Tela Telefone" inset-top="{{ 59 }}" inset-bottom="{{ 34 }}" style="position:absolute;inset:0" hint-size="393px,852px"></dc-import>
+            <span style="position:absolute;top:18px;left:44px;font-size:16px;font-weight:600;color:var(--ink)">9:41</span>
+            <span style="position:absolute;top:11px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:var(--r-pill);background:#000000"></span>
+            <span style="position:absolute;top:20px;right:32px;display:flex;gap:var(--s2);color:var(--ink)">
+              <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/signal.svg) center/18px 18px no-repeat;mask:url(icones/signal.svg) center/18px 18px no-repeat"></span>
+              <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/wifi.svg) center/18px 18px no-repeat;mask:url(icones/wifi.svg) center/18px 18px no-repeat"></span>
+              <span style="width:22px;height:18px;background:currentColor;-webkit-mask:url(icones/battery-full.svg) center/22px 22px no-repeat;mask:url(icones/battery-full.svg) center/22px 22px no-repeat"></span>
+            </span>
+            <span style="position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:var(--r-pill);background:var(--inverse,#111315)"></span>
+            <sc-if value="{{ insets }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;top:0;left:0;right:0;height:59px;background:rgba(0,100,255,.12);border-bottom:2px dashed var(--blue);pointer-events:none"></div>
+              <div style="position:absolute;top:59px;left:131px;width:131px;height:56px;background:rgba(239,68,68,.12);border:2px dashed var(--danger);pointer-events:none"></div>
+              <div style="position:absolute;bottom:0;left:0;right:0;height:34px;background:rgba(0,100,255,.12);border-top:2px dashed var(--blue);pointer-events:none"></div>
+            </sc-if>
+          </div>
+        </div>
+        <sc-if value="{{ notesOn }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column"><sc-for list="{{ nIphone }}" as="n" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--hair);font-size:15px"><span style="color:var(--muted)">{{ n.k }}</span><span style="color:var(--ink);text-wrap:pretty">{{ n.v }}</span></div></sc-for></div>
+        </sc-if>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:var(--s5);width:876px">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">iPhone deitado · telemedicina</span>
+          <span style="font-size:14px;color:var(--muted)">852 × 393 · inset 59 nas laterais, 21 embaixo</span>
+        </div>
+        <div style="width:876px;height:417px;padding:var(--s3);border-radius:60px;background:var(--inverse,#111315)">
+          <div style="position:relative;width:852px;height:393px;border-radius:48px;overflow:hidden;background:var(--night);font-family:Inter,system-ui,-apple-system,sans-serif">
+            <span style="position:absolute;left:11px;top:50%;width:37px;height:126px;margin-top:-63px;border-radius:var(--r-pill);background:#000000"></span>
+            <div style="position:absolute;top:16px;left:75px;display:flex;flex-direction:column;line-height:1.3">
+              <span style="font-size:17px;font-weight:600;color:var(--on-accent,#FFFFFF)">Rafael Mendes</span>
+              <span style="font-size:13px;color:var(--on-accent,#FFFFFF)">Retorno · 14:32</span>
+            </div>
+            <div style="position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:var(--r-pill);background:var(--blue-2);color:var(--on-accent,#FFFFFF);display:grid;place-items:center;font-size:40px;font-weight:600">RM</div>
+            <div style="position:absolute;top:16px;right:75px;width:128px;height:80px;border-radius:16px;background:var(--text);display:flex;align-items:flex-end;padding:var(--s2) 10px"><span style="font-size:13px;color:var(--on-accent,#FFFFFF)">Você</span></div>
+            <div style="position:absolute;left:50%;bottom:37px;transform:translateX(-50%);height:64px;padding:var(--s2);border-radius:var(--r-pill);background:var(--surface);display:flex;gap:var(--s2)">
+              <sc-for list="{{ teleBtns }}" as="tb" hint-placeholder-count="4">
+                <span aria-label="{{ tb.label }}" style="width:48px;height:48px;border-radius:var(--r-pill);display:grid;place-items:center;background:{{ tb.bg }};color:{{ tb.fg }}"><span style="width:22px;height:22px;background:currentColor;-webkit-mask:{{ tb.mask }};mask:{{ tb.mask }}"></span></span>
+              </sc-for>
+            </div>
+            <span style="position:absolute;bottom:6px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:var(--r-pill);background:var(--surface)"></span>
+            <sc-if value="{{ insets }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;top:0;bottom:0;left:0;width:59px;background:rgba(0,100,255,.18);border-right:2px dashed var(--blue-2);pointer-events:none"></div>
+              <div style="position:absolute;top:0;bottom:0;right:0;width:59px;background:rgba(0,100,255,.18);border-left:2px dashed var(--blue-2);pointer-events:none"></div>
+              <div style="position:absolute;bottom:0;left:59px;right:59px;height:21px;background:rgba(0,100,255,.18);border-top:2px dashed var(--blue-2);pointer-events:none"></div>
+            </sc-if>
+          </div>
+        </div>
+        <sc-if value="{{ notesOn }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;max-width:640px"><sc-for list="{{ nLand }}" as="n" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--hair);font-size:15px"><span style="color:var(--muted)">{{ n.k }}</span><span style="color:var(--ink);text-wrap:pretty">{{ n.v }}</span></div></sc-for></div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Android" style="display:flex;flex-direction:column;gap:28px">
+    <span style="font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Android</span>
+    <div style="display:flex;gap:var(--s16);align-items:flex-start">
+      <sc-for list="{{ androids }}" as="a" hint-placeholder-count="2">
+        <div style="display:flex;flex-direction:column;gap:var(--s5);width:432px">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ a.title }}</span>
+            <span style="font-size:14px;color:var(--muted)">{{ a.meta }}</span>
+          </div>
+          <div style="width:432px;height:935px;padding:10px;border-radius:44px;background:var(--inverse,#111315)">
+            <div style="position:relative;width:412px;height:915px;border-radius:34px;overflow:hidden">
+              <dc-import name="Tela Telefone" inset-top="{{ 40 }}" inset-bottom="{{ a.bottom }}" style="position:absolute;inset:0" hint-size="412px,915px"></dc-import>
+              <span style="position:absolute;top:12px;left:24px;font-size:14px;font-weight:500;color:var(--ink)">9:41</span>
+              <span style="position:absolute;top:10px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:var(--r-pill);background:#000000"></span>
+              <span style="position:absolute;top:13px;right:22px;display:flex;gap:var(--s2);color:var(--ink)">
+                <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/wifi.svg) center/16px 16px no-repeat;mask:url(icones/wifi.svg) center/16px 16px no-repeat"></span>
+                <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/battery-full.svg) center/18px 18px no-repeat;mask:url(icones/battery-full.svg) center/18px 18px no-repeat"></span>
+              </span>
+              <sc-if value="{{ a.gesture }}" hint-placeholder-val="{{ true }}">
+                <span style="position:absolute;bottom:10px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:var(--r-pill);background:var(--inverse,#111315)"></span>
+              </sc-if>
+              <sc-if value="{{ a.buttons }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;bottom:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-around;padding:0 var(--s16);color:var(--text)">
+                  <span style="width:18px;height:18px;background:currentColor;transform:rotate(-90deg);-webkit-mask:url(icones/triangle.svg) center/18px 18px no-repeat;mask:url(icones/triangle.svg) center/18px 18px no-repeat"></span>
+                  <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/circle.svg) center/18px 18px no-repeat;mask:url(icones/circle.svg) center/18px 18px no-repeat"></span>
+                  <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/square.svg) center/16px 16px no-repeat;mask:url(icones/square.svg) center/16px 16px no-repeat"></span>
+                </div>
+              </sc-if>
+              <sc-if value="{{ insets }}" hint-placeholder-val="{{ true }}">
+                <div style="position:absolute;top:0;left:0;right:0;height:40px;background:rgba(0,100,255,.12);border-bottom:2px dashed var(--blue);pointer-events:none"></div>
+                <div style="position:absolute;bottom:0;left:0;right:0;height:{{ a.bottomPx }};background:rgba(0,100,255,.12);border-top:2px dashed var(--blue);pointer-events:none"></div>
+              </sc-if>
+            </div>
+          </div>
+          <sc-if value="{{ notesOn }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column"><sc-for list="{{ a.notes }}" as="n" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--hair);font-size:15px"><span style="color:var(--muted)">{{ n.k }}</span><span style="color:var(--ink);text-wrap:pretty">{{ n.v }}</span></div></sc-for></div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section data-screen-label="iPad Split View" style="display:flex;flex-direction:column;gap:28px">
+    <span style="font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.025em">iPad em Split View</span>
+    <div style="display:flex;flex-direction:column;gap:var(--s5);width:1216px">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Kyon com 320px num tablet de 1180px</span>
+        <span style="font-size:14px;color:var(--muted)">O layout segue a janela, não o aparelho: cai na faixa de telefone</span>
+      </div>
+      <div style="width:1216px;height:856px;padding:18px;border-radius:36px;background:var(--inverse,#111315)">
+        <div style="position:relative;width:1180px;height:820px;border-radius:var(--r-fr);overflow:hidden;display:flex;background:var(--inverse,#111315)">
+          <div style="position:relative;width:320px;flex:none;height:100%">
+            <dc-import name="Tela Telefone" inset-top="{{ 24 }}" inset-bottom="{{ 20 }}" narrow="{{ true }}" style="position:absolute;inset:0" hint-size="320px,820px"></dc-import>
+            <sc-if value="{{ insets }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;top:0;left:0;right:0;height:24px;background:rgba(0,100,255,.12);border-bottom:2px dashed var(--blue);pointer-events:none"></div>
+              <div style="position:absolute;bottom:0;left:0;right:0;height:20px;background:rgba(0,100,255,.12);border-top:2px dashed var(--blue);pointer-events:none"></div>
+            </sc-if>
+          </div>
+          <div style="width:10px;flex:none;display:grid;place-items:center"><span style="width:4px;height:40px;border-radius:var(--r-pill);background:var(--muted)"></span></div>
+          <div style="flex:1;background:var(--surface);display:grid;place-items:center"><span style="font-size:17px;color:var(--muted)">Outro app · 850px</span></div>
+          <span style="position:absolute;top:4px;left:16px;font-size:13px;font-weight:600;color:var(--ink)">9:41</span>
+        </div>
+      </div>
+      <sc-if value="{{ notesOn }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;max-width:720px"><sc-for list="{{ nIpad }}" as="n" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--hair);font-size:15px"><span style="color:var(--muted)">{{ n.k }}</span><span style="color:var(--ink);text-wrap:pretty">{{ n.v }}</span></div></sc-for></div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section data-screen-label="App instalado" style="display:flex;flex-direction:column;gap:28px">
+    <span style="font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.025em">App instalado</span>
+    <div style="display:flex;gap:var(--s16);align-items:flex-start">
+
+      <div style="display:flex;flex-direction:column;gap:var(--s5);width:417px">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Abertura</span>
+          <span style="font-size:14px;color:var(--muted)">Símbolo sobre gelo. Sem texto, sem spinner.</span>
+        </div>
+        <div style="width:417px;height:876px;padding:var(--s3);border-radius:60px;background:var(--inverse,#111315)">
+          <div style="position:relative;width:393px;height:852px;border-radius:48px;overflow:hidden;background:var(--ice);display:grid;place-items:center">
+            <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="102" height="72" style="display:block;width:102px;height:72px"></img>
+            <span style="position:absolute;top:11px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:var(--r-pill);background:#000000"></span>
+            <span style="position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:var(--r-pill);background:var(--inverse,#111315)"></span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:var(--s5);width:417px">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Standalone, sem conexão</span>
+          <span style="font-size:14px;color:var(--muted)">Topbar +4px sem barra de endereço · faixa de 36px</span>
+        </div>
+        <div style="width:417px;height:876px;padding:var(--s3);border-radius:60px;background:var(--inverse,#111315)">
+          <div style="position:relative;width:393px;height:852px;border-radius:48px;overflow:hidden">
+            <dc-import name="Tela Telefone" inset-top="{{ 59 }}" inset-bottom="{{ 34 }}" topbar-height="{{ 60 }}" offline="{{ true }}" style="position:absolute;inset:0" hint-size="393px,852px"></dc-import>
+            <span style="position:absolute;top:18px;left:44px;font-size:16px;font-weight:600;color:var(--ink)">9:41</span>
+            <span style="position:absolute;top:11px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:var(--r-pill);background:#000000"></span>
+            <span style="position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:var(--r-pill);background:var(--inverse,#111315)"></span>
+          </div>
+        </div>
+        <sc-if value="{{ notesOn }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column"><sc-for list="{{ nOffline }}" as="n" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--hair);font-size:15px"><span style="color:var(--muted)">{{ n.k }}</span><span style="color:var(--ink);text-wrap:pretty">{{ n.v }}</span></div></sc-for></div>
+        </sc-if>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:var(--s5);width:560px">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ícone e manifesto</span>
+          <span style="font-size:14px;color:var(--muted)">icone-512-claro: símbolo em 56% da área, folga para a máscara do Android</span>
+        </div>
+        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;gap:var(--s6);align-items:flex-end">
+          <div style="display:flex;flex-direction:column;gap:var(--s3);align-items:center">
+            <div style="position:relative;width:176px;height:176px;display:grid;place-items:center">
+              <img src="marca/icone-512-claro.png?v=20261121c" alt="" aria-hidden="true" width="176" height="176" style="display:block;width:176px;height:176px;border-radius:0;border:1px solid var(--line)"></img>
+              <span style="position:absolute;inset:17.6px;border-radius:var(--r-pill);border:2px dashed var(--blue)"></span>
+            </div>
+            <span style="font-size:13px;color:var(--muted)">maskable 512 · zona segura</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--s3);align-items:center">
+            <img src="marca/icone-512-claro.png?v=20261121c" alt="" aria-hidden="true" width="96" height="96" style="display:block;width:96px;height:96px;border-radius:22px;border:1px solid var(--line)"></img>
+            <span style="font-size:13px;color:var(--muted)">iOS</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--s3);align-items:center">
+            <img src="marca/icone-512-claro.png?v=20261121c" alt="" aria-hidden="true" width="96" height="96" style="display:block;width:96px;height:96px;border-radius:var(--r-pill);border:1px solid var(--line)"></img>
+            <span style="font-size:13px;color:var(--muted)">Android</span>
+          </div>
+        </div>
+        <pre style="margin:0;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.6;color:var(--text);white-space:pre-wrap">{{ manifest }}</pre>
+        <pre style="margin:0;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.6;color:var(--text);white-space:pre-wrap">{{ metas }}</pre>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showInsets&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prancha&quot;},&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prancha&quot;}}">
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const ICON = 'icones/';
+const N = (...p) => p.map(([k, v]) => ({ k, v }));
+const MANIFEST = `{
+  "name": "Kyon Med",
+  "short_name": "Kyon Med",
+  "lang": "pt-BR",
+  "start_url": "Dashboard Clínica.dc.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#FFFFFF",
+  "background_color": "#EEF1F8",
+  "icons": [
+    {
+      "src": "marca/icone-192.png?v=20261121c",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "marca/icone-512-claro.png?v=20261121c",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}`;
+const METAS = `<meta name="viewport" content="width=device-width,
+  initial-scale=1, viewport-fit=cover,
+  interactive-widget=resizes-content">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="marca/icone-32.png?v=20261121c" sizes="32x32">
+<link rel="icon" href="marca/icone-48.png?v=20261121c" sizes="48x48">
+<link rel="apple-touch-icon" href="marca/icone-180.png?v=20261121c">`;
+class Component extends DCLogic {
+  componentWillUnmount() { this.motion && this.motion.destroy(); }
+  componentDidMount() { import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); }
+  renderVals() {
+    return {
+      insets: this.props.showInsets ?? true,
+      notesOn: this.props.showNotes ?? true,
+      manifest: MANIFEST, metas: METAS,
+      teleBtns: [['Microfone','mic','var(--ice)','var(--ink)'],['Câmera','video','var(--ice)','var(--ink)'],['Prontuário','file-text','var(--ice)','var(--ink)'],['Encerrar','phone-off','var(--danger)','var(--surface)']].map(([label, icon, bg, fg]) => ({ label, bg, fg, mask: `url(${kyonIcone(icon)}) center/22px 22px no-repeat` })),
+      nIphone: N(['Topbar','calc(56px + env(safe-area-inset-top)). Fundo branco sangra até o topo.'],['Ilha','Com inset acima de 50px, o terço central do topo da topbar não leva controle.'],['Abas','padding-bottom: env(safe-area-inset-bottom). O conteúdo ganha 56 + 34 + 16px embaixo.']),
+      nLand: N(['Laterais','Em paisagem os insets esquerdo e direito não são zero. Nome, miniatura e controles respeitam os dois.'],['Controles','Pílula flutuante 16px acima da área segura. Some após 3s, volta ao toque.'],['Vídeo','Sangra por baixo das áreas seguras. Só controle e texto ficam dentro.']),
+      androids: [
+        { title: 'Android com gestos', meta: '412 × 915 · inset 40 em cima, 24 embaixo', bottom: 24, bottomPx: '24px', gesture: true, buttons: false,
+          notes: N(['Barra','A mesma env(safe-area-inset-bottom) devolve a altura da barra de gestos.'],['Voltar','Gesto de voltar fecha folha, gaveta e modal antes de sair da tela. Cada camada empilha um estado no histórico.'],['Fonte','rem em toda fonte. O fator de escala do sistema é respeitado.']) },
+        { title: 'Android com três botões', meta: '412 × 915 · inset 40 em cima, 48 embaixo', bottom: 48, bottomPx: '48px', gesture: false, buttons: true,
+          notes: N(['Barra','48px de barra do sistema. A barra de abas sobe junto, sem regra própria.'],['Campos','color-scheme: light para o sistema não inverter campo sozinho.'],['Teclado','Ao abrir, a barra de abas sai e o campo em foco sobe.']) }
+      ],
+      nIpad: N(['Largura','320px, mesmo num tablet. Também testar 507 e 694px, que caem na faixa de telefone.'],['Rótulos','Abaixo de 390px, KPI em 28px e "Conversas" vira "Chat" para caber no alvo de 64px.'],['Rotação','Mudar de faixa não recarrega, não perde rolagem nem texto digitado.']),
+      nOffline: N(['Faixa','Fixa sob a topbar, 36px, fundo de atenção. Nunca tela de erro em branco.'],['Standalone','Some qualquer elemento que imite navegador. Topbar ganha 4px.'],['Rolagem','overscroll-behavior-y: contain desliga o puxar para atualizar.'])
+    };
+  }
+}
+</script>
+</body>
+</html>

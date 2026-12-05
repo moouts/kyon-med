@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" profile="admin" active="oncologia" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Regional de Saúde · Sorocaba" user-name="Dra. Silvia Moura" user-meta="Coordenação oncológica" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" profile="admin" active="oncologia" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s4)">
+      <a href="Oncologia.dc.html" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:32px;font-size:15px;font-weight:500"><span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/16px 16px no-repeat;mask:url(icones/chevron-left.svg) center/16px 16px no-repeat"></span>Painel Oncologia SUS</a>
+      <dc-import name="Molde Lista" illus="triagem" title="Triagem oncológica" sub="Pacientes diagnosticados ainda sem tratamento, do prazo mais curto ao mais longo da Lei 12.732: 60 dias entre diagnóstico e início." state="{{ estado }}" counters="{{ counters }}" pills="{{ pills }}" filters="{{ filters }}" search="Número do prontuário ou CID" columns="{{ columns }}" rows="{{ rows }}" empty="{{ empty }}" pagination="Mostrando 8 de 702 sem tratamento" hint-size="100%,720px"></dc-import>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;vazio&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+const ROWS = [
+  ['Paciente 004821','C50, mama · estadio II','12/07/2026',131,'Aguardando cirurgia','Hospital Municipal de Itu'],
+  ['Paciente 003377','C61, próstata · estadio III','28/07/2026',115,'Aguardando radioterapia','AME Oncológico Votorantim'],
+  ['Paciente 005102','C18, cólon · estadio II','30/08/2026',82,'Estadiamento','Hospital Regional de Sorocaba'],
+  ['Paciente 006044','C34, pulmão · estadio IIIA','12/10/2026',39,'Consulta com oncologista','Santa Casa de Itapetininga'],
+  ['Paciente 006190','C53, colo do útero · estadio IB','17/10/2026',34,'Exames de estadiamento','Hospital de Amor · Campinas'],
+  ['Paciente 006311','C16, estômago · estadio II','26/10/2026',25,'Biópsia revisada','Hospital Regional de Sorocaba'],
+  ['Paciente 006402','C73, tireoide · estadio I','04/11/2026',16,'Consulta com cirurgião','Santa Casa de Itapetininga'],
+  ['Paciente 006518','C44, pele · estadio I','14/11/2026',6,'Agendamento de cirurgia','AME Oncológico Votorantim']
+];
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const { w, menuOpen } = this.state, isMobile = w < 768;
+    return {
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '20px 20px 48px' : '32px 32px 64px',
+      estado: this.props.estado ?? 'dados',
+      counters: [{ value: '214', label: 'com prazo vencido', color: 'danger' }, { value: '168', label: 'com menos de 15 dias', color: 'warn' }, { value: '702', label: 'em triagem' }],
+      pills: [{ label: 'Todos', count: 702, on: true }, { label: 'Vencidos', count: 214 }, { label: 'Menos de 15 dias', count: 168 }, { label: '15 a 60 dias', count: 320 }],
+      filters: [{ label: 'Unidade', value: 'Todas' }, { label: 'Etapa', value: 'Todas' }],
+      columns: [
+        { label: 'Paciente', w: 'minmax(0,1.4fr)', title: true, strong: true },
+        { label: 'Diagnóstico', w: '108px', hideBelow: 900 },
+        { label: 'Decorridos', w: '96px', align: 'right', hideBelow: 1000 },
+        { label: 'Restantes', w: '104px', align: 'right' },
+        { label: 'Etapa atual', w: 'minmax(0,1fr)' },
+        { label: 'Unidade', w: 'minmax(0,1.1fr)', hideBelow: 1100 }
+      ],
+      rows: ROWS.map(([id, cid, dx, days, step, unit]) => {
+        const left = 60 - days;
+        return { cells: [{ text: id, sub: cid }, dx, days + ' dias', { text: left < 0 ? `${left} dias` : `${left} dias`, color: left < 0 ? 'danger' : left < 15 ? 'warn' : 'ink', weight: 600 }, step, unit], action: 'Registrar etapa' };
+      }),
+      empty: { title: 'Nenhum paciente em triagem', text: 'Quando um diagnóstico oncológico for registrado na rede, o paciente entra aqui com o prazo de 60 dias correndo.', cta: 'Registrar diagnóstico' }
+    };
+  }
+}
+</script>
+</body>
+</html>

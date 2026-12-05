@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="display:flex;flex-direction:column;gap:var(--s6);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);min-width:0">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s5)">
+    <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px;min-width:0">
+      <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ title }}</h1>
+      <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">{{ sub }}</p>
+    </div>
+    <sc-if value="{{ hasSecondary }}" hint-placeholder-val="{{ false }}">
+      <button style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">{{ secondary }}</button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="padding:var(--s4) var(--s5);border-radius:var(--r-fr);background:{{ bannerBg }};color:{{ bannerFg }};font-size:15px;font-weight:500;text-wrap:pretty">{{ bannerText }}</div>
+  </sc-if>
+
+  <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+    <div aria-busy="true" style="display:flex;flex-direction:column;gap:var(--s5)">
+      <sc-for list="{{ skeletons }}" as="sk" hint-placeholder-count="2">
+        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+          <div style="height:18px;width:30%;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)">
+            <div style="height:48px;border-radius:var(--r-md);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+            <div style="height:48px;border-radius:var(--r-md);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;justify-content:center;padding:var(--s6) 0">
+      <div data-rv="1" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)">
+        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">{{ emptyTitle }}</span>
+        <span style="font-size:17px;color:var(--muted);text-wrap:pretty">{{ emptyText }}</span>
+        <button style="margin-top:var(--s3);height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">{{ emptyCta }}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isData }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:{{ layoutCols }};gap:var(--s6);align-items:start">
+      <sc-if value="{{ showIndex }}" hint-placeholder-val="{{ false }}">
+        <nav aria-label="Seções" style="position:sticky;top:88px;display:flex;flex-direction:column;gap:2px">
+          <sc-for list="{{ index }}" as="ix" hint-placeholder-count="5">
+            <a href="{{ ix.href }}" style="height:40px;display:flex;align-items:center;padding:0 var(--s3);border-radius:var(--r-md);font-size:15px;color:var(--text);transition:background .16s" style-hover="background:var(--surface);color:var(--ink)">{{ ix.label }}</a>
+          </sc-for>
+        </nav>
+      </sc-if>
+      <div style="display:flex;flex-direction:column;gap:var(--s5);min-width:0">
+        <sc-for list="{{ groupsV }}" as="g" hint-placeholder-count="3">
+          <section data-rv="2" id="{{ g.anchor }}" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;scroll-margin-top:88px">
+            <div style="padding:var(--s6) var(--s6) 0;display:flex;flex-direction:column;gap:var(--s1)">
+              <span style="display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ g.title }}</h2><sc-if value="{{ g.hasTag }}" hint-placeholder-val="{{ false }}"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ g.tagBg }};color:{{ g.tagFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ g.tag }}</span></sc-if></span>
+              <sc-if value="{{ g.hasDesc }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;color:var(--muted);text-wrap:pretty">{{ g.desc }}</span></sc-if>
+            </div>
+            <div style="padding:var(--s5) var(--s6) var(--s6);display:grid;grid-template-columns:{{ fieldCols }};gap:var(--s5)">
+              <sc-for list="{{ g.fields }}" as="f" hint-placeholder-count="3">
+                <div style="grid-column:{{ f.span }};min-width:0;display:flex;flex-direction:column;gap:var(--s2)">
+
+                  <sc-if value="{{ f.isInput }}" hint-placeholder-val="{{ false }}">
+                    <label style="display:flex;flex-direction:column;gap:var(--s2)">
+                      <span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span>
+                      <span style="position:relative;display:block">
+                        <input defaultValue="{{ f.value }}" placeholder="{{ f.placeholder }}" inputmode="{{ f.inputmode }}" style="width:100%;height:48px;padding:0 {{ f.padR }} 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-family:{{ f.font }};transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>
+                        <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:16px;top:16px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span></sc-if>
+                      </span>
+                      <sc-if value="{{ f.hasHelp }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--muted);text-wrap:pretty">{{ f.help }}</span></sc-if>
+                    </label>
+                  </sc-if>
+
+                  <sc-if value="{{ f.isTextarea }}" hint-placeholder-val="{{ false }}">
+                    <label style="display:flex;flex-direction:column;gap:var(--s2)">
+                      <span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span>
+                      <textarea defaultValue="{{ f.value }}" rows="{{ f.rows }}" style="width:100%;padding:var(--s3) var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;line-height:1.5;color:var(--text);outline:0;resize:vertical;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></textarea>
+                    </label>
+                    <sc-if value="{{ f.hasVars }}" hint-placeholder-val="{{ false }}">
+                      <span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted)">Variáveis
+                        <sc-for list="{{ f.vars }}" as="v" hint-placeholder-count="3"><span style="height:28px;display:inline-flex;align-items:center;padding:0 var(--s3);border-radius:var(--r-sm);background:var(--ice);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{ v }}</span></sc-for>
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{ f.hasHelp }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--muted);text-wrap:pretty">{{ f.help }}</span></sc-if>
+                  </sc-if>
+
+                  <sc-if value="{{ f.isToggle }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4);padding:var(--s1) 0">
+                      <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                        <span style="font-size:16px;font-weight:500;color:var(--ink)">{{ f.label }}</span>
+                        <sc-if value="{{ f.hasHelp }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:var(--muted);text-wrap:pretty">{{ f.help }}</span></sc-if>
+                        <sc-if value="{{ f.locked }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted);text-wrap:pretty"><span style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url(icones/lock.svg) center/14px 14px no-repeat;mask:url(icones/lock.svg) center/14px 14px no-repeat"></span>{{ f.lockNote }}</span></sc-if>
+                      </span>
+                      <button onClick="{{ f.toggle }}" role="switch" aria-checked="{{ f.on }}" aria-disabled="{{ f.locked }}" aria-label="{{ f.label }}" style="flex:none;width:48px;height:28px;border:0;border-radius:var(--r-pill);padding:3px;background:{{ f.trackBg }};cursor:{{ f.cursor }};opacity:{{ f.op }};display:flex;justify-content:{{ f.justify }};transition:background var(--t-micro)">
+                        <span style="width:22px;height:22px;border-radius:var(--r-pill);background:var(--surface);display:grid;place-items:center"><sc-if value="{{ f.locked }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:12px;background:var(--blue-h);-webkit-mask:url(icones/lock.svg) center/12px 12px no-repeat;mask:url(icones/lock.svg) center/12px 12px no-repeat"></span></sc-if></span>
+                      </button>
+                    </div>
+                  </sc-if>
+
+                  <sc-if value="{{ f.isChoice }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span>
+                    <div role="radiogroup" aria-label="{{ f.label }}" style="display:grid;grid-template-columns:{{ f.choiceCols }};gap:var(--s3)">
+                      <sc-for list="{{ f.choices }}" as="ch" hint-placeholder-count="3">
+                        <button onClick="{{ ch.pick }}" role="radio" aria-checked="{{ ch.on }}" style="text-align:left;padding:var(--s4) var(--s4);border:{{ ch.border }};border-radius:var(--r-md);background:{{ ch.bg }};cursor:pointer;display:flex;flex-direction:column;gap:var(--s1);transition:background .16s,border-color .16s">
+                          <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ ch.label }}</span>
+                          <span style="font-size:14px;color:var(--text);text-wrap:pretty">{{ ch.example }}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+
+                  <sc-if value="{{ f.isRows }}" hint-placeholder-val="{{ false }}">
+                    <sc-if value="{{ f.hasLabel }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span></sc-if>
+                    <div style="border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden">
+                      <sc-for list="{{ f.items }}" as="it" hint-placeholder-count="3">
+                        <div style="display:grid;grid-template-columns:{{ f.rowCols }};gap:var(--s1) var(--s4);align-items:center;min-height:56px;padding:var(--s2) var(--s2) var(--s2) var(--s4);border-top:{{ it.border }}">
+                          <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ it.k }}</span><sc-if value="{{ it.hasMeta }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--muted)">{{ it.meta }}</span></sc-if></span>
+                          <span style="font-size:15px;color:{{ it.vColor }};font-variant-numeric:tabular-nums;text-align:{{ f.vAlign }}">{{ it.v }}</span>
+                          <button aria-label="Editar {{ it.k }}" style="width:42px;height:42px;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer;justify-self:end;transition:background .16s" style-hover="background:var(--ice)"><span style="width:18px;height:18px;background:var(--text);-webkit-mask:url(icones/ellipsis.svg) center/18px 18px no-repeat;mask:url(icones/ellipsis.svg) center/18px 18px no-repeat"></span></button>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <sc-if value="{{ f.hasAdd }}" hint-placeholder-val="{{ false }}"><button style="align-self:flex-start;height:42px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>{{ f.add }}</button></sc-if>
+                  </sc-if>
+
+                  <sc-if value="{{ f.isHours }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden">
+                      <sc-for list="{{ f.days }}" as="d" hint-placeholder-count="7">
+                        <div style="display:grid;grid-template-columns:{{ f.dayCols }};gap:var(--s2) var(--s4);align-items:center;min-height:56px;padding:var(--s2) var(--s4);border-top:{{ d.border }}">
+                          <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ d.day }}</span>
+                          <span style="font-size:15px;color:{{ d.color }};font-variant-numeric:tabular-nums">{{ d.range }}</span>
+                          <button onClick="{{ d.toggle }}" role="switch" aria-checked="{{ d.on }}" aria-label="Aberto {{ d.day }}" style="justify-self:end;width:48px;height:28px;border:0;border-radius:var(--r-pill);padding:3px;background:{{ d.trackBg }};cursor:pointer;display:flex;justify-content:{{ d.justify }};transition:background var(--t-micro)"><span style="width:22px;height:22px;border-radius:var(--r-pill);background:var(--surface)"></span></button>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+
+                  <sc-if value="{{ f.isNote }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;gap:var(--s3);padding:var(--s4) var(--s4);border-radius:var(--r-md);background:{{ f.noteBg }};color:{{ f.noteFg }};font-size:14px;line-height:1.45;text-wrap:pretty"><span style="width:16px;height:16px;flex:none;margin-top:2px;background:currentColor;-webkit-mask:url(icones/info.svg) center/16px 16px no-repeat;mask:url(icones/info.svg) center/16px 16px no-repeat"></span><span>{{ f.text }}</span></div>
+                  </sc-if>
+
+                  <sc-if value="{{ f.isDanger }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-md)">
+                      <span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 240px"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ f.label }}</span><span style="font-size:14px;color:var(--muted);text-wrap:pretty">{{ f.help }}</span></span>
+                      <button onClick="{{ f.confirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ f.btnBg }};color:{{ f.btnFg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap">{{ f.cta }}</button>
+                    </div>
+                  </sc-if>
+
+                </div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ g.hasAction }}" hint-placeholder-val="{{ true }}">
+              <div style="position:sticky;bottom:0;display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);padding:var(--s4) var(--s6);border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 var(--r-card) var(--r-card)">
+                <span aria-live="polite" style="flex:1;font-size:13px;color:{{ g.statusFg }};transition:color var(--t-micro)">{{ g.status }}</span>
+                <button onClick="{{ g.save }}" aria-busy="{{ g.saving }}" style="position:relative;min-width:{{ g.lockW }};height:{{ btnH }};width:{{ btnW }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:var(--blue-h)"><span style="opacity:{{ g.labelOp }}">{{ g.action }}</span><sc-if value="{{ g.saving }}" hint-placeholder-val="{{ false }}"><span data-loop="spin" aria-hidden="true" style="position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:var(--r-pill);border:2px solid rgba(255,255,255,.35);border-top-color:var(--surface)"></span></sc-if></button>
+              </div>
+            </sc-if>
+          </section>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasConfirm }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div data-rv="3" role="alertdialog" aria-modal="true" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ confirmTitle }}</span>
+        <span style="font-size:15px;color:var(--text);text-wrap:pretty">{{ confirmText }}</span>
+        <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">
+          <button onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
+          <button onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">{{ confirmCta }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:900},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Configuração&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;sub&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;vazio&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;secondary&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;groups&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{id,title,desc,tag,tagTone,action,fields}[]&quot;},&quot;banner&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{text,tone}&quot;},&quot;empty&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{title,text,cta}&quot;}}">
+// Molde de configuração: grupos em cards, ação primária fixa no rodapé de cada card.
+// field kinds: text | select | textarea | toggle | choice | rows | hours | note | danger
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: 1100, tog: {}, pick: {}, dirty: {}, confirm: null, saving: {}, saved: {} };
+  componentDidMount() {
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+    const el = this.rootRef.current;
+    if (el && typeof ResizeObserver === 'function') {
+      this.ro = new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); if (w !== this.state.w) this.setState({ w }); });
+      this.ro.observe(el);
+    }
+    this.sweep();
+  }
+  componentDidUpdate(pp) { if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep()); }
+  componentWillUnmount() {
+    this.motion && this.motion.destroy(); this.ro && this.ro.disconnect(); }
+  sweep() {
+    const el = this.rootRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.querySelectorAll('[data-sweep]').forEach(s => { if (!s._a) s._a = s.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(260%)' }], { duration: 1400, iterations: Infinity, easing: 'cubic-bezier(.4,0,.2,1)' }); });
+  }
+  renderVals() {
+    const p = this.props, { w, tog, pick, dirty, confirm, saving, saved } = this.state;
+    const st = p.state || 'dados';
+    if (st === 'carregando') requestAnimationFrame(() => this.sweep());
+    const narrow = w < 640;
+    const groups = p.groups || [];
+    const showIndex = groups.length >= 4 && w >= 1000;
+    const mark = gi => this.setState(s => ({ dirty: { ...s.dirty, [gi]: true } }));
+    const bt = { warn: ['var(--warn-bg)','var(--warn)'], info: ['var(--new-bg)','var(--blue-h)'], danger: ['var(--danger-bg)','var(--danger-text)'] }[(p.banner && p.banner.tone) || 'warn'];
+    return {
+      rootRef: this.rootRef,
+      title: p.title || '', sub: p.sub || '', secondary: p.secondary || '', hasSecondary: !!p.secondary,
+      hasBanner: !!p.banner, bannerText: p.banner ? p.banner.text : '', bannerBg: bt[0], bannerFg: bt[1],
+      isLoading: st === 'carregando', isEmpty: st === 'vazio', isData: st === 'dados',
+      skeletons: [1, 2],
+      emptyTitle: (p.empty && p.empty.title) || '', emptyText: (p.empty && p.empty.text) || '', emptyCta: (p.empty && p.empty.cta) || '',
+      layoutCols: showIndex ? '200px minmax(0,1fr)' : 'minmax(0,1fr)', showIndex,
+      index: groups.map((g, i) => ({ label: g.title, href: '#cfg-' + (g.id || i) })),
+      fieldCols: narrow ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      btnH: narrow ? '48px' : '42px', btnW: narrow ? '100%' : 'auto',
+      groupsV: groups.map((g, gi) => ({
+        anchor: 'cfg-' + (g.id || gi), title: g.title, desc: g.desc || '', hasDesc: !!g.desc,
+        tag: g.tag || '', hasTag: !!g.tag, tagBg: g.tagTone === 'ok' ? 'var(--ok-bg)' : g.tagTone === 'warn' ? 'var(--warn-bg)' : 'var(--ice)', tagFg: g.tagTone === 'ok' ? 'var(--ok-text)' : g.tagTone === 'warn' ? 'var(--warn)' : 'var(--text)',
+        action: g.action === undefined ? 'Salvar alterações' : g.action, hasAction: g.action !== null,
+        dirty: !!dirty[gi], saving: !!saving[gi], labelOp: saving[gi] ? 0 : 1, lockW: saving[gi] ? (this.lockW || 0) + 'px' : '0',
+        status: saving[gi] ? 'Salvando' : saved[gi] ? 'Salvo' : dirty[gi] ? 'Alterações não salvas' : '', statusFg: saved[gi] ? 'var(--ok-text)' : 'var(--muted)',
+        // carregando: o rótulo some, entra o indicador de 16px e a largura fica travada; depois "Salvo" por 2s
+        save: e => { if (saving[gi]) return; this.lockW = e && e.currentTarget ? e.currentTarget.offsetWidth : 0; this.setState(s => ({ saving: { ...s.saving, [gi]: true } })); setTimeout(() => { this.setState(s => ({ saving: { ...s.saving, [gi]: false }, dirty: { ...s.dirty, [gi]: false }, saved: { ...s.saved, [gi]: true } })); setTimeout(() => this.setState(s => ({ saved: { ...s.saved, [gi]: false } })), 2000); }, 700); },
+        fields: (g.fields || []).map((f, fi) => {
+          const key = gi + ':' + fi;
+          const kind = f.kind || 'text';
+          const on = f.locked ? true : (tog[key] ?? !!f.on);
+          const chosen = pick[key] ?? f.value;
+          const full = f.full || ['textarea','rows','hours','choice','note','danger'].includes(kind) && f.full !== false;
+          return {
+            span: full || narrow ? '1 / -1' : 'auto',
+            isInput: kind === 'text' || kind === 'select', isSelect: kind === 'select', isTextarea: kind === 'textarea', isToggle: kind === 'toggle',
+            isChoice: kind === 'choice', isRows: kind === 'rows', isHours: kind === 'hours', isNote: kind === 'note', isDanger: kind === 'danger',
+            label: f.label || '', hasLabel: !!f.label, value: f.value ?? '', placeholder: f.placeholder || '', inputmode: f.inputmode || 'text',
+            font: f.mono ? 'ui-monospace,SFMono-Regular,Menlo,monospace' : 'inherit', padR: kind === 'select' ? '44px' : '16px',
+            help: f.help || '', hasHelp: !!f.help, rows: f.rows || 3, vars: f.vars || [], hasVars: !!(f.vars && f.vars.length),
+            on, locked: !!f.locked, lockNote: f.lockNote || 'Obrigatório', op: 1,
+            trackBg: on ? (f.locked ? 'var(--blue-2)' : 'var(--blue)') : 'var(--hair)', justify: on ? 'flex-end' : 'flex-start', cursor: f.locked ? 'not-allowed' : 'pointer',
+            toggle: () => { if (f.locked) return; this.setState(s => ({ tog: { ...s.tog, [key]: !on } })); mark(gi); },
+            choiceCols: narrow ? 'minmax(0,1fr)' : `repeat(${Math.min((f.choices || []).length, 3)},minmax(0,1fr))`,
+            choices: (f.choices || []).map(c => ({ label: c.label, example: c.example, on: c.label === chosen, border: c.label === chosen ? '2px solid var(--blue)' : '1px solid var(--line)', bg: c.label === chosen ? 'var(--ice)' : 'var(--surface)', pick: () => { this.setState(s => ({ pick: { ...s.pick, [key]: c.label } })); mark(gi); } })),
+            items: (f.items || []).map((it, ii) => ({ k: it.k, v: it.v || '', meta: it.meta || '', hasMeta: !!it.meta, vColor: it.muted ? 'var(--muted)' : 'var(--text)', border: ii ? '1px solid var(--line)' : '0' })),
+            rowCols: narrow ? 'minmax(0,1fr) 42px' : 'minmax(0,1.2fr) minmax(0,1fr) 42px', vAlign: narrow ? 'left' : 'left',
+            add: f.add || '', hasAdd: !!f.add,
+            dayCols: narrow ? 'minmax(0,1fr) 48px' : '120px minmax(0,1fr) 48px',
+            days: (f.days || []).map((d, di) => {
+              const dk = key + ':' + di; const don = tog[dk] ?? d.on;
+              return { day: d.day, range: don ? d.range : 'Fechado', color: don ? 'var(--text)' : 'var(--muted)', on: don, trackBg: don ? 'var(--blue)' : 'var(--hair)', justify: don ? 'flex-end' : 'flex-start', border: di ? '1px solid var(--line)' : '0', toggle: () => { this.setState(s => ({ tog: { ...s.tog, [dk]: !don } })); mark(gi); } };
+            }),
+            text: f.text || '', noteBg: f.tone === 'warn' ? 'var(--warn-bg)' : 'var(--ice)', noteFg: f.tone === 'warn' ? 'var(--warn)' : 'var(--text)',
+            cta: f.cta || '', btnBg: f.destructive ? 'var(--danger-bg)' : 'var(--ice)', btnFg: f.destructive ? 'var(--danger-text)' : 'var(--ink)',
+            confirm: () => this.setState({ confirm: f.confirm || { title: f.cta, text: f.help, cta: f.cta } })
+          };
+        })
+      })),
+      hasConfirm: !!confirm, confirmTitle: confirm ? confirm.title : '', confirmText: confirm ? confirm.text : '', confirmCta: confirm ? confirm.cta : '',
+      closeConfirm: () => this.setState({ confirm: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

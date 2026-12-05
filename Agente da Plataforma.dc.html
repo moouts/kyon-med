@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+<style>html,body{scroll-behavior:smooth}</style>
+</helmet>
+<div style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" profile="admin" active="agente" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Plataforma Kyon" user-name="Bruno Takeda" user-meta="Admin da plataforma" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" profile="admin" active="agente" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }}">
+      <dc-import name="Molde Config" title="Agente da Plataforma" sub="O agente que atende no site e nos canais da própria Kyon: dúvidas de plano, preço, funcionalidade e programa de beta testers." secondary="Abrir teste" state="{{ estado }}" groups="{{ groups }}" hint-size="100%,1800px"></dc-import>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+const LOCK = 'Sempre passa para uma pessoa da Kyon. Não pode ser desligado.';
+const VETO = 'Vetado de forma permanente. O agente recusa e indica um profissional de saúde.';
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const { w, menuOpen } = this.state, isMobile = w < 768;
+    return {
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '24px 20px 48px' : '32px 32px 64px',
+      estado: this.props.estado ?? 'dados',
+      groups: [
+        { id: 'identidade', title: 'Identidade', fields: [
+          { kind: 'text', label: 'Nome', value: 'Kyon' },
+          { kind: 'text', label: 'Canais', value: 'Site, WhatsApp comercial e Instagram' },
+          { kind: 'choice', label: 'Tom de voz', value: 'Direto', choices: [
+            { label: 'Formal', example: '"Olá. Posso apresentar os planos disponíveis?"' },
+            { label: 'Acolhedor', example: '"Oi! Me conta o tamanho da sua clínica que eu te ajudo a escolher."' },
+            { label: 'Direto', example: '"Para 6 médicos, o Growth atende. R$ 899 por mês."' }
+          ] }
+        ] },
+        { id: 'base', title: 'Base de conhecimento', desc: 'O agente só responde a partir destes textos.', fields: [
+          { kind: 'textarea', label: 'Planos e preços', rows: 3, value: 'Starter R$ 349/mês até 2 médicos. Growth R$ 899/mês até 8 médicos. Scale R$ 1.890/mês sem limite. Implementação R$ 6.000 na primeira contratação. Anual com 10% de economia.' },
+          { kind: 'textarea', label: 'Funcionalidades', rows: 3, value: 'Agenda, prontuário, CRM WhatsApp com IA, telemedicina, Kyon Pay, faturamento TISS, Rede Neural em beta, API no Scale.' },
+          { kind: 'textarea', label: 'Programa de beta testers', rows: 2, value: 'Clínicas no Growth ou Scale podem entrar. Recebem novidades antes e uma conversa mensal com o produto.' }
+        ] },
+        { id: 'humano', title: 'Quando passa para humano', tag: '2 obrigatórias', fields: [
+          { kind: 'toggle', label: 'Pedido de cancelamento ou reclamação', locked: true, lockNote: LOCK, full: true },
+          { kind: 'toggle', label: 'Problema de pagamento ou cobrança', locked: true, lockNote: LOCK, full: true },
+          { kind: 'toggle', label: 'Clínica com mais de 20 médicos', help: 'Vai para o time comercial', on: true, full: true }
+        ] },
+        { id: 'veto', title: 'Respostas vetadas', desc: 'Temas que o agente nunca responde, em nenhum canal.', fields: [
+          { kind: 'toggle', label: 'Orientação clínica, diagnóstico ou medicação', locked: true, lockNote: VETO, full: true },
+          { kind: 'toggle', label: 'Opinião sobre outros sistemas de prontuário', on: true, full: true },
+          { kind: 'toggle', label: 'Promessa de prazo de funcionalidade não lançada', on: true, full: true },
+          { kind: 'toggle', label: 'Desconto fora da tabela', on: true, full: true }
+        ] }
+      ].map(g => ({ ...g, action: g.id === 'veto' ? 'Publicar alterações' : 'Salvar rascunho' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="height:100svh;display:flex;background:var(--ice);overflow:hidden">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="height:100svh;position:relative;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="ai" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="flex:none;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="ai" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <div style="flex:1;min-height:0;display:flex;position:relative">
+
+      <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ true }}">
+        <aside style="{{ historyStyle }}">
+          <div style="flex:none;padding:var(--s5) var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s3)">
+            <div style="display:flex;gap:var(--s2)">
+              <button onClick="{{ newChat }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+                <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/square-pen.svg) center/18px 18px no-repeat;mask:url(icones/square-pen.svg) center/18px 18px no-repeat"></span>Nova conversa
+              </button>
+              <sc-if value="{{ historyFloating }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ closeHistory }}" aria-label="Fechar histórico" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--ice)">
+                  <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span>
+                </button>
+              </sc-if>
+            </div>
+          </div>
+          <div style="flex:1;min-height:0;overflow-y:auto;padding:0 var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s4)">
+            <sc-for list="{{ history }}" as="hg" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <span style="position:sticky;top:0;z-index:1;background:var(--surface);border-bottom:1px solid var(--line);font-size:13px;font-weight:500;color:var(--muted);padding:var(--s1) var(--s3) var(--s2)">{{ hg.label }}</span>
+                <sc-for list="{{ hg.items }}" as="hi" hint-placeholder-count="3">
+                  <button onClick="{{ hi.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ hi.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s" style-hover="background:{{ hi.hover }}">
+                    <span style="font-size:15px;color:{{ hi.fg }};font-weight:{{ hi.weight }};max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hi.title }}</span>
+                    <span style="font-size:13px;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hi.meta }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+        </aside>
+      </sc-if>
+
+      <section style="flex:1;min-width:0;display:flex;flex-direction:column">
+        <div style="flex:none;padding:16px {{ sidePad }} 0">
+          <div style="max-width:980px;margin:0 auto;display:flex;align-items:center;gap:var(--s3);min-height:44px">
+            <sc-if value="{{ historyToggle }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ openHistory }}" aria-label="Histórico" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
+                <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/history.svg) center/18px 18px no-repeat;mask:url(icones/history.svg) center/18px 18px no-repeat"></span>
+              </button>
+            </sc-if>
+            <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="24" height="17" style="display:block;width:24px;height:17px;flex:none;margin-right:-8px"></img>
+            <h1 data-tfa="0" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Kyon Algoritmo Clínico</h1>
+            <span data-tfa=".1" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
+            <span style="flex:1"></span>
+            <sc-if value="{{ hasPatient }}" hint-placeholder-val="{{ true }}">
+              <span data-tfa=".2" style="display:inline-flex;align-items:center;gap:var(--s2);height:36px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--surface);font-size:14px;color:var(--text);min-width:0">
+                <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/user-round.svg) center/16px 16px no-repeat;mask:url(icones/user-round.svg) center/16px 16px no-repeat"></span>
+                <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ patientLabel }}</span>
+              </span>
+            </sc-if>
+          </div>
+        </div>
+
+        <div ref="{{ msgRef }}" style="flex:1;min-height:0;overflow-y:auto;padding:24px {{ sidePad }}">
+          <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s5)">
+            <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+              <div data-rv="" style="padding:var(--s12) 0 0;display:flex;flex-direction:column;gap:var(--s3);max-width:620px">
+                <h2 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">Em que caso você quer ajuda?</h2>
+                <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Mencione um paciente com @ para usar o prontuário dele. Digite / para ver os comandos. A decisão clínica é sempre sua.</p>
+              </div>
+            </sc-if>
+            <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3">
+              <sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ true }}">
+                <div data-rv="" style="align-self:flex-end;max-width:min(640px,88%);padding:var(--s3) var(--s5);background:var(--surface);border-radius:var(--r-fr) var(--r-fr) var(--r-sm) var(--r-fr);font-size:17px;line-height:1.5;color:var(--text)">
+                  <sc-for list="{{ m.tokens }}" as="tk"><span style="background:{{ tk.bg }};color:{{ tk.fg }};border-radius:var(--r-sm);padding:{{ tk.pad }};font-weight:{{ tk.weight }}">{{ tk.text }}</span></sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ false }}">
+                <article data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+                  <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;font-weight:500;color:var(--muted)">
+                    <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/sparkles.svg) center/16px 16px no-repeat;mask:url(icones/sparkles.svg) center/16px 16px no-repeat"></span>{{ m.label }}
+                  </span>
+                  <div style="font-size:17px;line-height:1.6;color:var(--text);white-space:pre-wrap;text-wrap:pretty">{{ m.text }}<sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span data-loop="blink" style="display:inline-block;width:2px;height:18px;margin-left:2px;vertical-align:-3px;background:var(--blue)"></span></sc-if></div>
+                  <sc-if value="{{ m.showDoc }}" hint-placeholder-val="{{ false }}">
+                    <div data-pop="" style="background:var(--ice);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)">
+                      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3)">
+                        <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:500;color:var(--ink)">
+                          <span style="width:18px;height:18px;background:var(--muted);-webkit-mask:url(icones/file-text.svg) center/18px 18px no-repeat;mask:url(icones/file-text.svg) center/18px 18px no-repeat"></span>{{ m.doc.title }}
+                        </span>
+                        <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ m.docBdgBg }};color:{{ m.docBdgFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ m.docBadge }}</span>
+                      </div>
+                      <div style="background:var(--surface);border-radius:var(--r-md);padding:var(--s1) var(--s4)">
+                        <sc-for list="{{ m.doc.lines }}" as="ln">
+                          <div style="display:flex;flex-direction:column;padding:var(--s3) 0;border-top:{{ ln.border }};line-height:1.4">
+                            <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ ln.a }}</span>
+                            <span style="font-size:15px;color:var(--muted)">{{ ln.b }}</span>
+                          </div>
+                        </sc-for>
+                      </div>
+                      <span style="font-size:13px;color:var(--muted)">{{ m.doc.note }}</span>
+                      <sc-if value="{{ m.docOpen }}" hint-placeholder-val="{{ true }}">
+                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)">
+                          <button onClick="{{ m.onReview }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Revisar</button>
+                          <button onClick="{{ m.onCreate }}" style="height:42px;padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer" style-hover="color:var(--blue-h)">{{ m.doc.create }}</button>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ m.docCreated }}" hint-placeholder-val="{{ false }}">
+                        <a href="Prontuário.dc.html" style="font-size:15px;font-weight:500">Abrir no prontuário para assinar</a>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ m.hasSources }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:13px;color:var(--muted)">{{ m.sources }}</span>
+                  </sc-if>
+                </article>
+              </sc-if>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="flex:none;padding:0 {{ sidePad }} {{ bottomPad }}">
+          <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s3);position:relative">
+            <sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:{{ palMaxH }};overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-radius:var(--r-card);box-shadow:0 28px 64px rgba(16,24,40,.14);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);z-index:10">
+                <sc-for list="{{ palette }}" as="pg" hint-placeholder-count="4">
+                  <div style="display:flex;flex-direction:column;gap:2px">
+                    <span style="font-size:13px;font-weight:500;color:var(--muted);padding:var(--s2) var(--s3) var(--s1)">{{ pg.label }}</span>
+                    <sc-for list="{{ pg.items }}" as="pc" hint-placeholder-count="3">
+                      <button onClick="{{ pc.onClick }}" style="display:grid;grid-template-columns:{{ palCols }};gap:var(--s3);align-items:center;min-height:{{ palRowH }};padding:0 var(--s3);border:0;border-radius:var(--r-md);background:{{ pc.bg }};text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)">
+                        <span style="font-size:15px;font-weight:500;color:var(--blue-h);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{ pc.cmd }}</span>
+                        <span style="font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pc.desc }}</span>
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ paletteEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:var(--s3);font-size:15px;color:var(--muted)">Nenhum comando com esse nome.</p></sc-if>
+              </div>
+            </sc-if>
+            <sc-if value="{{ mentionOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;left:0;width:min(420px,100%);bottom:calc(100% + 8px);background:var(--surface);border-radius:var(--r-card);box-shadow:0 28px 64px rgba(16,24,40,.14);padding:var(--s3);display:flex;flex-direction:column;gap:2px;z-index:10">
+                <span style="font-size:13px;font-weight:500;color:var(--muted);padding:var(--s2) var(--s3) var(--s1)">Pacientes</span>
+                <sc-for list="{{ mentions }}" as="mn" hint-placeholder-count="4">
+                  <button onClick="{{ mn.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ mn.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s" style-hover="background:var(--ice)">
+                    <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ mn.name }}</span>
+                    <span style="font-size:13px;color:var(--muted)">{{ mn.meta }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <span style="display:flex;align-items:flex-start;gap:var(--s2);font-size:13px;color:var(--muted);line-height:1.4">
+              <span style="width:16px;height:16px;flex:none;margin-top:1px;background:currentColor;-webkit-mask:url(icones/info.svg) center/16px 16px no-repeat;mask:url(icones/info.svg) center/16px 16px no-repeat"></span>
+              Resposta gerada por IA. Pode conter erros. Confira antes de decidir.
+            </span>
+            <form onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s2) var(--s2) var(--s2);background:var(--surface);border-radius:var(--r-card);border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
+              <button type="button" onClick="{{ openMention }}" aria-label="Mencionar paciente" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">@</button>
+              <button type="button" onClick="{{ openPalette }}" aria-label="Comandos" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">/</button>
+              <input enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="Pergunte, mencione @paciente ou use /comando" style="flex:1;min-width:0;height:44px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
+              <button type="submit" aria-label="Enviar" style="width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
+                <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/arrow-up.svg) center/20px 20px no-repeat;mask:url(icones/arrow-up.svg) center/20px 20px no-repeat"></span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const CMDS = [
+  ['Paciente', [['/resumo','Resumo do prontuário'],['/diagnostico','Hipóteses para revisão'],['/evolucao','Evolução entre consultas'],['/risco','Escores de risco cardiovascular']]],
+  ['Documentos', [['/receita','Rascunho de receita'],['/guia','Rascunho de guia SADT'],['/atestado','Rascunho de atestado']]],
+  ['Exames e escores', [['/exames','Ler resultados de exames'],['/laudo','Rascunho de laudo'],['/cid','Sugerir códigos CID-10']]],
+  ['Evidência', [['/conduta','Condutas com referência'],['/dose','Ajuste de dose'],['/interacao','Interações medicamentosas']]]
+];
+const PATIENTS = [
+  ['Antônio Carlos Ribeiro','62 anos, Unimed Nacional · consulta hoje'],
+  ['Rafael Mendes','47 anos, Particular · retorno em 20/11'],
+  ['Juliana Siqueira','33 anos, Bradesco Saúde · primeira consulta'],
+  ['Beatriz Nogueira','71 anos, SulAmérica · teleconsulta']
+];
+const HISTORY = [
+  ['Hoje', [[1,'Antônio Carlos · ajuste de losartana','/resumo, /receita'],[2,'Interação rosuvastatina e fenofibrato','/interacao']]],
+  ['Esta semana', [[3,'Rafael Mendes · evolução pós-stent','/evolucao'],[4,'Escore de risco para check-up','/risco'],[5,'Atestado de comparecimento','/atestado']]],
+  ['Outubro', [[6,'Guia SADT para ecocardiograma','/guia'],[7,'Dose de enoxaparina em DRC','/dose']]]
+];
+const RESUMO = 'Antônio, 62 anos, hipertenso, em acompanhamento desde 14/10.\n\nUsa losartana 50 mg e rosuvastatina 10 mg e relata boa adesão. A PA domiciliar média é de 142/88 mmHg, ainda acima da meta.\n\nExames de 11/11: o ecocardiograma mostra fração de ejeção de 58% e hipertrofia ventricular esquerda leve. O Holter registrou 312 extrassístoles ventriculares isoladas, sem pausas.\n\nAlergia registrada: dipirona.';
+const ANSWERS = {
+  receita: { text: 'Montei um rascunho com a losartana em 100 mg e a rosuvastatina mantida. Confira dose, interações e alergias antes de assinar.', doc: { title: 'Receita simples', create: 'Criar receita', note: 'Alergia a dipirona registrada no prontuário. Nenhum item da receita contém dipirona.', lines: [['Losartana potássica 100 mg','1 comprimido via oral pela manhã · uso contínuo'],['Rosuvastatina cálcica 10 mg','1 comprimido via oral à noite · uso contínuo']] }, sources: 'Fontes: prescrição de 14/10 e consulta de hoje' },
+  atestado: { text: 'Rascunho de atestado de comparecimento para hoje, das 09:15 às 10:00. Ajuste o período se necessário.', doc: { title: 'Atestado de comparecimento', create: 'Criar atestado', note: 'Sem CID no documento, como padrão para comparecimento.', lines: [['Antônio Carlos Ribeiro','Compareceu à consulta em 20/11/2026, das 09:15 às 10:00'],['Dra. Helena Prado','Cardiologia · CRM-SP 148.392']] }, sources: '' },
+  guia: { text: 'Rascunho de guia SADT para MAPA de 24 horas, com a indicação clínica do prontuário.', doc: { title: 'Guia SADT · Unimed Nacional', create: 'Criar guia', note: 'Confira o número da carteirinha antes de enviar à operadora.', lines: [['Monitorização ambulatorial da PA (MAPA) 24h','TUSS 20102011 · 1 sessão'],['Indicação clínica','Hipertensão arterial fora da meta em uso de losartana 50 mg']] }, sources: 'Fontes: consulta de hoje' },
+  interacao: { text: 'Entre losartana e rosuvastatina não há interação clinicamente relevante descrita nas bases consultadas.\n\nVale atenção a suplementos de potássio e anti-inflamatórios, que aumentam o risco de hipercalemia e reduzem o efeito anti-hipertensivo da losartana.', sources: 'Fontes: Micromedex, bula ANVISA' },
+  diagnostico: { text: 'Hipóteses para sua revisão, com base no prontuário:\n\nHipertensão arterial sistêmica fora da meta, com lesão de órgão-alvo (hipertrofia ventricular esquerda leve).\nExtrassístoles ventriculares isoladas, de baixa densidade no Holter.\nDislipidemia em tratamento.\n\nNão há dados suficientes para descartar causas secundárias de hipertensão. Considere avaliar função renal e eletrólitos.', sources: 'Fontes: prontuário, 5 registros' },
+  resumo: { text: RESUMO, sources: 'Fontes: prontuário, 4 registros' }
+};
+const FALLBACK = { text: 'Ainda não tenho dados suficientes no prontuário para responder com segurança. Posso resumir o que existe com /resumo ou procurar evidência com /conduta.', sources: '' };
+const SEED = [
+  { role: 'user', text: '@Antônio Carlos Ribeiro /resumo' },
+  { role: 'ai', text: RESUMO, sources: 'Fontes: prontuário, 4 registros' }
+];
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  msgRef = React.createRef();
+  inputRef = React.createRef();
+  state = {
+    w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
+    chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, popover: null, docs: {}, typing: null
+  };
+  componentDidMount() {
+    const vv = window.visualViewport;
+    this.onVV = () => document.documentElement.style.setProperty('--vvh', vv.height + 'px');
+    if (vv) { vv.addEventListener('resize', this.onVV); this.onVV(); }
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => {
+      this.m = m;
+      this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion });
+      this.t = setTimeout(() => this.ask('/receita ajustar losartana para 100 mg'), 700);
+    }).catch(() => {});
+  }
+  componentDidUpdate(_, prev) {
+    const el = this.msgRef.current;
+    if (el && (prev.msgs !== this.state.msgs || prev.typing !== this.state.typing)) el.scrollTop = el.scrollHeight;
+  }
+  componentWillUnmount() {
+    window.visualViewport && window.visualViewport.removeEventListener('resize', this.onVV);
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+    this.stopType && this.stopType();
+    clearTimeout(this.t);
+  }
+  ask(text) {
+    if (this.state.typing) return;
+    const cmd = (text.match(/\/(\w+)/) || [])[1];
+    const ans = ANSWERS[cmd] || FALLBACK;
+    const id = Date.now();
+    this.setState(s => ({ msgs: s.msgs.concat([{ role: 'user', text }]), draft: '', popover: null }));
+    const finish = () => this.setState(s => ({ typing: null, msgs: s.msgs.concat([{ role: 'ai', id, text: ans.text, doc: ans.doc, sources: ans.sources }]) }));
+    if (!this.m || this.props.reduceMotion || this.m.prefersReduced()) return finish();
+    this.setState({ typing: { text: '' } });
+    this.stopType = this.m.typeText(ans.text, t => this.setState({ typing: { text: t } }), 70, finish);
+  }
+  insert(token) {
+    const d = this.state.draft;
+    const trigger = token[0];
+    const i = d.lastIndexOf(trigger);
+    const base = i >= 0 && !/\s/.test(d.slice(i)) ? d.slice(0, i) : d + (d && !d.endsWith(' ') ? ' ' : '');
+    this.setState({ draft: base + token + ' ', popover: null });
+    this.inputRef.current && this.inputRef.current.focus();
+  }
+  renderVals() {
+    const { w, menuOpen, chat, msgs, draft, focused, histOpen, popover, docs, typing } = this.state;
+    const isMobile = w < 768;
+    const histDocked = w >= 1180;
+    const tail = draft.split(/\s/).pop();
+    const q = popover === 'palette' ? (tail.startsWith('/') ? tail.slice(1).toLowerCase() : '') : '';
+    const palette = CMDS.map(([label, items]) => ({ label, items: items.filter(([c, d]) => !q || c.slice(1).startsWith(q) || d.toLowerCase().includes(q)).map(([cmd, desc]) => ({ cmd, desc, bg: 'transparent', onClick: () => this.insert(cmd) })) })).filter(g => g.items.length);
+    const mq = popover === 'mention' && tail.startsWith('@') ? tail.slice(1).toLowerCase() : '';
+    const mentions = PATIENTS.filter(([n]) => !mq || n.toLowerCase().includes(mq)).map(([name, meta]) => ({ name, meta, bg: 'transparent', onClick: () => this.insert('@' + name) }));
+    const all = msgs.map((m, i) => ({ ...m, key: i }));
+    if (typing) all.push({ role: 'ai', text: typing.text, typing: true });
+    const tokenize = text => {
+      const out = [];
+      const re = /(@[A-ZÀ-Ý][\wÀ-ÿ]*(?: [A-ZÀ-Ý][\wÀ-ÿ]*)*|\/\w+)/g;
+      let last = 0, mt;
+      while ((mt = re.exec(text))) {
+        if (mt.index > last) out.push({ text: text.slice(last, mt.index), chip: false });
+        out.push({ text: mt[0], chip: true });
+        last = mt.index + mt[0].length;
+      }
+      if (last < text.length) out.push({ text: text.slice(last), chip: false });
+      return out.map(t => ({ text: t.text, bg: t.chip ? 'var(--new-bg)' : 'transparent', fg: t.chip ? 'var(--blue-h)' : 'var(--text)', pad: t.chip ? '1px 6px' : '0', weight: t.chip ? 500 : 400 }));
+    };
+    const historyStyle = histDocked
+      ? { width: 272, flex: 'none', background: 'var(--surface)', borderRight: '1px solid var(--line)', display: 'flex', flexDirection: 'column', minHeight: 0 }
+      : { position: 'absolute', top: 0, left: 0, bottom: 0, width: 'min(320px, 88%)', zIndex: 25, background: 'var(--surface)', boxShadow: '0 28px 64px rgba(16,24,40,.14)', display: 'flex', flexDirection: 'column', minHeight: 0 };
+    const hasPatient = msgs.some(m => m.role === 'user' && /@Antônio/.test(m.text));
+    return {
+      rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      showHistory: histDocked || histOpen, historyStyle, historyFloating: !histDocked, historyToggle: !histDocked,
+      openHistory: () => this.setState({ histOpen: true }), closeHistory: () => this.setState({ histOpen: false }),
+      sidePad: isMobile ? '16px' : '32px', bottomPad: isMobile ? '16px' : '24px',
+      newChat: () => { this.stopType && this.stopType(); this.setState({ chat: 0, msgs: [], typing: null, docs: {}, histOpen: false }); },
+      history: HISTORY.map(([label, items]) => ({ label, items: items.map(([id, title, meta]) => {
+        const on = id === chat;
+        return { title, meta, bg: on ? 'var(--new-bg)' : 'transparent', hover: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--text)', weight: on ? 500 : 400, onClick: () => this.setState({ chat: id, histOpen: false }) };
+      }) })),
+      hasPatient, patientLabel: 'Antônio Carlos Ribeiro · 62 anos',
+      isEmpty: all.length === 0,
+      msgs: all.map(m => {
+        const st = m.id ? docs[m.id] : null;
+        return {
+          isUser: m.role === 'user', isAi: m.role === 'ai',
+          tokens: m.role === 'user' ? tokenize(m.text) : [],
+          label: m.typing ? 'Escrevendo resposta' : 'Kyon Algoritmo Clínico',
+          text: m.text, typing: !!m.typing,
+          doc: m.doc || { lines: [] },
+          showDoc: !!m.doc && !m.typing,
+          docBadge: st === 'created' ? 'Criado · aguarda assinatura' : st === 'review' ? 'Em revisão' : 'Rascunho para revisão',
+          docBdgBg: st === 'created' ? 'var(--ok-bg)' : 'var(--surface)', docBdgFg: st === 'created' ? 'var(--ok-text)' : 'var(--muted)',
+          docOpen: st !== 'created', docCreated: st === 'created',
+          onReview: () => this.setState(s => ({ docs: { ...s.docs, [m.id]: 'review' } })),
+          onCreate: () => this.setState(s => ({ docs: { ...s.docs, [m.id]: 'created' } })),
+          hasSources: !!m.sources && !m.typing, sources: m.sources
+        };
+      }).map(m => ({ ...m, doc: { ...m.doc, lines: (m.doc.lines || []).map((l, i) => Array.isArray(l) ? { a: l[0], b: l[1], border: i ? '1px solid var(--line)' : '0' } : l) } })),
+      // telefone: paleta em lista de uma coluna com linhas de 52px, limitada à altura que sobra acima do teclado
+      palMaxH: isMobile ? 'min(420px,calc(var(--vvh,100svh) - 260px))' : 'min(420px,55svh)', palCols: isMobile ? '96px minmax(0,1fr)' : '120px minmax(0,1fr)', palRowH: isMobile ? '52px' : '44px',
+      paletteOpen: popover === 'palette', palette, paletteEmpty: popover === 'palette' && palette.length === 0,
+      mentionOpen: popover === 'mention' && mentions.length > 0, mentions,
+      openPalette: () => { this.setState(s => ({ popover: s.popover === 'palette' ? null : 'palette' })); this.inputRef.current && this.inputRef.current.focus(); },
+      openMention: () => { this.setState(s => ({ popover: s.popover === 'mention' ? null : 'mention' })); this.inputRef.current && this.inputRef.current.focus(); },
+      draft,
+      onDraft: e => {
+        const v = e.target.value;
+        const t = v.split(/\s/).pop();
+        this.setState({ draft: v, popover: t.startsWith('/') ? 'palette' : t.startsWith('@') ? 'mention' : null });
+      },
+      onKey: e => {
+        if (e.key === 'Escape') this.setState({ popover: null });
+        if (e.key === 'Enter' && popover === 'palette' && palette.length) { e.preventDefault(); this.insert(palette[0].items[0].cmd); }
+        else if (e.key === 'Enter' && popover === 'mention' && mentions.length) { e.preventDefault(); this.insert('@' + mentions[0].name); }
+      },
+      onFocus: () => this.setState({ focused: true }),
+      onBlur: () => setTimeout(() => this.setState({ focused: false }), 150),
+      inputBorder: focused ? 'var(--blue)' : 'var(--line)',
+      inputRing: focused ? '0 0 0 3px rgba(0,100,255,.12)' : 'none',
+      sendBg: draft.trim() && !typing ? 'var(--blue)' : 'var(--hair)',
+      onSend: e => { e.preventDefault(); const t = this.state.draft.trim(); if (t) this.ask(t); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" profile="admin" active="painel" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Plataforma Kyon" user-name="Bruno Takeda" user-meta="Admin da plataforma" hint-size="100%,64px"></dc-import>
+      <sc-if value="{{ inCtx }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s1) var(--s2) var(--s1) var(--s5);background:var(--ice);border-bottom:1px solid var(--hair)">
+          <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Suporte em <strong style="font-weight:600">{{ ctxName }}</strong></span><span style="font-size:13px;color:var(--muted)">Acesso registrado na auditoria da conta às {{ ctxTime }}</span></span>
+          <button onClick="{{ leaveCtx }}" style="flex:none;height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Sair do contexto</button>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" profile="admin" active="painel" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:1440px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s5)">
+      <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
+        <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Painel administrativo</h1>
+        <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">A operação da Kyon de uma vez: contas, uso e quem precisa de atenção agora.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:{{ kpiCols }};gap:var(--s3)">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="5">
+          <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5) var(--s5);display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
+            <span style="font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
+            <span style="font-size:13px;color:{{ k.noteColor }}">{{ k.note }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <dc-import name="Molde Lista" illus="usuarios" state="{{ estado }}" counters="{{ counters }}" pills="{{ pills }}" search="Conta, CNPJ ou cidade" columns="{{ columns }}" rows="{{ rows }}" dense="{{ true }}" pagination="Mostrando 8 de 412 contas" hint-size="100%,640px"></dc-import>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;carregando&quot;,&quot;semresultado&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+const ACC = [
+  ['Clínica Bem Viver','Jundiaí, SP','Growth',3,'R$ 899','Inadimplente há 18 dias','danger','Inadimplente'],
+  ['Centro Médico Aurora','Campinas, SP','Growth · teste',4,'Em teste','Teste expira em 2 dias','warn','Teste expirando'],
+  ['Consultório Dr. Tavares','Santos, SP','Starter',1,'R$ 349','Sem uso há 16 dias','warn','Sem uso'],
+  ['Policlínica Santa Rita','Sorocaba, SP','Scale',14,'R$ 1.890','Tudo em dia','ok','Ativa'],
+  ['Instituto do Coração do Vale','São José dos Campos, SP','Scale',8,'R$ 1.890','Inadimplente há 6 dias','danger','Inadimplente'],
+  ['Clínica Vitta Cardio','São Paulo, SP','Growth',6,'R$ 899','Tudo em dia','ok','Ativa'],
+  ['Clínica Integrar','Ribeirão Preto, SP','Growth',5,'R$ 899','Sem uso há 21 dias','warn','Sem uso'],
+  ['Policlínica Itu Saúde','Itu, SP','Scale',9,'R$ 1.890','Tudo em dia','ok','Ativa']
+];
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, ctx: null };
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const { w, menuOpen, ctx } = this.state, isMobile = w < 768;
+    return {
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '20px 16px 48px' : '24px 24px 48px',
+      estado: this.props.estado ?? 'dados',
+      inCtx: !!ctx, ctxName: ctx ? ctx.name : '', ctxTime: ctx ? ctx.time : '', leaveCtx: () => this.setState({ ctx: null }),
+      kpiCols: w >= 1280 ? 'repeat(5,minmax(0,1fr))' : w >= 640 ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',
+      kpis: [['Clínicas ativas','368','+14 em novembro','var(--ok-text)'],['Médicos','2.941','Em 412 contas','var(--muted)'],['Consultas processadas','186 mil','No mês','var(--muted)'],['Receita recorrente','R$ 412 mil','+6,8% sobre outubro','var(--ok-text)'],['Cancelamentos','5','No mês · 1,4%','var(--danger-text)']].map(([label, value, note, noteColor]) => ({ label, value, note, noteColor })),
+      counters: [{ value: '12', label: 'inadimplentes', color: 'danger' }, { value: '7', label: 'testes expirando', color: 'warn' }, { value: '19', label: 'sem uso há 14 dias', color: 'warn' }],
+      pills: [{ label: 'Precisam de atenção', count: 38, on: true }, { label: 'Todas', count: 412 }, { label: 'Em teste', count: 24 }, { label: 'Canceladas', count: 31 }],
+      columns: [
+        { label: 'Conta', w: 'minmax(0,1.4fr)', title: true, strong: true },
+        { label: 'Plano', w: '120px', hideBelow: 900 },
+        { label: 'Médicos', w: '80px', align: 'right', hideBelow: 1000 },
+        { label: 'Mensalidade', w: '108px', align: 'right', hideBelow: 1100 },
+        { label: 'Motivo', w: 'minmax(0,1.1fr)' },
+        { label: 'Estado', w: '148px', badge: true }
+      ],
+      rows: ACC.map(([n, c, p, m, v, why, tone, st]) => ({ cells: [{ text: n, sub: c }, p, String(m), v, { text: why, color: tone === 'ok' ? 'muted' : tone, weight: tone === 'ok' ? 400 : 500 }, { text: st, badge: true, tone }], action: 'Entrar para suporte', menu: true, onAction: () => { const d = new Date(); this.setState({ ctx: { name: n, time: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') } }); } }))
+    };
+  }
+}
+</script>
+</body>
+</html>

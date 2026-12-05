@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style>html,body{margin:0;background:var(--ice);font-family:"Inter",system-ui,sans-serif;color:var(--text)}a{color:var(--blue)}a:hover{color:var(--blue-h)}</style>
+</helmet>
+<div style="padding:40px 32px;display:flex;flex-direction:column;gap:24px;max-width:1312px;margin:0 auto">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <h1 style="margin:0;font-size:28px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ícones sólidos</h1>
+    <span style="font-size:15px;color:var(--muted)">Contorno (atual) e sólido (novo), lado a lado. 20px na navegação, 18px em linha, 48px para conferir o desenho.</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+    <sc-for list="{{ icons }}" as="i" hint-placeholder-count="37">
+      <div style="background:var(--surface);border-radius:var(--r-fr);padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:16px">
+          <img src="{{ i.oi }}" alt="" width="48" height="48" style="display:block;opacity:.55"></img>
+          <img src="{{ i.si }}" alt="" width="48" height="48" style="display:block"></img>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-left:auto">
+            <div style="display:flex;gap:8px">
+              <span style="width:20px;height:20px;background:var(--muted);-webkit-mask:{{ i.o }} center/20px 20px no-repeat;mask:{{ i.o }} center/20px 20px no-repeat"></span>
+              <span style="width:20px;height:20px;background:var(--muted);-webkit-mask:{{ i.s }} center/20px 20px no-repeat;mask:{{ i.s }} center/20px 20px no-repeat"></span>
+              <span style="width:20px;height:20px;background:var(--blue-h);-webkit-mask:{{ i.s }} center/20px 20px no-repeat;mask:{{ i.s }} center/20px 20px no-repeat"></span>
+            </div>
+            <div style="display:flex;gap:10px">
+              <span style="width:18px;height:18px;background:var(--muted);-webkit-mask:{{ i.o }} center/18px 18px no-repeat;mask:{{ i.o }} center/18px 18px no-repeat"></span>
+              <span style="width:18px;height:18px;background:var(--muted);-webkit-mask:{{ i.s }} center/18px 18px no-repeat;mask:{{ i.s }} center/18px 18px no-repeat"></span>
+              <span style="width:18px;height:18px;background:var(--blue-h);-webkit-mask:{{ i.s }} center/18px 18px no-repeat;mask:{{ i.s }} center/18px 18px no-repeat"></span>
+            </div>
+          </div>
+        </div>
+        <span style="font-size:13px;color:var(--muted)">{{ i.n }}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const N = ['layout-dashboard','calendar-check','calendar-days','users','users-round','user-round','armchair','video','rede-neural','messages-square','headset','message-square-text','wallet','receipt-text','chart-column','clipboard-list','building-2','shield-check','key-round','plug','hospital','briefcase-business','briefcase','layers','bot','house','flask-conical','pill','heart-pulse','party-popper','bell','circle-check-badge','circle-alert-badge','circle-x','stethoscope','sparkles','code-xml','list-checks'];
+class Component extends DCLogic {
+  renderVals() {
+    return { icons: N.map(n => ({ n, o: `url(icones/${n}.svg?v=3)`, s: `url(icones/preenchido/${n}.svg?v=3)`, oi: `icones/${n}.svg?v=3`, si: `icones/preenchido/${n}.svg?v=3` })) };
+  }
+}
+</script>
+</body>
+</html>

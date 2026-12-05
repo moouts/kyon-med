@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" profile="gestor" active="gestor" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="{{ ctxShort }}" user-name="Marcelo Andrade" user-meta="Gestor · Rede Vitta Saúde" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" profile="gestor" active="gestor" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Central</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">do</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">Gestor</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Rede Vitta Saúde · 6 policlínicas em 3 estados</p>
+        </div>
+        <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+          <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova policlínica
+        </button>
+      </div>
+
+      <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s5)">
+        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+          <span style="font-size:13px;color:var(--muted)">Policlínicas</span>
+          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k1 }}</span>
+          <span style="font-size:13px;color:var(--muted)">1 em teste grátis até 04/12</span>
+        </div>
+        <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+          <span style="font-size:13px;color:var(--muted)">Médicos</span>
+          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k2 }}</span>
+          <span style="font-size:13px;color:var(--ok)">+4 desde outubro</span>
+        </div>
+        <div data-rv=".12" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+          <span style="font-size:13px;color:var(--muted)">Slots livres</span>
+          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k3 }}</span>
+          <span style="font-size:13px;color:var(--muted)">de 64 contratados</span>
+        </div>
+      </div>
+
+      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--s4)">
+          <div style="display:flex;flex-direction:column;gap:var(--s1);min-width:0">
+            <span style="font-size:13px;color:var(--muted)">Contexto ativo</span>
+            <h2 style="margin:0;font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ ctx.name }}</h2>
+            <span style="font-size:15px;color:var(--muted)">{{ ctx.meta }}</span>
+          </div>
+          <button onClick="{{ toggleSwitch }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+            <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/arrow-left-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-left-right.svg) center/16px 16px no-repeat"></span>{{ switchLabel }}
+          </button>
+        </div>
+        <sc-if value="{{ switching }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--s2)">
+            <sc-for list="{{ ctxOptions }}" as="o" hint-placeholder-count="6">
+              <button onClick="{{ o.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:var(--s3) var(--s4);border:0;border-radius:var(--r-md);background:{{ o.bg }};text-align:left;cursor:pointer;line-height:1.35;box-shadow:{{ o.ring }};transition:background .16s" style-hover="background:var(--ice-2)">
+                <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ o.name }}</span>
+                <span style="font-size:13px;color:var(--muted)">{{ o.city }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--s3);padding-top:var(--s5);border-top:1px solid var(--line)">
+          <sc-for list="{{ ctxFacts }}" as="f" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:13px;color:var(--muted)">{{ f.k }}</span>
+              <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ f.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:var(--s4)">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s3)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Carteira de clientes</h2>
+          <a href="Portfólio.dc.html" style="font-size:15px;font-weight:500">Ver portfólio consolidado</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--s5)">
+          <sc-for list="{{ clients }}" as="c" hint-placeholder-count="6">
+            <article data-rv="{{ c.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:{{ c.ring }}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+                <div style="display:flex;flex-direction:column;line-height:1.35;min-width:0">
+                  <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ c.name }}</span>
+                  <span style="font-size:13px;color:var(--muted)">{{ c.city }}</span>
+                </div>
+                <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ c.plan }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:13px;color:var(--muted)">Receita estimada</span>
+                <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ c.revenue }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:var(--s2)">
+                <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>{{ c.doctors }}</span><span style="font-variant-numeric:tabular-nums">{{ c.slots }}</span></div>
+                <div style="height:6px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar="{{ c.delay }}" style="height:100%;width:{{ c.usage }};border-radius:var(--r-pill);background:var(--blue);transform-origin:left center"></div></div>
+              </div>
+              <button onClick="{{ c.onActivate }}" style="align-self:flex-start;border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:{{ c.actFg }};cursor:pointer" style-hover="color:var(--blue-h)">{{ c.actLabel }}</button>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const CLINICS = [
+  { name: 'Vitta Cardio · Moema', short: 'Vitta Cardio · Moema', city: 'São Paulo, SP', plan: 'Growth', slots: 14, used: 12, doctors: 11, rev: 18400, cnpj: '34.218.770/0001-52', consultas: 684 },
+  { name: 'Vitta Cardio · Campinas', short: 'Vitta Cardio · Campinas', city: 'Campinas, SP', plan: 'Growth', slots: 10, used: 8, doctors: 7, rev: 12900, cnpj: '34.218.770/0002-33', consultas: 452 },
+  { name: 'Clínica Santa Luzia', short: 'Santa Luzia', city: 'Ribeirão Preto, SP', plan: 'Scale', slots: 18, used: 18, doctors: 14, rev: 27600, cnpj: '11.904.553/0001-08', consultas: 1210 },
+  { name: 'OrtoVida', short: 'OrtoVida', city: 'Belo Horizonte, MG', plan: 'Starter', slots: 6, used: 4, doctors: 4, rev: 5300, cnpj: '40.661.219/0001-77', consultas: 236 },
+  { name: 'Instituto Endócrino Paulista', short: 'Endócrino Paulista', city: 'Santo André, SP', plan: 'Growth', slots: 10, used: 9, doctors: 8, rev: 13800, cnpj: '27.330.145/0001-90', consultas: 518 },
+  { name: 'Clínica Bem Viver', short: 'Bem Viver', city: 'Curitiba, PR', plan: 'Teste grátis', slots: 6, used: 2, doctors: 4, rev: 0, cnpj: '52.087.316/0001-41', consultas: 41 }
+];
+const PLAN = { Growth: ['var(--new-bg)','var(--blue-h)'], Scale: ['var(--new-bg)','var(--blue-h)'], Starter: ['var(--ice)','var(--text)'], 'Teste grátis': ['var(--warn-bg)','var(--warn)'] };
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, ctx: 0, switching: false };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => {
+      this.motion = m.attach(this.rootRef.current, {
+        reduced: !!this.props.reduceMotion,
+        onHide: () => this.setState({ kpiT: 0 }),
+        onCount: k => { if (k === 'print') { this.stop && this.stop(); return this.setState({ kpiT: 1 }); } if (this.counted) return; this.counted = true; if (this.props.reduceMotion || m.prefersReduced()) return; this.stop = m.tween(1200, t => this.setState({ kpiT: t })); }
+      });
+    }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+    this.stop && this.stop();
+  }
+  renderVals() {
+    const { w, menuOpen, kpiT: t, ctx, switching } = this.state;
+    const isMobile = w < 768;
+    const c = CLINICS[ctx];
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      ctxShort: c.short,
+      k1: String(Math.round(6 * t)), k2: String(Math.round(48 * t)), k3: String(Math.round(11 * t)),
+      ctx: { name: c.name, meta: `${c.city} · CNPJ ${c.cnpj}, plano ${c.plan}` },
+      ctxFacts: [['Médicos', String(c.doctors)], ['Slots em uso', `${c.used} de ${c.slots}`], ['Consultas no mês', c.consultas.toLocaleString('pt-BR')], ['Receita estimada', c.rev ? 'R$ ' + c.rev.toLocaleString('pt-BR') : 'Em teste']].map(([k, v]) => ({ k, v })),
+      switching, switchLabel: switching ? 'Fechar' : 'Trocar contexto',
+      toggleSwitch: () => this.setState(s => ({ switching: !s.switching })),
+      ctxOptions: CLINICS.map((x, i) => ({ name: x.name, city: x.city, bg: i === ctx ? 'var(--new-bg)' : 'var(--ice)', ring: i === ctx ? 'inset 0 0 0 2px var(--blue)' : 'none', onClick: () => this.setState({ ctx: i, switching: false }) })),
+      clients: CLINICS.map((x, i) => ({
+        name: x.name, city: x.city, plan: x.plan, bg: PLAN[x.plan][0], fg: PLAN[x.plan][1],
+        revenue: x.rev ? 'R$ ' + x.rev.toLocaleString('pt-BR') : 'R$ 0',
+        doctors: `${x.doctors} médicos`, slots: `${x.used} de ${x.slots} slots`,
+        usage: Math.round(x.used / x.slots * 100) + '%',
+        delay: String(Math.min(i, 5) * .06),
+        ring: i === ctx ? 'inset 0 0 0 2px var(--blue)' : 'none',
+        actLabel: i === ctx ? 'Contexto ativo' : 'Ativar contexto', actFg: i === ctx ? 'var(--muted)' : 'var(--blue)',
+        onActivate: () => this.setState({ ctx: i })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<meta name="design_doc_mode" content="canvas"></meta>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+<style>html,body{background:var(--ice-2)}</style>
+</helmet>
+<div data-motion-root="" style="padding:var(--s16);display:flex;flex-direction:column;gap:80px;width:max-content">
+
+  <header style="display:flex;flex-direction:column;gap:var(--s2);max-width:860px">
+    <span style="font-size:14px;font-weight:500;color:var(--blue)">Responsivo · 4 de 5</span>
+    <h1 data-tfa="0" style="margin:0;font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em">Modo TV, interface de três metros</h1>
+    <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Classe .tv no html. Piso de 24px, número de 120px, sem hover e sem rolagem. A linha tracejada vermelha é a margem de overscan de 5%: 96px nas laterais, 54px em cima e embaixo.</p>
+  </header>
+
+  <section data-screen-label="TV Chamada" style="display:flex;flex-direction:column;gap:var(--s6)">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s6);width:1968px">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:14px;font-weight:500;color:var(--blue)">TV 1 de 3 · sala de espera</span>
+        <span style="font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Painel de chamada</span>
+      </div>
+      <button onClick="{{ callNext }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Simular nova chamada</button>
+    </div>
+    <div style="width:1968px;padding:var(--s6);border-radius:16px;background:var(--inverse,#111315)">
+      <div style="position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ice)">
+        <div style="position:absolute;top:54px;left:96px;right:96px;bottom:54px;display:flex;flex-direction:column;gap:var(--s12)">
+          <div style="flex:none;display:flex;align-items:center;justify-content:space-between;margin-right:var(--s3);transform:{{ shift }}">
+            <div style="display:flex;align-items:center;gap:var(--s10)">
+              <img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="Kyon Med" width="376" height="64" loading="eager" style="display:block;width:376px;height:64px;flex:none"></img><span aria-hidden="true" style="width:2px;height:48px;background:var(--line);border-radius:var(--r-pill)"></span>
+              <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Clínica Vitta Cardio · Moema</span>
+            </div>
+            <span style="font-size:64px;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ clock }}</span>
+          </div>
+          <div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--s12)">
+            <div data-rv="0" ref="{{ callRef }}" style="background:var(--surface);border-radius:var(--r-card);padding:72px;display:flex;flex-direction:column;justify-content:center;gap:28px">
+              <span style="font-size:32px;font-weight:600;color:var(--blue)">Chamando agora</span>
+              <span style="font-size:168px;line-height:1;font-weight:600;color:var(--ink);letter-spacing:-.035em">{{ cur.name }}</span>
+              <div style="display:flex;align-items:center;gap:var(--s6);flex-wrap:wrap">
+                <span style="display:inline-flex;align-items:center;height:80px;padding:0 36px;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:48px;font-weight:600">{{ cur.room }}</span>
+                <span style="font-size:40px;color:var(--text)">{{ cur.doc }}</span>
+              </div>
+            </div>
+            <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s12);display:flex;flex-direction:column;gap:var(--s2)">
+              <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em;padding-bottom:var(--s4)">Próximos</span>
+              <sc-for list="{{ nextList }}" as="n" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s6);padding:28px 0;border-top:2px solid var(--line)">
+                  <span style="font-size:48px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ n.name }}</span>
+                  <span style="font-size:32px;color:var(--text);white-space:nowrap">{{ n.room }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div data-rv="2" style="flex:none;height:96px;border-radius:var(--r-card);background:var(--surface);display:flex;align-items:center;gap:var(--s5);padding:0 var(--s10)">
+            <span style="width:32px;height:32px;flex:none;background:var(--blue);-webkit-mask:url(icones/info.svg) center/32px 32px no-repeat;mask:url(icones/info.svg) center/32px 32px no-repeat"></span>
+            <span style="font-size:32px;color:var(--text)">{{ tip }}</span>
+          </div>
+        </div>
+        <sc-if value="{{ overscan }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;top:54px;left:96px;right:96px;bottom:54px;border:2px dashed var(--danger);pointer-events:none"></div>
+          <span style="position:absolute;top:14px;left:96px;font-size:24px;color:var(--danger-text);pointer-events:none">Overscan 5% · 96 × 54px</span>
+        </sc-if>
+      </div>
+    </div>
+    <sc-if value="{{ notesOn }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,560px));gap:var(--s10)">
+        <sc-for list="{{ n1 }}" as="n" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:var(--s1);padding-top:var(--s3);border-top:1px solid var(--hair);font-size:15px"><span style="color:var(--muted)">{{ n.k }}</span><span style="color:var(--ink);text-wrap:pretty">{{ n.v }}</span></div></sc-for>
+      </div>
+    </sc-if>
+  </section>
+
+  <section data-screen-label="TV Indicadores" style="display:flex;flex-direction:column;gap:var(--s6)">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <span style="font-size:14px;font-weight:500;color:var(--blue)">TV 2 de 3 · sala da diretoria</span>
+      <span style="font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Painel de indicadores da clínica</span>
+    </div>
+    <div style="width:1968px;padding:var(--s6);border-radius:16px;background:var(--inverse,#111315)">
+      <div style="position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ice)">
+        <div style="position:absolute;top:54px;left:96px;right:96px;bottom:54px;display:flex;flex-direction:column;gap:var(--s12)">
+          <div style="flex:none;display:flex;align-items:baseline;justify-content:space-between;margin-right:var(--s3);transform:{{ shift }}">
+            <span style="font-size:64px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em">Hoje na Vitta Moema</span>
+            <span style="font-size:28px;color:var(--text)">Atualizado às {{ clock }}</span>
+          </div>
+          <div style="flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s12)">
+            <sc-for list="{{ tvKpis }}" as="k" hint-placeholder-count="4">
+              <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s2)">
+                <span style="font-size:28px;color:var(--text)">{{ k.label }}</span>
+                <span style="font-size:120px;line-height:1;font-weight:600;color:{{ k.color }};letter-spacing:-.035em;font-variant-numeric:tabular-nums">{{ k.num }}</span>
+                <span style="font-size:24px;color:var(--muted)">{{ k.note }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s12)">
+            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10);display:flex;flex-direction:column;gap:var(--s6)">
+              <div style="display:flex;align-items:baseline;justify-content:space-between">
+                <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ocupação por hora</span>
+                <span style="font-size:24px;color:var(--muted)">Meta 80%</span>
+              </div>
+              <div style="position:relative;flex:1;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:var(--s4);align-items:end;padding-bottom:var(--s10)">
+                <span style="position:absolute;left:0;right:0;bottom:calc(40px + (100% - 40px) * .8);border-top:3px dashed var(--hair)"></span>
+                <sc-for list="{{ tvBars }}" as="h" hint-placeholder-count="13">
+                  <div style="position:relative;height:100%;display:flex;align-items:flex-end">
+                    <span style="width:100%;height:{{ h.h }};border-radius:10px 10px 4px 4px;background:{{ h.color }}"></span>
+                    <span style="position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);font-size:24px;color:{{ h.labelColor }};font-weight:{{ h.labelWeight }};font-variant-numeric:tabular-nums">{{ h.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10);display:flex;flex-direction:column;gap:var(--s1)">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:var(--s1)">
+                <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Fila do WhatsApp</span>
+                <span style="font-size:24px;color:var(--muted)">espera</span>
+              </div>
+              <sc-for list="{{ tvQueue }}" as="q" hint-placeholder-count="4">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--s6);padding:var(--s4) 0;border-top:2px solid var(--line)">
+                  <span style="font-size:32px;font-weight:500;color:var(--ink)">{{ q.name }}</span>
+                  <span style="font-size:32px;font-weight:600;color:{{ q.color }};font-variant-numeric:tabular-nums">{{ q.wait }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <sc-if value="{{ overscan }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;top:54px;left:96px;right:96px;bottom:54px;border:2px dashed var(--danger);pointer-events:none"></div>
+        </sc-if>
+      </div>
+    </div>
+    <sc-if value="{{ notesOn }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,560px));gap:var(--s10)">
+        <sc-for list="{{ n2 }}" as="n" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:var(--s1);padding-top:var(--s3);border-top:1px solid var(--hair);font-size:15px"><span style="color:var(--muted)">{{ n.k }}</span><span style="color:var(--ink);text-wrap:pretty">{{ n.v }}</span></div></sc-for>
+      </div>
+    </sc-if>
+  </section>
+
+  <section data-screen-label="TV Oncologia" style="display:flex;flex-direction:column;gap:var(--s6)">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <span style="font-size:14px;font-weight:500;color:var(--blue)">TV 3 de 3 · sala de coordenação da UBS</span>
+      <span style="font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Painel Oncologia SUS</span>
+    </div>
+    <div style="width:1968px;padding:var(--s6);border-radius:16px;background:var(--inverse,#111315)">
+      <div style="position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ice)">
+        <div style="position:absolute;top:54px;left:96px;right:96px;bottom:54px;display:flex;flex-direction:column;gap:var(--s12)">
+          <div style="flex:none;display:flex;flex-direction:column;gap:var(--s2);margin-right:var(--s3);transform:{{ shift }}">
+            <span style="font-size:64px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em">Oncologia SUS · Lei 12.732</span>
+            <span style="font-size:28px;color:var(--text)">Até 60 dias entre o diagnóstico e o início do tratamento · 5 unidades habilitadas</span>
+          </div>
+          <div style="flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s12)">
+            <sc-for list="{{ oncoKpis }}" as="k" hint-placeholder-count="4">
+              <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s2)">
+                <span style="font-size:28px;color:var(--text)">{{ k.label }}</span>
+                <span style="display:flex;align-items:baseline;gap:var(--s3)"><span style="font-size:120px;line-height:1;font-weight:600;color:{{ k.color }};letter-spacing:-.035em;font-variant-numeric:tabular-nums">{{ k.num }}</span><span style="font-size:40px;font-weight:600;color:{{ k.color }}">{{ k.unit }}</span></span>
+                <span style="font-size:24px;color:{{ k.noteColor }}">{{ k.note }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s12)">
+            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4);min-height:0">
+              <div style="display:flex;flex-direction:column;gap:var(--s1)">
+                <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Sem tratamento, por prazo</span>
+                <span style="font-size:24px;color:var(--muted)">702 pacientes diagnosticados</span>
+              </div>
+              <sc-for list="{{ urg }}" as="u" hint-placeholder-count="4">
+                <div style="display:grid;grid-template-columns:220px minmax(0,1fr) 120px;gap:var(--s6);align-items:center">
+                  <span style="font-size:28px;color:var(--ink);font-weight:500">{{ u.label }}</span>
+                  <span style="height:32px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><span style="display:block;height:100%;width:{{ u.w }};border-radius:var(--r-pill);background:{{ u.color }};opacity:{{ u.op }}"></span></span>
+                  <span style="font-size:36px;font-weight:600;color:{{ u.numColor }};text-align:right;font-variant-numeric:tabular-nums">{{ u.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10);display:flex;flex-direction:column;gap:var(--s1)">
+              <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em;padding-bottom:var(--s1)">Início em até 60 dias, por unidade</span>
+              <sc-for list="{{ units }}" as="u" hint-placeholder-count="5">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--s6);padding:var(--s2) 0;border-top:2px solid var(--line)">
+                  <span style="font-size:28px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ u.name }}</span>
+                  <span style="font-size:32px;font-weight:600;color:{{ u.color }};font-variant-numeric:tabular-nums">{{ u.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <sc-if value="{{ overscan }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;top:54px;left:96px;right:96px;bottom:54px;border:2px dashed var(--danger);pointer-events:none"></div>
+        </sc-if>
+      </div>
+    </div>
+    <sc-if value="{{ notesOn }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,560px));gap:var(--s10)">
+        <sc-for list="{{ n3 }}" as="n" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:var(--s1);padding-top:var(--s3);border-top:1px solid var(--hair);font-size:15px"><span style="color:var(--muted)">{{ n.k }}</span><span style="color:var(--ink);text-wrap:pretty">{{ n.v }}</span></div></sc-for>
+      </div>
+    </sc-if>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showOverscan&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prancha&quot;},&quot;showNotes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prancha&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+// Privacidade: primeiro nome + inicial. Nunca CPF, nascimento, motivo ou especialidade.
+const CALLS = [
+  ['Marcos Vinícius Teixeira','Sala 4','Dr. Ricardo Tanaka'],
+  ['Juliana Siqueira','Sala 1','Dra. Helena Prado'],
+  ['Rafael Mendes','Sala 2','Dr. Paulo Arantes'],
+  ['Luciana Ferraz','Sala 1','Dra. Helena Prado'],
+  ['Antônio Carlos Ribeiro','Sala 2','Dr. Paulo Arantes'],
+  ['Fernanda Lopes','Sala 4','Dr. Ricardo Tanaka']
+];
+const short = n => { const p = n.split(' '); return p[0] + ' ' + p[p.length - 1][0] + '.'; };
+const TIPS = ['Atendimento por ordem de chamada, não de chegada.','Avisaremos pelo WhatsApp se houver atraso no seu horário.','Mantenha o celular no silencioso durante a espera.'];
+const HOURS = [[7,42],[8,78],[9,92],[10,96],[11,88],[12,54],[13,61],[14,90],[15,94],[16,86],[17,72],[18,48],[19,22]];
+const N = (...p) => p.map(([k, v]) => ({ k, v }));
+class Component extends DCLogic {
+  callRef = React.createRef();
+  state = { idx: 0, tick: 0, now: new Date() };
+  componentDidMount() {
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+    this.reduced = !!this.props.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.t20 = setInterval(() => this.setState(s => ({ tick: s.tick + 1 })), 20000);
+    this.t60 = setInterval(() => this.setState({ now: new Date() }), 60000);
+  }
+  componentWillUnmount() {
+    this.motion && this.motion.destroy(); clearInterval(this.t20); clearInterval(this.t60); }
+  callNext = () => {
+    this.setState(s => ({ idx: (s.idx + 1) % CALLS.length }), () => {
+      const el = this.callRef.current;
+      if (!el || this.reduced) return;
+      el.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.75,.15,1)' });
+      el.animate([{ boxShadow: '0 0 0 0 rgba(0,100,255,0)' }, { boxShadow: '0 0 0 16px rgba(0,100,255,.22)', offset: .3 }, { boxShadow: '0 0 0 0 rgba(0,100,255,0)' }], { duration: 2000, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    });
+  };
+  renderVals() {
+    const { idx, tick, now } = this.state;
+    const c = i => CALLS[(idx + i) % CALLS.length];
+    const [n, room, doc] = c(0);
+    const min = now.getMinutes();
+    const px = this.reduced ? 0 : (Math.floor(min / 10) % 2 ? 10 - (min % 10) : min % 10);
+    const hr = now.getHours();
+    return {
+      callRef: this.callRef, callNext: this.callNext,
+      overscan: this.props.showOverscan ?? true,
+      notesOn: this.props.showNotes ?? true,
+      clock: String(hr).padStart(2, '0') + ':' + String(min).padStart(2, '0'),
+      shift: `translateX(${px}px)`,
+      cur: { name: short(n), room, doc },
+      nextList: [1, 2, 3].map(i => { const [nn, r] = c(i); return { name: short(nn), room: r }; }),
+      tip: TIPS[tick % TIPS.length],
+      tvKpis: [['Consultas hoje','38','+6 em relação a ontem','var(--ink)'],['Ocupação','86%','Meta da semana: 80%','var(--ink)'],['Sem resposta','7','No WhatsApp agora','var(--danger-text)'],['Em atendimento','4','Uma por sala','var(--ink)']].map(([label, num, note, color]) => ({ label, num, note, color })),
+      tvBars: HOURS.map(([h, v]) => ({ h: v + '%', label: h + 'h', color: h === 10 ? 'var(--blue)' : v >= 80 ? 'var(--blue-2)' : 'var(--muted)', labelColor: h === 10 ? 'var(--ink)' : 'var(--muted)', labelWeight: h === 10 ? 600 : 400 })),
+      tvQueue: [['Juliana P.','2 min','var(--ink)'],['Carlos L.','6 min','var(--ink)'],['Fernanda L.','11 min','var(--warn)'],['Paulo R.','24 min','var(--danger-text)']].map(([name, wait, color]) => ({ name, wait, color })),
+      oncoKpis: [['Cumprimento da lei','78,4','%','+3,1 pontos desde maio','var(--ink)','var(--ok-text)'],['Prazo vencido','214','','Mais de 60 dias sem tratamento','var(--danger-text)','var(--text)'],['Tempo médio','46','dias','Do diagnóstico ao tratamento','var(--ink)','var(--text)'],['Em tratamento','1.932','','Quimio, rádio ou cirurgia','var(--ink)','var(--text)']].map(([label, num, unit, note, color, noteColor]) => ({ label, num, unit, note, color, noteColor })),
+      urg: [['Vencido',214,'var(--danger)',1,'var(--danger-text)'],['0 a 10 dias',168,'var(--night)',1,'var(--ink)'],['11 a 30 dias',241,'var(--night)',.7,'var(--ink)'],['31 a 60 dias',79,'var(--night)',.45,'var(--ink)']].map(([label, v, color, op, numColor]) => ({ label, v, color, op, numColor, w: (v / 241 * 100).toFixed(1) + '%' })),
+      units: [['Hospital Regional de Sorocaba',84.1],['Santa Casa de Itapetininga',79.6],['Hospital de Amor · Campinas',77.2],['AME Oncológico Votorantim',71.8],['Hospital Municipal de Itu',63.5]].map(([name, v]) => ({ name, v: v.toFixed(1).replace('.', ',') + '%', color: v >= 75 ? 'var(--ok-text)' : v >= 70 ? 'var(--warn)' : 'var(--danger-text)' })),
+      n1: N(['Privacidade','Primeiro nome e inicial do sobrenome. Nunca CPF, nascimento, motivo ou especialidade que revele condição.'],['Chamada nova','Entra com .rv de 900ms e pulso de 2s no card. Desligado em prefers-reduced-motion.'],['Queima de tela','Rodapé alterna a cada 20s; cabeçalho desloca 1px por minuto, ida e volta em 10px.']),
+      n2: N(['Leitura','Texto secundário em #1F2937. Apoio #596079 só em legenda de 24px.'],['Fundo','Gelo na tela, branco só nos cards: a TV estoura branco em área grande.'],['Atualização','Sozinha, sem hover e sem rolagem. Se não couber em 1080p, vira duas telas que alternam a cada 20s.']),
+      n3: N(['Dado','Só agregado. Nenhum identificador de paciente na TV, nem o número de prontuário.'],['Cor','Vermelho só no vencido e no cumprimento abaixo de 70%. O número carrega o estado, a cor reforça.'],['Controle remoto','Quando houver interação: foco por D-pad, anel de 4px com afastamento de 6px e scale 1.03 em 200ms.'])
+    };
+  }
+}
+</script>
+</body>
+</html>

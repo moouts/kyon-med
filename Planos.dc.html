@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="clinica" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Clínica Bem Viver · Curitiba" user-name="Dr. Fábio Nunes" user-meta="Clínica médica · CRM-PR 42.118" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="clinica" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1200px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:640px">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Escolha</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">um</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">plano</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Seu teste grátis termina em 04/12. Os dados da clínica continuam salvos em qualquer plano.</p>
+        </div>
+        <div data-tfa=".45" style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill)">
+          <span style="position:absolute;top:4px;left:4px;width:128px;height:40px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft)"></span>
+          <button onClick="{{ setMonthly }}" style="position:relative;width:128px;height:40px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ mFg }};transition:color var(--t-micro)">Mensal</button>
+          <button onClick="{{ setYearly }}" style="position:relative;width:128px;height:40px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ yFg }};transition:color var(--t-micro)">Anual −17%</button>
+        </div>
+      </div>
+
+      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:{{ feeCols }};gap:var(--s5);align-items:center">
+        <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <span style="font-size:13px;color:var(--muted)">Taxa de implementação</span>
+          <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 1.200</span>
+          <span style="font-size:13px;color:var(--muted)">paga uma vez, em até 3 vezes</span>
+        </div>
+        <p style="margin:0;font-size:15px;color:var(--text);text-wrap:pretty">Inclui migração de pacientes e agenda do sistema atual, configuração do número de WhatsApp e duas sessões de treinamento com a equipe. No plano Scale, a implementação é por nossa conta.</p>
+      </section>
+
+      <div ref="{{ scRef }}" onScroll="{{ onPlanScroll }}" style="display:grid;grid-template-columns:{{ planCols }};grid-auto-flow:{{ planFlow }};grid-auto-columns:86%;gap:{{ planGap }};align-items:stretch;overflow-x:{{ planOv }};scroll-snap-type:{{ planSnap }};overscroll-behavior-x:contain;scroll-padding-inline:20px;margin:{{ planBleed }};padding:{{ planPad }};scrollbar-width:none">
+        <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
+          <article data-rv="{{ p.delay }}" style="order:{{ p.order }};scroll-snap-align:center;background:var(--surface);border-radius:var(--r-card);padding:28px var(--s6) var(--s6);display:flex;flex-direction:column;gap:var(--s6);box-shadow:{{ p.ring }}">
+            <div style="display:flex;flex-direction:column;gap:var(--s2)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:26px">
+                <h2 style="margin:0;font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ p.name }}</h2>
+                <sc-if value="{{ p.rec }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">Recomendado</span></sc-if>
+              </div>
+              <span style="font-size:15px;color:var(--muted);text-wrap:pretty">{{ p.desc }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <div style="display:flex;align-items:baseline;gap:var(--s2)">
+                <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ p.price }}</span>
+                <span style="font-size:15px;color:var(--muted)">por mês</span>
+              </div>
+              <span style="font-size:13px;color:var(--muted)">{{ p.billing }}</span>
+            </div>
+            <button style="height:{{ p.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:{{ p.btnBg }};color:{{ p.btnFg }};font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:{{ p.btnHover }}" style-active="transform:scale(.98)">{{ p.cta }}</button>
+            <ul style="margin:0;padding:var(--s5) 0 0;border-top:1px solid var(--line);list-style:none;display:flex;flex-direction:column;gap:var(--s3)">
+              <sc-for list="{{ p.features }}" as="f" hint-placeholder-count="6">
+                <li style="display:flex;align-items:flex-start;gap:var(--s3);font-size:15px;color:var(--text);line-height:1.45">
+                  <span style="width:18px;height:18px;flex:none;margin-top:1px;background:var(--blue);-webkit-mask:url(icones/check.svg) center/18px 18px no-repeat;mask:url(icones/check.svg) center/18px 18px no-repeat"></span>{{ f }}
+                </li>
+              </sc-for>
+            </ul>
+          </article>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:center;gap:var(--s2);margin-top:calc(-1 * var(--s6))">
+          <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+            <button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.on }}" style="width:48px;height:48px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0"><span style="width:{{ d.w }};height:8px;border-radius:var(--r-pill);background:{{ d.bg }};transition:width .2s var(--e-soft),background .2s"></span></button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <p style="margin:0;font-size:13px;color:var(--muted);text-align:center">Valores por clínica. Slots extras de médico a partir de R$ 189 por mês. Taxas do Kyon Pay à parte.</p>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const PLANS = [
+  { name: 'Starter', desc: 'Para consultório com até 2 médicos que quer sair do papel e da planilha.', m: 349, features: ['Até 2 médicos e 1 recepção','Agenda, prontuário e sala de espera','Confirmação de consulta pelo WhatsApp','Receita e atestado com certificado digital','Kyon Pay com Pix e cartão'], cta: 'Contratar Starter' },
+  { name: 'Growth', desc: 'Para clínica que atende convênio e precisa de fila e telemedicina.', m: 899, rec: true, features: ['Até 8 médicos e 3 recepções','Tudo do Starter','CRM WhatsApp com IA e fila Quer marcar','Telemedicina com prontuário lateral','Faturamento TISS e repasse por médico','Rede Neural em beta'], cta: 'Contratar Growth' },
+  { name: 'Scale', desc: 'Para redes e policlínicas com várias unidades.', m: 1890, features: ['Médicos e unidades sem limite','Tudo do Growth','Central do Gestor com contexto por unidade','API e integrações com laboratório','Auditoria e armazenamento estendido','Implementação incluída'], cta: 'Falar com vendas' }
+];
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  scRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, yearly: false, slide: 0 };
+  // telefone: carrossel com o Growth primeiro (order), 86% de largura, scroll-snap e pontos de 48px
+  slideOrder() { return PLANS.map((p, i) => i).sort((a, b) => (PLANS[b].rec ? 1 : 0) - (PLANS[a].rec ? 1 : 0)); }
+  goSlide(k) { const el = this.scRef.current; if (!el) return; const kids = [...el.children].sort((a, b) => a.offsetLeft - b.offsetLeft); const c = kids[k]; if (c) el.scrollTo({ left: c.offsetLeft - 20, behavior: 'smooth' }); }
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+  }
+  renderVals() {
+    const { w, menuOpen, yearly, slide } = this.state;
+    const isMobile = w < 768;
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      segX: yearly ? 'translateX(128px)' : 'translateX(0)',
+      mFg: yearly ? 'var(--muted)' : 'var(--blue-h)', yFg: yearly ? 'var(--blue-h)' : 'var(--muted)',
+      setMonthly: () => this.setState({ yearly: false }), setYearly: () => this.setState({ yearly: true }),
+      feeCols: w >= 900 ? '240px minmax(0,1fr)' : 'minmax(0,1fr)',
+      planCols: isMobile ? 'none' : w >= 1180 ? 'repeat(3,minmax(0,1fr))' : 'minmax(0,1fr)',
+      planFlow: isMobile ? 'column' : 'row', planOv: isMobile ? 'auto' : 'visible', planSnap: isMobile ? 'x mandatory' : 'none',
+      planGap: isMobile ? 'var(--s3)' : 'var(--s5)', planBleed: isMobile ? '0 calc(-1 * var(--s5))' : '0', planPad: isMobile ? '0 var(--s5)' : '0',
+      scRef: this.scRef,
+      onPlanScroll: e => { if (!isMobile) return; const el = e.currentTarget, c = el.children[0], step = c ? c.offsetWidth + 12 : 1; const n = Math.max(0, Math.min(PLANS.length - 1, Math.round(el.scrollLeft / step))); if (n !== this.state.slide) this.setState({ slide: n }); },
+      dots: this.slideOrder().map((pi, k) => ({ label: 'Ver ' + PLANS[pi].name, on: k === slide, w: k === slide ? '24px' : '8px', bg: k === slide ? 'var(--blue)' : 'var(--hair)', go: () => this.goSlide(k) })),
+      plans: PLANS.map((p, i) => {
+        const price = yearly ? Math.round(p.m * 10 / 12) : p.m;
+        return {
+          name: p.name, desc: p.desc, rec: !!p.rec, features: p.features, cta: p.cta,
+          price: 'R$ ' + price.toLocaleString('pt-BR'),
+          billing: yearly ? `R$ ${(p.m * 10).toLocaleString('pt-BR')} cobrados uma vez por ano` : 'Cobrança mensal, cancele quando quiser',
+          ring: p.rec ? 'inset 0 0 0 2px var(--blue)' : 'none',
+          btnH: p.rec ? '52px' : '52px',
+          btnBg: p.rec ? 'var(--blue)' : 'var(--ice)', btnFg: p.rec ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', btnHover: p.rec ? 'var(--blue-h)' : 'var(--ice-2)',
+          delay: String(i * .06), order: isMobile && p.rec ? -1 : 0
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

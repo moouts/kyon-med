@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="integracoes-ia" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="integracoes-ia" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+      <dc-import name="Molde Conexão" title="Integrações de IA" sub="Provedores externos de modelo, opcionais. A rede neural Kyon funciona sem nenhum deles." state="{{ estado }}" primary="Conectar provedor" items="{{ items }}" empty="{{ empty }}" error="{{ error }}" hint-size="100%,560px"></dc-import>
+      <sc-if value="{{ showNote }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:var(--s3);padding:var(--s4) var(--s5);border-radius:var(--r-fr);background:var(--surface);font-size:15px;color:var(--text);line-height:1.45;text-wrap:pretty"><span style="width:18px;height:18px;flex:none;margin-top:2px;background:var(--muted);-webkit-mask:url(icones/shield-check.svg) center/18px 18px no-repeat;mask:url(icones/shield-check.svg) center/18px 18px no-repeat"></span><span>Dados de paciente nunca saem para um provedor externo sem anonimização. Revelar ou trocar uma chave fica registrado na auditoria.</span></div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;desconectado&quot;,&quot;conectado&quot;,&quot;erro&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;conectado&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const { w, menuOpen } = this.state, isMobile = w < 768;
+    const estado = this.props.estado ?? 'conectado';
+    const disc = { title: 'Desconectar este provedor?', text: 'Os agentes e comandos que usam este modelo voltam para a rede neural Kyon. Nenhuma conversa é perdida.', cta: 'Desconectar' };
+    return {
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      estado, showNote: estado !== 'desconectado',
+      items: [
+        { title: 'Anthropic', meta: 'Usado em /conduta e /laudo', badge: 'Conectado', tone: 'ok', errorBadge: 'Chave recusada', errorTone: 'danger',
+          facts: [{ k: 'Modelo em uso', v: 'Claude Sonnet' }, { k: 'Consumo em novembro', v: 'R$ 412,80' }, { k: 'Chamadas no mês', v: '2.318' }, { k: 'Limite mensal', v: 'R$ 800,00' }],
+          secret: { label: 'Chave de API', masked: 'sk-ant-•••• •••• •••• 7f3a', full: 'sk-ant-api03-Qm8x2LkT9vRw4NpZ7f3a', okText: 'Conexão funcionando · 410 ms' },
+          actions: ['Trocar chave', 'Definir limite', { label: 'Desconectar', tone: 'danger', confirm: disc }] },
+        { title: 'Google Cloud', meta: 'Transcrição do ditado por voz', badge: 'Conectado', tone: 'ok',
+          facts: [{ k: 'Modelo em uso', v: 'Speech-to-Text' }, { k: 'Consumo em novembro', v: 'R$ 96,40' }, { k: 'Minutos no mês', v: '1.140' }, { k: 'Limite mensal', v: 'R$ 200,00' }],
+          secret: { label: 'Chave de API', masked: 'AIza•••• •••• •••• Kq2B', full: 'AIzaSyD8-x4LmQ7rT2vPw0nKq2B', okText: 'Conexão funcionando · 260 ms' },
+          actions: ['Trocar chave', 'Definir limite', { label: 'Desconectar', tone: 'danger', confirm: disc }] }
+      ],
+      empty: { title: 'Nenhum provedor conectado', text: 'Conecte um provedor só se quiser usar um modelo externo específico em algum comando. Tudo continua funcionando sem isso.', note: 'A rede neural Kyon já atende o agente do WhatsApp, os resumos e os rascunhos do Rede Neural.', cta: 'Conectar provedor' },
+      error: { title: 'A Anthropic recusou a chave às 09:58', text: 'Os comandos /conduta e /laudo voltaram para a rede neural Kyon até a chave ser trocada. Nenhuma resposta ficou sem sair.', cta: 'Trocar chave' }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "Kyon Med",
+  "short_name": "Kyon Med",
+  "lang": "pt-BR",
+  "start_url": "Dashboard Clínica.dc.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#FFFFFF",
+  "background_color": "#EEF1F8",
+  "icons": [
+    {
+      "src": "marca/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "marca/icone-512-claro.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

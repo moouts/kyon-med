@@ -1,0 +1,33 @@
+// Ícone antes do texto nos badges de status (mesmo padrão da Agenda de hoje no Dashboard).
+// Badge marcado com data-badge; o ícone é o ::before do próprio badge, via --bi.
+(function () {
+  if (window.__kyonBadges) return;
+  window.__kyonBadges = 1;
+  var MAP = [
+    [/cancel|recus|negad|falt|vencid|expirad|erro|falh|bloque|inativ|desconect|glosa|estorn|reprov|offline|sem conex/i, 'circle-x'],
+    [/sem confirm|não confirm|aguard|pendent|atras|análise|analise|revis|vence |vence$|expira |baixo|crític|critic|atenção|parcial|incomplet/i, 'circle-alert-badge'],
+    [/conclu|finaliz|confirm|pago|paga$|aprovad|ativ|conectad|enviad|em dia|válid|valid|recebid|liberad|assinad|emitid|publicad|disponív|online|ok$/i, 'circle-check-badge'],
+    [/em atendimento|atendendo/i, 'stethoscope'],
+    [/sala de espera|na espera|esperando/i, 'armchair'],
+    [/teleconsulta|vídeo|video/i, 'video'],
+    [/agendad|marcad/i, 'calendar-check'],
+    [/novo|nova|beta/i, 'sparkles']
+  ];
+  function pick(t) { for (var i = 0; i < MAP.length; i++) if (MAP[i][0].test(t)) return MAP[i][1]; return 'dot'; }
+  function apply() {
+    var els = document.querySelectorAll('[data-badge]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], t = (el.textContent || '').trim();
+      if (el.__bt === t) continue;
+      el.__bt = t;
+      var ic = el.getAttribute('data-badge-ic') || pick(t);
+      el.style.setProperty('--bi', 'url(' + (window.kyonIcone ? window.kyonIcone(ic) : 'icones/' + ic + '.svg') + ')');
+      el.style.setProperty('--bd', 'block');
+      el.style.setProperty('--bpl', /^circle-/.test(ic) ? '7px' : '10px');
+    }
+  }
+  var q = 0;
+  function sched() { if (q) return; q = requestAnimationFrame(function () { q = 0; apply(); }); }
+  function start() { apply(); new MutationObserver(sched).observe(document.documentElement, { childList: true, subtree: true, characterData: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

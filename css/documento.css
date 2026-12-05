@@ -1,0 +1,214 @@
+/* Kyon Med · documento.css
+   Componentes dos documentos comerciais (leitura em tela e impressão A4).
+   Só lê tokens de css/app-base.css; nenhum token novo aqui.
+   Carregar depois de app-base.css. Comportamento em js/documento.js. */
+
+/* ---------- base ---------- */
+html,body{background:var(--surface)}
+.doc{font-size:18px;line-height:1.65;color:var(--text);font-optical-sizing:auto;font-variant-numeric:normal}
+:where(.doc) p{margin:0;text-wrap:pretty}
+.doc strong{font-weight:600;color:var(--ink)}
+.doc em{font-style:italic}
+.doc-fluxo>*+*,.folha-corpo>*+*{margin-top:var(--s4)}
+
+/* ---------- títulos ---------- */
+.t1{margin:0 0 var(--s6);font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.t1-num,.t2-num{color:var(--muted)}
+.t2{margin:0;font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.t3{margin:0;font-size:18px;line-height:1.4;font-weight:600;letter-spacing:-.025em;color:var(--ink)}
+.doc-fluxo>.t2,.folha-corpo>.t2{margin-top:var(--s10)}
+.doc-fluxo>.t3,.folha-corpo>.t3{margin-top:var(--s8)}
+.doc-fluxo>.t1+*,.folha-corpo>.t1+*{margin-top:0}
+.doc-fluxo>.t2+*,.folha-corpo>.t2+*,.doc-fluxo>.t3+*,.folha-corpo>.t3+*{margin-top:var(--s3)}
+
+/* 3.7 rótulo de bloco */
+.rotulo{font-size:14px;line-height:1.4;font-weight:600;color:var(--ink)}
+.doc-fluxo>.rotulo,.folha-corpo>.rotulo{margin-top:var(--s6)}
+.doc-fluxo>.rotulo+*,.folha-corpo>.rotulo+*{margin-top:var(--s2)}
+
+/* ---------- 3.1 tabela ---------- */
+.tabela{border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+.tabela table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+.tabela th{background:var(--ice);color:var(--ink);font-size:14px;line-height:1.35;font-weight:600;text-align:left;vertical-align:bottom;padding:var(--s3) var(--s4)}
+.tabela td{padding:var(--s3) var(--s4);vertical-align:top;border-top:1px solid var(--line);color:var(--text);overflow-wrap:anywhere}
+.tabela tbody tr:first-child td{border-top:0}
+.tabela td.rot{font-weight:500;color:var(--ink);overflow-wrap:normal}
+.tabela .num{text-align:right;white-space:nowrap}
+.tabela td.num{overflow-wrap:normal}
+.tabela.comparativo th:not(:first-child),.tabela.comparativo td:not(:first-child){width:24%}
+.doc-fluxo>.rotulo+.tabela,.folha-corpo>.rotulo+.tabela{margin-top:var(--s3)}
+.doc-fluxo>.tabela+.tabela,.folha-corpo>.tabela+.tabela{margin-top:var(--s6)}
+
+/* ---------- 3.2 / 3.3 blocos de atenção e recomendação ---------- */
+.atencao,.recomendacao{border-radius:var(--r-md);padding:var(--s4) var(--s5);font-size:16px;line-height:1.6;color:var(--ink);border-left:3px solid}
+.atencao{background:var(--warn-bg);border-left-color:var(--warn)}
+.recomendacao{background:var(--ok-bg);border-left-color:var(--ok)}
+.doc-fluxo>.atencao,.doc-fluxo>.recomendacao,.folha-corpo>.atencao,.folha-corpo>.recomendacao{margin-top:var(--s6)}
+.doc-fluxo>.atencao+*,.doc-fluxo>.recomendacao+*,.folha-corpo>.atencao+*,.folha-corpo>.recomendacao+*{margin-top:var(--s6)}
+
+/* ---------- 3.4 fala e resposta ---------- */
+.fala,.resposta{border-radius:var(--r-fr);padding:var(--s5) var(--s6);font-size:17px;line-height:1.6;white-space:pre-line;border-left:3px solid}
+.fala{background:var(--ice);color:var(--ink);border-left-color:var(--blue)}
+.resposta{background:var(--surface);color:var(--text);border:1px solid var(--line);border-left:3px solid var(--hair)}
+.fala-quem{font-size:13px;line-height:1.4;font-weight:500;color:var(--muted)}
+.fala-quem+.fala,.fala-quem+.resposta{margin-top:6px !important}
+.par{display:flex;flex-direction:column;gap:var(--s3)}
+
+/* bloco partido entre páginas */
+.atencao.corte-fim,.recomendacao.corte-fim{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.atencao.corte-inicio,.recomendacao.corte-inicio{border-top-left-radius:0;border-top-right-radius:0}
+
+/* ---------- 3.5 citação de posicionamento ---------- */
+.citacao{margin:var(--s8) 0 !important;font-size:24px;line-height:1.3;font-weight:600;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.citacao::before{content:"";display:block;width:40px;height:2px;background:var(--blue);margin-bottom:var(--s4)}
+.citacao+*{margin-top:0 !important}
+
+/* ---------- 3.6 listas ---------- */
+.lista{margin:0;padding:0;list-style:none}
+.lista>li{position:relative;padding-left:20px}
+.lista>li+li{margin-top:10px}
+ul.lista>li::before{content:"";position:absolute;left:2px;top:.78em;width:4px;height:4px;background:var(--blue)}
+ol.lista>li{padding-left:28px}
+.li-n{position:absolute;left:0;top:0;color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* lista de decisão (Contexto, seção 11) */
+.lista-decisao>li{padding:var(--s5) 0 var(--s5) 36px;border-top:1px solid var(--line)}
+.lista-decisao>li+li{margin-top:0}
+.lista-decisao>li:last-child{border-bottom:1px solid var(--line)}
+.lista-decisao .li-n{top:var(--s5)}
+.anotar{display:none}
+
+/* ---------- capa (tela) ---------- */
+.capa-tela{display:flex;flex-direction:column;padding-bottom:var(--s16)}
+.capa-logo{width:188px;height:auto;aspect-ratio:1517/258;display:block;align-self:flex-start}
+.capa-fio{height:1px;background:var(--line);margin-top:var(--s6)}
+.capa-titulo{margin:var(--s16) 0 0;font-size:48px;line-height:1.08;font-weight:600;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.capa-sub{margin-top:var(--s4);font-size:21px;line-height:1.4;color:var(--muted);text-wrap:balance}
+.capa-meta{margin-top:var(--s12);display:flex;flex-direction:column;gap:var(--s1);font-size:14px;line-height:1.5;color:var(--muted)}
+
+/* ---------- versão de tela ---------- */
+.doc-progresso{position:fixed;top:0;left:0;right:0;height:2px;z-index:30;pointer-events:none}
+.doc-progresso>span{display:block;height:100%;width:0;background:var(--blue)}
+.doc-nav{position:fixed;top:0;left:0;bottom:0;width:260px;z-index:20;display:flex;flex-direction:column;gap:var(--s6);padding:var(--s8) var(--s5) var(--s6);background:var(--surface);border-right:1px solid var(--line);overflow-y:auto}
+.doc-nav-logo{width:129px;height:auto;aspect-ratio:1517/258;display:block}
+.doc-nav-nome{font-size:14px;line-height:1.4;font-weight:600;color:var(--ink);margin-top:calc(var(--s2) * -1)}
+.doc-nav-lista{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.doc-nav-lista a{display:grid;grid-template-columns:22px 1fr;gap:var(--s1);padding:7px var(--s2);border-radius:var(--r-sm);font-size:14px;line-height:1.4;color:var(--muted)}
+.doc-nav-lista a:hover{color:var(--ink);background:var(--ice)}
+.doc-nav-lista a[aria-current="true"]{color:var(--blue);font-weight:500;background:var(--new-bg);transition:color var(--t-ui) var(--e-soft),background var(--t-ui) var(--e-soft)}
+.doc-nav-lista a.sub{grid-template-columns:30px 1fr;padding:4px var(--s2) 4px 30px;font-size:13px}
+.doc-nav-lista .n{font-variant-numeric:tabular-nums}
+.doc-nav-ferramentas{margin-top:auto;display:flex;flex-direction:column;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--line)}
+.doc-botao{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:100%;min-height:40px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;text-align:left}
+.doc-botao:hover{background:var(--ice)}
+.doc-botao[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.doc-botao-estado{font-size:13px;color:var(--muted);font-weight:400}
+.doc-botao[aria-pressed="true"] .doc-botao-estado{color:var(--blue)}
+.doc-topo{display:none}
+.doc-veu{display:none}
+.doc-tela{margin-left:260px;padding:var(--s16) var(--s12) 160px;background:var(--surface)}
+.doc-coluna{max-width:680px;margin:0 auto}
+.doc-fonte .secao{padding-top:56px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:var(--s6)}
+.doc-fonte .secao:first-of-type{border-top:0;margin-top:0;padding-top:var(--s8)}
+.doc-fonte .t2,.doc-fonte .t3{scroll-margin-top:var(--s6)}
+.doc-impressao{display:none}
+
+@media (max-width:1023px){
+  .doc-nav{display:none;width:min(320px,86vw);box-shadow:var(--elev-xl);z-index:50}
+  .doc-app.sumario-aberto .doc-nav{display:flex}
+  .doc-app.sumario-aberto .doc-veu{display:block;position:fixed;inset:0;z-index:40;background:rgba(17,19,21,.32)}
+  .doc-topo{display:flex;position:sticky;top:0;z-index:15;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s5);background:var(--surface);border-bottom:1px solid var(--line)}
+  .doc-topo img{width:118px;height:auto;aspect-ratio:1517/258}
+  .doc-topo .doc-botao{width:auto;min-height:44px}
+  .doc-tela{margin-left:0;padding:var(--s10) var(--s5) 120px}
+  .capa-titulo{font-size:40px}
+}
+@media (max-width:560px){
+  .tabela table{font-size:15px}
+  .tabela th,.tabela td{padding:10px var(--s3)}
+  .capa-titulo{font-size:34px}
+}
+
+/* ---------- páginas A4 (impressão e prova) ---------- */
+.folha{position:relative;width:210mm;height:297mm;padding:24mm 22mm;background:var(--surface);overflow:hidden;color:var(--text);font-size:18px;line-height:1.65}
+.folha-corpo{height:249mm;overflow:hidden}
+.folha-corpo>:first-child{margin-top:0 !important}
+.folha-cab{position:absolute;top:11mm;left:22mm;right:22mm;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);font-size:12px;line-height:1;color:var(--muted)}
+.folha-cab img{width:20px;height:auto;aspect-ratio:314/221;flex:none;display:block;image-rendering:auto}
+.folha-rod{position:absolute;bottom:11mm;left:22mm;right:22mm;text-align:right;font-size:12px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.folha-trilha{position:absolute;right:10mm;display:flex;align-items:flex-start;gap:5px;font-size:11px;line-height:1;color:var(--muted)}
+.folha-trilha::after{content:"";align-self:stretch;width:2px;background:var(--hair)}
+.folha-trilha[data-trilha="clinica"]::after{background:var(--blue)}
+.folha-trilha span{writing-mode:vertical-rl}
+.folha .capa-folha{display:flex;flex-direction:column;height:100%}
+.folha .capa-folha .capa-titulo{margin-top:auto;max-width:none}
+.folha .capa-folha .capa-meta{margin-top:auto}
+.folha .capa-folha .capa-sub{margin-bottom:56mm}
+.sumario-titulo{margin:0 0 var(--s8);font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.025em;color:var(--ink)}
+.sumario-lista{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.sumario-lista a{display:flex;align-items:baseline;gap:var(--s2);padding:7px 0;color:var(--ink);font-size:17px;line-height:1.4}
+.sumario-lista a .n{min-width:28px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sumario-lista a .pont{flex:1;border-bottom:1px dotted var(--hair);transform:translateY(-4px);min-width:var(--s6)}
+.sumario-lista a .pg{color:var(--muted);font-variant-numeric:tabular-nums}
+.sumario-lista li.sub a{padding:2px 0 2px 28px;font-size:14px;color:var(--text)}
+.sumario-lista li.sub a .n{min-width:36px}
+.folha .lista-decisao>li{display:grid;grid-template-columns:minmax(0,1fr) 46mm;gap:6mm}
+.folha .anotar{display:flex;flex-direction:column;justify-content:space-evenly;border-left:1px solid var(--line);padding-left:4mm;min-height:22mm}
+.folha .anotar i{display:block;height:0;border-bottom:1px solid var(--line)}
+
+/* página que precisa caber inteira (folha de cola): reduz o respiro em degraus, nunca o texto */
+.compacta-1>*+*{margin-top:var(--s3)}
+.compacta-1 .tabela th,.compacta-1 .tabela td{padding:9px var(--s3)}
+.compacta-1 .t1{margin-bottom:var(--s4)}
+.compacta-2>*+*{margin-top:var(--s2)}
+.compacta-2 .tabela th,.compacta-2 .tabela td{padding:6px 10px}
+.compacta-2 .t1{margin-bottom:var(--s3)}
+.compacta-2 .tabela table{line-height:1.4}
+.compacta-2>.rotulo{margin-top:var(--s4)}
+.compacta-3>*+*{margin-top:6px}
+.compacta-3 .tabela th,.compacta-3 .tabela td{padding:4px 8px}
+.compacta-3 .tabela table{line-height:1.32}
+.compacta-3{line-height:1.45}
+.compacta-3>.rotulo{margin-top:var(--s3)}
+.compacta-4,.compacta-5{line-height:1.45}
+.compacta-4>*+*,.compacta-5>*+*{margin-top:6px}
+.compacta-4>.rotulo,.compacta-5>.rotulo{margin-top:var(--s3)}
+.compacta-4 .t1,.compacta-5 .t1{margin-bottom:var(--s3)}
+.compacta-4 .tabela th,.compacta-4 .tabela td,.compacta-5 .tabela th,.compacta-5 .tabela td{padding:4px 8px}
+.compacta-4 .tabela table{font-size:14px;line-height:1.32}
+.compacta-4 .tabela th{font-size:13px}
+.compacta-4>p{font-size:16px}
+.compacta-5 .tabela table{font-size:13px;line-height:1.3}
+.compacta-5 .tabela th{font-size:12px}
+.compacta-5>p{font-size:15px}
+
+/* ICP: fichas de segmento idênticas */
+.t2-meta{color:var(--muted);font-weight:500}
+.tabela.ficha table{table-layout:fixed}
+.tabela.ficha th:first-child,.tabela.ficha td:first-child{width:30%}
+.folha .tabela.ficha table{font-size:15px;line-height:1.45}
+.folha .tabela.ficha td{padding:10px 14px}
+.rotulo+.citacao{margin-top:var(--s3) !important}
+
+/* Roteiro: scorecard para preencher */
+.tabela.preencher td.nota,.tabela.preencher th.nota{width:30mm;text-align:center;white-space:nowrap}
+.folha .tabela.preencher td.nota{height:15mm;vertical-align:middle;letter-spacing:.35em}
+
+/* prova de impressão em tela */
+.doc-app.modo-a4 .doc-tela{display:none}
+.doc-app.modo-a4 .doc-impressao{display:flex;flex-direction:column;align-items:center;gap:var(--s8);margin-left:260px;padding:var(--s12) var(--s6) 120px;background:var(--ice-2);min-height:100vh}
+.doc-app.modo-a4 .folha::after{content:"";position:absolute;inset:24mm 22mm;outline:1px dashed var(--hair);pointer-events:none}
+.doc-app.modo-a4 .folha-n{position:absolute;top:4mm;left:4mm;font-size:11px;color:var(--muted)}
+.folha-n{display:none}
+@media (max-width:1023px){.doc-app.modo-a4 .doc-impressao{margin-left:0;overflow-x:auto;align-items:flex-start}}
+
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:var(--surface)}
+  .doc-nav,.doc-topo,.doc-veu,.doc-progresso,.doc-tela{display:none !important}
+  .doc-impressao{display:block !important;margin:0 !important;padding:0 !important;background:none !important}
+  .folha{break-after:page;page-break-after:always}
+  .folha:last-child{break-after:auto;page-break-after:auto}
+  .folha::after,.folha-n{display:none !important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

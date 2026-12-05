@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<meta name="design_doc_mode" content="canvas"></meta>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style>html,body{margin:0;background:#E9ECF3;font-family:"Inter",system-ui,sans-serif;color:var(--text)}a{color:var(--blue)}a:hover{color:var(--blue-h)}</style>
+</helmet>
+<div style="padding:48px;display:flex;flex-direction:column;gap:40px;width:max-content">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:880px">
+    <h1 style="margin:0;font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Fixar itens no menu</h1>
+    <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Até cinco itens sobem para Fixados, no topo da barra. O item sai do grupo e, ao desafixar, volta para o lugar de origem. Padrão de fábrica: só o Chat Interno.</p>
+  </div>
+  <sc-for list="{{ themes }}" as="t" hint-placeholder-count="2">
+    <section data-theme="{{ t.theme }}" style="background:var(--ice);border-radius:var(--r-card);padding:32px;display:flex;flex-direction:column;gap:24px;color:var(--text)">
+      <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ t.label }}</h2>
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px;max-width:2000px">
+        <sc-for list="{{ t.frames }}" as="f" hint-placeholder-count="8">
+          <figure style="margin:0;display:flex;flex-direction:column;gap:12px;width:560px">
+            <div style="position:relative;width:560px;height:680px;border-radius:var(--r-fr);overflow:hidden;background:var(--ice);border:1px solid var(--line);display:flex;transform:translateZ(0)">
+              <dc-import name="Sidebar" demo="{{ f.demo }}" tema="{{ t.tema }}" active="agenda" height="680px" fixados="{{ f.fixados }}" demo-hover="{{ f.hover }}" demo-drag="{{ f.drag }}" demo-ctx="{{ f.ctx }}" demo-tip="{{ f.tip }}" hint-size="72px,680px"></dc-import>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+                <div style="height:64px;flex:none;background:var(--surface);border-bottom:1px solid var(--line)"></div>
+                <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
+                  <div style="height:96px;background:var(--surface);border-radius:var(--r-fr)"></div>
+                  <div style="height:220px;background:var(--surface);border-radius:var(--r-fr)"></div>
+                </div>
+              </div>
+            </div>
+            <figcaption style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:15px;font-weight:600;color:var(--ink)">{{ f.n }} · {{ f.title }}</span>
+              <span style="font-size:14px;color:var(--muted);text-wrap:pretty">{{ f.desc }}</span>
+            </figcaption>
+          </figure>
+        </sc-for>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:12px;width:390px">
+          <div style="position:relative;width:390px;height:780px;border-radius:40px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;transform:translateZ(0)">
+            <div style="height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line)">
+              <sc-if value="{{ t.claro }}" hint-placeholder-val="{{ true }}"><img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="Kyon Med" width="153" height="26" style="display:block;width:153px;height:26px"></img></sc-if>
+              <sc-if value="{{ t.escuro }}" hint-placeholder-val="{{ false }}"><img src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="Kyon Med" width="153" height="26" style="display:block;width:153px;height:26px"></img></sc-if>
+              <span style="width:22px;height:22px;background:var(--ink);-webkit-mask:url(icones/x.svg) center/22px 22px no-repeat;mask:url(icones/x.svg) center/22px 22px no-repeat"></span>
+            </div>
+            <div style="flex:1;min-height:0">
+              <dc-import name="Sidebar" full="{{ true }}" edit="{{ true }}" tema="{{ t.tema }}" active="agenda" fixados="{{ phonePins }}" style="height:100%" hint-size="100%,100%"></dc-import>
+            </div>
+          </div>
+          <figcaption style="display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:15px;font-weight:600;color:var(--ink)">9 · Editar menu no telefone</span>
+            <span style="font-size:14px;color:var(--muted);text-wrap:pretty">Sem hover: "Editar menu" no rodapé mostra alfinete em todos os itens e alça nos fixados. Sai por Concluir. Pressionar e segurar 500ms num item abre a folha Fixar ou Desafixar. A barra de abas do rodapé não muda.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const FIVE = ['chat', 'agenda', 'pacientes', 'crm', 'faturamento'];
+const FRAMES = [
+  { demo: 'aberta', title: 'Padrão de fábrica', desc: 'Só o Chat Interno fixado, com o alfinete sólido em --blue sempre visível. Ele saiu do grupo Comunicação.' },
+  { demo: 'aberta', hover: 'telemedicina', title: 'Passagem sobre um item', desc: 'O alfinete entra à direita com opacity .16s, só depois que a barra terminou de abrir. O rótulo já tinha o espaço reservado.' },
+  { demo: 'aberta', fixados: ['chat', 'agenda', 'pacientes'], hover: 'agenda', title: 'Três fixados', desc: 'Agenda e Pacientes saíram de Atendimento. No hover de um fixado, a alça de arraste toma o lugar do ícone.' },
+  { demo: 'aberta', fixados: FIVE, hover: 'telemedicina', tip: { id: 'telemedicina', pin: true, text: 'Limite de 5 fixados. Desafixe um para fixar outro.', left: '280px' }, title: 'Cinco fixados', desc: 'Limite atingido: o alfinete dos demais fica desabilitado e a dica explica por quê.' },
+  { demo: 'aberta', fixados: ['chat', 'agenda', 'pacientes'], drag: { id: 'chat', to: 1, dy: 74 }, title: 'Arrastando dentro de Fixados', desc: 'O item reduz para .98 e ganha --elev-lg. Os outros abrem espaço em 300ms; a linha azul marca o destino. Soltar fora desafixa.' },
+  { demo: 'aberta', fixados: [], title: 'Nenhum fixado', desc: 'A área some inteira, sem título órfão. O Dashboard volta a ser o primeiro item.' },
+  { demo: 'trilho', fixados: ['chat', 'agenda', 'pacientes'], title: 'Barra recolhida', desc: 'Fixados no topo do trilho, na ordem definida, separados por fio de 1px com 8px de respiro. Sem alfinete no trilho.' },
+  { demo: 'aberta', fixados: ['chat', 'agenda'], ctx: { id: 'agenda', area: 'fix', x: 150, y: 150 }, title: 'Menu de contexto', desc: 'Botão direito: Fixar ou Desafixar. Na área de Fixados, também Restaurar padrão, com confirmação em linha.' }
+];
+class Component extends DCLogic {
+  renderVals() {
+    const frames = FRAMES.map((f, i) => ({ hover: null, drag: null, ctx: null, tip: null, fixados: null, ...f, n: String(i + 1) }));
+    return {
+      phonePins: ['chat', 'agenda'],
+      themes: [
+        { theme: 'light', tema: 'claro', claro: true, escuro: false, label: 'Tema claro', frames },
+        { theme: 'dark', tema: 'escuro', claro: false, escuro: true, label: 'Tema escuro', frames }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+<style>html,body{scroll-behavior:smooth}</style>
+</helmet>
+<div style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;z-index:20">
+      <dc-import name="Sidebar" active="agentes" collapsed="{{ collapsed }}" style="height:100%" hint-size="272px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:30">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:40;background:var(--surface)">
+        <dc-import name="Sidebar" active="agentes" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s4)">
+      <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+        <dc-import name="Molde Lista" illus="agentes" title="Agentes de IA" sub="Quem responde o WhatsApp da clínica quando a equipe não está. Cada agente segue as regras que você define aqui." state="{{ estado }}" layout="cards" primary="Novo agente" cards="{{ cards }}" empty="{{ empty }}" hint-size="100%,520px"></dc-import>
+        <span style="font-size:14px;color:var(--muted);text-wrap:pretty">O agente sugere e encaminha. Nenhum agente decide conduta clínica, e toda resposta pode conter erro.</span>
+        <button onClick="{{ openConfig }}" style="align-self:flex-start;height:42px;padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer">Abrir configuração da Lia</button>
+      </sc-if>
+      <sc-if value="{{ isConfig }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ openList }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:32px;padding:0;border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer"><span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(https://unpkg.com/lucide-static@0.469.0/icons/chevron-left.svg) center/16px 16px no-repeat;mask:url(https://unpkg.com/lucide-static@0.469.0/icons/chevron-left.svg) center/16px 16px no-repeat"></span>Agentes de IA</button>
+        <div style="display:grid;grid-template-columns:{{ cfgCols }};gap:var(--s6);align-items:start">
+          <dc-import name="Molde Config" title="Lia · agendamento e dúvidas" sub="Responde no +55 11 3051-7720. As mudanças valem depois de publicar." secondary="Pausar agente" groups="{{ groups }}" hint-size="100%,2000px"></dc-import>
+          <aside data-rv="0" style="position:{{ testPos }};top:88px;background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;height:{{ testH }};min-height:0;overflow:hidden">
+            <div style="flex:none;padding:var(--s5) var(--s5) var(--s3);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:17px;font-weight:600;color:var(--ink)">Testar antes de publicar</span>
+              <span style="font-size:13px;color:var(--muted)">Nada aqui chega a paciente nenhum.</span>
+            </div>
+            <div style="flex:1;min-height:0;overflow-y:auto;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)">
+              <sc-for list="{{ testMsgs }}" as="m" hint-placeholder-count="4">
+                <div style="display:flex;justify-content:{{ m.justify }}">
+                  <div style="max-width:86%;padding:var(--s3) var(--s4);border-radius:var(--r-fr);background:{{ m.bg }};font-size:15px;line-height:1.45;color:var(--text);display:flex;flex-direction:column;gap:var(--s1)">
+                    <sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:500;color:var(--blue-h)">Lia</span></sc-if>
+                    <span style="text-wrap:pretty">{{ m.text }}</span>
+                    <sc-if value="{{ m.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--warn)">{{ m.note }}</span></sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="flex:none;padding:var(--s3) var(--s4);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s2)">
+              <span style="font-size:13px;color:var(--muted)">Resposta gerada por IA. Pode conter erros.</span>
+              <div style="display:flex;gap:var(--s2)">
+                <input placeholder="Escreva como um paciente" style="flex:1;min-width:0;height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-pill);font-size:16px;outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>
+                <button aria-label="Enviar teste" style="width:48px;height:48px;flex:none;border:0;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;cursor:pointer"><span style="width:20px;height:20px;background:var(--ink);-webkit-mask:url(https://unpkg.com/lucide-static@0.469.0/icons/send.svg) center/20px 20px no-repeat;mask:url(https://unpkg.com/lucide-static@0.469.0/icons/send.svg) center/20px 20px no-repeat"></span></button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;vista&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lista&quot;,&quot;config&quot;],&quot;default&quot;:&quot;lista&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;},&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;vazio&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+const LOCK = 'Sempre passa para uma pessoa. Não pode ser desligado, por segurança do paciente.';
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: null };
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const { w, menuOpen } = this.state, isMobile = w < 768;
+    const view = this.state.view ?? (this.props.vista ?? 'lista');
+    const wide = w >= 1280;
+    return {
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      estado: this.props.estado ?? 'dados',
+      isList: view === 'lista', isConfig: view === 'config',
+      openConfig: () => this.setState({ view: 'config' }), openList: () => this.setState({ view: 'lista' }),
+      cards: [
+        { title: 'Lia · agendamento e dúvidas', meta: 'WhatsApp +55 11 3051-7720', badge: 'Ativo', tone: 'ok', facts: [{ k: 'Conversas em 7 dias', v: '612' }, { k: 'Taxa de agendamento', v: '38%' }, { k: 'Passou para humano', v: '94 vezes' }, { k: 'Publicado em', v: '18/11/2026' }], action: 'Configurar' },
+        { title: 'Lia Financeiro', meta: 'WhatsApp +55 11 98742-1100', badge: 'Ativo', tone: 'ok', facts: [{ k: 'Conversas em 7 dias', v: '118' }, { k: 'Boletos enviados', v: '71' }, { k: 'Passou para humano', v: '12 vezes' }, { k: 'Publicado em', v: '02/10/2026' }], action: 'Configurar' },
+        { title: 'Pós-consulta', meta: 'Sem número vinculado', badge: 'Pausado', tone: 'warn', facts: [{ k: 'Conversas em 7 dias', v: '0' }, { k: 'Taxa de agendamento', v: 'Sem dados' }, { k: 'Passou para humano', v: 'Sem dados' }, { k: 'Pausado em', v: '05/11/2026' }], action: 'Configurar' }
+      ],
+      empty: { title: 'Nenhum agente criado', text: 'O agente responde o WhatsApp fora do horário, marca consulta e passa para a equipe o que precisa de uma pessoa. Comece pelo de agendamento.', cta: 'Criar agente de agendamento' },
+      cfgCols: wide ? 'minmax(0,1fr) 360px' : 'minmax(0,1fr)',
+      testPos: wide ? 'sticky' : 'static', testH: wide ? 'calc(100svh - 112px)' : '560px',
+      groups: [
+        { id: 'identidade', title: 'Identidade', fields: [
+          { kind: 'text', label: 'Nome', value: 'Lia' },
+          { kind: 'text', label: 'Como se apresenta', value: 'Assistente virtual da Clínica Vitta Cardio' },
+          { kind: 'choice', label: 'Tom de voz', value: 'Acolhedor', choices: [
+            { label: 'Formal', example: '"Bom dia. Em que posso ajudá-lo hoje?"' },
+            { label: 'Acolhedor', example: '"Oi, Patrícia! Vou te ajudar a achar um horário."' },
+            { label: 'Direto', example: '"Temos terça às 14h30 ou quinta às 9h. Qual prefere?"' }
+          ] }
+        ] },
+        { id: 'sabe', title: 'O que ele sabe', desc: 'Escreva como explicaria para uma recepcionista nova. O agente só responde a partir daqui.', fields: [
+          { kind: 'textarea', label: 'Endereço e como chegar', rows: 2, value: 'Av. Ibirapuera, 2120, conjunto 84, Moema. Estacionamento conveniado no subsolo, R$ 18 a primeira hora.' },
+          { kind: 'textarea', label: 'Convênios aceitos', rows: 2, value: 'Unimed Nacional, Bradesco Saúde, SulAmérica e Porto Seguro. Não atendemos Amil nem Hapvida.' },
+          { kind: 'textarea', label: 'Preços', rows: 2, value: 'Consulta particular R$ 450. Retorno em até 30 dias sem custo. Ecocardiograma R$ 520.' },
+          { kind: 'textarea', label: 'Especialidades e médicos', rows: 2, value: 'Cardiologia: Dra. Helena Prado, Dr. Paulo Arantes, Dr. Ricardo Tanaka. Endocrinologia: Dra. Camila Rocha.' },
+          { kind: 'textarea', label: 'Orientações de preparo', rows: 3, value: 'Teste ergométrico: roupa leve e tênis, sem café 3 horas antes. Ecocardiograma: sem preparo.' }
+        ] },
+        { id: 'pode', title: 'O que ele pode fazer', fields: [
+          { kind: 'toggle', label: 'Agendar consulta', on: true },
+          { kind: 'toggle', label: 'Remarcar', on: true },
+          { kind: 'toggle', label: 'Cancelar', help: 'Pede confirmação ao paciente antes.', on: true },
+          { kind: 'toggle', label: 'Enviar cobrança e Pix', on: false },
+          { kind: 'toggle', label: 'Enviar orientação de preparo', on: true }
+        ] },
+        { id: 'humano', title: 'Quando passa para humano', desc: 'A conversa vai para a fila de Atendimentos e o agente avisa o paciente que uma pessoa vai responder.', tag: '4 obrigatórias', tagTone: 'neutral', fields: [
+          { kind: 'toggle', label: 'Emergência ou sintoma grave', locked: true, lockNote: LOCK, full: true },
+          { kind: 'toggle', label: 'Resultado de exame', locked: true, lockNote: LOCK, full: true },
+          { kind: 'toggle', label: 'Reclamação', locked: true, lockNote: LOCK, full: true },
+          { kind: 'toggle', label: 'Pedido de informação clínica ou de medicação', locked: true, lockNote: LOCK, full: true },
+          { kind: 'toggle', label: 'Paciente pede para falar com uma pessoa', on: true, full: true },
+          { kind: 'toggle', label: 'Três mensagens sem entender o pedido', on: true, full: true }
+        ] },
+        { id: 'horario', title: 'Horário', fields: [
+          { kind: 'select', label: 'Quando responde', value: 'Sempre, inclusive fora do horário' },
+          { kind: 'textarea', label: 'O que diz fora do horário', rows: 3, value: 'A clínica está fechada agora, mas eu já posso marcar sua consulta. Se for emergência, ligue 192.' }
+        ] }
+      ].map(g => ({ ...g, action: g.id === 'horario' ? 'Publicar alterações' : 'Salvar rascunho' })),
+      testMsgs: [
+        ['p', 'Oi, vocês atendem Unimed?'],
+        ['ai', 'Atendemos, sim! Unimed Nacional é um dos convênios aceitos. Quer marcar uma consulta de cardiologia?'],
+        ['p', 'Estou com dor no peito desde cedo'],
+        ['ai', 'Dor no peito precisa de atenção agora. Se for forte ou vier com falta de ar, ligue 192 ou vá ao pronto-socorro mais próximo. Já chamei uma pessoa da equipe para falar com você.', 'Passou para humano · emergência']
+      ].map(([from, text, note]) => ({ text, isAi: from === 'ai', justify: from === 'p' ? 'flex-start' : 'flex-end', bg: from === 'p' ? 'var(--ice)' : 'var(--new-bg)', note: note || '', hasNote: !!note }))
+    };
+  }
+}
+</script>
+</body>
+</html>

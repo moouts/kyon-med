@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" profile="admin" active="oncologia" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Rede de Oncologia · DRS XVI Sorocaba" user-name="Ana Lúcia Ferreira" user-meta="Administração da plataforma" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" profile="admin" active="oncologia" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Painel</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">Oncologia</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">SUS</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Acompanhamento do prazo de 60 dias entre diagnóstico e início do tratamento, previsto na Lei 12.732/2012.</p>
+        </div>
+        <div data-tfa=".45" style="display:flex;flex-wrap:wrap;gap:var(--s3)">
+          <span style="position:relative;display:block">
+            <select defaultValue="12m" style="height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+              <option value="12m">Últimos 12 meses</option><option value="6m">Últimos 6 meses</option><option value="2026">Ano de 2026</option>
+            </select>
+            <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+          </span>
+          <span style="position:relative;display:block">
+            <select defaultValue="todos" style="height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+              <option value="todos">Todos os tipos de câncer</option><option value="mama">Mama (C50)</option><option value="prostata">Próstata (C61)</option><option value="colo">Colo do útero (C53)</option><option value="colorretal">Colorretal (C18 a C20)</option>
+            </select>
+            <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+          </span>
+        </div>
+      </div>
+
+      <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--s5)">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="5">
+          <div data-rv="{{ k.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
+            <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
+            <span style="font-size:13px;color:{{ k.noteFg }}">{{ k.note }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <section ref="{{ funnelRef }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s6)">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Funil clínico</h2>
+          <span style="font-size:15px;color:var(--muted)">Pacientes diagnosticados nos últimos 12 meses</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+          <sc-for list="{{ funnel }}" as="f" hint-placeholder-count="3">
+            <sc-if value="{{ f.hasRate }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:var(--s2);padding:4px 0 4px {{ ratePad }};font-size:13px;color:var(--muted)">
+                <span style="width:14px;height:14px;background:currentColor;-webkit-mask:url(icones/corner-down-right.svg) center/14px 14px no-repeat;mask:url(icones/corner-down-right.svg) center/14px 14px no-repeat"></span>{{ f.rate }}
+              </div>
+            </sc-if>
+            <div style="display:grid;grid-template-columns:{{ funnelCols }};gap:var(--s2) var(--s5);align-items:center">
+              <div style="display:flex;flex-direction:column;line-height:1.3">
+                <span style="font-size:15px;color:var(--text)">{{ f.label }}</span>
+                <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums">{{ f.v }}</span>
+              </div>
+              <div style="height:40px;border-radius:var(--r-md);background:var(--ice);overflow:hidden">
+                <div style="height:100%;width:{{ f.w }};border-radius:var(--r-md);background:{{ f.color }};transform-origin:left center;transform:{{ f.scale }}"></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <div style="display:grid;grid-template-columns:{{ twoCols }};gap:var(--s5);align-items:start">
+        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Urgência por dias restantes</h2>
+            <span style="font-size:15px;color:var(--muted)">702 pacientes diagnosticados ainda sem tratamento</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);align-items:end;height:220px;border-bottom:1px solid var(--line)">
+            <sc-for list="{{ urgency }}" as="u" hint-placeholder-count="4">
+              <div style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:var(--s2);min-width:0">
+                <span style="font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ u.v }}</span>
+                <div data-grow="{{ u.delay }}" style="width:100%;max-width:72px;height:{{ u.h }};border-radius:var(--r-sm) var(--r-sm) 0 0;background:{{ u.color }};opacity:{{ u.op }};transform-origin:bottom center"></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);margin-top:-12px">
+            <sc-for list="{{ urgency }}" as="u" hint-placeholder-count="4"><span style="font-size:13px;color:{{ u.labelFg }};text-align:center;font-weight:{{ u.labelW }}">{{ u.label }}</span></sc-for>
+          </div>
+        </section>
+
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden">
+          <div style="display:flex;flex-direction:column;gap:2px;padding:0 var(--s6) var(--s3)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Cumprimento por unidade</h2>
+            <span style="font-size:15px;color:var(--muted)">Tratamentos iniciados em até 60 dias</span>
+          </div>
+          <sc-for list="{{ units }}" as="u" hint-placeholder-count="5">
+            <div style="display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4) var(--s6);border-top:1px solid var(--line)">
+              <div style="display:flex;justify-content:space-between;gap:var(--s3);font-size:15px"><span style="color:var(--ink);min-width:0">{{ u.name }}</span><span style="color:{{ u.fg }};font-variant-numeric:tabular-nums;font-weight:500">{{ u.v }}</span></div>
+              <div style="height:6px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar="{{ u.delay }}" style="height:100%;width:{{ u.w }};border-radius:var(--r-pill);background:var(--night);opacity:{{ u.op }};transform-origin:left center"></div></div>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+
+      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Prazo vencido, maior atraso primeiro</h2>
+            <span style="font-size:15px;color:var(--muted)">Dados identificáveis visíveis só para a regulação</span>
+          </div>
+          <a href="#" style="font-size:15px;font-weight:500">Ver os 214</a>
+        </div>
+        <sc-for list="{{ overdue }}" as="o" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:{{ odCols }};gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+            <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500">{{ o.id }}</span><span style="font-size:13px;color:var(--muted)">{{ o.cid }}</span></span>
+            <span style="color:var(--text);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.unit }}</span>
+            <span style="font-variant-numeric:tabular-nums;color:var(--danger-text);font-weight:500;white-space:nowrap">{{ o.days }}</span>
+            <span style="display:flex;justify-content:flex-end"><button onClick="{{ o.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ o.btnBg }};color:{{ o.btnFg }};font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:{{ o.btnHover }}">{{ o.action }}</button></span>
+          </div>
+        </sc-for>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const FUNNEL = [['Diagnosticados',3120],['Tratamento iniciado',2418],['Tratamento concluído',1106]];
+const URG = [['Vencido',214,'danger'],['0 a 10 dias',168,'n1'],['11 a 30 dias',241,'n2'],['31 a 60 dias',79,'n3']];
+const UNITS = [['Hospital Regional de Sorocaba',84.1],['Santa Casa de Itapetininga',79.6],['Hospital de Amor · Campinas',77.2],['AME Oncológico Votorantim',71.8],['Hospital Municipal de Itu',63.5]];
+const OVER = [['Paciente 004821','C50, mama · estadio II','Hospital Municipal de Itu',112],['Paciente 003377','C61, próstata · estadio III','AME Oncológico Votorantim',97],['Paciente 005102','C18, cólon · estadio II','Hospital Municipal de Itu',91],['Paciente 002954','C53, colo do útero · estadio IB','Santa Casa de Itapetininga',84],['Paciente 004410','C34, pulmão · estadio IIIA','Hospital de Amor · Campinas',79]];
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  funnelRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, fp: 1, sent: {} };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => {
+      const reduced = !!this.props.reduceMotion || m.prefersReduced();
+      this.motion = m.attach(this.rootRef.current, {
+        reduced,
+        onHide: () => this.setState({ kpiT: 0 }),
+        onCount: k => { if (k === 'print') { this.stop && this.stop(); return this.setState({ kpiT: 1, fp: 1 }); } if (this.counted) return; this.counted = true; if (reduced) return; this.stop = m.tween(1200, t => this.setState({ kpiT: t })); }
+      });
+      if (reduced) return;
+      this.onScroll = () => {
+        if (this.ticking) return;
+        this.ticking = true;
+        requestAnimationFrame(() => {
+          this.ticking = false;
+          const el = this.funnelRef.current;
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          const vh = window.innerHeight;
+          const p = Math.max(0, Math.min(1, (vh * .95 - r.top) / (vh * .55)));
+          if (Math.abs(p - this.state.fp) > .005) this.setState({ fp: p });
+        });
+      };
+      window.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+      this.onScroll();
+    }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.onScroll && window.removeEventListener('scroll', this.onScroll, { capture: true });
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+    this.stop && this.stop();
+  }
+  renderVals() {
+    const { w, menuOpen, kpiT: t, fp, sent } = this.state;
+    const isMobile = w < 768;
+    const max = FUNNEL[0][1];
+    const umax = Math.max(...URG.map(u => u[1]));
+    const URGC = { danger: ['var(--danger)', 1], n1: ['var(--night)', 1], n2: ['var(--night)', .7], n3: ['var(--night)', .45] };
+    return {
+      rootRef: this.rootRef, funnelRef: this.funnelRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      kpis: [
+        ['Pacientes ativos', Math.round(2847 * t).toLocaleString('pt-BR'), 'Em 5 unidades habilitadas', 'var(--muted)'],
+        ['Em tratamento', Math.round(1932 * t).toLocaleString('pt-BR'), 'Quimio, rádio ou cirurgia', 'var(--muted)'],
+        ['Prazo vencido', Math.round(214 * t).toLocaleString('pt-BR'), 'Mais de 60 dias sem tratamento', 'var(--danger)'],
+        ['Cumprimento da Lei 12.732', (78.4 * t).toFixed(1).replace('.', ',') + '%', '+3,1 pontos desde maio', 'var(--ok)'],
+        ['Diagnóstico até tratamento', Math.round(46 * t) + ' dias', 'Tempo médio', 'var(--muted)']
+      ].map(([label, value, note, noteFg], i) => ({ label, value, note, noteFg, delay: String(i * .06) })),
+      funnelCols: isMobile ? 'minmax(0,1fr)' : '220px minmax(0,1fr)',
+      ratePad: isMobile ? '0' : '0',
+      funnel: FUNNEL.map(([label, v], i) => {
+        const f = Math.max(0, Math.min(1, (fp - i * .2) / .6));
+        const prev = i ? FUNNEL[i - 1][1] : 0;
+        return { label, v: v.toLocaleString('pt-BR'), w: (v / max * 100).toFixed(1) + '%', scale: `scaleX(${f.toFixed(3)})`, color: i === 0 ? 'var(--night)' : 'var(--blue)', hasRate: i > 0, rate: i ? `${(v / prev * 100).toFixed(1).replace('.', ',')}% da etapa anterior` : '' };
+      }),
+      twoCols: w >= 1100 ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)',
+      urgency: URG.map(([label, v, k], i) => ({ label, v: String(v), h: Math.round(v / umax * 170) + 'px', color: URGC[k][0], op: URGC[k][1], labelFg: k === 'danger' ? 'var(--danger-text)' : 'var(--muted)', labelW: k === 'danger' ? 500 : 400, delay: String(i * .06) })),
+      units: UNITS.map(([name, v], i) => ({ name, v: v.toFixed(1).replace('.', ',') + '%', w: v + '%', fg: v < 70 ? 'var(--danger-text)' : 'var(--ink)', op: 1 - i * .12, delay: String(i * .06) })),
+      odCols: isMobile ? 'minmax(0,1fr) auto' : 'minmax(0,1.2fr) minmax(0,1.2fr) 96px 160px',
+      overdue: OVER.map(([id, cid, unit, days], i) => ({
+        id, cid, unit: isMobile ? '' : unit, days: `${days} dias`,
+        action: sent[i] ? 'Encaminhado' : 'Encaminhar à regulação',
+        btnBg: sent[i] ? 'var(--ok-bg)' : 'var(--ice)', btnFg: sent[i] ? 'var(--ok-text)' : 'var(--ink)', btnHover: sent[i] ? 'var(--ok-bg)' : 'var(--ice-2)',
+        onClick: () => this.setState(s => ({ sent: { ...s.sent, [i]: true } }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

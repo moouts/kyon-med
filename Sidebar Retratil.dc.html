@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<meta name="design_doc_mode" content="canvas"></meta>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style>html,body{margin:0;background:#E9ECF3;font-family:"Inter",system-ui,sans-serif;color:var(--text)}a{color:var(--blue)}a:hover{color:var(--blue-h)}</style>
+</helmet>
+<div style="padding:48px;display:flex;flex-direction:column;gap:40px;width:max-content">
+  <div style="display:flex;flex-direction:column;gap:6px;max-width:880px">
+    <h1 style="margin:0;font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Menu retrátil por aproximação</h1>
+    <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">A barra vive em 72px. O ponteiro parado 120ms sobre ela abre o menu completo por cima do conteúdo, sem empurrar. Sai, e ela recolhe em 240ms. Não há modo fixo: o espaço reservado é sempre 72px.</p>
+  </div>
+  <sc-for list="{{ themes }}" as="t" hint-placeholder-count="2">
+    <section data-theme="{{ t.theme }}" style="background:var(--ice);border-radius:var(--r-card);padding:32px;display:flex;flex-direction:column;gap:24px;color:var(--text)">
+      <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ t.label }}</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:32px;max-width:2120px">
+        <sc-for list="{{ t.frames }}" as="f" hint-placeholder-count="7">
+          <figure style="margin:0;display:flex;flex-direction:column;gap:12px;width:640px">
+            <div style="position:relative;width:640px;height:560px;border-radius:var(--r-fr);overflow:hidden;background:var(--ice);border:1px solid var(--line);display:flex;transform:translateZ(0)">
+              <dc-import name="Sidebar" demo="{{ f.demo }}" tema="{{ t.tema }}" active="agenda" height="560px" demo-tip="{{ f.tip }}" hint-size="72px,560px"></dc-import>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+                <div style="height:64px;flex:none;background:var(--surface);border-bottom:1px solid var(--line)"></div>
+                <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
+                  <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Agenda</span>
+                  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+                    <div style="height:96px;background:var(--surface);border-radius:var(--r-fr)"></div>
+                    <div style="height:96px;background:var(--surface);border-radius:var(--r-fr)"></div>
+                  </div>
+                  <div style="height:220px;background:var(--surface);border-radius:var(--r-fr)"></div>
+                </div>
+              </div>
+            </div>
+            <figcaption style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:15px;font-weight:600;color:var(--ink)">{{ f.n }} · {{ f.title }}</span>
+              <span style="font-size:14px;color:var(--muted);text-wrap:pretty">{{ f.desc }}</span>
+            </figcaption>
+          </figure>
+        </sc-for>
+      </div>
+    </section>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const FRAMES = [
+  ['trilho', 'Recolhida', 'Trilho de 72px, sempre reservado: símbolo de 22 × 31px no topo, ícones de contorno de 20px, ativo preenchido em --new-bg. Grupos viram uma lista única separada por fio.'],
+  ['transicao', 'Em transição', 'Largura animando em .2s var(--e-soft). Rótulos já presentes, recortados pela borda. O alfinete ainda não aparece.'],
+  ['aberta', 'Aberta por aproximação', 'Abre 120ms depois que o ponteiro entra. Flutua sobre o conteúdo com --elev-lg e véu de 6%: a página não se mexe. Recolhe ao sair.'],
+  ['trilho', 'Recolhida com dica', 'O rótulo aparece à direita do ícone 400ms depois do foco ou do ponteiro parado, quando a barra não abre.', { id: 'agenda', text: 'Agenda' }],
+  ['tablet', 'Tablet', 'Sem ponteiro fino não há aproximação: o trilho fica fixo em 72px e tocar nele abre a navegação.'],
+  ['tablet-folha', 'Tablet, navegação aberta', 'Toque no trilho abre o menu completo em folha, sobre um véu. Tocar fora fecha.']
+];
+class Component extends DCLogic {
+  renderVals() {
+    const frames = FRAMES.map(([demo, title, desc, tip], i) => ({ demo, title, desc, tip: tip || null, n: String(i + 1) }));
+    return {
+      themes: [
+        { theme: 'light', tema: 'claro', label: 'Tema claro', frames },
+        { theme: 'dark', tema: 'escuro', label: 'Tema escuro', frames }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

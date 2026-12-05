@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<script src="./doc-page.js"></script>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+<style>html,body{background:transparent;color:#000;font-size:medium;line-height:normal} a{color:#000}</style>
+</helmet>
+<doc-page size="a4">
+
+  <section class="page" id="receita" data-screen-label="Receita">
+    <div style="height:100%;padding:18mm 16mm;display:flex;flex-direction:column;gap:9mm;font-size:11pt;line-height:1.45;color:#000">
+      <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;padding-bottom:5mm;border-bottom:1px solid #ccc">
+        <div style="display:flex;gap:4mm;align-items:flex-start">
+          <span style="width:11mm;height:11mm;flex:none;border-radius:2.5mm;border:1.5px solid #000;display:grid;place-items:center;font-size:16pt;font-weight:600;line-height:1">k</span>
+          <div style="display:flex;flex-direction:column;gap:.5mm">
+            <span style="font-size:13pt;font-weight:600;letter-spacing:-.01em">Clínica Vitta Cardio · Moema</span>
+            <span style="font-size:9pt">Av. Ibirapuera, 2120, conj. 84</span>
+            <span style="font-size:9pt;white-space:nowrap">Moema, São Paulo, SP · 04028-001</span>
+            <span style="font-size:9pt">CNPJ 41.287.553/0001-09 · (11) 3051-7720</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.5mm;text-align:right">
+          <span style="font-size:13pt;font-weight:600">Receituário</span>
+          <span style="font-size:9pt">Receita simples · 1 via</span>
+        </div>
+      </header>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2mm 10mm;padding:4mm 5mm;border:1px solid #ccc">
+        <span style="display:flex;flex-direction:column"><span style="font-size:8.5pt">Paciente</span><span style="font-size:12pt;font-weight:600">Rafael Mendes</span></span>
+        <span style="display:flex;flex-direction:column"><span style="font-size:8.5pt">Idade</span><span>52 anos</span></span>
+        <span style="display:flex;flex-direction:column"><span style="font-size:8.5pt">Convênio</span><span>Unimed Nacional</span></span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:6mm">
+        <span style="font-size:9pt;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Uso oral</span>
+        <div style="break-inside:avoid;display:grid;grid-template-columns:7mm minmax(0,1fr);gap:1mm 0">
+          <span style="font-weight:600">1.</span>
+          <span style="display:flex;justify-content:space-between;gap:6mm;font-weight:600"><span>Losartana potássica 50 mg</span><span style="font-weight:400;white-space:nowrap">30 comprimidos</span></span>
+          <span></span>
+          <span>Tomar 1 comprimido pela manhã, todos os dias. Uso contínuo.</span>
+        </div>
+        <div style="break-inside:avoid;display:grid;grid-template-columns:7mm minmax(0,1fr);gap:1mm 0">
+          <span style="font-weight:600">2.</span>
+          <span style="display:flex;justify-content:space-between;gap:6mm;font-weight:600"><span>Atorvastatina cálcica 20 mg</span><span style="font-weight:400;white-space:nowrap">30 comprimidos</span></span>
+          <span></span>
+          <span>Tomar 1 comprimido à noite, todos os dias. Uso contínuo.</span>
+        </div>
+        <div style="break-inside:avoid;display:grid;grid-template-columns:7mm minmax(0,1fr);gap:1mm 0">
+          <span style="font-weight:600">3.</span>
+          <span style="display:flex;justify-content:space-between;gap:6mm;font-weight:600"><span>Ácido acetilsalicílico 100 mg</span><span style="font-weight:400;white-space:nowrap">30 comprimidos</span></span>
+          <span></span>
+          <span>Tomar 1 comprimido após o almoço, todos os dias.</span>
+        </div>
+      </div>
+
+      <div style="break-inside:avoid;display:flex;flex-direction:column;gap:1.5mm;padding-top:5mm;border-top:1px solid #ccc">
+        <span style="font-size:9pt;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Orientações</span>
+        <span style="text-wrap:pretty">Retorno em 90 dias com perfil lipídico, creatinina e potássio. Manter a medida da pressão em casa duas vezes por semana e levar as anotações à consulta.</span>
+      </div>
+
+      <footer style="margin-top:auto;break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8mm;padding-top:5mm;border-top:1px solid #000">
+        <div style="display:flex;flex-direction:column;gap:.5mm">
+          <span style="font-size:12pt;font-weight:600">Dra. Helena Prado</span>
+          <span>Cardiologia · CRM-SP 148.392</span>
+          <span style="font-size:9pt">São Paulo, 20 de novembro de 2026</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.5mm;padding:3mm 4mm;border:1px solid #ccc;font-size:8.5pt;line-height:1.4">
+          <span style="font-weight:600">Assinado digitalmente · ICP-Brasil</span>
+          <span>HELENA PRADO, certificado A3 · 20/11/2026 10:42</span>
+          <span>Código de verificação <span style="font-weight:600;letter-spacing:.04em">KM-7F3A-92C1-XB04</span></span>
+          <span>Valide em validar.iti.gov.br</span>
+        </div>
+        <img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="Kyon Med" width="188" height="32" style="display:block;width:188px;height:32px;flex:none;grid-column:1 / -1;justify-self:end"></img>
+      </footer>
+    </div>
+  </section>
+
+  <section class="page" id="relatorio" data-screen-label="Relatório">
+    <div style="height:100%;padding:16mm 16mm;display:flex;flex-direction:column;gap:6mm;font-size:11pt;line-height:1.45;color:#000">
+      <header style="display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;padding-bottom:5mm;border-bottom:1px solid #ccc">
+        <div style="display:flex;gap:4mm;align-items:flex-start">
+          <span style="width:11mm;height:11mm;flex:none;border-radius:2.5mm;border:1.5px solid #000;display:grid;place-items:center;font-size:16pt;font-weight:600;line-height:1">k</span>
+          <div style="display:flex;flex-direction:column;gap:.5mm">
+            <span style="font-size:13pt;font-weight:600;letter-spacing:-.01em">Clínica Vitta Cardio · Moema</span>
+            <span style="font-size:9pt">Av. Ibirapuera, 2120, conj. 84</span>
+            <span style="font-size:9pt;white-space:nowrap">Moema, São Paulo, SP · 04028-001</span>
+            <span style="font-size:9pt">CNPJ 41.287.553/0001-09 · (11) 3051-7720</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.5mm;text-align:right">
+          <span style="font-size:13pt;font-weight:600;white-space:nowrap">Relatório</span>
+          <span style="font-size:9pt;white-space:nowrap">Atendimentos</span>
+          <span style="font-size:9pt">1 a 20 de novembro de 2026</span>
+        </div>
+      </header>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.4fr);border:1px solid #ccc">
+        <div style="padding:4mm 5mm;display:flex;flex-direction:column;gap:1mm"><span style="font-size:8.5pt">Consultas realizadas</span><span style="font-size:18pt;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums">612</span></div>
+        <div style="padding:4mm 5mm;display:flex;flex-direction:column;gap:1mm;border-left:1px solid #ccc"><span style="font-size:8.5pt">Ocupação média</span><span style="font-size:18pt;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums">84%</span></div>
+        <div style="padding:4mm 5mm;display:flex;flex-direction:column;gap:1mm;border-left:1px solid #ccc"><span style="font-size:8.5pt">Faltas</span><span style="font-size:18pt;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums">4,2%</span></div>
+        <div style="padding:4mm 5mm;display:flex;flex-direction:column;gap:1mm;border-left:1px solid #ccc"><span style="font-size:8.5pt">Faturado</span><span style="font-size:18pt;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap">R$ 186.420</span></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:3mm">
+        <span style="font-size:9pt;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Por profissional</span>
+        <table style="width:100%;border-collapse:collapse;font-size:10pt;font-variant-numeric:tabular-nums">
+          <thead>
+            <tr style="border-bottom:1px solid #000">
+              <th style="text-align:left;font-weight:600;padding:0 0 2mm">Profissional</th>
+              <th style="text-align:right;font-weight:600;padding:0 0 2mm">Consultas</th>
+              <th style="text-align:right;font-weight:600;padding:0 0 2mm">Retornos</th>
+              <th style="text-align:right;font-weight:600;padding:0 0 2mm">Faltas</th>
+              <th style="text-align:right;font-weight:600;padding:0 0 2mm">Ocupação</th>
+              <th style="text-align:right;font-weight:600;padding:0 0 2mm">Faturado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="break-inside:avoid;border-bottom:1px solid #ccc"><td style="padding:1.8mm 0">Dra. Helena Prado<span style="display:block;font-size:8.5pt">CRM-SP 148.392</span></td><td style="text-align:right">184</td><td style="text-align:right">71</td><td style="text-align:right">6</td><td style="text-align:right">91%</td><td style="text-align:right">R$ 62.180</td></tr>
+            <tr style="break-inside:avoid;border-bottom:1px solid #ccc"><td style="padding:1.8mm 0">Dr. Paulo Arantes<span style="display:block;font-size:8.5pt">CRM-SP 98.214</span></td><td style="text-align:right">166</td><td style="text-align:right">58</td><td style="text-align:right">8</td><td style="text-align:right">86%</td><td style="text-align:right">R$ 48.760</td></tr>
+            <tr style="break-inside:avoid;border-bottom:1px solid #ccc"><td style="padding:1.8mm 0">Dra. Camila Rocha<span style="display:block;font-size:8.5pt">CRM-SP 172.055</span></td><td style="text-align:right">148</td><td style="text-align:right">49</td><td style="text-align:right">7</td><td style="text-align:right">81%</td><td style="text-align:right">R$ 43.290</td></tr>
+            <tr style="break-inside:avoid;border-bottom:1px solid #ccc"><td style="padding:1.8mm 0">Dr. Ricardo Tanaka<span style="display:block;font-size:8.5pt">CRM-SP 131.870</span></td><td style="text-align:right">114</td><td style="text-align:right">37</td><td style="text-align:right">5</td><td style="text-align:right">76%</td><td style="text-align:right">R$ 32.190</td></tr>
+            <tr style="border-top:1px solid #000;font-weight:600"><td style="padding:1.8mm 0">Total</td><td style="text-align:right">612</td><td style="text-align:right">215</td><td style="text-align:right">26</td><td style="text-align:right">84%</td><td style="text-align:right">R$ 186.420</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:3mm">
+        <span style="font-size:9pt;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Por convênio</span>
+        <table style="width:100%;border-collapse:collapse;font-size:10pt;font-variant-numeric:tabular-nums">
+          <thead>
+            <tr style="border-bottom:1px solid #000">
+              <th style="text-align:left;font-weight:600;padding:0 0 2mm">Convênio</th>
+              <th style="text-align:right;font-weight:600;padding:0 0 2mm">Consultas</th>
+              <th style="text-align:right;font-weight:600;padding:0 0 2mm">Glosas</th>
+              <th style="text-align:right;font-weight:600;padding:0 0 2mm">Faturado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #ccc"><td style="padding:1.5mm 0">Particular</td><td style="text-align:right">198</td><td style="text-align:right">0</td><td style="text-align:right">R$ 89.100</td></tr>
+            <tr style="border-bottom:1px solid #ccc"><td style="padding:1.5mm 0">Unimed Nacional</td><td style="text-align:right">204</td><td style="text-align:right">3</td><td style="text-align:right">R$ 44.880</td></tr>
+            <tr style="border-bottom:1px solid #ccc"><td style="padding:1.5mm 0">Bradesco Saúde</td><td style="text-align:right">131</td><td style="text-align:right">2</td><td style="text-align:right">R$ 30.130</td></tr>
+            <tr style="border-bottom:1px solid #ccc"><td style="padding:1.5mm 0">SulAmérica</td><td style="text-align:right">79</td><td style="text-align:right">1</td><td style="text-align:right">R$ 22.310</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;padding-top:4mm;border-top:1px solid #000;font-size:8.5pt;line-height:1.4">
+        <span style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:9.5pt">Emitido por Carla Menezes, gestora</span><span>20/11/2026 10:42 · código de verificação KM-R11-4C8D-77EA</span></span>
+        <span>Página 2 de 2</span>
+        <img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="Kyon Med" width="188" height="32" style="display:block;width:188px;height:32px;flex:none"></img>
+      </footer>
+    </div>
+  </section>
+
+</doc-page>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const kick = () => document.querySelectorAll('doc-page').forEach(d => d._measure && d._sheet && d._measure());
+    customElements.whenDefined('doc-page').then(() => { kick(); requestAnimationFrame(kick); setTimeout(kick, 400); });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="estoque" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="estoque" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Estoque</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">186 itens em 4 locais · valor em estoque R$ 23.740</p>
+        </div>
+        <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+          <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/package-plus.svg) center/18px 18px no-repeat;mask:url(icones/package-plus.svg) center/18px 18px no-repeat"></span>Entrada de produto
+        </button>
+      </div>
+
+      <div data-rv="" style="overflow-x:auto;margin:0 -4px;padding:0 var(--s1)">
+        <div style="position:relative;display:flex;border-bottom:1px solid var(--hair);width:max-content;min-width:100%">
+          <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="5">
+            <button onClick="{{ tb.onClick }}" style="width:124px;flex:none;height:48px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--s2);font-size:15px;font-weight:500;color:{{ tb.color }};transition:color var(--t-micro)" style-hover="color:var(--ink)">
+              <span>{{ tb.label }}</span>
+              <sc-if value="{{ tb.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:500;line-height:20px;text-align:center">{{ tb.count }}</span></sc-if>
+            </button>
+          </sc-for>
+          <span style="position:absolute;left:0;bottom:-1px;width:124px;height:2px;border-radius:2px;background:var(--blue);transform:{{ tabX }};transition:transform .22s var(--e-soft)"></span>
+        </div>
+      </div>
+
+      <sc-if value="{{ isProdutos }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:var(--s4)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
+            <label style="flex:1;min-width:240px;max-width:420px;height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--surface);border-radius:var(--r-md);cursor:text">
+              <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
+              <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Buscar produto ou lote" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:15px;color:var(--text)"></input>
+            </label>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+              <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+                <button onClick="{{ c.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ c.bg }};color:{{ c.fg }};transition:background .16s" style-hover="background:{{ c.hover }}">{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden">
+              <div style="display:grid;grid-template-columns:{{ pCols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
+                <span>Produto</span><span>Local</span><span style="text-align:right">Quantidade</span><span>Validade</span><span>Situação</span>
+              </div>
+              <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
+                <div style="display:grid;grid-template-columns:{{ pCols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+                  <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:13px;color:var(--muted)">{{ p.cat }} · lote {{ p.lot }}</span></span>
+                  <span style="color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.loc }}</span>
+                  <span style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.35"><span style="color:var(--ink);font-variant-numeric:tabular-nums">{{ p.qty }}</span><span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">mín. {{ p.min }}</span></span>
+                  <span style="color:{{ p.expFg }};font-variant-numeric:tabular-nums">{{ p.exp }}</span>
+                  <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ p.bg }};color:{{ p.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ p.state }}</span></span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ cardList }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:var(--s3)">
+              <sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
+                <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ p.name }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ p.bg }};color:{{ p.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ p.state }}</span></div>
+                  <span style="font-size:15px;color:var(--muted)">{{ p.loc }} · validade {{ p.exp }}</span>
+                  <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ p.qty }} <span style="font-size:13px;font-weight:400;color:var(--muted)">mín. {{ p.min }}</span></span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noProducts }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)">
+              <p style="margin:0;font-size:17px;color:var(--muted)">Nenhum produto encontrado. Confira o nome ou cadastre uma nova entrada.</p>
+              <button style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Entrada de produto</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isHistorico }}" hint-placeholder-val="{{ false }}">
+        <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0">
+          <sc-for list="{{ history }}" as="h" hint-placeholder-count="8">
+            <div style="display:grid;grid-template-columns:{{ hCols }};gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) var(--s6);border-top:{{ h.border }};font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+              <sc-if value="{{ h.showDate }}" hint-placeholder-val="{{ true }}"><span style="color:var(--muted);font-variant-numeric:tabular-nums">{{ h.date }}</span></sc-if>
+              <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.product }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.note }}</span></span>
+              <span style="text-align:right;font-variant-numeric:tabular-nums;font-weight:500;color:{{ h.qtyFg }}">{{ h.qty }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isLocais }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--s5)">
+          <sc-for list="{{ places }}" as="pl" hint-placeholder-count="4">
+            <div data-rv="{{ pl.delay }}" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
+              <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ pl.count }}</span>
+              <span style="font-size:15px;color:var(--text)">{{ pl.name }}</span>
+              <span style="font-size:13px;color:var(--muted)">{{ pl.meta }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isRelatorios }}" hint-placeholder-val="{{ false }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--s5);align-items:start">
+          <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+            <div style="display:flex;flex-direction:column;gap:var(--s1)">
+              <span style="font-size:13px;color:var(--muted)">Consumo em novembro</span>
+              <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 6.180</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--s4)">
+              <sc-for list="{{ consumption }}" as="c" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 72px;gap:var(--s4);align-items:center;font-size:15px">
+                  <span style="color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
+                  <div style="height:8px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar="{{ c.delay }}" style="height:100%;width:{{ c.w }};border-radius:var(--r-pill);background:var(--blue);opacity:{{ c.op }};transform-origin:left center"></div></div>
+                  <span style="text-align:right;color:var(--ink);font-variant-numeric:tabular-nums">{{ c.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+          <div data-rv=".08" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 412</span>
+            <span style="font-size:15px;color:var(--text)">perdidos por vencimento em 2026</span>
+            <span style="font-size:13px;color:var(--muted)">Era R$ 1.860 em 2025, antes dos alertas de validade</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isAlertas }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:var(--s3)">
+          <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="5">
+            <div data-rv="{{ a.delay }}" data-pulse-once="" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5)">
+              <div style="display:flex;flex-direction:column;gap:var(--s2);min-width:0;flex:1 1 320px">
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ a.bg }};color:{{ a.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ a.badge }}</span></span>
+                <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ a.title }}</span>
+                <span style="font-size:15px;color:var(--muted)">{{ a.text }}</span>
+              </div>
+              <div style="display:flex;gap:var(--s4);align-items:center">
+                <button onClick="{{ a.onDismiss }}" style="border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--muted);cursor:pointer" style-hover="color:var(--ink)">Dispensar</button>
+                <button style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">{{ a.action }}</button>
+              </div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noAlerts }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)">
+              <p style="margin:0;font-size:17px;color:var(--muted)">Nenhum alerta. Avisaremos quando um item ficar abaixo do mínimo ou perto de vencer.</p>
+              <button onClick="{{ restoreAlerts }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Ajustar regras de alerta</button>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const TABS = [['produtos','Produtos'],['historico','Histórico'],['locais','Locais'],['relatorios','Relatórios'],['alertas','Alertas']];
+const CATS = [['todos','Todos'],['Material','Material'],['Medicamento','Medicamento'],['Exames','Exames']];
+// name, cat, lot, loc, qty, min, unit, exp(dd/mm/aaaa), daysToExp
+const PRODUCTS = [
+  ['Triancinolona 40 mg/ml','Medicamento','TR2309','Sala 4 · procedimentos',6,4,'frascos','08/12/2026',18],
+  ['Lidocaína 2% sem vasoconstritor 20 ml','Medicamento','LD8812','Sala 4 · procedimentos',14,6,'frascos','22/01/2027',63],
+  ['Luva de procedimento M','Material','LV5521','Farmácia central',3,10,'caixas','03/2029',900],
+  ['Eletrodo descartável adulto','Exames','EL0937','Sala 1 · cardiologia',420,300,'unidades','11/2027',360],
+  ['Gel condutor para ECG 1 kg','Exames','GC1150','Sala 1 · cardiologia',2,3,'potes','05/2027',170],
+  ['Papel para eletrocardiógrafo 216 mm','Exames','PE7741','Sala 1 · cardiologia',18,8,'rolos','Não vence',9999],
+  ['Seringa descartável 5 ml','Material','SR3302','Farmácia central',380,200,'unidades','08/2029',990],
+  ['Agulha 25 x 7','Material','AG1180','Farmácia central',290,200,'unidades','06/2029',950],
+  ['Dexametasona 4 mg/ml','Medicamento','DX4410','Farmácia central',11,6,'ampolas','15/12/2026',25],
+  ['Álcool 70% 1 litro','Material','AL0096','Farmácia central',9,6,'frascos','10/2027',320]
+];
+const HISTORY = [
+  ['20/11 · 09:40','Eletrodo descartável adulto','Saída · ECG de Antônio Carlos Ribeiro, Sala 1','−10'],
+  ['20/11 · 08:42','Triancinolona 40 mg/ml','Saída · infiltração de Henrique Batista, com o Dr. Ricardo Tanaka','−1'],
+  ['20/11 · 08:42','Lidocaína 2% 20 ml','Saída · infiltração de Henrique Batista, com o Dr. Ricardo Tanaka','−1'],
+  ['19/11 · 17:05','Seringa descartável 5 ml','Entrada · NF 48.211, Cirúrgica Paulista','+200'],
+  ['19/11 · 17:05','Agulha 25 x 7','Entrada · NF 48.211, Cirúrgica Paulista','+200'],
+  ['19/11 · 11:20','Luva de procedimento M','Ajuste de inventário · Juliana (recepção)','−2'],
+  ['18/11 · 15:12','Dexametasona 4 mg/ml','Transferência · Farmácia central para Sala 4','−4'],
+  ['18/11 · 10:30','Papel para eletrocardiógrafo 216 mm','Entrada · NF 47.902, Medicor','+12']
+];
+const PLACES = [['Farmácia central','98 itens · R$ 9.420','Responsável: Juliana Martins'],['Sala 1 · cardiologia','41 itens · R$ 5.880','Dra. Helena Prado'],['Sala 4 · procedimentos','33 itens · R$ 7.210','Dr. Ricardo Tanaka'],['Sala 3 · endocrinologia','14 itens · R$ 1.230','Dra. Camila Rocha']];
+const CONS = [['Eletrodos e papel de ECG',1940],['Triancinolona e lidocaína',1620],['Luvas e seringas',1210],['Gel condutor',760],['Dexametasona',650]];
+const ALERTS = [
+  ['warn','Vence em 18 dias','Triancinolona 40 mg/ml · lote TR2309','6 frascos na Sala 4. Use primeiro nas infiltrações desta semana.','Ver agenda de procedimentos'],
+  ['warn','Vence em 25 dias','Dexametasona 4 mg/ml · lote DX4410','11 ampolas na Farmácia central.','Transferir para Sala 4'],
+  ['off','Abaixo do mínimo','Luva de procedimento M','3 caixas para um mínimo de 10. Consumo médio de 4 por semana.','Criar pedido de compra'],
+  ['off','Abaixo do mínimo','Gel condutor para ECG 1 kg','2 potes para um mínimo de 3.','Criar pedido de compra']
+];
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, tab: 'produtos', cat: 'todos', query: '', dismissed: [] };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+  }
+  renderVals() {
+    const { w, menuOpen, tab, cat, query, dismissed } = this.state;
+    const isMobile = w < 768;
+    const q = query.trim().toLowerCase();
+    const alerts = ALERTS.map((a, i) => ({ a, i })).filter(x => !dismissed.includes(x.i));
+    const ti = TABS.findIndex(t => t[0] === tab);
+    const products = PRODUCTS.filter(p => (cat === 'todos' || p[1] === cat) && (!q || p[0].toLowerCase().includes(q) || p[2].toLowerCase().includes(q)));
+    return {
+      rootRef: this.rootRef,
+      isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      tabs: TABS.map(([k, label], i) => ({ label, color: i === ti ? 'var(--ink)' : 'var(--muted)', hasCount: k === 'alertas' && alerts.length > 0, count: String(alerts.length), onClick: () => this.setState({ tab: k }) })),
+      tabX: `translateX(${ti * 124}px)`,
+      isProdutos: tab === 'produtos', isHistorico: tab === 'historico', isLocais: tab === 'locais', isRelatorios: tab === 'relatorios', isAlertas: tab === 'alertas',
+      query, onQuery: e => this.setState({ query: e.target.value }),
+      cats: CATS.map(([k, label]) => ({ label, bg: k === cat ? 'var(--new-bg)' : 'var(--surface)', fg: k === cat ? 'var(--blue-h)' : 'var(--text)', hover: k === cat ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ cat: k }) })),
+      pCols: 'minmax(0,2fr) minmax(0,1.2fr) 112px 120px 156px',
+      products: products.map(([name, c, lot, loc, qty, min, unit, exp, days]) => {
+        const low = qty < min;
+        const soon = days <= 60;
+        const [state, bg, fg] = low ? ['Abaixo do mínimo','var(--danger-bg)','var(--danger-text)'] : soon ? ['Vence em ' + days + ' dias','var(--warn-bg)','var(--warn)'] : ['Normal','var(--ice)','var(--muted)'];
+        return { name, cat: c, lot, loc, qty: `${qty} ${unit}`, min: String(min), exp, expFg: soon ? 'var(--warn)' : 'var(--text)', state, bg, fg };
+      }),
+      noProducts: products.length === 0,
+      hCols: isMobile ? 'minmax(0,1fr) auto' : '128px minmax(0,1fr) 72px',
+      history: HISTORY.map(([date, product, note, qty], i) => ({ date, showDate: !isMobile, product, note: isMobile ? `${date} · ${note}` : note, qty, qtyFg: qty.startsWith('+') ? 'var(--ok)' : 'var(--ink)', border: i ? '1px solid var(--line)' : '0' })),
+      places: PLACES.map(([name, count, meta], i) => ({ name, count: count.split(' · ')[0], meta: `${count.split(' · ')[1]}, ${meta}`, delay: String(i * .06) })),
+      consumption: CONS.map(([label, v], i) => ({ label, v: 'R$ ' + v.toLocaleString('pt-BR'), w: Math.round(v / 1940 * 100) + '%', op: 1 - i * .16, delay: String(i * .06) })),
+      alerts: alerts.map(({ a: [k, badge, title, text, action], i }, j) => ({ badge, title, text, action, bg: k === 'warn' ? 'var(--warn-bg)' : 'var(--danger-bg)', fg: k === 'warn' ? 'var(--warn)' : 'var(--danger-text)', delay: String(j * .06), onDismiss: () => this.setState(s => ({ dismissed: s.dismissed.concat(i) })) })),
+      noAlerts: alerts.length === 0,
+      restoreAlerts: () => this.setState({ dismissed: [] })
+    };
+  }
+}
+</script>
+</body>
+</html>

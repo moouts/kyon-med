@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="{{ section }}" collapsed="{{ collapsed }}" on-navigate="{{ onNav }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="{{ section }}" full="{{ true }}" on-navigate="{{ onNav }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1040px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+
+      <div style="display:flex;flex-direction:column;gap:var(--s2)">
+        <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ title }}</h1>
+        <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">{{ subtitle }}</p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+          <button onClick="{{ t.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }};transition:background .16s" style-hover="background:{{ t.hover }}">{{ t.label }}</button>
+        </sc-for>
+      </div>
+
+      <form onInput="{{ markDirty }}" onChange="{{ markDirty }}" onSubmit="{{ onSave }}" data-rv="" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;position:relative">
+
+        <sc-if value="{{ isPerfil }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Dados pessoais</h2>
+            <div style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5)">
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Nome completo</span><input defaultValue="Helena Prado Vasconcelos" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Nome nos documentos</span><input defaultValue="Dra. Helena Prado" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><span style="font-size:13px;color:var(--muted)">Aparece em receitas, atestados e laudos</span></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">E-mail</span><input type="email" defaultValue="helena.prado@vittacardio.com.br" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Celular</span><input defaultValue="(11) 98450-2216" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-variant-numeric:tabular-nums;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+            </div>
+          </div>
+          <div style="padding:var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s5)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Registro profissional</h2>
+            <div style="display:grid;grid-template-columns:{{ cols3 }};gap:var(--s5)">
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Especialidade</span>
+                <span style="position:relative;display:block"><select defaultValue="cardio" style="width:100%;height:48px;padding:0 44px 0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer"><option value="cardio">Cardiologia</option><option value="clinica">Clínica médica</option><option value="endo">Endocrinologia</option><option value="orto">Ortopedia</option></select><span style="position:absolute;right:16px;top:16px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span></span>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">CRM</span><input defaultValue="148.392 · SP" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-variant-numeric:tabular-nums;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><span style="font-size:13px;color:var(--ok-text)">Ativo no CFM, consultado em 02/11</span></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">RQE</span><input defaultValue="61.207" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-variant-numeric:tabular-nums;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+            </div>
+          </div>
+          <div style="padding:var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s1)">
+            <h2 style="margin:0 0 var(--s3);font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Segurança</h2>
+            <sc-for list="{{ perfilToggles }}" as="tg" hint-placeholder-count="2">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s5);padding:var(--s3) 0;border-top:{{ tg.border }}">
+                <div style="display:flex;flex-direction:column;line-height:1.4"><span style="font-size:15px;color:var(--ink)">{{ tg.label }}</span><span style="font-size:13px;color:var(--muted)">{{ tg.help }}</span></div>
+                <button type="button" role="switch" aria-checked="{{ tg.on }}" onClick="{{ tg.onClick }}" style="position:relative;width:44px;height:26px;flex:none;border:0;border-radius:var(--r-pill);background:{{ tg.track }};cursor:pointer;transition:background var(--t-micro)"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:var(--r-pill);background:var(--surface);transform:{{ tg.knob }};transition:transform .2s var(--e-soft)"></span></button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isClinica }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s3)">
+              <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Dados da clínica</h2>
+              <a href="Planos.dc.html" style="font-size:15px;font-weight:500">Plano Growth · ver planos</a>
+            </div>
+            <div style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5)">
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Razão social</span><input defaultValue="Vitta Cardio Serviços Médicos Ltda." style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Nome para pacientes</span><input defaultValue="Clínica Vitta Cardio · Moema" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><span style="font-size:13px;color:var(--muted)">Usado no WhatsApp e nos lembretes</span></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">CNPJ</span><input defaultValue="34.218.770/0001-52" style="width:100%;height:48px;padding:0 var(--s4);background:var(--ice);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--muted);outline:0;font-variant-numeric:tabular-nums" readOnly="{{ true }}"></input><span style="font-size:13px;color:var(--muted)">Para trocar o CNPJ, fale com o suporte</span></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Telefone</span><input defaultValue="(11) 3051-8820" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-variant-numeric:tabular-nums;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+            </div>
+          </div>
+          <div style="padding:var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s5)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Endereço</h2>
+            <div style="display:grid;grid-template-columns:{{ colsAddr }};gap:var(--s5)">
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">CEP</span><input defaultValue="04077-020" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-variant-numeric:tabular-nums;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Rua</span><input defaultValue="Avenida Ibirapuera" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Número e complemento</span><input defaultValue="2120, conjunto 84" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Cidade e UF</span><input defaultValue="São Paulo · SP" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+            </div>
+          </div>
+          <div style="padding:var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s1)">
+            <h2 style="margin:0 0 var(--s3);font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Horário de funcionamento</h2>
+            <sc-for list="{{ hours }}" as="h" hint-placeholder-count="7">
+              <div style="display:grid;grid-template-columns:{{ hourCols }};gap:var(--s3) var(--s4);align-items:center;padding:var(--s3) 0;border-top:{{ h.border }}">
+                <span style="font-size:15px;color:var(--ink)">{{ h.day }}</span>
+                <button type="button" role="switch" aria-checked="{{ h.on }}" aria-label="{{ h.aria }}" onClick="{{ h.onClick }}" style="position:relative;width:44px;height:26px;border:0;border-radius:var(--r-pill);background:{{ h.track }};cursor:pointer;transition:background var(--t-micro)"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:var(--r-pill);background:var(--surface);transform:{{ h.knob }};transition:transform .2s var(--e-soft)"></span></button>
+                <sc-if value="{{ h.on }}" hint-placeholder-val="{{ true }}">
+                  <span style="display:flex;align-items:center;gap:var(--s2);font-size:15px;color:var(--muted)">
+                    <input defaultValue="{{ h.from }}" aria-label="Abre às" style="width:88px;height:42px;padding:0 var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>até
+                    <input defaultValue="{{ h.to }}" aria-label="Fecha às" style="width:88px;height:42px;padding:0 var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>
+                  </span>
+                </sc-if>
+                <sc-if value="{{ h.off }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:var(--muted)">Fechado</span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isCert }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:var(--s6);display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5);align-items:stretch">
+            <div style="background:var(--ice);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
+              <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">267 dias</span>
+              <span style="font-size:15px;color:var(--text)">até o vencimento, em 14/08/2027</span>
+              <span style="margin-top:var(--s2)"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Válido e em uso</span></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--s3)">
+              <sc-for list="{{ certFacts }}" as="f" hint-placeholder-count="4">
+                <div style="display:flex;justify-content:space-between;gap:var(--s4);font-size:15px;line-height:1.4;padding:var(--s2) 0;border-top:{{ f.border }}">
+                  <span style="color:var(--muted);flex:none">{{ f.k }}</span><span style="color:var(--ink);text-align:right">{{ f.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="padding:var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s5)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Substituir certificado</h2>
+            <label style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s6);border-radius:var(--r-fr);background:var(--ice);border:1px dashed var(--hair);cursor:pointer;transition:background .16s" style-hover="background:var(--ice-2)">
+              <span style="display:inline-flex;align-items:center;gap:var(--s3);font-size:15px;font-weight:500;color:var(--ink)"><span style="width:20px;height:20px;background:var(--muted);-webkit-mask:url(icones/file-key-2.svg) center/20px 20px no-repeat;mask:url(icones/file-key-2.svg) center/20px 20px no-repeat"></span>{{ certFile }}</span>
+              <span style="font-size:13px;color:var(--muted)">Certificado A1 em arquivo .pfx ou .p12, até 10 MB</span>
+              <input type="file" accept=".pfx,.p12" onChange="{{ onCertFile }}" style="position:absolute;width:1px;height:1px;opacity:0"></input>
+            </label>
+            <div style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5)">
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Senha do certificado</span><input type="password" placeholder="Senha definida na emissão" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><span style="font-size:13px;color:var(--muted)">A senha fica cifrada e só é usada para assinar</span></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Ou certificado em nuvem</span>
+                <span style="position:relative;display:block"><select defaultValue="none" style="width:100%;height:48px;padding:0 44px 0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer"><option value="none">Não usar</option><option value="bird">BirdID</option><option value="vidaas">VIDaaS</option><option value="safeid">SafeID</option></select><span style="position:absolute;right:16px;top:16px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span></span>
+              </label>
+            </div>
+            <sc-for list="{{ certToggles }}" as="tg" hint-placeholder-count="1">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s5)">
+                <div style="display:flex;flex-direction:column;line-height:1.4"><span style="font-size:15px;color:var(--ink)">{{ tg.label }}</span><span style="font-size:13px;color:var(--muted)">{{ tg.help }}</span></div>
+                <button type="button" role="switch" aria-checked="{{ tg.on }}" onClick="{{ tg.onClick }}" style="position:relative;width:44px;height:26px;flex:none;border:0;border-radius:var(--r-pill);background:{{ tg.track }};cursor:pointer;transition:background var(--t-micro)"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:var(--r-pill);background:var(--surface);transform:{{ tg.knob }};transition:transform .2s var(--e-soft)"></span></button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isPerm }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:var(--s6) var(--s6) var(--s2);display:flex;flex-direction:column;gap:var(--s1)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Permissões por função</h2>
+            <span style="font-size:15px;color:var(--muted)">Vale para todas as pessoas com a mesma função nesta clínica.</span>
+          </div>
+          <div style="overflow-x:auto">
+            <div style="min-width:620px">
+              <div style="display:grid;grid-template-columns:minmax(220px,1fr) repeat(4,96px);gap:var(--s2);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
+                <span>Permissão</span>
+                <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><span style="text-align:center">{{ r }}</span></sc-for>
+              </div>
+              <sc-for list="{{ perms }}" as="p" hint-placeholder-count="10">
+                <sc-if value="{{ p.isGroup }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:var(--s4) var(--s6) var(--s2);border-top:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink)">{{ p.label }}</div>
+                </sc-if>
+                <sc-if value="{{ p.isRow }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:grid;grid-template-columns:minmax(220px,1fr) repeat(4,96px);gap:var(--s2);align-items:center;min-height:48px;padding:0 var(--s6);transition:background .16s" style-hover="background:var(--ice)">
+                    <span style="font-size:15px;color:var(--text)">{{ p.label }}</span>
+                    <sc-for list="{{ p.cells }}" as="c" hint-placeholder-count="4">
+                      <span style="display:flex;justify-content:center">
+                        <button type="button" role="checkbox" aria-checked="{{ c.on }}" aria-label="{{ c.aria }}" onClick="{{ c.onClick }}" style="width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:var(--r-sm);background:{{ c.bg }};box-shadow:{{ c.ring }};cursor:pointer;transition:background .16s">
+                          <span style="width:16px;height:16px;background:var(--on-accent,#FFFFFF);opacity:{{ c.op }};-webkit-mask:url(icones/check.svg) center/16px 16px no-repeat;mask:url(icones/check.svg) center/16px 16px no-repeat"></span>
+                        </button>
+                      </span>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isInteg }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:var(--s2) 0">
+            <sc-for list="{{ integrations }}" as="it" hint-placeholder-count="6">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);padding:var(--s5) var(--s6);border-top:{{ it.border }}">
+                <span style="width:44px;height:44px;flex:none;border-radius:var(--r-md);background:var(--ice);display:grid;place-items:center"><span style="width:20px;height:20px;background:{{ it.iconColor }};-webkit-mask:{{ it.mask }};mask:{{ it.mask }}"></span></span>
+                <div style="flex:1 1 260px;display:flex;flex-direction:column;line-height:1.4;min-width:0">
+                  <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ it.name }}</span>
+                  <span style="font-size:13px;color:{{ it.metaFg }}">{{ it.meta }}</span>
+                </div>
+                <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ it.bg }};color:{{ it.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ it.state }}</span>
+                <button type="button" onClick="{{ it.onClick }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">{{ it.action }}</button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ hasFooter }}" hint-placeholder-val="{{ true }}">
+          <div style="position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:var(--s4) var(--s6);background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 var(--r-card) var(--r-card)">
+            <span style="font-size:13px;color:{{ statusFg }}">{{ status }}</span>
+            <div style="display:flex;align-items:center;gap:var(--s4)">
+              <sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ onDiscard }}" style="border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer" style-hover="color:var(--blue-h)">Descartar</button></sc-if>
+              <button type="submit" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:{{ saveBg }};color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:{{ saveHover }}" style-active="transform:scale(.98)">Salvar alterações</button>
+            </div>
+          </div>
+        </sc-if>
+      </form>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;section&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;clinica&quot;,&quot;perfil&quot;,&quot;certificado&quot;,&quot;permissoes&quot;,&quot;integracoes&quot;],&quot;default&quot;:&quot;clinica&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tela&quot;},&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const I = n => `url(${n === 'wa' ? 'icones/wa.svg' : kyonIcone(n)}) center/20px 20px no-repeat`;
+const SECTIONS = {
+  perfil: ['Meu perfil', 'Seus dados pessoais e o registro que aparece nos documentos.'],
+  clinica: ['Minha clínica', 'Dados cadastrais, endereço e horário usados na agenda e no WhatsApp.'],
+  certificado: ['Certificado digital', 'Usado para assinar receitas, atestados e laudos com validade jurídica.'],
+  permissoes: ['Permissões', 'O que cada função pode ver e fazer na Clínica Vitta Cardio.'],
+  integracoes: ['Integrações', 'Serviços conectados à clínica.']
+};
+const TABS = [['clinica','Minha clínica'],['perfil','Meu perfil'],['certificado','Certificado digital'],['permissoes','Permissões'],['integracoes','Integrações']];
+const DAYS = [['Segunda',true,'07:00','19:00'],['Terça',true,'07:00','19:00'],['Quarta',true,'07:00','19:00'],['Quinta',true,'07:00','19:00'],['Sexta',true,'07:00','18:00'],['Sábado',true,'08:00','12:00'],['Domingo',false,'','']];
+const ROLES = ['Médico','Recepção','Financeiro','Gestor'];
+const PERMS = [
+  ['g','Prontuário'],['pr-ver','Ver prontuário completo',[1,0,0,1]],['pr-ed','Escrever evolução e prescrever',[1,0,0,0]],
+  ['g','Agenda'],['ag-ver','Ver agenda de todos os profissionais',[1,1,0,1]],['ag-ed','Marcar, remarcar e encaixar',[1,1,0,1]],
+  ['g','WhatsApp'],['wa-resp','Responder conversas',[1,1,0,1]],['wa-ia','Pausar IA e assumir conversa',[1,1,0,1]],
+  ['g','Financeiro'],['fi-ver','Ver Kyon Pay e faturamento',[0,0,1,1]],['fi-est','Estornar pagamento',[0,0,1,1]],['fi-rep','Ver repasse de outros médicos',[0,0,1,1]],
+  ['g','Administração'],['ad-perm','Alterar permissões e usuários',[0,0,0,1]]
+];
+const INTEG = [
+  ['whatsapp','WhatsApp Business','Número (11) 3051-8820 · 1.204 conversas em novembro','ok','wa','var(--whats)'],
+  ['gcal','Google Agenda','Sincroniza a agenda de 4 profissionais','ok','calendar-sync','var(--muted)'],
+  ['tiss','Operadoras via TISS 4.01','Unimed, Bradesco, SulAmérica e Amil','ok','receipt-text','var(--muted)'],
+  ['lab','Laboratório de análises','Recebe resultados direto no prontuário','err','flask-conical','var(--muted)'],
+  ['nfse','Nota fiscal de serviço','Prefeitura de São Paulo · emissão automática','off','file-text','var(--muted)'],
+  ['conta','Exportação para contabilidade','Arquivo mensal para o escritório contábil','off','file-spreadsheet','var(--muted)']
+];
+const IST = { ok: ['Conectado','var(--ok-bg)','var(--ok-text)','Configurar'], err: ['Erro na conexão','var(--danger-bg)','var(--danger-text)','Reconectar'], off: ['Desconectado','var(--ice)','var(--muted)','Conectar'] };
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = {
+    w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
+    section: this.props.section ?? 'clinica', dirty: false, savedAt: null,
+    toggles: { twofa: true, alerts: true, autosign: true },
+    days: Object.fromEntries(DAYS.map(d => [d[0], d[1]])),
+    perms: Object.fromEntries(PERMS.filter(p => p[0] !== 'g').map(p => [p[0], p[2].slice()])),
+    integ: Object.fromEntries(INTEG.map(i => [i[0], i[3]])),
+    certFile: null, formKey: 0
+  };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+  }
+  componentDidUpdate(prev) {
+    if (prev.section !== this.props.section && this.props.section) this.setState({ section: this.props.section, dirty: false, savedAt: null });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+  }
+  sw(on) { return { on, track: on ? 'var(--blue)' : 'var(--hair)', knob: on ? 'translateX(18px)' : 'translateX(0)' }; }
+  flip(key) { this.setState(s => ({ toggles: { ...s.toggles, [key]: !s.toggles[key] }, dirty: true })); }
+  renderVals() {
+    const { w, menuOpen, section, dirty, savedAt, toggles, days, perms, integ, certFile } = this.state;
+    const isMobile = w < 768;
+    const narrow = w < 1000;
+    const go = k => SECTIONS[k] && this.setState({ section: k, menuOpen: false, dirty: false, savedAt: null });
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      onNav: go,
+      section, title: SECTIONS[section][0], subtitle: SECTIONS[section][1],
+      tabs: TABS.map(([k, label]) => ({ label, bg: k === section ? 'var(--new-bg)' : 'var(--surface)', fg: k === section ? 'var(--blue-h)' : 'var(--text)', hover: k === section ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => go(k) })),
+      isPerfil: section === 'perfil', isClinica: section === 'clinica', isCert: section === 'certificado', isPerm: section === 'permissoes', isInteg: section === 'integracoes',
+      hasFooter: section !== 'integracoes',
+      cols2: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      cols3: narrow ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      colsAddr: narrow ? 'minmax(0,1fr)' : '160px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)',
+      hourCols: isMobile ? '88px 44px minmax(0,1fr)' : '120px 44px minmax(0,1fr)',
+      markDirty: e => { if (e.target && e.target.type !== 'submit') this.setState({ dirty: true }); },
+      onSave: e => { e.preventDefault(); const d = new Date(); this.setState({ dirty: false, savedAt: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` }); },
+      onDiscard: () => this.setState({ dirty: false }),
+      dirty,
+      status: dirty ? 'Alterações não salvas' : savedAt ? `Salvo às ${savedAt}` : 'Tudo salvo',
+      statusFg: dirty ? 'var(--warn)' : savedAt ? 'var(--ok-text)' : 'var(--muted)',
+      saveBg: dirty ? 'var(--blue)' : 'var(--blue)', saveHover: 'var(--blue-h)',
+      perfilToggles: [['twofa','Verificação em duas etapas','Código pelo WhatsApp a cada novo aparelho'],['alerts','Avisar sobre acessos novos','E-mail quando alguém entrar com sua conta']].map(([k, label, help], i) => ({ label, help, border: i ? '1px solid var(--line)' : '0', ...this.sw(toggles[k]), onClick: () => this.flip(k) })),
+      hours: DAYS.map(([day, , from, to], i) => ({ day, from, to, aria: `Aberto ${day}`, ...this.sw(days[day]), off: !days[day], border: i ? '1px solid var(--line)' : '0', onClick: () => this.setState(s => ({ days: { ...s.days, [day]: !s.days[day] }, dirty: true })) })),
+      certFacts: [['Tipo','A1 · arquivo'],['Titular','Helena Prado Vasconcelos'],['CPF','***.214.508-**'],['Emissor','AC Certisign RFB G5']].map(([k, v], i) => ({ k, v, border: i ? '1px solid var(--line)' : '0' })),
+      certFile: certFile || 'Arraste o novo certificado ou clique para escolher',
+      onCertFile: e => { const f = e.target.files && e.target.files[0]; if (f) this.setState({ certFile: f.name, dirty: true }); },
+      certToggles: [['autosign','Assinar ao finalizar a consulta','Receitas e atestados saem assinados sem pedir senha de novo por 8 horas']].map(([k, label, help]) => ({ label, help, ...this.sw(toggles[k]), onClick: () => this.flip(k) })),
+      roles: ROLES,
+      perms: PERMS.map(p => p[0] === 'g'
+        ? { isGroup: true, isRow: false, label: p[1], cells: [] }
+        : { isGroup: false, isRow: true, label: p[1], cells: perms[p[0]].map((v, ri) => ({ on: !!v, aria: `${p[1]} · ${ROLES[ri]}`, bg: v ? 'var(--blue)' : 'var(--surface)', ring: v ? 'none' : 'inset 0 0 0 1.5px var(--hair)', op: v ? 1 : 0, onClick: () => this.setState(s => { const row = s.perms[p[0]].slice(); row[ri] = row[ri] ? 0 : 1; return { perms: { ...s.perms, [p[0]]: row }, dirty: true }; }) })) }),
+      integrations: INTEG.map(([k, name, meta, , icon, color], i) => {
+        const st = IST[integ[k]];
+        return { name, meta: integ[k] === 'err' ? 'Credencial expirou em 17/11. Resultados novos não estão chegando.' : meta, metaFg: integ[k] === 'err' ? 'var(--danger-text)' : 'var(--muted)', state: st[0], bg: st[1], fg: st[2], action: st[3], mask: I(icon), iconColor: color, border: i ? '1px solid var(--line)' : '0', onClick: () => integ[k] !== 'ok' && this.setState(s => ({ integ: { ...s.integ, [k]: 'ok' } })) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

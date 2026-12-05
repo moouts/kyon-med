@@ -1,0 +1,101 @@
+/* Kyon Med · app-platform.css
+   Moldura: áreas seguras, app instalado, Android, iOS, TV, impressão e preferências do sistema.
+   Carregar depois de app-responsive.css.
+   Viewport obrigatório:
+   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+   <meta name="theme-color" content="#FFFFFF">
+   <link rel="manifest" href="manifest.webmanifest">
+   <link rel="icon" href="marca/icone-32.png" sizes="32x32">
+   <link rel="apple-touch-icon" href="marca/icone-180.png"> */
+
+:root{ color-scheme:light }                        /* Android não inverte campo sozinho */
+*{ -webkit-tap-highlight-color:transparent }      /* feedback fica no :active do sistema */
+html, body{ overscroll-behavior-y:contain }       /* sem puxar para atualizar */
+
+/* Áreas seguras ---------------------------------------------------------- */
+.app{
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+}
+.topbar{ padding-left:max(var(--pad), env(safe-area-inset-left)); padding-right:max(var(--pad), env(safe-area-inset-right)) }
+/* Ilha Dinâmica: com inset-top > 50px o terço central do topo não leva controle */
+.topbar__center{ max-width:33.333%; }
+.floating{ bottom:calc(env(safe-area-inset-bottom) + 16px) } /* barra flutuante, botão de ação */
+
+/* Rolagem interna -------------------------------------------------------- */
+.scroller{ overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain }
+html.is-locked, html.is-locked body{ overflow:hidden }      /* menu ou folha aberta */
+
+/* Seleção: interface não seleciona, conteúdo clínico sim */
+.nav, .tabbar, .btn, .topbar{ -webkit-user-select:none; user-select:none }
+.prontuario, .msg, .receita{ -webkit-user-select:text; user-select:text }
+
+/* iOS: borda esquerda reservada ao voltar do sistema */
+.swipeable{ touch-action:pan-y; margin-left:0 }
+.swipeable__zone{ inset-inline-start:24px }
+
+/* Assinatura manuscrita: o traço não rola a página */
+.signature{ touch-action:none; cursor:crosshair }
+@media (pointer:fine) and (any-pointer:coarse){ .signature{ cursor:url(/icons/pen.svg) 2 22, crosshair } }
+
+/* Campos nativos de data e hora: só a borda é estilizada */
+input[type="date"], input[type="time"]{ appearance:auto; -webkit-appearance:auto; min-height:48px }
+
+/* App instalado (PWA) ---------------------------------------------------- */
+@media (display-mode:standalone){
+  .browser-only{ display:none !important }
+  :root{ --topbar-h:calc(var(--topbar-h) + 4px) }
+}
+.splash{ position:fixed; inset:0; display:grid; place-items:center; background:#EEF1F8 }
+.offline{
+  position:sticky; top:calc(var(--topbar-h) + env(safe-area-inset-top)); z-index:29;
+  height:36px; display:flex; align-items:center; justify-content:center; gap:8px; padding:0 var(--pad);
+  background:var(--warning-bg, #FEF3C7); color:var(--warn, #C27A00); font-size:var(--fs-cap); font-weight:500;
+}
+
+/* Smart TV · interface de três metros ----------------------------------- */
+html.tv{
+  --fs-title:64px; --fs-card:40px; --fs-body:32px; --fs-dense:28px; --fs-kpi:120px; --fs-cap:24px;
+  --pad:96px; --gut:48px;
+  --muted:var(--text);                 /* secundário em texto cheio; muted só em legenda */
+  cursor:none;
+}
+@media (min-width:1920px) and (pointer:none){ html:not(.no-tv){ /* aplicar a classe .tv por JS de 1 linha */ } }
+.tv body{ background:var(--ice); overflow:hidden }
+.tv .stage{                           /* overscan de 5% */
+  position:fixed; inset:5svh 5vw;     /* 54px × 96px em 1080p */
+  display:grid; gap:var(--gut);
+}
+.tv .card{ background:#fff }          /* branco só no card; o fundo é gelo */
+.tv :focus-visible{ outline:4px solid var(--blue); outline-offset:6px; scale:1.03; transition:scale .2s }
+.tv .stage__head{ animation:tv-shift 600s steps(10) infinite alternate } /* desloca 1px por minuto */
+@keyframes tv-shift{ to{ translate:10px 0 } }
+@keyframes tv-pulse{ 0%,100%{ box-shadow:0 0 0 0 rgb(0 100 255 / 0) } 30%{ box-shadow:0 0 0 12px rgb(0 100 255 / .18) } }
+.tv .is-new{ animation:tv-pulse 2s var(--ease-shell) 1 }
+
+/* Impressão: receita, atestado, guia, relatório, espelho de prontuário --- */
+@media print{
+  @page{ size:A4; margin:18mm 16mm }
+  .nav, .sidebar, .tabbar, .topbar, .btn, .drawer, .offline, .no-print{ display:none !important }
+  html, body{ background:#fff; color:#000; font-size:11pt }
+  .app{ display:block; padding:0 }
+  .content{ max-width:none; padding:0 }
+  .card{ background:#fff; border:1px solid #ccc; border-radius:0; padding:12pt; break-inside:avoid }
+  .rx-item, .prescricao__bloco{ break-inside:avoid }
+  .print-head, .print-foot{ display:flex !important }
+  a{ color:#000; text-decoration:none }
+  *{ box-shadow:none !important; background-image:none !important }
+}
+.print-head, .print-foot{ display:none }
+
+/* Preferências do sistema ------------------------------------------------ */
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important }
+  .rv, .tx, .tfa{ opacity:1 !important; transform:none !important }
+}
+@media (prefers-contrast:more){
+  :root{ --muted:var(--text); --line:var(--hair) }
+  .card, .tbl td, .sidebar, .topbar, .tabbar{ border-width:2px }
+  hr, .divider{ height:2px }
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="height:100svh;display:flex;background:var(--ice);overflow:hidden">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="height:100svh;position:relative;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="crm" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="flex:none;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ compactTop }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="crm" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="flex:1;min-height:0;display:grid;grid-template-columns:{{ cols }};gap:{{ gap }};padding:{{ mainPad }};position:relative">
+
+      <sc-if value="{{ showList }}" hint-placeholder-val="{{ true }}">
+        <section data-rv="0" style="background:var(--surface);border-radius:{{ cardR }};min-height:0;display:flex;flex-direction:column;overflow:hidden">
+          <div style="flex:none;padding:var(--s5) var(--s5) var(--s3);display:flex;flex-direction:column;gap:var(--s4)">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)">
+              <h1 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">CRM WhatsApp</h1>
+              <span style="font-size:13px;color:var(--muted)">{{ listCount }}</span>
+            </div>
+            <label style="min-height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--ice);border-radius:var(--r-md);cursor:text">
+              <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
+              <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Buscar nome ou telefone" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:15px;color:var(--text)"></input>
+            </label>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+              <sc-for list="{{ queues }}" as="q" hint-placeholder-count="6">
+                <button onClick="{{ q.onClick }}" style="min-height:32px;display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:13px;font-weight:500;background:{{ q.bg }};color:{{ q.fg }};box-shadow:{{ q.ring }};transition:background .16s,color .16s;line-height:1.25" style-hover="background:{{ q.hover }}">
+                  <span>{{ q.label }}</span>
+                  <sc-if value="{{ q.hasCount }}" hint-placeholder-val="{{ true }}"><span style="font-variant-numeric:tabular-nums;color:{{ q.countFg }}">{{ q.count }}</span></sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="flex:1;min-height:0;overflow-y:auto">
+            <sc-for list="{{ convs }}" as="c" hint-placeholder-count="7">
+              <button data-flip="{{ c.name }}" onClick="{{ c.onClick }}" style="width:100%;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:var(--s4) var(--s5);border:0;border-top:1px solid var(--line);background:{{ c.bg }};text-align:left;cursor:pointer;transition:background .16s" style-hover="background:{{ c.hover }}">
+                <span style="width:20px;height:20px;flex:none;margin-top:1px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/20px 20px no-repeat;mask:url(icones/whatsapp.png) center/20px 20px no-repeat"></span>
+                <span style="display:flex;flex-direction:column;min-width:0;line-height:1.4">
+                  <span style="font-size:15px;font-weight:{{ c.weight }};color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</span>
+                  <span style="font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.last }}</span>
+                  <span style="font-size:13px;color:{{ c.modeFg }};margin-top:2px">{{ c.mode }}</span>
+                </span>
+                <span style="display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2)">
+                  <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:21px">{{ c.time }}</span>
+                  <sc-if value="{{ c.hasUnread }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:20px;text-align:center">{{ c.unread }}</span></sc-if>
+                </span>
+              </button>
+            </sc-for>
+            <sc-if value="{{ listEmpty }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:var(--s6) var(--s5);border-top:1px solid var(--line);font-size:17px;color:var(--muted)">Nenhuma conversa nesta fila.</p>
+            </sc-if>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ showChat }}" hint-placeholder-val="{{ true }}">
+        <section data-rv=".06" style="background:var(--surface);border-radius:{{ cardR }};min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden">
+          <div style="flex:none;min-height:72px;display:flex;align-items:center;gap:var(--s3);padding:0 {{ headPad }};border-bottom:1px solid var(--line)">
+            <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ toList }}" aria-label="Voltar" style="width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--ice)">
+                <span style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/20px 20px no-repeat;mask:url(icones/arrow-left.svg) center/20px 20px no-repeat"></span>
+              </button>
+            </sc-if>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35">
+              <span style="font-size:17px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cur.name }}</span>
+              <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cur.phone }}</span>
+            </div>
+            <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ aiBg }};color:{{ aiFg }};line-height:1.3" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ aiLabel }}</span>
+            <sc-if value="{{ panelHidden }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ openPanel }}" aria-label="Painel do paciente" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
+                <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/panel-right.svg) center/18px 18px no-repeat;mask:url(icones/panel-right.svg) center/18px 18px no-repeat"></span>
+              </button>
+            </sc-if>
+          </div>
+          <div ref="{{ msgRef }}" style="flex:1;min-height:0;overflow-y:auto;padding:24px {{ headPad }};display:flex;flex-direction:column;gap:var(--s3)">
+            <span style="align-self:center;font-size:13px;color:var(--muted);padding-bottom:var(--s1)">Hoje</span>
+            <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="4">
+              <div data-pop="" style="display:flex;flex-direction:column;align-items:{{ m.align }};gap:var(--s1);max-width:{{ bubbleMax }};align-self:{{ m.align }}">
+                <sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ false }}">
+                  <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted)">
+                    <span style="width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:url(icones/sparkles.svg) center/13px 13px no-repeat;mask:url(icones/sparkles.svg) center/13px 13px no-repeat"></span>Resposta automática da IA
+                  </span>
+                </sc-if>
+                <div style="padding:var(--s3) var(--s4);border-radius:{{ m.radius }};background:{{ m.bg }};box-shadow:{{ m.border }};font-size:15px;line-height:1.45;color:var(--text);white-space:pre-wrap;text-wrap:pretty">{{ m.text }}<sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span data-loop="blink" style="display:inline-block;width:2px;height:16px;margin-left:2px;vertical-align:-3px;background:var(--blue)"></span></sc-if></div>
+                <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ m.meta }}<sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display:inline-flex;gap:4px"><span data-loop="dots" data-delay="0" style="width:6px;height:6px;border-radius:var(--r-pill);background:var(--muted)"></span><span data-loop="dots" data-delay="150" style="width:6px;height:6px;border-radius:var(--r-pill);background:var(--muted)"></span><span data-loop="dots" data-delay="300" style="width:6px;height:6px;border-radius:var(--r-pill);background:var(--muted)"></span></span></sc-if></span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="flex:none;padding:12px {{ headPad }} 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s3)">
+            <sc-if value="{{ aiOn }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4);font-size:14px;color:var(--muted)">
+                <span>A IA está respondendo esta conversa. Assuma para escrever.</span>
+                <sc-if value="{{ panelHidden }}" hint-placeholder-val="{{ false }}"><button onClick="{{ takeOver }}" style="border:0;background:transparent;padding:0;font-size:14px;font-weight:500;color:var(--blue);cursor:pointer" style-hover="color:var(--blue-h)">Assumir conversa</button></sc-if>
+              </div>
+            </sc-if>
+            <form onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:var(--s2)">
+              <button type="button" aria-label="Anexar" style="width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer" style-hover="background:var(--ice)">
+                <span style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/paperclip.svg) center/20px 20px no-repeat;mask:url(icones/paperclip.svg) center/20px 20px no-repeat"></span>
+              </button>
+              <input value="{{ draft }}" onChange="{{ onDraft }}" disabled="{{ aiOn }}" placeholder="{{ composerPh }}" style="flex:1;min-width:0;min-height:48px;padding:0 var(--s4);background:{{ inputBg }};border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>
+              <button type="submit" aria-label="Enviar" disabled="{{ aiOn }}" style="width:48px;height:48px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
+                <span style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/send-horizontal.svg) center/20px 20px no-repeat;mask:url(icones/send-horizontal.svg) center/20px 20px no-repeat"></span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ showPanel }}" hint-placeholder-val="{{ true }}">
+        <aside data-rv=".12" style="{{ panelStyle }}">
+          <sc-if value="{{ panelClosable }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:none;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:0 var(--s3) 0 var(--s6);border-bottom:1px solid var(--line)">
+              <span style="font-size:17px;font-weight:600;color:var(--ink)">{{ cur.name }}</span>
+              <button onClick="{{ closePanel }}" aria-label="Fechar painel" style="width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--ice)">
+                <span style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/{{ closeIcon }}.svg) center/20px 20px no-repeat;mask:url(icones/{{ closeIcon }}.svg) center/20px 20px no-repeat"></span>
+              </button>
+            </div>
+          </sc-if>
+          <div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column">
+            <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)">
+                <h2 style="margin:0;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Controle da IA</h2>
+                <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ aiBg }};color:{{ aiFg }};line-height:1.3" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ aiShort }}</span>
+              </div>
+              <p style="margin:0;font-size:15px;color:var(--muted);text-wrap:pretty">{{ aiDesc }}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+                <sc-if value="{{ notHuman }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ togglePause }}" style="display:inline-flex;align-items:center;gap:var(--s2);min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+                    <span style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/{{ pauseIcon }}.svg) center/16px 16px no-repeat;mask:url(icones/{{ pauseIcon }}.svg) center/16px 16px no-repeat"></span>{{ pauseLabel }}
+                  </button>
+                  <button data-pulse-once="" onClick="{{ takeOver }}" style="display:inline-flex;align-items:center;min-height:52px;padding:var(--s2) 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Assumir</button>
+                </sc-if>
+                <sc-if value="{{ isHuman }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ giveBack }}" style="display:inline-flex;align-items:center;gap:var(--s2);min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Devolver à IA</button>
+                </sc-if>
+              </div>
+            </div>
+            <div style="padding:var(--s5) var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s3)">
+              <h2 style="margin:0;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Paciente</h2>
+              <sc-for list="{{ facts }}" as="f" hint-placeholder-count="5">
+                <div style="display:flex;justify-content:space-between;gap:var(--s4);font-size:15px;line-height:1.4">
+                  <span style="color:var(--muted);flex:none">{{ f.k }}</span>
+                  <span style="color:var(--ink);text-align:right;min-width:0">{{ f.v }}</span>
+                </div>
+              </sc-for>
+              <a href="Prontuário.dc.html" style="font-size:15px;font-weight:500;margin-top:var(--s1)">Abrir prontuário</a>
+            </div>
+            <div style="padding:var(--s5) var(--s3) var(--s4);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px">
+              <h2 style="margin:0 var(--s3) var(--s2);font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Atalhos médicos</h2>
+              <sc-for list="{{ shortcuts }}" as="s" hint-placeholder-count="7">
+                <button style="min-height:44px;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);border:0;border-radius:var(--r-md);background:transparent;color:var(--text);font-size:15px;cursor:pointer;text-align:left;transition:background .16s;line-height:1.25" style-hover="background:var(--ice)">
+                  <span style="width:20px;height:20px;flex:none;background:var(--muted);-webkit-mask:{{ s.mask }};mask:{{ s.mask }}"></span>
+                  <span style="flex:1">{{ s.label }}</span>
+                  <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-right.svg) center/16px 16px no-repeat;mask:url(icones/chevron-right.svg) center/16px 16px no-repeat"></span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </aside>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const I = n => `url(${kyonIcone(n)}) center/20px 20px no-repeat`;
+const QUEUES = [['todos','Todos'],['meus','Meus'],['contatos','Contatos'],['naolidos','Não lidos'],['marcar','Quer marcar'],['finalizados','Finalizados']];
+const CONVS = [
+  { id: 1, name: 'Patrícia Gomes', phone: '+55 11 98472-3310', q: ['marcar','naolidos'], unread: 2, ai: 'active', time: '09:20',
+    facts: [['Idade','41 anos'],['Convênio','Unimed Nacional'],['Última consulta','Nenhuma'],['Interesse','Primeira consulta · Cardiologia'],['Origem','Anúncio Instagram']],
+    msgs: [['p','Bom dia! Tem horário com a cardiologista na semana que vem?','09:14'],['ai','Bom dia, Patrícia. A Dra. Helena Prado tem horários na terça (24/11) às 14h e na quinta (26/11) às 10h30. Algum desses funciona para você?','09:14'],['p','Terça às 14h seria ótimo. Vocês aceitam Unimed?','09:18'],['p','É minha primeira consulta','09:20']],
+    pending: 'Atendemos Unimed Nacional, sim. Vou pedir para a equipe confirmar terça, 24/11, às 14h, e já envio as orientações para a primeira consulta.' },
+  { id: 2, name: 'Gustavo Henrique Alves', phone: '+55 11 99130-5582', q: ['marcar','meus'], unread: 0, ai: 'paused', time: '09:12',
+    facts: [['Idade','58 anos'],['Convênio','Bradesco Saúde'],['Última consulta','02/10 · Dr. Paulo Arantes'],['Interesse','Retorno com exames'],['Origem','Paciente da clínica']],
+    msgs: [['p','Oi, queria marcar retorno pra mostrar os exames','09:05'],['ai','Olá, Gustavo. Posso verificar horários com o Dr. Paulo Arantes. Prefere manhã ou tarde?','09:05'],['p','Tarde, depois das 15h se der','09:12']] },
+  { id: 3, name: 'Roberto Farias', phone: '+55 11 97765-0418', q: ['naolidos','meus'], unread: 1, ai: 'human', time: '08:58',
+    facts: [['Idade','63 anos'],['Convênio','Unimed Nacional'],['Última consulta','11/11 · Dra. Helena Prado'],['Próxima','Sem retorno marcado'],['Origem','Paciente da clínica']],
+    msgs: [['c','Bom dia, Roberto. Seu ecocardiograma ficou pronto e já está no portal do paciente.','08:40'],['p','Recebi o resultado, está tudo normal?','08:58']] },
+  { id: 4, name: 'Sônia Regina Batista', phone: '+55 11 98820-7741', q: ['marcar'], unread: 0, ai: 'active', time: '08:51',
+    facts: [['Idade','52 anos'],['Convênio','Particular'],['Última consulta','Nenhuma'],['Interesse','Endocrinologia'],['Origem','Google']],
+    msgs: [['p','Boa tarde, vocês têm endocrinologista?','08:44'],['ai','Temos, sim. A Dra. Camila Rocha atende às terças e quintas. Há horário na terça, 24/11, às 9h ou às 11h.','08:45'],['p','Pode ser na terça de manhã?','08:51']] },
+  { id: 5, name: 'Aline Castro', phone: '+55 11 99604-2219', q: ['naolidos','meus'], unread: 3, ai: 'human', time: '08:37',
+    facts: [['Idade','34 anos'],['Convênio','Particular'],['Última consulta','19/11 · Dra. Camila Rocha'],['Próxima','15/01 · retorno'],['Origem','Paciente da clínica']],
+    msgs: [['p','Bom dia','08:35'],['p','A receita saiu com a dose errada','08:36'],['p','Na consulta a doutora falou 50 mcg e veio 75','08:37']] },
+  { id: 6, name: 'Leonardo Prates', phone: '+55 11 98211-6630', q: ['marcar','contatos'], unread: 0, ai: 'active', time: '08:20',
+    facts: [['Idade','29 anos'],['Convênio','Bradesco Saúde'],['Última consulta','Nenhuma'],['Interesse','Ortopedia'],['Origem','Indicação']],
+    msgs: [['p','Vocês atendem Bradesco Saúde? Queria agendar ortopedista','08:19'],['ai','Atendemos Bradesco Saúde. O Dr. Ricardo Tanaka tem horário na segunda, 23/11, às 16h30. Quer que eu peça a reserva?','08:20']] },
+  { id: 7, name: 'Camila Duarte', phone: '+55 11 97340-1185', q: ['marcar','contatos'], unread: 0, ai: 'active', time: 'Ontem',
+    facts: [['Idade','45 anos'],['Convênio','SulAmérica'],['Última consulta','Nenhuma'],['Interesse','Cardiologia para a mãe'],['Origem','Site']],
+    msgs: [['p','Preciso marcar consulta para minha mãe, ela tem 78 anos','18:42'],['ai','Claro, Camila. Qual o nome completo dela e o convênio?','18:42']] },
+  { id: 8, name: 'Mirela Santos', phone: '+55 11 99418-0073', q: ['finalizados','contatos'], unread: 0, ai: 'active', time: 'Ontem',
+    facts: [['Idade','38 anos'],['Convênio','Particular'],['Última consulta','19/11 · Dra. Helena Prado'],['Próxima','Sem retorno marcado'],['Origem','Paciente da clínica']],
+    msgs: [['c','Mirela, sua consulta está confirmada para amanhã às 8h30.','17:10'],['p','Obrigada, até amanhã!','17:12']] }
+];
+const SHORTCUTS = [['Gerar Receita','pill'],['Atestado','file-badge'],['Solicitar Exame','flask-conical'],['Enviar PDF','file-up'],['Enviar Orientações','clipboard-list'],['Marcar Retorno','calendar-plus'],['Encaminhar','forward']];
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  msgRef = React.createRef();
+  state = {
+    w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
+    queue: 'todos', sel: 1, query: '', draft: '', pane: 'list', panelOpen: false,
+    ai: Object.fromEntries(CONVS.map(c => [c.id, c.ai])),
+    extra: {}, read: {}, typing: null
+  };
+  // telefone: lista, conversa e painel empilhados; o voltar do sistema desempilha
+  componentDidUpdate(pp, ps) {
+    const D = { list: 0, chat: 1, panel: 2 };
+    if (this.state.w < 1180 && ps.pane !== this.state.pane && D[this.state.pane] > D[ps.pane] && !this.popping) { try { history.pushState({ crmPane: this.state.pane }, ''); } catch (e) {} }
+    this.popping = false;
+  }
+  componentDidMount() {
+    this.onPop = () => { if (this.state.w >= 1180) return; const back = { panel: 'chat', chat: 'list', list: 'list' }; this.popping = true; this.setState(s => ({ pane: back[s.pane] || 'list', panelOpen: false })); };
+    window.addEventListener('popstate', this.onPop);
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => {
+      this.m = m;
+      this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion });
+      this.t = setTimeout(() => this.startTyping(1), 900);
+    }).catch(() => {});
+  }
+  componentDidUpdate() {
+    const el = this.msgRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }
+  componentWillUnmount() {
+    window.removeEventListener('popstate', this.onPop);
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+    this.stopType && this.stopType();
+    clearTimeout(this.t);
+  }
+  startTyping(id) {
+    const c = CONVS.find(x => x.id === id);
+    if (!c || !c.pending || this.typed || this.state.ai[id] !== 'active') return;
+    this.typed = true;
+    const done = () => this.setState(s => ({ typing: null, extra: { ...s.extra, [id]: (s.extra[id] || []).concat([['ai', c.pending, '09:21']]) } }));
+    if (this.props.reduceMotion || this.m.prefersReduced()) return done();
+    this.setState({ typing: { id, text: '' } });
+    this.stopType = this.m.typeText(c.pending, text => this.setState({ typing: { id, text } }), 60, done);
+  }
+  setAi(mode) {
+    const id = this.state.sel;
+    if (mode !== 'active' && this.state.typing && this.state.typing.id === id) { this.stopType && this.stopType(); this.setState({ typing: null }); }
+    this.setState(s => ({ ai: { ...s.ai, [id]: mode } }));
+  }
+  renderVals() {
+    const { w, menuOpen, queue, sel, query, draft, pane, panelOpen, ai, extra, read, typing } = this.state;
+    const isMobile = w < 1180;
+    const three = w >= 1440;
+    const panelHidden = !three && !isMobile;
+    const mode = ai[sel];
+    const cur = CONVS.find(c => c.id === sel);
+    const qn = query.trim().toLowerCase();
+    const inQueue = c => queue === 'todos' ? !c.q.includes('finalizados') : queue === 'contatos' ? true : c.q.includes(queue);
+    const list = CONVS.filter(c => inQueue(c) && (!qn || c.name.toLowerCase().includes(qn) || c.phone.includes(qn)));
+    const unreadOf = c => read[c.id] ? 0 : c.unread;
+    const count = k => k === 'todos' ? CONVS.filter(c => !c.q.includes('finalizados')).length : k === 'contatos' ? null : k === 'naolidos' ? CONVS.filter(c => c.q.includes(k) && unreadOf(c)).length : CONVS.filter(c => c.q.includes(k)).length;
+    const msgs = cur.msgs.concat(extra[sel] || []).map(([from, text, time]) => ({ from, text, time, typing: false }));
+    if (typing && typing.id === sel) msgs.push({ from: 'ai', text: typing.text, time: 'digitando', typing: true });
+    const modeTxt = { active: ['IA ativa','var(--new-bg)','var(--blue-h)','Ativa'], paused: ['IA pausada','var(--warn-bg)','var(--warn)','Pausada'], human: ['Você assumiu','var(--ok-bg)','var(--ok-text)','Desligada'] }[mode];
+    const base = { background: 'var(--surface)', minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: w < 768 ? 0 : 24 };
+    const panelStyle = panelHidden
+      ? { ...base, position: 'absolute', top: 12, right: 12, bottom: 12, width: 'min(360px, calc(100% - 24px))', zIndex: 25, boxShadow: '0 28px 64px rgba(16,24,40,.14)' }
+      : base;
+    return {
+      rootRef: this.rootRef, msgRef: this.msgRef,
+      isMobile, showSidebar: w >= 768, compactTop: w < 768, menuOpen: w < 768 && menuOpen,
+      collapsed: !!this.props.collapsed,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      cols: isMobile ? 'minmax(0,1fr)' : three ? '340px minmax(0,1fr) 340px' : '320px minmax(0,1fr)',
+      gap: isMobile ? '0' : '20px',
+      mainPad: w < 768 ? '0' : isMobile ? '20px' : '20px',
+      cardR: w < 768 ? '0' : '24px',
+      headPad: isMobile ? '12px' : '24px',
+      bubbleMax: isMobile ? '88%' : '72%',
+      showList: !isMobile || pane === 'list',
+      showChat: !isMobile || pane === 'chat',
+      showPanel: three || (isMobile && pane === 'panel') || (panelHidden && panelOpen),
+      panelHidden: panelHidden || isMobile, panelClosable: !three, panelStyle,
+      closeIcon: isMobile ? 'arrow-left' : 'x',
+      openPanel: () => this.setState({ panelOpen: true, pane: 'panel' }),
+      closePanel: () => this.setState({ panelOpen: false, pane: 'chat' }),
+      toList: () => this.setState({ pane: 'list' }),
+      listCount: `${list.length} conversas`,
+      query, onQuery: e => this.setState({ query: e.target.value }),
+      queues: QUEUES.map(([k, label]) => {
+        const on = k === queue;
+        const hi = k === 'marcar';
+        const n = count(k);
+        return { label, count: n, hasCount: n != null, bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on || hi ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on || hi ? 'var(--blue-h)' : 'var(--muted)', ring: hi && !on ? 'inset 0 0 0 1px var(--blue)' : 'none', onClick: () => this.setState({ queue: k }) };
+      }),
+      convs: list.map(c => {
+        const on = c.id === sel;
+        const u = unreadOf(c);
+        const last = c.msgs.concat(extra[c.id] || []).slice(-1)[0];
+        const m = ai[c.id];
+        return {
+          name: c.name, time: c.time, unread: u, hasUnread: u > 0,
+          last: (last[0] === 'p' ? '' : last[0] === 'ai' ? 'IA: ' : 'Você: ') + last[1],
+          mode: m === 'active' ? 'IA respondendo' : m === 'paused' ? 'IA pausada' : 'Com a equipe',
+          modeFg: m === 'paused' ? 'var(--warn)' : 'var(--muted)',
+          weight: u ? 600 : 500,
+          bg: on ? 'var(--ice)' : 'var(--surface)', hover: 'var(--ice)',
+          onClick: () => this.setState(s => ({ sel: c.id, pane: 'chat', draft: '', read: { ...s.read, [c.id]: true } }))
+        };
+      }),
+      listEmpty: list.length === 0,
+      cur,
+      msgs: msgs.map(m => ({
+        text: m.text, typing: m.typing, isAi: m.from === 'ai',
+        align: m.from === 'p' ? 'flex-start' : 'flex-end',
+        bg: m.from === 'p' ? 'var(--ice)' : 'var(--surface)',
+        border: m.from === 'p' ? 'none' : 'inset 0 0 0 1px var(--line)',
+        radius: m.from === 'p' ? '20px 20px 20px 8px' : '20px 20px 8px 20px',
+        meta: m.from === 'c' ? `${m.time} · equipe` : m.time
+      })),
+      aiOn: mode === 'active', notHuman: mode !== 'human', isHuman: mode === 'human',
+      aiLabel: modeTxt[0], aiBg: modeTxt[1], aiFg: modeTxt[2], aiShort: modeTxt[3],
+      aiDesc: mode === 'active' ? 'A IA responde dúvidas e oferece horários livres. Toda proposta de horário passa pela equipe antes de ser confirmada.' : mode === 'paused' ? 'A IA não envia novas mensagens. A conversa espera alguém da equipe.' : 'A IA fica em silêncio nesta conversa até você devolver.',
+      pauseLabel: mode === 'paused' ? 'Retomar IA' : 'Pausar IA',
+      pauseIcon: mode === 'paused' ? 'play' : 'pause',
+      togglePause: () => this.setAi(mode === 'paused' ? 'active' : 'paused'),
+      takeOver: () => this.setAi('human'),
+      giveBack: () => this.setAi('active'),
+      composerPh: mode === 'active' ? 'Assuma a conversa para responder' : 'Escreva uma mensagem',
+      inputBg: mode === 'active' ? 'var(--ice)' : 'var(--surface)',
+      sendBg: mode === 'active' ? 'var(--hair)' : 'var(--blue)',
+      draft, onDraft: e => this.setState({ draft: e.target.value }),
+      onSend: e => {
+        e.preventDefault();
+        const t = this.state.draft.trim();
+        if (!t || mode === 'active') return;
+        const now = new Date();
+        const hh = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        this.setState(s => ({ draft: '', extra: { ...s.extra, [sel]: (s.extra[sel] || []).concat([['c', t, hh]]) } }));
+      },
+      facts: cur.facts.map(([k, v]) => ({ k, v })),
+      shortcuts: SHORTCUTS.map(([label, icon]) => ({ label, mask: I(icon) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

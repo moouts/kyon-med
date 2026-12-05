@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="agenda" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="agenda" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Agenda</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">{{ subtitle }}</p>
+        </div>
+        <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);min-height:52px;padding:var(--s2) 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:normal;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+          <span style="width:20px;height:20px;flex:none;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Novo agendamento
+        </button>
+      </div>
+
+      <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
+        <div style="display:flex;align-items:center;gap:var(--s2)">
+          <button aria-label="Anterior" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+            <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/18px 18px no-repeat;mask:url(icones/chevron-left.svg) center/18px 18px no-repeat"></span>
+          </button>
+          <button aria-label="Próximo" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+            <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-right.svg) center/18px 18px no-repeat;mask:url(icones/chevron-right.svg) center/18px 18px no-repeat"></span>
+          </button>
+          <button style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Hoje</button>
+          <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-left:var(--s2);white-space:nowrap">{{ rangeLabel }}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
+          <sc-if value="{{ showDocSelect }}" hint-placeholder-val="{{ false }}">
+            <span style="position:relative;display:block">
+              <select onChange="{{ onDocSelect }}" value="{{ docValue }}" style="min-height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+                <sc-for list="{{ docOptions }}" as="o" hint-placeholder-count="4"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+              </select>
+              <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+            </span>
+          </sc-if>
+          <div style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill)">
+            <span style="position:absolute;top:4px;left:4px;width:88px;height:34px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft)"></span>
+            <sc-for list="{{ views }}" as="v" hint-placeholder-count="3">
+              <button onClick="{{ v.onClick }}" style="position:relative;width:88px;height:34px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ v.color }};transition:color var(--t-micro)">{{ v.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:{{ layoutCols }};gap:var(--s6);align-items:start">
+
+        <div style="min-width:0;display:flex;flex-direction:column;gap:var(--s4)">
+
+          <sc-if value="{{ mobileDocs }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+              <sc-for list="{{ docChips }}" as="dc" hint-placeholder-count="4">
+                <button onClick="{{ dc.onClick }}" style="min-height:36px;padding:var(--s1) var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ dc.bg }};color:{{ dc.fg }};transition:background .16s;line-height:1.25">{{ dc.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
+            <div style="overflow-x:{{ gridOv }};overscroll-behavior-x:contain;scroll-snap-type:{{ gridSnap }};scrollbar-width:thin;margin:{{ gridBleed }};padding:{{ gridBleedPad }}">
+            <div data-rv=".06" style="display:grid;grid-template-columns:{{ gridCols }};grid-template-rows:auto repeat(20,56px);column-gap:var(--s2);position:relative;min-width:{{ gridMinW }}">
+              <span style="grid-column:1;grid-row:1"></span>
+              <sc-for list="{{ heads }}" as="h" hint-placeholder-count="4">
+                <div style="grid-row:1;grid-column:{{ h.col }};background:var(--surface);border-radius:var(--r-fr);padding:var(--s3) var(--s4);margin-bottom:var(--s3);display:flex;flex-direction:column;line-height:1.35;min-width:0">
+                  <span style="font-size:15px;font-weight:500;color:{{ h.color }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.title }}</span>
+                  <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.meta }}</span>
+                </div>
+              </sc-for>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="20">
+                <span style="grid-column:1;grid-row:{{ r.row }};font-size:13px;color:{{ r.color }};font-variant-numeric:tabular-nums;line-height:1;transform:translateY(-6px);position:sticky;left:0;z-index:2;background:var(--surface)">{{ r.label }}</span>
+                <span onDragOver="{{ r.onOver }}" onDrop="{{ r.onDrop }}" style="grid-column:2 / -1;grid-row:{{ r.row }};border-top:{{ r.line }};position:relative;z-index:{{ r.z }}"></span>
+              </sc-for>
+              <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="12">
+                <sc-if value="{{ b.isHole }}" hint-placeholder-val="{{ false }}">
+                  <div data-warn-once="" style="grid-column:{{ b.col }};grid-row:{{ b.row }};margin:3px 0;border-radius:var(--r-md);background:var(--ice-2);border:1px dashed var(--hair);pointer-events:{{ b.pe }};padding:var(--s2) var(--s3);display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;overflow:hidden;line-height:1.3">
+                    <span style="font-size:13px;line-height:1.4;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Horário furado · {{ b.time }}</span>
+                    <span style="font-size:13px;line-height:1.4;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.patient }} faltou</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ b.isAppt }}" hint-placeholder-val="{{ true }}">
+                  <button draggable="{{ b.draggable }}" onDragStart="{{ b.onDragStart }}" onDragEnd="{{ b.onDragEnd }}" onClick="{{ b.onClick }}" style="position:relative;grid-column:{{ b.col }};grid-row:{{ b.row }};margin:3px 0;border:0;border-radius:var(--r-md);background:var(--surface);pointer-events:{{ b.pe }};transform:{{ b.dragT }};z-index:{{ b.z }};padding:var(--s2) var(--s3) var(--s2) 15px;display:flex;flex-direction:column;justify-content:flex-start;gap:1px;min-width:0;overflow:hidden;text-align:left;cursor:pointer;line-height:1.3;opacity:{{ b.op }};box-shadow:{{ b.ring }};transition:box-shadow .16s,transform var(--t-micro)" style-hover="box-shadow:0 0 0 1px var(--blue)">
+                    <span style="position:absolute;left:5px;top:8px;bottom:8px;width:3px;border-radius:3px;background:{{ b.bar }}"></span>
+                    <span style="font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-decoration:{{ b.strike }}">{{ b.patient }}</span>
+                    <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ b.time }} · {{ b.type }}</span>
+                    <sc-if value="{{ b.tall }}" hint-placeholder-val="{{ false }}">
+                      <span style="margin-top:var(--s2);display:inline-flex;align-self:flex-start;align-items:center;min-height:24px;padding:2px var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ b.bdgBg }};color:{{ b.bdgFg }};white-space:nowrap;line-height:1.3">{{ b.status }}</span>
+                    </sc-if>
+                  </button>
+                </sc-if>
+              </sc-for>
+              <sc-if value="{{ showNow }}" hint-placeholder-val="{{ true }}">
+                <span style="grid-column:1;grid-row:{{ nowRow }};align-self:start;margin-top:{{ nowOffset }};transform:translateY(-50%);font-size:13px;font-weight:500;color:var(--blue);font-variant-numeric:tabular-nums;z-index:3;background:var(--ice);line-height:1.2">{{ nowLabel }}</span>
+                <span style="grid-column:{{ nowCols }};grid-row:{{ nowRow }};align-self:start;margin-top:{{ nowOffset }};height:2px;border-radius:2px;background:var(--blue);z-index:3;pointer-events:none"></span>
+              </sc-if>
+            </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isWeekList }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:var(--s4)">
+              <sc-for list="{{ weekList }}" as="wd" hint-placeholder-count="6">
+                <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5) 0 0">
+                  <div style="display:flex;justify-content:space-between;gap:var(--s3);padding:0 var(--s5) var(--s2)"><span style="font-size:17px;font-weight:600;color:{{ wd.color }}">{{ wd.title }}</span><span style="font-size:13px;color:var(--muted)">{{ wd.count }}</span></div>
+                  <sc-for list="{{ wd.items }}" as="it">
+                    <div style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--s3);padding:var(--s3) var(--s5);border-top:1px solid var(--line);font-size:15px">
+                      <span style="font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ it.time }}</span>
+                      <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ it.patient }} <span style="color:var(--muted)">· {{ it.type }}</span></span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isMonth }}" hint-placeholder-val="{{ false }}">
+            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:{{ monthPad }};display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:{{ monthGap }}">
+              <sc-for list="{{ weekdays }}" as="wk" hint-placeholder-count="7">
+                <span style="font-size:13px;font-weight:500;color:var(--muted);padding:0 var(--s1) var(--s2)">{{ wk }}</span>
+              </sc-for>
+              <sc-for list="{{ month }}" as="m" hint-placeholder-count="35">
+                <button onClick="{{ m.onClick }}" style="min-height:{{ cellH }};border:0;border-radius:var(--r-md);background:{{ m.bg }};padding:{{ cellPad }};display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);text-align:left;cursor:{{ m.cursor }};min-width:0;box-shadow:{{ m.ring }};transition:background .16s" style-hover="background:{{ m.hover }}">
+                  <span style="font-size:15px;font-weight:{{ m.weight }};color:{{ m.color }};font-variant-numeric:tabular-nums">{{ m.day }}</span>
+                  <sc-if value="{{ m.showInfo }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ m.info }}</span>
+                    <span style="width:100%;height:4px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden;margin-top:auto"><span style="display:block;height:100%;width:{{ m.occ }};border-radius:var(--r-pill);background:var(--blue);opacity:{{ m.occOp }}"></span></span>
+                  </sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <div style="display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:13px;color:var(--muted)">
+            <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--ok)"></span>Confirmada</span>
+            <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--warn)"></span>Sem confirmação ou na espera</span>
+            <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--blue)"></span>Em atendimento</span>
+            <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--hair)"></span>Finalizada</span>
+            <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--danger)"></span>Cancelada</span>
+          </div>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:var(--s5);min-width:0">
+          <div data-rv=".1" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ freeCount }}</span>
+            <span style="font-size:15px;color:var(--text)">{{ freeLabel }}</span>
+          </div>
+
+          <section data-rv=".14" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
+              <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Encaixes</h2>
+              <span style="font-size:13px;color:var(--muted)">{{ fitCount }}</span>
+            </div>
+            <sc-for list="{{ fits }}" as="f" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4) var(--s6);border-top:1px solid var(--line)">
+                <div style="display:flex;flex-direction:column;line-height:1.4">
+                  <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ f.name }}</span>
+                  <span style="font-size:15px;color:var(--text)">{{ f.want }}</span>
+                  <span style="font-size:13px;color:var(--muted)">{{ f.pref }}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:var(--s3)">
+                  <button onClick="{{ f.onFit }}" style="min-height:36px;padding:var(--s1) var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Encaixar às {{ f.slot }}</button>
+                  <span style="font-size:13px;color:var(--muted)">{{ f.doc }}</span>
+                </div>
+              </div>
+            </sc-for>
+            <sc-if value="{{ fitsEmpty }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:var(--s4) var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--muted)">Nenhum pedido de encaixe pendente.</p>
+            </sc-if>
+          </section>
+
+          <section data-rv=".18" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
+              <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Lista de espera</h2>
+              <span style="font-size:13px;color:var(--muted)">4 pacientes</span>
+            </div>
+            <sc-for list="{{ waitlist }}" as="wl" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:center;padding:var(--s3) var(--s6);border-top:1px solid var(--line)">
+                <div style="display:flex;flex-direction:column;line-height:1.4;min-width:0">
+                  <span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ wl.name }}</span>
+                  <span style="font-size:13px;color:var(--muted)">{{ wl.meta }}</span>
+                </div>
+                <span style="font-size:13px;color:{{ wl.sinceFg }};white-space:nowrap">{{ wl.since }}</span>
+              </div>
+            </sc-for>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const DOCS = [
+  { name: 'Dra. Helena Prado', spec: 'Cardiologia', room: 'Sala 1' },
+  { name: 'Dr. Paulo Arantes', spec: 'Clínica médica', room: 'Sala 2' },
+  { name: 'Dra. Camila Rocha', spec: 'Endocrinologia', room: 'Sala 3' },
+  { name: 'Dr. Ricardo Tanaka', spec: 'Ortopedia', room: 'Sala 4' }
+];
+const BAR = { ok: 'var(--ok)', warn: 'var(--warn)', off: 'var(--danger)', new: 'var(--blue)', done: 'var(--hair)' };
+const BDG = { ok: ['var(--ok-bg)','var(--ok-text)','Confirmada'], warn: ['var(--warn-bg)','var(--warn)','Sem confirmação'], wait: ['var(--warn-bg)','var(--warn)','Na sala de espera'], off: ['var(--danger-bg)','var(--danger-text)','Cancelada'], new: ['var(--new-bg)','var(--blue-h)','Em atendimento'], done: ['var(--ice)','var(--muted)','Finalizada'] };
+// [doc, start, slots, patient, type, state]
+const DAY = [
+  [0,'08:00',1,'Rafael Mendes','Retorno','done'],[0,'08:30',1,'Ana Beatriz Lopes','Primeira consulta','done'],[0,'09:00',2,'Antônio Carlos Ribeiro','ECG e consulta','new'],[0,'10:00',1,'Joana Pires','Retorno','ok'],[0,'11:00',1,'Juliana Siqueira','Primeira consulta','warn'],[0,'14:00',2,'Ricardo Almeida','Teste ergométrico','ok'],[0,'16:00',1,'Sandra Melo','Retorno','ok'],
+  [1,'08:00',1,'Luciana Ferraz','Primeira consulta','done'],[1,'08:30',1,'Eduardo Lacerda','Retorno','hole'],[1,'09:00',1,'Carlos Eduardo Pinto','Retorno','done'],[1,'09:30',1,'Vera Lúcia Campos','Primeira consulta','new'],[1,'10:30',1,'Thiago Moreira','Retorno','ok'],[1,'11:30',1,'Lúcia Helena Prates','Retorno','off'],[1,'15:00',2,'Mário Sérgio Dias','Check-up','ok'],
+  [2,'08:30',1,'Priscila Andrade','Retorno','done'],[2,'09:30',1,'Beatriz Nogueira','Teleconsulta','wait'],[2,'10:30',2,'Renata Vasconcelos','Primeira consulta','ok'],[2,'13:30',1,'Fernanda Moura Lima','Check-up','ok'],[2,'14:00',1,'Gabriel Costa','Retorno','warn'],[2,'17:00',1,'Larissa Mota','Retorno','ok'],
+  [3,'08:00',2,'Henrique Batista','Infiltração','done'],[3,'10:00',1,'Marcos Vinícius Teixeira','Retorno','ok'],[3,'11:00',1,'Pedro Lucas Ramos','Primeira consulta','ok'],[3,'14:30',1,'Natália Freitas','Retorno','warn'],[3,'16:30',2,'Osvaldo Cunha','Primeira consulta','ok']
+];
+const FITS = [
+  { name: 'Patrícia Gomes', want: 'Primeira consulta com cardiologia', pref: 'Pediu pelo WhatsApp há 12 min · prefere tarde', doc: 0, slot: '15:00', type: 'Encaixe' },
+  { name: 'Gustavo Henrique Alves', want: 'Retorno para mostrar exames', pref: 'Qualquer horário hoje', doc: 1, slot: '13:00', type: 'Encaixe · retorno' },
+  { name: 'Sônia Regina Batista', want: 'Avaliação de tireoide', pref: 'Depois das 15h', doc: 2, slot: '15:30', type: 'Encaixe' }
+];
+const WAIT = [
+  ['Roberto Farias','Cardiologia · Unimed Nacional','há 9 dias',true],
+  ['Aline Castro','Endocrinologia · Particular','há 6 dias',true],
+  ['Paulo Sérgio Viana','Ortopedia · SulAmérica','há 3 dias',false],
+  ['Helena Antunes','Clínica médica · Bradesco Saúde','ontem',false]
+];
+const WEEK = [['Seg','16'],['Ter','17'],['Qua','18'],['Qui','19'],['Sex','20'],['Sáb','21']];
+const POOL = ['Rafael Mendes','Joana Pires','Ricardo Almeida','Sandra Melo','Clara Bittencourt','Otávio Rezende','Marina Coelho','Wagner Lima','Débora Fontes','Igor Sampaio','Tereza Gouveia','Fábio Nunes','Lívia Carvalho','Roberta Paiva'];
+const TYPES = ['Retorno','Primeira consulta','ECG e consulta','Retorno','Teste ergométrico'];
+const toIdx = t => { const [h, m] = t.split(':').map(Number); return (h - 8) * 2 + (m >= 30 ? 1 : 0); };
+const toTime = i => `${String(8 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
+
+function weekAppts(doc) {
+  const out = [];
+  WEEK.forEach((d, di) => {
+    const pattern = di === 5 ? [0, 1, 2, 4, 5] : [0, 1, 2, 3, 5, 6, 8, 12, 13, 14, 16, 17].filter((_, k) => (k + di + doc) % 4 !== 0);
+    pattern.forEach((s, k) => {
+      const past = di < 4 || (di === 4 && s < 3);
+      const state = past ? 'done' : (di === 4 && s === 3 ? 'new' : (k + di) % 5 === 0 ? 'warn' : 'ok');
+      out.push([di, toTime(s), 1, POOL[(k * 3 + di * 5 + doc) % POOL.length], TYPES[(k + di) % TYPES.length], state]);
+    });
+  });
+  return out;
+}
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: 'dia', doc: 0, added: [], fitsDone: [], selected: null };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+  }
+  block(col, [_, start, slots, patient, type, state], key) {
+    const moved = this.state.moved || {};
+    const i = moved[key] ?? toIdx(start);
+    const drag = this.state.drag;
+    const isDrag = drag && drag.key === key;
+    const isHole = state === 'hole';
+    const b = BDG[state] || BDG.ok;
+    const sel = this.state.selected === key;
+    return {
+      isHole, isAppt: !isHole, col: String(col), row: `${i + 2} / span ${slots}`,
+      time: moved[key] != null ? toTime(i) : start, patient, type, tall: slots > 1, status: b[2], bdgBg: b[0], bdgFg: b[1],
+      bar: BAR[state === 'wait' ? 'warn' : state] || BAR.ok,
+      op: state === 'done' ? .72 : 1, strike: state === 'off' ? 'line-through' : 'none',
+      ring: isDrag ? 'var(--elev-lg)' : sel ? '0 0 0 2px var(--blue)' : 'none',
+      // arrastar para remarcar: o bloco reduz e ganha sombra; o destino mostra uma linha de 2px
+      draggable: state !== 'done' ? 'true' : 'false', dragT: isDrag ? 'scale(.98)' : 'none', z: isDrag ? '4' : 'auto',
+      pe: drag && !isDrag ? 'none' : 'auto',
+      onDragStart: e => { try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', key); } catch (x) {} this.setState({ drag: { key, slots }, over: null }); },
+      onDragEnd: () => this.setState({ drag: null, over: null }),
+      onClick: () => this.setState(s => ({ selected: s.selected === key ? null : key }))
+    };
+  }
+  renderVals() {
+    const { w, menuOpen, view, doc, added, fitsDone } = this.state;
+    const isMobile = w < 768;
+    const sideRight = w >= 1440;
+    const tabletDay = !isMobile && w < 1280 && view === 'dia';
+    const grid = view === 'dia' || (view === 'semana' && !isMobile);
+    const day = DAY.concat(added);
+    let heads, blocks, nCols;
+    if (view === 'dia') {
+      const docs = isMobile ? [doc] : [0, 1, 2, 3];
+      nCols = docs.length;
+      heads = docs.map((d, k) => ({ col: String(k + 2), title: DOCS[d].name, color: 'var(--ink)', meta: `${DOCS[d].spec}, ${DOCS[d].room} · ${day.filter(a => a[0] === d && a[5] !== 'hole').length} consultas` }));
+      blocks = day.filter(a => docs.includes(a[0])).map((a, k) => this.block(docs.indexOf(a[0]) + 2, a, 'd' + k));
+    } else {
+      nCols = 6;
+      const wa = weekAppts(doc);
+      heads = WEEK.map(([d, n], k) => ({ col: String(k + 2), title: `${d} ${n}`, color: k === 4 ? 'var(--blue)' : 'var(--ink)', meta: `${wa.filter(a => a[0] === k).length} consultas` }));
+      blocks = wa.map((a, k) => this.block(a[0] + 2, a, 'w' + k));
+    }
+    const { drag, over } = this.state;
+    const rows = Array.from({ length: 20 }, (_, i) => ({ row: String(i + 2), label: i % 2 ? '' : toTime(i), color: 'var(--muted)', z: drag ? '3' : 'auto', line: drag && over === i ? '2px solid var(--blue)' : i % 2 ? '1px dashed var(--ice-2)' : '1px solid var(--ice-2)', onOver: e => { if (!this.state.drag) return; e.preventDefault(); if (this.state.over !== i) this.setState({ over: i }); }, onDrop: e => { e.preventDefault(); const d = this.state.drag; if (!d) return; this.setState(st => ({ moved: { ...(st.moved || {}), [d.key]: Math.min(i, 20 - d.slots) }, drag: null, over: null })); } }));
+    // now: 09:32
+    const nowMin = 92;
+    const nowRow = Math.floor(nowMin / 30) + 2;
+    const nowOffset = ((nowMin % 30) / 30 * 56).toFixed(1) + 'px';
+    const free = [0,1,2,3].reduce((n, d) => n + 0, 0);
+    const views = [['dia','Dia'],['semana','Semana'],['mes','Mês']];
+    const vi = views.findIndex(v => v[0] === view);
+    const fits = FITS.map((f, k) => ({ ...f, k })).filter(f => !fitsDone.includes(f.k));
+    // month: Nov 2026 starts Sunday
+    const month = Array.from({ length: 35 }, (_, i) => {
+      const dnum = i + 1;
+      const inMonth = dnum <= 30;
+      const sunday = i % 7 === 0;
+      const isToday = dnum === 20;
+      const past = dnum < 20;
+      const count = inMonth && !sunday ? (i % 7 === 6 ? 14 : 30 + ((dnum * 7) % 11)) : 0;
+      const occ = inMonth && !sunday ? Math.min(100, Math.round(count / (i % 7 === 6 ? 16 : 44) * 100)) : 0;
+      return {
+        day: inMonth ? String(dnum) : '', showInfo: inMonth && !sunday && !isMobile,
+        info: `${count} consultas`, occ: occ + '%', occOp: past ? .4 : 1,
+        bg: inMonth ? (sunday ? 'var(--surface)' : 'var(--ice)') : 'var(--surface)', hover: inMonth && !sunday ? 'var(--ice-2)' : 'var(--surface)',
+        color: isToday ? 'var(--blue)' : inMonth && !sunday ? 'var(--ink)' : 'var(--muted)', weight: isToday ? 600 : 500,
+        ring: isToday ? 'inset 0 0 0 2px var(--blue)' : 'none', cursor: inMonth && !sunday ? 'pointer' : 'default',
+        onClick: () => inMonth && !sunday && dnum === 20 && this.setState({ view: 'dia' })
+      };
+    });
+    const wa = weekAppts(doc);
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      subtitle: view === 'dia' ? '25 consultas em 4 salas · 1 horário furado' : view === 'semana' ? `${DOCS[doc].name} · ${wa.length} consultas na semana` : 'Novembro de 2026 · 684 consultas marcadas',
+      rangeLabel: view === 'dia' ? 'Sexta, 20 de novembro' : view === 'semana' ? '16 a 21 de novembro' : 'Novembro de 2026',
+      views: views.map(([k, label], i) => ({ label, color: i === vi ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ view: k }) })),
+      segX: `translateX(${vi * 88}px)`,
+      showDocSelect: view === 'semana' && !isMobile,
+      docValue: String(doc),
+      docOptions: DOCS.map((d, i) => ({ value: String(i), label: d.name })),
+      onDocSelect: e => this.setState({ doc: +e.target.value }),
+      mobileDocs: isMobile && view !== 'mes',
+      docChips: DOCS.map((d, i) => ({ label: d.name.replace(/^Dra?\. /, ''), bg: i === doc ? 'var(--new-bg)' : 'var(--surface)', fg: i === doc ? 'var(--blue-h)' : 'var(--text)', onClick: () => this.setState({ doc: i }) })),
+      layoutCols: sideRight ? 'minmax(0,1fr) 340px' : 'minmax(0,1fr)',
+      isGrid: grid, isWeekList: view === 'semana' && isMobile, isMonth: view === 'mes',
+      // tablet: três médicos por vez, com rolagem lateral só dentro do calendário
+      gridCols: tabletDay ? `56px repeat(${nCols}, calc((100% - 56px - 16px) / 3))` : `56px repeat(${nCols}, minmax(0,1fr))`,
+      gridOv: tabletDay ? 'auto' : 'visible', gridSnap: tabletDay ? 'x proximity' : 'none', gridMinW: '0', gridBleed: '0', gridBleedPad: '0',
+      heads, rows, blocks,
+      showNow: view === 'dia',
+      nowRow: String(nowRow), nowOffset, nowLabel: '09:32', nowCols: '2 / -1',
+      weekList: WEEK.map(([d, n], k) => ({ title: `${d}, ${n} de novembro`, color: k === 4 ? 'var(--blue)' : 'var(--ink)', count: `${wa.filter(a => a[0] === k).length} consultas`, items: wa.filter(a => a[0] === k).map(a => ({ time: a[1], patient: a[3], type: a[4] })) })),
+      weekdays: isMobile ? ['D','S','T','Q','Q','S','S'] : ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],
+      month, cellH: isMobile ? '48px' : '104px', cellPad: isMobile ? '8px' : '12px', monthPad: isMobile ? '12px' : '20px', monthGap: isMobile ? '4px' : '8px',
+      freeCount: String(Math.max(0, 6 - added.length)),
+      freeLabel: 'horários livres hoje à tarde',
+      fitCount: `${fits.length} pedidos`,
+      fits: fits.map(f => ({ name: f.name, want: f.want, pref: f.pref, slot: f.slot, doc: DOCS[f.doc].name, onFit: () => this.setState(s => ({ fitsDone: s.fitsDone.concat(f.k), added: s.added.concat([[f.doc, f.slot, 1, f.name, f.type, 'ok']]), view: 'dia' })) })),
+      fitsEmpty: fits.length === 0,
+      waitlist: WAIT.map(([name, meta, since, old]) => ({ name, meta, since, sinceFg: old ? 'var(--warn)' : 'var(--muted)' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

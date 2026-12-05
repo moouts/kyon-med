@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<aside style="width:{{ width }};height:{{ height }};box-sizing:border-box;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;font-family:Inter,system-ui,-apple-system,sans-serif;transition:width .2s var(--e-soft)">
+  <sc-if value="{{ showLogo }}" hint-placeholder-val="{{ true }}">
+    <div style="height:64px;flex:none;display:flex;align-items:center;gap:var(--s3);padding:0 {{ logoPad }};justify-content:{{ justify }}">
+      <a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="display:flex;align-items:center">
+        <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}">
+          <img data-tema="claro" src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="Kyon Med" width="153" height="26" loading="eager" fetchpriority="high" style="width:153px;height:26px"></img><img data-tema="escuro" src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="Kyon Med" width="153" height="26" loading="lazy" style="width:153px;height:26px"></img>
+        </sc-if>
+        <sc-if value="{{ rail }}" hint-placeholder-val="{{ false }}">
+          <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="40" height="28" loading="eager" fetchpriority="high" style="display:block;width:40px;height:28px"></img>
+        </sc-if>
+      </a>
+    </div>
+  </sc-if>
+  <sc-if value="{{ showChatCard }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:none;padding:0 var(--s3) var(--s3)">
+      <button onClick="{{ goChat }}" title="Chat Interno" style="width:100%;height:{{ z.chatH }};display:flex;align-items:center;gap:var(--s3);padding:{{ itemPad }};justify-content:{{ justify }};border:1px solid var(--line);border-radius:var(--r-md);background:var(--ice);color:var(--ink);font:inherit;font-size:{{ z.fs }};font-weight:500;cursor:pointer;transition:background .16s" style-hover="background:var(--ice-2)"><span style="width:{{ z.isz }};height:{{ z.isz }};flex:none;background:var(--blue);-webkit-mask:url(icones/preenchido/message-square-text.svg?v=2) center/100% 100% no-repeat;mask:url(icones/preenchido/message-square-text.svg?v=2) center/100% 100% no-repeat"></span><sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span>Chat Interno</span></sc-if></button>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-height:0;position:relative;display:flex;flex-direction:column">
+  <nav ref="{{ navRef }}" onScroll="{{ onNavScroll }}" style="flex:1;min-height:0;overflow-y:auto;padding:{{ navPad }};display:flex;flex-direction:column;gap:var(--s3)">
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
+      <div style="display:flex;flex-direction:column;gap:2px;padding-top:{{ g.padTop }};border-top:{{ g.divider }}">
+        <sc-if value="{{ g.showHeader }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ g.toggle }}" style="height:{{ z.headH }};padding:0 var(--s3);border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font:inherit;font-size:{{ z.headFs }};font-weight:{{ z.headFw }};color:{{ z.headFg }};border-radius:var(--r-sm);transition:color .16s" style-hover="color:var(--ink)">
+            <span>{{ g.label }}</span>
+            <span style="width:{{ z.chev }};height:{{ z.chev }};background:currentColor;transform:{{ g.chev }};transition:transform .2s var(--e-soft);-webkit-mask:url(icones/chevron-down.svg) center/100% 100% no-repeat;mask:url(icones/chevron-down.svg) center/100% 100% no-repeat"></span>
+          </button>
+        </sc-if>
+        <sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+          <sc-for list="{{ g.items }}" as="item" hint-placeholder-count="5">
+            <button title="{{ item.label }}" onClick="{{ item.onClick }}" style="height:{{ z.itemH }};flex:none;border:0;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:{{ item.pad }};justify-content:{{ item.justify }};border-radius:var(--r-md);background:{{ item.bg }};color:{{ item.color }};--ic:{{ item.icon }};font:inherit;font-size:{{ z.fs }};font-weight:{{ item.weight }};text-align:left;transition:background .16s,color .16s" style-hover="background:var(--new-bg);color:var(--blue-h);--ic:var(--blue-h)">
+              <span style="width:{{ z.isz }};height:{{ z.isz }};flex:none;background:var(--ic);transition:background .16s;-webkit-mask:{{ item.mask }};mask:{{ item.mask }}"></span>
+              <sc-if value="{{ item.expanded }}" hint-placeholder-val="{{ true }}">
+                <span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ item.label }}</span>
+              </sc-if>
+              <sc-if value="{{ item.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="flex:none;display:inline-flex;align-items:center;height:20px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--ok-bg);color:var(--ok-text);font-size:13px;font-weight:600">{{ item.badge }}</span></sc-if>
+            </button>
+          </sc-for>
+        </sc-if>
+      </div>
+    </sc-for>
+  </nav>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:linear-gradient(to bottom, transparent, var(--surface) 85%);opacity:{{ fadeOp }};transition:opacity .2s"></div>
+  </div>
+  <div style="flex:none;padding:var(--s3);display:flex;flex-direction:column;gap:2px">
+    <sc-if value="{{ showChatCard }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ goNews }}" title="What's New" style="width:100%;height:{{ z.itemH }};border:0;background:{{ newsBg }};cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:{{ itemPad }};justify-content:{{ justify }};border-radius:var(--r-md);color:{{ newsFg }};font:inherit;font-size:{{ z.fs }};transition:background .16s" style-hover="background:var(--ice)"><span style="width:{{ z.isz }};height:{{ z.isz }};flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/party-popper.svg?v=2) center/100% 100% no-repeat;mask:url(icones/preenchido/party-popper.svg?v=2) center/100% 100% no-repeat"></span><sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span>What's New</span></sc-if></button>
+    </sc-if>
+    <button onClick="{{ onLogout }}" title="Sair" style="width:100%;height:{{ z.itemH }};border:0;background:transparent;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:{{ itemPad }};justify-content:{{ justify }};border-radius:var(--r-md);color:var(--muted);font:inherit;font-size:{{ z.fs }};transition:background .16s" style-hover="background:var(--ice)">
+      <span style="width:{{ z.isz }};height:{{ z.isz }};flex:none;background:currentColor;-webkit-mask:url(icones/log-out.svg) center/100% 100% no-repeat;mask:url(icones/log-out.svg) center/100% 100% no-repeat"></span>
+      <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span>Sair</span></sc-if>
+    </button>
+  </div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:272,&quot;height&quot;:900},&quot;profile&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;clinica&quot;,&quot;gestor&quot;,&quot;paciente&quot;,&quot;admin&quot;],&quot;default&quot;:&quot;clinica&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;active&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;consultas&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;full&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;onNavigate&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id: string) =&gt; void&quot;},&quot;onLogout&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+const ICON = 'icones/';
+// Menu real da clínica, na ordem do produto (capturas de 21/11/2026)
+const GROUPS = [
+  { id: 'topo', label: '', items: [['inicio','Dashboard','layout-dashboard']] },
+  { id: 'atendimento', label: 'Atendimento', items: [['consultas','Consultas, visão geral','calendar-check'],['pacientes','Pacientes','users'],['agenda','Agenda','calendar-days'],['sala','Sala de Espera','armchair'],['telemedicina','Telemedicina','video'],['ai','Rede Neural','rede-neural']] },
+  { id: 'comunicacao', label: 'Comunicação', items: [['whatsapp','WhatsApp','wa'],['crm','CRM WhatsApp','messages-square'],['atendimentos','Atendimentos','headset'],['chat','Chat da Equipe','message-square-text']] },
+  { id: 'financeiro', label: 'Financeiro', items: [['pay','Kyon Pay','wallet'],['faturamento','Faturamento','receipt-text','Novo'],['relatorios','Relatórios','chart-column']] },
+  { id: 'automacao', label: 'Automação & IA', items: [['formularios','Formulários','clipboard-list']] },
+  { id: 'admin', label: 'Administração', items: [['perfil','Meu Perfil','user-round'],['clinica','Minha Clínica','building-2'],['certificado','Certificado Digital','shield-check'],['permissoes','Permissões','key-round']] },
+  { id: 'sistema', label: 'Sistema', items: [['apis','Integrações','plug']] }
+];
+const PROFILES = {
+  clinica: GROUPS,
+  gestor: [
+    { id: 'central', label: 'Central do Gestor', items: [['gestor','Visão geral','layout-dashboard'],['policlinicas','Policlínicas','hospital'],['usuarios','Usuários & Permissões','users-round'],['agenda','Agenda','calendar-days'],['portfolio','Meu Portfólio','briefcase-business'],['slots','Planos & Slots','layers']] },
+    { id: 'ferramentas', label: 'Ferramentas', items: [['formularios','Formulários','clipboard-list'],['integracoes-ia','Integrações IA','bot'],['apis','API','code-xml']] }
+  ],
+  paciente: [
+    { id: 'paciente', label: 'Minha saúde', items: [['inicio','Início','house'],['consultas','Minhas Consultas','calendar-check'],['exames','Meus Exames','flask-conical'],['prescricoes','Minhas Prescrições','pill']] }
+  ],
+  admin: [
+    { id: 'plataforma', label: 'Plataforma', items: [['painel','Painel administrativo','layout-dashboard'],['policlinicas','Policlínicas','hospital'],['agente','Agente da Plataforma','bot'],['carreiras','Carreiras','briefcase'],['oncologia','Painel Oncologia SUS','heart-pulse'],['triagem','Triagem oncológica','list-checks']] }
+  ]
+};
+// Todo item abre uma tela. Itens que apontam para a própria página só disparam onNavigate.
+const ROUTES = {
+  clinica: { inicio: 'Dashboard Clínica', consultas: 'Consultas', pacientes: 'Pacientes', agenda: 'Agenda', sala: 'Sala de Espera', telemedicina: 'Telemedicina', ai: 'Medical AI', estoque: 'Estoque', whatsapp: 'WhatsApp', crm: 'CRM WhatsApp', relacionamento: 'Relacionamento', atendimentos: 'Atendimentos', chat: 'Chat da Equipe', pay: 'Kyon Pay', faturamento: 'Faturamento', relatorios: 'Relatórios', formularios: 'Formulários', 'formularios-ia': 'Formulários IA', agentes: 'Agentes de IA', 'analise-ia': 'Análise de IA', 'integracoes-ia': 'Integrações de IA', perfil: 'Administração', clinica: 'Administração', certificado: 'Administração', permissoes: 'Administração', integracoes: 'Administração', apis: 'APIs', auditoria: 'Auditoria', armazenamento: 'Armazenamento', configuracoes: 'Configurações', novidades: 'Novidades', planos: 'Planos', docs: 'Documentação' },
+  gestor: { gestor: 'Gestor Dashboard', policlinicas: 'Policlínicas', usuarios: 'Usuários e Permissões', agenda: 'Agenda', portfolio: 'Portfólio', slots: 'Planos e Slots', formularios: 'Formulários', 'integracoes-ia': 'Integrações de IA', apis: 'APIs' },
+  paciente: { inicio: 'Paciente', consultas: 'Paciente', exames: 'Paciente', prescricoes: 'Paciente' },
+  admin: { painel: 'Painel Administrativo', policlinicas: 'Painel Administrativo', agente: 'Agente da Plataforma', carreiras: 'Carreiras', oncologia: 'Oncologia', triagem: 'Oncologia Triagem' }
+};
+const go = (profile, id) => {
+  const name = (ROUTES[profile] || ROUTES.clinica)[id];
+  if (!name || typeof window === 'undefined') return false;
+  const here = decodeURIComponent(window.location.pathname.split('/').pop() || '');
+  const file = name + '.dc.html';
+  if (here === file) return false;
+  window.location.href = encodeURI(file);
+  return true;
+};
+class Component extends DCLogic {
+  state = { closed: {}, more: false };
+  navRef = React.createRef();
+  checkMore = () => {
+    const n = this.navRef.current; if (!n) return;
+    const more = n.scrollTop + n.clientHeight < n.scrollHeight - 4;
+    if (more !== this.state.more) this.setState({ more });
+  };
+  componentDidMount() {
+    this.checkMore();
+    window.addEventListener('resize', this.checkMore);
+    if (window.ResizeObserver && this.navRef.current) { this.ro = new ResizeObserver(this.checkMore); this.ro.observe(this.navRef.current); }
+  }
+  componentDidUpdate() { this.checkMore(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.checkMore); this.ro && this.ro.disconnect(); }
+  renderVals() {
+    const full = !!this.props.full;
+    const z = full
+      ? { itemH: '52px', chatH: '52px', fs: '17px', isz: '22px', headH: '48px', headFs: '20px', headFw: 600, headFg: 'var(--ink)', chev: '20px' }
+      : { itemH: '44px', chatH: '48px', fs: '15px', isz: '20px', headH: '32px', headFs: '13px', headFw: 500, headFg: 'var(--muted)', chev: '16px' };
+    const GROUPS = PROFILES[this.props.profile] || PROFILES.clinica;
+    const active = this.props.active ?? 'consultas';
+    const collapsed = !!this.props.collapsed && !this.props.full;
+    const expanded = !collapsed;
+    const nav = this.props.onNavigate;
+    const justify = collapsed ? 'center' : 'flex-start';
+    const itemPad = collapsed ? '0' : '0 12px';
+    const groups = GROUPS.map((g, gi) => {
+      const open = collapsed || !this.state.closed[g.id];
+      return {
+        label: g.label, open: collapsed || !g.label || !this.state.closed[g.id], showHeader: expanded && !!g.label,
+        chev: open ? 'rotate(180deg)' : 'rotate(0deg)',
+        divider: collapsed && gi > 0 ? '1px solid var(--line)' : '0',
+        padTop: collapsed && gi > 0 ? '12px' : '0',
+        toggle: () => this.setState(s => ({ closed: { ...s.closed, [g.id]: !s.closed[g.id] } })),
+        items: g.items.map(([id, label, icon, badge]) => {
+          const on = id === active;
+          return {
+            id, label, expanded, justify, pad: itemPad, badge: badge || '', hasBadge: !!badge && expanded,
+            // ícone sólido sempre; a cor vem do contexto (--muted em repouso, --blue-h no ativo e no hover)
+            mask: (icon === 'wa' ? 'url(icones/whatsapp.png)' : `url(${ICON}preenchido/${icon}.svg?v=2)`) + ' center/100% 100% no-repeat',
+            bg: on ? 'var(--new-bg)' : 'transparent', hover: on ? 'var(--new-bg)' : 'var(--ice)',
+            color: on ? 'var(--blue-h)' : 'var(--text)', icon: on ? 'var(--blue-h)' : 'var(--muted)',
+            weight: on ? 500 : 400,
+            onClick: () => { nav && nav(id); go(this.props.profile || 'clinica', id); }
+          };
+        })
+      };
+    });
+    return {
+      groups, expanded, rail: collapsed, justify, itemPad, z,
+      navRef: this.navRef, onNavScroll: this.checkMore, fadeOp: this.state.more ? 1 : 0,
+      showChatCard: (this.props.profile ?? 'clinica') === 'clinica',
+      goChat: () => { if (!go('clinica', 'chat') && nav) nav('chat'); },
+      goNews: () => { if (!go('clinica', 'novidades') && nav) nav('novidades'); },
+      newsBg: active === 'novidades' ? 'var(--new-bg)' : 'transparent', newsFg: active === 'novidades' ? 'var(--blue-h)' : 'var(--muted)',
+      showLogo: !this.props.full,
+      width: this.props.full ? '100%' : collapsed ? '72px' : '272px',
+      height: this.props.full ? '100%' : '100svh',
+      logoPad: collapsed ? '0' : '24px',
+      navPad: full ? '8px 12px 24px' : '0 12px 16px',
+      onLogout: () => this.props.onLogout && this.props.onLogout()
+    };
+  }
+}
+</script>
+</body>
+</html>

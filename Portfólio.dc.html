@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" profile="gestor" active="portfolio" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Rede Vitta Saúde" user-name="Marcelo Andrade" user-meta="Gestor · Rede Vitta Saúde" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" profile="gestor" active="portfolio" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Meu</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">portfólio</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Visão consolidada da carteira em novembro de 2026.</p>
+        </div>
+        <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 var(--s6);border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+          <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>Exportar relatório
+        </button>
+      </div>
+
+      <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s5)">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div data-rv="{{ k.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
+            <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
+            <span style="font-size:13px;color:{{ k.noteFg }}">{{ k.note }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:grid;grid-template-columns:{{ chartCols }};gap:var(--s5);align-items:stretch">
+        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Receita estimada por mês</h2>
+            <span style="font-size:15px;color:var(--muted)">Soma das mensalidades das policlínicas</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s4);align-items:end;height:200px;border-bottom:1px solid var(--line)">
+            <sc-for list="{{ months }}" as="m" hint-placeholder-count="6">
+              <div style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:var(--s2);min-width:0">
+                <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap">{{ m.v }}</span>
+                <div data-grow="{{ m.delay }}" style="width:100%;max-width:56px;height:{{ m.h }};border-radius:var(--r-sm) var(--r-sm) 0 0;background:var(--blue);opacity:{{ m.op }};transform-origin:bottom center"></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s4);margin-top:-12px">
+            <sc-for list="{{ months }}" as="m" hint-placeholder-count="6"><span style="font-size:13px;color:var(--muted);text-align:center">{{ m.label }}</span></sc-for>
+          </div>
+        </section>
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Receita por plano</h2>
+            <span style="font-size:15px;color:var(--muted)">6 policlínicas</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--s4)">
+            <sc-for list="{{ plans }}" as="p" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:var(--s2)">
+                <div style="display:flex;justify-content:space-between;gap:var(--s3);font-size:15px"><span style="color:var(--text)">{{ p.label }}</span><span style="color:var(--ink);font-variant-numeric:tabular-nums">{{ p.v }}</span></div>
+                <div style="height:8px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar="{{ p.delay }}" style="height:100%;width:{{ p.w }};border-radius:var(--r-pill);background:var(--blue);opacity:{{ p.op }};transform-origin:left center"></div></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+
+      <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s4)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Policlínicas</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+            <sc-for list="{{ sorts }}" as="s" hint-placeholder-count="3">
+              <button onClick="{{ s.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ s.bg }};color:{{ s.fg }};transition:background .16s" style-hover="background:{{ s.hover }}">{{ s.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden">
+            <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
+              <span>Policlínica</span><span>Plano</span><span style="text-align:right">Slots</span><span style="text-align:right">Consultas</span><span>Ocupação</span><span style="text-align:right">Receita</span><span>Situação</span>
+            </div>
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+                <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted)">{{ r.city }}</span></span>
+                <span>{{ r.plan }}</span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.slots }}</span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.consultas }}</span>
+                <span style="display:flex;align-items:center;gap:var(--s3)"><span style="flex:1;height:6px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><span data-bar="" style="display:block;height:100%;width:{{ r.occ }};border-radius:var(--r-pill);background:var(--blue);transform-origin:left center"></span></span><span style="width:36px;text-align:right;font-variant-numeric:tabular-nums">{{ r.occ }}</span></span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ r.rev }}</span>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ cardList }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:var(--s3)">
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+              <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.name }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></div>
+                <span style="font-size:15px;color:var(--muted)">{{ r.plan }} · {{ r.slots }} slots, ocupação de {{ r.occ }}</span>
+                <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ r.rev }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const C = [
+  ['Vitta Cardio · Moema','São Paulo, SP','Growth',12,14,684,86,18400,'ok'],
+  ['Vitta Cardio · Campinas','Campinas, SP','Growth',8,10,452,79,12900,'ok'],
+  ['Clínica Santa Luzia','Ribeirão Preto, SP','Scale',18,18,1210,88,27600,'late'],
+  ['OrtoVida','Belo Horizonte, MG','Starter',4,6,236,71,5300,'ok'],
+  ['Instituto Endócrino Paulista','Santo André, SP','Growth',9,10,518,83,13800,'late'],
+  ['Clínica Bem Viver','Curitiba, PR','Teste grátis',2,6,41,38,0,'trial']
+];
+const STATUS = { ok: ['Em dia','var(--ok-bg)','var(--ok-text)'], late: ['1 slot inadimplente','var(--danger-bg)','var(--danger-text)'], trial: ['Teste até 04/12','var(--new-bg)','var(--blue-h)'] };
+const MONTHS = [['Jun',61200],['Jul',64800],['Ago',67100],['Set',70400],['Out',74600],['Nov',78000]];
+const PLANS = [['Growth · 3 policlínicas',45100],['Scale · 1 policlínica',27600],['Starter · 1 policlínica',5300],['Teste grátis · 1 policlínica',0]];
+const SORTS = [['rev','Maior receita'],['cons','Mais consultas'],['occ','Menor ocupação']];
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, sort: 'rev' };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => {
+      this.motion = m.attach(this.rootRef.current, {
+        reduced: !!this.props.reduceMotion,
+        onHide: () => this.setState({ kpiT: 0 }),
+        onCount: k => { if (k === 'print') { this.stop && this.stop(); return this.setState({ kpiT: 1 }); } if (this.counted) return; this.counted = true; if (this.props.reduceMotion || m.prefersReduced()) return; this.stop = m.tween(1200, t => this.setState({ kpiT: t })); }
+      });
+    }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+    this.stop && this.stop();
+  }
+  renderVals() {
+    const { w, menuOpen, kpiT: t, sort } = this.state;
+    const isMobile = w < 768;
+    const sorted = C.slice().sort((a, b) => sort === 'rev' ? b[7] - a[7] : sort === 'cons' ? b[5] - a[5] : a[6] - b[6]);
+    const max = Math.max(...MONTHS.map(m => m[1]));
+    return {
+      rootRef: this.rootRef,
+      isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      kpis: [
+        ['Receita estimada mensal', 'R$ ' + Math.round(78000 * t).toLocaleString('pt-BR'), '+4,6% em relação a outubro', 'var(--ok)'],
+        ['Consultas no mês', Math.round(3141 * t).toLocaleString('pt-BR'), 'Em 6 policlínicas', 'var(--muted)'],
+        ['Ocupação média', Math.round(81 * t) + '%', 'Meta da rede: 80%', 'var(--muted)'],
+        ['Em atraso', 'R$ ' + Math.round(378 * t).toLocaleString('pt-BR'), '2 slots inadimplentes', 'var(--danger)']
+      ].map(([label, value, note, noteFg], i) => ({ label, value, note, noteFg, delay: String(i * .06) })),
+      chartCols: w >= 1100 ? 'minmax(0,1.4fr) minmax(0,1fr)' : 'minmax(0,1fr)',
+      months: MONTHS.map(([label, v], i) => ({ label, v: 'R$ ' + (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil', h: Math.round(v / max * 150) + 'px', op: i === MONTHS.length - 1 ? 1 : .55, delay: String(i * .06) })),
+      plans: PLANS.map(([label, v], i) => ({ label, v: 'R$ ' + v.toLocaleString('pt-BR'), w: Math.round(v / 45100 * 100) + '%', op: 1 - i * .2, delay: String(i * .06) })),
+      sorts: SORTS.map(([k, label]) => ({ label, bg: k === sort ? 'var(--new-bg)' : 'var(--surface)', fg: k === sort ? 'var(--blue-h)' : 'var(--text)', hover: k === sort ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ sort: k }) })),
+      cols: 'minmax(0,1.8fr) 104px 64px 88px minmax(120px,1fr) 104px 168px',
+      rows: sorted.map(([name, city, plan, used, total, cons, occ, rev, st]) => ({ name, city, plan, slots: `${used}/${total}`, consultas: cons.toLocaleString('pt-BR'), occ: occ + '%', rev: rev ? 'R$ ' + rev.toLocaleString('pt-BR') : 'R$ 0', status: STATUS[st][0], bg: STATUS[st][1], fg: STATUS[st][2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="display:flex;flex-direction:column;gap:var(--s6);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);min-width:0">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s5)">
+    <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px;min-width:0">
+      <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ title }}</h1>
+      <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">{{ sub }}</p>
+    </div>
+    <sc-if value="{{ showHeaderCta }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ onConnect }}" style="height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">
+        <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>{{ primary }}
+      </button>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+    <div role="alert" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:var(--s4) var(--s4) var(--s4) var(--s5);border-radius:var(--r-fr);background:var(--warn-bg);color:var(--warn)">
+      <span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 320px"><span style="font-size:15px;font-weight:600">{{ errTitle }}</span><span style="font-size:15px;color:var(--text);text-wrap:pretty">{{ errText }}</span></span>
+      <button style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap">{{ errCta }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+    <div aria-busy="true" style="display:grid;grid-template-columns:{{ cardCols }};gap:var(--s5)">
+      <sc-for list="{{ skeletons }}" as="sk" hint-placeholder-count="2">
+        <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+          <div style="height:18px;width:50%;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+          <div style="height:14px;width:70%;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+          <div style="height:42px;width:100%;border-radius:var(--r-md);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;justify-content:center;padding:var(--s6) 0">
+      <div style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)">
+        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">{{ emptyTitle }}</span>
+        <span style="font-size:17px;color:var(--muted);text-wrap:pretty">{{ emptyText }}</span>
+        <sc-if value="{{ hasEmptyNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:var(--text);text-wrap:pretty;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--ice)">{{ emptyNote }}</span></sc-if>
+        <button onClick="{{ onConnect }}" style="margin-top:var(--s3);height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">{{ emptyCta }}</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:{{ cardCols }};gap:var(--s5)">
+      <sc-for list="{{ itemsV }}" as="it" hint-placeholder-count="2">
+        <article style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);min-width:0">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
+            <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums">{{ it.title }}</span><span style="font-size:14px;color:var(--muted)">{{ it.meta }}</span></span>
+            <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ it.badgeBg }};color:{{ it.badgeFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ it.badge }}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4)">
+            <sc-for list="{{ it.facts }}" as="f" hint-placeholder-count="4">
+              <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="font-size:13px;color:var(--muted)">{{ f.k }}</span><span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ f.v }}</span></span>
+            </sc-for>
+          </div>
+          <sc-if value="{{ it.hasSecret }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:var(--s2)">
+              <span style="font-size:14px;font-weight:500;color:var(--muted)">{{ it.secretLabel }}</span>
+              <div style="display:flex;gap:var(--s2);flex-wrap:wrap">
+                <span style="flex:1 1 220px;min-width:0;height:48px;display:flex;align-items:center;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:var(--text);overflow:hidden;white-space:nowrap;text-overflow:ellipsis">{{ it.secretShown }}</span>
+                <button onClick="{{ it.reveal }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ it.revealLabel }}</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)">
+                <button onClick="{{ it.test }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ it.testLabel }}</button>
+                <sc-if value="{{ it.hasTest }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:{{ it.testColor }}">{{ it.testResult }}</span></sc-if>
+              </div>
+            </div>
+          </sc-if>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--line);margin-top:auto">
+            <sc-for list="{{ it.actions }}" as="a" hint-placeholder-count="3">
+              <button onClick="{{ a.onClick }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ a.bg }};color:{{ a.fg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s" style-hover="background:{{ a.hover }}">{{ a.label }}</button>
+            </sc-for>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasConfirm }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div role="alertdialog" aria-modal="true" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ confirmTitle }}</span>
+        <span style="font-size:15px;color:var(--text);text-wrap:pretty">{{ confirmText }}</span>
+        <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">
+          <button onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
+          <button onClick="{{ doConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ confirmBg }};color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">{{ confirmCta }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1100,&quot;height&quot;:760},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;WhatsApp&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;sub&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;desconectado&quot;,&quot;conectado&quot;,&quot;erro&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;conectado&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;primary&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Conectar&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;items&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{title,meta,badge,tone,errorBadge,errorTone,facts,secret,actions}[]&quot;},&quot;empty&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{title,text,cta,note}&quot;},&quot;error&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;{title,text,cta}&quot;},&quot;onConnect&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+// Molde de conexão: recurso externo conectado ou não. Estados: desconectado | conectado | erro | carregando
+const TONE = { ok: ['var(--ok-bg)','var(--ok-text)'], warn: ['var(--warn-bg)','var(--warn)'], danger: ['var(--danger-bg)','var(--danger-text)'], info: ['var(--new-bg)','var(--blue-h)'], neutral: ['var(--ice)','var(--text)'] };
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: 1100, shown: {}, test: {}, confirm: null };
+  componentDidMount() {
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+    const el = this.rootRef.current;
+    if (el && typeof ResizeObserver === 'function') {
+      this.ro = new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); if (w !== this.state.w) this.setState({ w }); });
+      this.ro.observe(el);
+    }
+    this.sweep();
+  }
+  componentDidUpdate(pp) { if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep()); }
+  componentWillUnmount() {
+    this.motion && this.motion.destroy(); this.ro && this.ro.disconnect(); clearTimeout(this.tt); }
+  sweep() {
+    const el = this.rootRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.querySelectorAll('[data-sweep]').forEach(s => { if (!s._a) s._a = s.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(260%)' }], { duration: 1400, iterations: Infinity, easing: 'cubic-bezier(.4,0,.2,1)' }); });
+  }
+  renderVals() {
+    const p = this.props, { w, shown, test, confirm } = this.state;
+    const st = p.state || 'conectado';
+    if (st === 'carregando') requestAnimationFrame(() => this.sweep());
+    const items = p.items || [];
+    const connected = st === 'conectado' || st === 'erro';
+    const ask = c => this.setState({ confirm: c });
+    return {
+      rootRef: this.rootRef, title: p.title || '', sub: p.sub || '', primary: p.primary || 'Conectar',
+      showHeaderCta: connected && !!p.primary,
+      onConnect: () => p.onConnect && p.onConnect(),
+      isError: st === 'erro', errTitle: (p.error && p.error.title) || '', errText: (p.error && p.error.text) || '', errCta: (p.error && p.error.cta) || 'Reconectar',
+      isLoading: st === 'carregando', skeletons: [1, 2],
+      isEmpty: st === 'desconectado', emptyTitle: (p.empty && p.empty.title) || '', emptyText: (p.empty && p.empty.text) || '', emptyCta: (p.empty && p.empty.cta) || p.primary || 'Conectar',
+      emptyNote: (p.empty && p.empty.note) || '', hasEmptyNote: !!(p.empty && p.empty.note),
+      hasItems: connected && items.length > 0,
+      cardCols: w >= 900 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
+      itemsV: items.map((it, i) => {
+        const tone = TONE[(st === 'erro' && it.errorTone) || it.tone || 'neutral'];
+        const t = test[i];
+        return {
+          title: it.title, meta: it.meta || '', badge: (st === 'erro' && it.errorBadge) || it.badge, badgeBg: tone[0], badgeFg: tone[1],
+          facts: it.facts || [],
+          hasSecret: !!it.secret, secretLabel: it.secret ? it.secret.label : '',
+          secretShown: it.secret ? (shown[i] ? it.secret.full : it.secret.masked) : '',
+          revealLabel: shown[i] ? 'Ocultar' : 'Revelar',
+          reveal: () => shown[i] ? this.setState(s => ({ shown: { ...s.shown, [i]: false } })) : ask({ title: 'Revelar a chave?', text: 'A chave completa fica visível na tela e o acesso é registrado na auditoria com seu nome e horário.', cta: 'Revelar', bg: 'var(--blue)', run: () => this.setState(s => ({ shown: { ...s.shown, [i]: true } })) }),
+          testLabel: t === 'run' ? 'Testando…' : 'Testar conexão', hasTest: !!t && t !== 'run',
+          testResult: t === 'ok' ? (it.secret && it.secret.okText) || 'Conexão funcionando · 320 ms' : (it.secret && it.secret.failText) || 'Sem resposta do provedor',
+          testColor: t === 'ok' ? 'var(--ok-text)' : 'var(--danger-text)',
+          test: () => { this.setState(s => ({ test: { ...s.test, [i]: 'run' } })); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState(s => ({ test: { ...s.test, [i]: it.secret && it.secret.fails ? 'fail' : 'ok' } })), 900); },
+          actions: (it.actions || []).map(a => {
+            const o = typeof a === 'string' ? { label: a } : a;
+            const c = o.tone === 'danger' ? ['var(--danger-bg)', 'var(--danger-text)', 'var(--danger-bg)'] : o.tone === 'primary' ? ['var(--blue)', 'var(--surface)', 'var(--blue-h)'] : ['var(--ice)', 'var(--ink)', 'var(--ice-2)'];
+            return { label: o.label, bg: c[0], fg: c[1], hover: c[2], onClick: () => o.confirm ? ask({ ...o.confirm, bg: 'var(--danger)', run: () => {} }) : (o.onClick && o.onClick()) };
+          })
+        };
+      }),
+      hasConfirm: !!confirm, confirmTitle: confirm ? confirm.title : '', confirmText: confirm ? confirm.text : '', confirmCta: confirm ? confirm.cta : '', confirmBg: confirm ? confirm.bg || 'var(--danger)' : 'var(--danger)',
+      closeConfirm: () => this.setState({ confirm: null }),
+      doConfirm: () => { const c = this.state.confirm; this.setState({ confirm: null }); c && c.run && c.run(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

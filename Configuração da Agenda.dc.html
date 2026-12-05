@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+<style>html,body{scroll-behavior:smooth}</style>
+</helmet>
+<div style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="agenda" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="agenda" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }}">
+      <dc-import name="Molde Config" title="Configuração da agenda" sub="As regras que a agenda segue: quando a clínica abre, quanto dura cada consulta e como o paciente é lembrado." secondary="Ver agenda" state="{{ estado }}" groups="{{ groups }}" empty="{{ empty }}" hint-size="100%,1600px"></dc-import>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;vazio&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+const d = (day, range, on = true) => ({ day, range, on });
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  renderVals() {
+    const { w, menuOpen } = this.state, isMobile = w < 768;
+    return {
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      estado: this.props.estado ?? 'dados',
+      empty: { title: 'Primeiro, quando a clínica abre', text: 'Defina os dias e horários de funcionamento. Depois disso, cada médico ganha sua grade e a agenda começa a aceitar consultas.', cta: 'Definir horário de funcionamento' },
+      groups: [
+        { id: 'horario', title: 'Horário de funcionamento', desc: 'Fora destes horários a agenda não oferece vaga, nem para o agente de IA.', fields: [
+          { kind: 'hours', days: [d('Segunda','07:00 – 12:00 · 13:00 – 19:00'), d('Terça','07:00 – 12:00 · 13:00 – 19:00'), d('Quarta','07:00 – 12:00 · 13:00 – 19:00'), d('Quinta','07:00 – 12:00 · 13:00 – 19:00'), d('Sexta','07:00 – 12:00 · 13:00 – 18:00'), d('Sábado','08:00 – 12:00'), d('Domingo','', false)] }
+        ] },
+        { id: 'prof', title: 'Profissionais', desc: 'Duração padrão, por tipo de atendimento, intervalo e encaixes de cada médico.', fields: [
+          { kind: 'rows', label: '', items: [
+            { k: 'Dra. Helena Prado', meta: 'Cardiologia · CRM-SP 148.392', v: '30 min · primeira consulta 45 min · 5 min de intervalo · 2 encaixes' },
+            { k: 'Dr. Paulo Arantes', meta: 'Cardiologia · CRM-SP 98.214', v: '30 min · primeira consulta 45 min · sem intervalo · 3 encaixes' },
+            { k: 'Dra. Camila Rocha', meta: 'Endocrinologia · CRM-SP 172.055', v: '40 min · teleconsulta 30 min · 10 min de intervalo · 1 encaixe' },
+            { k: 'Dr. Ricardo Tanaka', meta: 'Cardiologia · CRM-SP 131.870', v: '30 min · ergométrico 60 min · 5 min de intervalo · 2 encaixes' }
+          ] },
+          { kind: 'select', label: 'Duração padrão para médico novo', value: '30 minutos' },
+          { kind: 'select', label: 'Limite de encaixes por dia', value: '2 por médico' }
+        ] },
+        { id: 'salas', title: 'Salas e unidades', fields: [
+          { kind: 'rows', items: [{ k: 'Sala 1', meta: 'Consultório', v: 'Dra. Helena Prado' }, { k: 'Sala 2', meta: 'Consultório', v: 'Dr. Paulo Arantes' }, { k: 'Sala 3', meta: 'Consultório e teleconsulta', v: 'Dra. Camila Rocha' }, { k: 'Sala 4', meta: 'Ergometria', v: 'Dr. Ricardo Tanaka' }], add: 'Adicionar sala' }
+        ] },
+        { id: 'bloqueios', title: 'Bloqueios', desc: 'Datas em que a agenda fica fechada para todos ou para um médico.', fields: [
+          { kind: 'rows', items: [{ k: '25/12/2026', meta: 'Toda a clínica', v: 'Natal' }, { k: '01/01/2027', meta: 'Toda a clínica', v: 'Ano-novo' }, { k: '12 a 16/01/2027', meta: 'Dra. Helena Prado', v: 'Férias' }, { k: '05 e 06/03/2027', meta: 'Dr. Paulo Arantes', v: 'Congresso Brasileiro de Cardiologia' }], add: 'Adicionar bloqueio' }
+        ] },
+        { id: 'lembrete', title: 'Confirmação e lembrete', desc: 'Mensagens automáticas pelo WhatsApp antes de cada consulta.', fields: [
+          { kind: 'select', label: 'Pedido de confirmação', value: '48 horas antes' },
+          { kind: 'select', label: 'Lembrete', value: '3 horas antes' },
+          { kind: 'textarea', label: 'Texto do pedido de confirmação', rows: 3, value: 'Olá, {primeiro_nome}! Sua consulta com {medico} está marcada para {data} às {hora}, na {clinica}. Responda 1 para confirmar ou 2 para remarcar.', vars: ['{primeiro_nome}', '{medico}', '{data}', '{hora}', '{clinica}', '{endereco}'] },
+          { kind: 'textarea', label: 'Texto do lembrete', rows: 3, value: '{primeiro_nome}, sua consulta é hoje às {hora}. Endereço: {endereco}. Chegue 10 minutos antes com documento e carteirinha.', vars: ['{primeiro_nome}', '{hora}', '{endereco}', '{link_teleconsulta}'] }
+        ] },
+        { id: 'espera', title: 'Lista de espera', fields: [
+          { kind: 'toggle', label: 'Oferecer horário cancelado para a lista de espera', help: 'Quem está na lista recebe a vaga pelo WhatsApp, por ordem de pedido.', on: true },
+          { kind: 'select', label: 'Tempo para responder antes de passar ao próximo', value: '30 minutos' }
+        ] },
+        { id: 'online', title: 'Agendamento online', fields: [
+          { kind: 'toggle', label: 'Permitir que o paciente marque pelo link da clínica', help: 'O link aparece no Instagram, no Google e na resposta do agente.', on: true },
+          { kind: 'select', label: 'Antecedência mínima', value: '2 horas' },
+          { kind: 'select', label: 'Janela máxima', value: '60 dias' },
+          { kind: 'note', text: 'Primeira consulta pelo link pede CPF e data de nascimento antes de confirmar. Retorno só pode ser marcado por quem já é paciente.' }
+        ] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

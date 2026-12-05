@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;z-index:20">
+      <dc-import name="Sidebar" active="formularios-ia" collapsed="{{ collapsed }}" style="height:100%" hint-size="272px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:30">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:40;background:var(--surface)">
+        <dc-import name="Sidebar" active="formularios-ia" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+    <main style="width:100%;max-width:780px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+      <div style="display:flex;flex-direction:column;gap:var(--s2)">
+        <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Formulários IA</h1>
+        <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">Descreva o formulário que precisa e a IA monta um rascunho. Você revisa no construtor antes de qualquer paciente ver.</p>
+      </div>
+
+      <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)">
+        <label style="display:flex;flex-direction:column;gap:var(--s2)">
+          <span style="font-size:14px;font-weight:500;color:var(--muted)">O que o formulário precisa perguntar</span>
+          <textarea rows="4" value="{{ prompt }}" onChange="{{ onPrompt }}" placeholder="Anamnese para primeira consulta de cardiologia, com histórico familiar e fatores de risco" style="width:100%;padding:var(--s4) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:17px;line-height:1.5;color:var(--text);outline:0;resize:vertical" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></textarea>
+        </label>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+          <sc-for list="{{ ideas }}" as="i" hint-placeholder-count="3">
+            <button onClick="{{ i.use }}" style="min-height:40px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--text);font-size:14px;font-weight:500;cursor:pointer;text-align:left;transition:background .16s" style-hover="background:var(--ice-2)">{{ i.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding-top:var(--s1)">
+          <span style="font-size:13px;color:var(--muted)">Gerado por IA. Pode conter erros e sempre sai como rascunho.</span>
+          <button onClick="{{ generate }}" disabled="{{ cantGen }}" style="height:48px;padding:0 var(--s6);display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:{{ genBg }};color:{{ genFg }};font-size:16px;font-weight:500;cursor:{{ genCursor }}"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(https://unpkg.com/lucide-static@0.469.0/icons/sparkles.svg) center/18px 18px no-repeat;mask:url(https://unpkg.com/lucide-static@0.469.0/icons/sparkles.svg) center/18px 18px no-repeat"></span>{{ genLabel }}</button>
+        </div>
+      </div>
+
+      <sc-if value="{{ isGen }}" hint-placeholder-val="{{ false }}">
+        <div data-rv="1" aria-busy="true" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+          <span style="font-size:15px;color:var(--muted)">Montando as perguntas…</span>
+          <sc-for list="{{ sk }}" as="s" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:var(--s2)">
+              <div style="height:14px;width:{{ s }};border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+              <div style="height:44px;border-radius:var(--r-md);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+        <section data-rv="2" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column">
+          <div style="padding:var(--s6) var(--s6) 0;display:flex;flex-direction:column;gap:var(--s3)">
+            <span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Primeira consulta de cardiologia</span><span style="display:inline-flex;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--warn-bg);color:var(--warn)">Rascunho para revisão</span></span>
+            <span style="font-size:14px;color:var(--muted);text-wrap:pretty">9 perguntas em 3 blocos. Confira se faltou algo da sua prática e se alguma pergunta está fora do escopo da consulta.</span>
+          </div>
+          <div style="padding:var(--s5) var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+            <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:var(--s1)">
+                <span style="font-size:14px;font-weight:600;color:var(--ink);padding-bottom:var(--s1)">{{ b.title }}</span>
+                <sc-for list="{{ b.items }}" as="q" hint-placeholder-count="3">
+                  <div style="display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line)"><span style="font-size:16px;color:var(--text);text-wrap:pretty">{{ q.q }}</span><span style="flex:none;font-size:13px;color:var(--muted)">{{ q.t }}</span></div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--s3);padding:var(--s4) var(--s6);border-top:1px solid var(--line)">
+            <button onClick="{{ discard }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Descartar</button>
+            <a href="Construtor de Formulário.dc.html" style="height:48px;padding:0 var(--s6);display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--blue);color:var(--surface);font-size:16px;font-weight:500" style-hover="background:var(--blue-h);color:var(--surface)">Revisar no construtor</a>
+          </div>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;vazio&quot;,&quot;gerando&quot;,&quot;rascunho&quot;],&quot;default&quot;:&quot;vazio&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+const IDEAS = ['Anamnese para primeira consulta de cardiologia, com histórico familiar e fatores de risco', 'Triagem pré-consulta de endocrinologia para quem usa insulina', 'Pesquisa de satisfação curta para enviar depois da teleconsulta'];
+const BLOCKS = [
+  ['Queixa e sintomas', [['O que trouxe você à consulta hoje?','Texto longo'],['Sente dor ou aperto no peito?','Escolha única'],['Tem falta de ar ao subir uma escada?','Escolha única']]],
+  ['Histórico familiar', [['Alguém da família teve infarto antes dos 55 anos?','Escolha única'],['Há casos de morte súbita na família?','Escolha única'],['Quais destas doenças existem na família?','Múltipla escolha']]],
+  ['Fatores de risco', [['Você fuma ou já fumou?','Escolha única'],['Quantas vezes por semana faz atividade física?','Número'],['Quais remédios usa hoje, com a dose?','Texto longo']]]
+];
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, prompt: '', phase: null };
+  componentDidMount() {
+    import('./motion.js').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() {
+    this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); clearTimeout(this.t); }
+  sweep() { const el = this.rootRef.current; if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; el.querySelectorAll('[data-sweep]').forEach(s => { if (!s._a) s._a = s.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(260%)' }], { duration: 1400, iterations: Infinity, easing: 'cubic-bezier(.4,0,.2,1)' }); }); }
+  renderVals() {
+    const { w, menuOpen, prompt } = this.state, isMobile = w < 768;
+    const phase = this.state.phase ?? (this.props.estado ?? 'vazio');
+    if (phase === 'gerando') requestAnimationFrame(() => this.sweep());
+    const can = prompt.trim().length > 8 && phase !== 'gerando';
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      prompt, onPrompt: e => this.setState({ prompt: e.target.value }),
+      ideas: IDEAS.map(label => ({ label, use: () => this.setState({ prompt: label }) })),
+      cantGen: !can, genBg: !can ? 'var(--hair)' : phase === 'rascunho' ? 'var(--ice)' : 'var(--blue)', genFg: can && phase === 'rascunho' ? 'var(--ink)' : 'var(--surface)', genCursor: can ? 'pointer' : 'not-allowed', genLabel: phase === 'gerando' ? 'Gerando…' : phase === 'rascunho' ? 'Gerar de novo' : 'Gerar rascunho',
+      generate: () => { if (!can) return; this.setState({ phase: 'gerando' }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ phase: 'rascunho' }), 1600); },
+      isGen: phase === 'gerando', isDone: phase === 'rascunho', sk: ['50%', '64%', '42%', '58%'],
+      blocks: BLOCKS.map(([title, items]) => ({ title, items: items.map(([q, t]) => ({ q, t })) })),
+      discard: () => this.setState({ phase: 'vazio' })
+    };
+  }
+}
+</script>
+</body>
+</html>

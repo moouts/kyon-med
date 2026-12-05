@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<meta name="design_doc_mode" content="canvas"></meta>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+<style>html,body{background:var(--ice-2)}</style>
+</helmet>
+<div data-motion-root="" style="padding:var(--s16);display:flex;flex-direction:column;gap:var(--s12);width:max-content">
+
+  <header style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
+    <span style="font-size:14px;font-weight:500;color:var(--blue)">Responsivo · 2 de 5</span>
+    <h1 data-tfa="0" style="margin:0;font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em">Componentes nas cinco larguras</h1>
+    <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Cada coluna mostra a largura real de conteúdo daquela faixa, já descontados navegação e respiro. O componente reage ao contêiner, não à janela.</p>
+  </header>
+
+  <div style="display:flex;gap:var(--s16);align-items:flex-end;padding-bottom:var(--s5);border-bottom:1px solid var(--hair)">
+    <div style="width:280px;flex:none"></div>
+    <sc-for list="{{ bands }}" as="b" hint-placeholder-count="5">
+      <div style="width:{{ b.w }};flex:none;display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:14px;font-weight:500;color:var(--blue)">{{ b.range }}</span>
+        <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ b.name }}</span>
+        <span style="font-size:14px;color:var(--muted)">Janela {{ b.vp }} · conteúdo {{ b.wLabel }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <section data-screen-label="KPI" style="display:flex;gap:var(--s16);align-items:flex-start">
+    <div style="width:280px;flex:none;display:flex;flex-direction:column;gap:var(--s3)">
+      <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Grade de KPI</span>
+      <sc-for list="{{ notesKpi }}" as="n" hint-placeholder-count="3"><span style="font-size:15px;color:var(--text);text-wrap:pretty;padding-top:var(--s3);border-top:1px solid var(--hair)">{{ n }}</span></sc-for>
+    </div>
+    <sc-for list="{{ bands }}" as="b" hint-placeholder-count="5">
+      <div style="width:{{ b.w }};flex:none;display:grid;grid-template-columns:{{ b.kCols }};gap:{{ b.gap }}">
+        <sc-for list="{{ b.kpis }}" as="k" hint-placeholder-count="4">
+          <div style="background:var(--surface);border-radius:{{ b.rad }};padding:{{ b.cpad }};display:flex;flex-direction:column;gap:var(--s1);min-width:0">
+            <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
+            <span style="font-size:{{ b.kNum }};line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.num }}</span>
+            <span style="font-size:13px;color:{{ k.color }}">{{ k.delta }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+  </section>
+
+  <section data-screen-label="Tabela" style="display:flex;gap:var(--s16);align-items:flex-start;padding-top:var(--s12);border-top:1px solid var(--hair)">
+    <div style="width:280px;flex:none;display:flex;flex-direction:column;gap:var(--s3)">
+      <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Tabela que vira lista</span>
+      <sc-for list="{{ notesTbl }}" as="n" hint-placeholder-count="4"><span style="font-size:15px;color:var(--text);text-wrap:pretty;padding-top:var(--s3);border-top:1px solid var(--hair)">{{ n }}</span></sc-for>
+    </div>
+    <sc-for list="{{ bands }}" as="b" hint-placeholder-count="5">
+      <div style="width:{{ b.w }};flex:none">
+        <sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:var(--s3)">
+            <sc-for list="{{ appts }}" as="r" hint-placeholder-count="4">
+              <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
+                  <span style="font-size:17px;font-weight:600;color:var(--ink);line-height:1.3"><span style="font-variant-numeric:tabular-nums">{{ r.time }}</span> · {{ r.patient }}</span>
+                  <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;gap:var(--s3);font-size:14px"><span style="color:var(--muted)">Profissional</span><span>{{ r.doctor }}</span></div>
+                <div style="display:flex;justify-content:space-between;gap:var(--s3);font-size:14px"><span style="color:var(--muted)">Convênio</span><span>{{ r.plan }}</span></div>
+                <div style="display:flex;justify-content:space-between;gap:var(--s3);font-size:14px"><span style="color:var(--muted)">Valor</span><span style="font-variant-numeric:tabular-nums">{{ r.value }}</span></div>
+                <div style="display:flex;gap:var(--s2);margin-top:var(--s1)">
+                  <button style="flex:1;height:48px;border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Abrir prontuário</button>
+                  <button aria-label="Mais ações" style="width:48px;height:48px;flex:none;border:0;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;cursor:pointer;color:var(--ink)"><span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/ellipsis.svg) center/20px 20px no-repeat;mask:url(icones/ellipsis.svg) center/20px 20px no-repeat"></span></button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ b.isMid }}" hint-placeholder-val="{{ false }}">
+          <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0">
+            <div style="display:grid;grid-template-columns:56px minmax(0,1fr) 148px 96px 48px;gap:var(--s4);align-items:center;height:44px;padding:0 var(--s4);font-size:13px;font-weight:500;color:var(--muted)">
+              <span>Horário</span><span>Paciente</span><span>Estado</span><span style="text-align:right">Valor</span><span></span>
+            </div>
+            <sc-for list="{{ appts }}" as="r" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:56px minmax(0,1fr) 148px 96px 48px;gap:var(--s4);align-items:center;min-height:60px;padding:var(--s2) var(--s4);border-top:1px solid var(--line);font-size:14px">
+                <span style="font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ r.time }}</span>
+                <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)">{{ r.patient }}</span><span style="font-size:13px;color:var(--muted)">{{ r.plan }}</span></span>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.value }}</span>
+                <button aria-label="Mais ações" style="width:48px;height:48px;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text)"><span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/ellipsis.svg) center/20px 20px no-repeat;mask:url(icones/ellipsis.svg) center/20px 20px no-repeat"></span></button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ b.isFull }}" hint-placeholder-val="{{ true }}">
+          <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0">
+            <div style="display:grid;grid-template-columns:{{ b.tCols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
+              <span>Horário</span><span>Paciente</span><span>Profissional</span><span>Convênio</span>
+              <sc-if value="{{ b.isBig }}" hint-placeholder-val="{{ false }}"><span>Sala</span></sc-if>
+              <span>Estado</span><span style="text-align:right">Valor</span><span></span>
+            </div>
+            <sc-for list="{{ appts }}" as="r" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:{{ b.tCols }};gap:var(--s4);align-items:center;min-height:60px;padding:0 var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+                <span style="font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ r.time }}</span>
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)">{{ r.patient }}</span>
+                <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.doctor }}</span><span style="font-size:13px;color:var(--muted)">{{ r.crm }}</span></span>
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.plan }}</span>
+                <sc-if value="{{ b.isBig }}" hint-placeholder-val="{{ false }}"><span>{{ r.room }}</span></sc-if>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.value }}</span>
+                <span style="display:flex;justify-content:flex-end"><button aria-label="Abrir prontuário" title="Abrir prontuário" style="width:36px;height:36px;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;color:var(--muted);cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--surface);color:var(--blue)"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/file-text.svg) center/18px 18px no-repeat;mask:url(icones/file-text.svg) center/18px 18px no-repeat"></span></button></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </section>
+
+  <section data-screen-label="Modal" style="display:flex;gap:var(--s16);align-items:flex-start;padding-top:var(--s12);border-top:1px solid var(--hair)">
+    <div style="width:280px;flex:none;display:flex;flex-direction:column;gap:var(--s3)">
+      <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Modal que vira folha</span>
+      <sc-for list="{{ notesModal }}" as="n" hint-placeholder-count="4"><span style="font-size:15px;color:var(--text);text-wrap:pretty;padding-top:var(--s3);border-top:1px solid var(--hair)">{{ n }}</span></sc-for>
+    </div>
+    <sc-for list="{{ bands }}" as="b" hint-placeholder-count="5">
+      <div style="width:{{ b.w }};flex:none;display:flex;flex-direction:column;gap:var(--s2)">
+        <div style="position:relative;width:{{ b.w }};height:{{ b.mH }};border-radius:12px;overflow:hidden;border:1px solid var(--hair)">
+          <div style="position:absolute;top:0;left:0;width:{{ b.vpW }};height:{{ b.vpH }};transform:{{ b.scaleT }};transform-origin:0 0;background:var(--ice)">
+            <div style="position:absolute;inset:0;background:rgba(17,19,21,.4)"></div>
+            <sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
+              <div role="dialog" aria-modal="true" style="position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:var(--r-card) var(--r-card) 0 0;padding:var(--s2) var(--s4) 50px;display:flex;flex-direction:column;gap:var(--s5)">
+                <span style="width:36px;height:5px;margin:0 auto;border-radius:var(--r-pill);background:var(--hair)"></span>
+                <div style="display:flex;flex-direction:column;gap:var(--s1)">
+                  <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Remarcar consulta</span>
+                  <span style="font-size:15px;color:var(--muted)">Rafael Mendes · Dr. Paulo Arantes</span>
+                </div>
+                <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Data</span><input type="date" defaultValue="2026-11-27" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:12px;font-size:16px;color:var(--text);background:var(--surface)"></input></label>
+                <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Horário</span><input type="time" defaultValue="14:30" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:12px;font-size:16px;color:var(--text);background:var(--surface)"></input></label>
+                <div style="display:flex;flex-direction:column;gap:var(--s2)">
+                  <button style="height:52px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Remarcar</button>
+                  <button style="height:52px;border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500">Cancelar</button>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ b.notList }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;inset:0;display:grid;place-items:center">
+                <div role="dialog" aria-modal="true" style="width:{{ b.panelW }};background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+                  <div style="display:flex;justify-content:space-between;gap:var(--s3)">
+                    <div style="display:flex;flex-direction:column;gap:var(--s1)">
+                      <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Remarcar consulta</span>
+                      <span style="font-size:15px;color:var(--muted)">Rafael Mendes · Dr. Paulo Arantes</span>
+                    </div>
+                    <span style="width:44px;height:44px;flex:none;border-radius:var(--r-pill);display:grid;place-items:center;background:var(--ice)"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)">
+                    <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Data</span><input type="date" defaultValue="2026-11-27" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);background:var(--surface)"></input></label>
+                    <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Horário</span><input type="time" defaultValue="14:30" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);background:var(--surface)"></input></label>
+                  </div>
+                  <div style="display:flex;justify-content:flex-end;gap:var(--s3)">
+                    <button style="height:{{ b.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500">Cancelar</button>
+                    <button style="height:{{ b.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Remarcar</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+        <span style="font-size:13px;color:var(--muted)">{{ b.modalCap }}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <section data-screen-label="Formulário" style="display:flex;gap:var(--s16);align-items:flex-start;padding-top:var(--s12);border-top:1px solid var(--hair)">
+    <div style="width:280px;flex:none;display:flex;flex-direction:column;gap:var(--s3)">
+      <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Formulário</span>
+      <sc-for list="{{ notesForm }}" as="n" hint-placeholder-count="4"><span style="font-size:15px;color:var(--text);text-wrap:pretty;padding-top:var(--s3);border-top:1px solid var(--hair)">{{ n }}</span></sc-for>
+    </div>
+    <sc-for list="{{ bands }}" as="b" hint-placeholder-count="5">
+      <div style="width:{{ b.w }};flex:none">
+        <div style="max-width:880px;background:var(--surface);border-radius:{{ b.rad }};overflow:hidden;display:flex;flex-direction:column">
+          <sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:var(--s4) var(--s4) 0;display:flex;flex-direction:column;gap:var(--s3)">
+              <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--ink);font-weight:500">Dados pessoais</span><span style="color:var(--muted)">Etapa 1 de 3</span></div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)"><span style="height:4px;border-radius:var(--r-pill);background:var(--blue)"></span><span style="height:4px;border-radius:var(--r-pill);background:var(--ice)"></span><span style="height:4px;border-radius:var(--r-pill);background:var(--ice)"></span></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ b.notList }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:{{ b.cpad }} {{ b.cpad }} 0;display:flex;flex-direction:column;gap:var(--s1)">
+              <span style="font-size:{{ b.card }};font-weight:600;color:var(--ink);letter-spacing:-.02em">Novo paciente</span>
+              <span style="font-size:15px;color:var(--muted)">Dados pessoais e convênio</span>
+            </div>
+          </sc-if>
+          <div style="padding:{{ b.cpad }};display:grid;grid-template-columns:{{ b.formCols }};gap:20px {{ b.gap }}">
+            <label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Nome completo</span><input autocomplete="name" enterkeyhint="next" defaultValue="Mariana Albuquerque Costa" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:{{ b.rMd }};font-size:16px;color:var(--text);outline:0"></input></label>
+            <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">CPF</span><input inputmode="numeric" enterkeyhint="next" defaultValue="352.817.640-21" style="height:48px;padding:0 var(--s4);border:1px solid var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12);border-radius:{{ b.rMd }};font-size:16px;color:var(--text);outline:0;font-variant-numeric:tabular-nums"></input></label>
+            <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Data de nascimento</span><input type="date" defaultValue="1987-03-14" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:{{ b.rMd }};font-size:16px;color:var(--text);background:var(--surface)"></input></label>
+            <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Celular</span><input type="tel" inputmode="numeric" autocomplete="tel" defaultValue="(11) 98742-3310" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:{{ b.rMd }};font-size:16px;color:var(--text);outline:0;font-variant-numeric:tabular-nums"></input></label>
+            <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">E-mail</span><input type="email" inputmode="email" autocomplete="email" defaultValue="mariana.costa@gmail.com" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:{{ b.rMd }};font-size:16px;color:var(--text);outline:0"></input></label>
+          </div>
+          <sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:var(--s3) var(--s4) 46px;border-top:1px solid var(--line);display:flex;gap:var(--s2);background:var(--surface)">
+              <button style="flex:1;height:52px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Continuar</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ b.notList }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:0 {{ b.cpad }} {{ b.cpad }};display:flex;justify-content:flex-end;gap:var(--s3)">
+              <button style="height:{{ b.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500">Cancelar</button>
+              <button style="height:{{ b.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Salvar paciente</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section data-screen-label="Gráfico" style="display:flex;gap:var(--s16);align-items:flex-start;padding-top:var(--s12);border-top:1px solid var(--hair)">
+    <div style="width:280px;flex:none;display:flex;flex-direction:column;gap:var(--s3)">
+      <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Gráfico</span>
+      <sc-for list="{{ notesChart }}" as="n" hint-placeholder-count="3"><span style="font-size:15px;color:var(--text);text-wrap:pretty;padding-top:var(--s3);border-top:1px solid var(--hair)">{{ n }}</span></sc-for>
+    </div>
+    <sc-for list="{{ bands }}" as="b" hint-placeholder-count="5">
+      <div style="width:{{ b.w }};flex:none;background:var(--surface);border-radius:{{ b.rad }};padding:{{ b.cpad }};display:flex;flex-direction:column;gap:var(--s4)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4)">
+          <span style="font-size:{{ b.card }};font-weight:600;color:var(--ink);letter-spacing:-.02em">Ocupação por hora</span>
+          <sc-if value="{{ b.notList }}" hint-placeholder-val="{{ true }}">
+            <span style="display:flex;gap:var(--s4);font-size:13px;color:var(--muted)"><span style="display:flex;align-items:center;gap:var(--s2)"><span style="width:10px;height:10px;border-radius:3px;background:var(--blue)"></span>Ocupação</span><span style="display:flex;align-items:center;gap:var(--s2)"><span style="width:16px;border-top:2px dashed var(--muted)"></span>Meta 80%</span></span>
+          </sc-if>
+        </div>
+        <div style="position:relative;height:{{ b.chartH }};display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:{{ b.barGap }};align-items:end;padding-bottom:var(--s6)">
+          <span style="position:absolute;left:0;right:0;bottom:calc(24px + (100% - 24px) * .8);border-top:2px dashed var(--hair)"></span>
+          <sc-for list="{{ b.bars }}" as="h" hint-placeholder-count="13">
+            <div style="position:relative;height:100%;display:flex;align-items:flex-end">
+              <span style="width:100%;height:{{ h.h }};border-radius:6px 6px 2px 2px;background:var(--blue);opacity:{{ h.op }}"></span>
+              <span style="position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap">{{ h.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
+          <span style="display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:13px;color:var(--muted)"><span style="display:flex;align-items:center;gap:var(--s2)"><span style="width:10px;height:10px;border-radius:3px;background:var(--blue)"></span>Ocupação</span><span style="display:flex;align-items:center;gap:var(--s2)"><span style="width:16px;border-top:2px dashed var(--muted)"></span>Meta 80%</span></span>
+        </sc-if>
+      </div>
+    </sc-for>
+  </section>
+
+  <section data-screen-label="Badge" style="display:flex;gap:var(--s16);align-items:flex-start;padding-top:var(--s12);border-top:1px solid var(--hair)">
+    <div style="width:280px;flex:none;display:flex;flex-direction:column;gap:var(--s3)">
+      <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Badge</span>
+      <sc-for list="{{ notesBadge }}" as="n" hint-placeholder-count="3"><span style="font-size:15px;color:var(--text);text-wrap:pretty;padding-top:var(--s3);border-top:1px solid var(--hair)">{{ n }}</span></sc-for>
+    </div>
+    <div style="display:flex;gap:var(--s16);align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:var(--s3)">
+        <span style="font-size:14px;color:var(--muted)">Telefone, tablet e desktop · 26px, texto em 13px</span>
+        <div data-rv="2" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-wrap:wrap;gap:var(--s2)">
+          <sc-for list="{{ badges }}" as="bd" hint-placeholder-count="4">
+            <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ bd.bg }};color:{{ bd.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ bd.label }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--s3)">
+        <span style="font-size:14px;color:var(--muted)">Modo TV · 48px, texto em 24px</span>
+        <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-wrap:wrap;gap:var(--s4)">
+          <sc-for list="{{ badges }}" as="bd" hint-placeholder-count="4">
+            <span style="display:inline-flex;align-items:center;height:48px;padding:0 var(--s6);border-radius:var(--r-pill);font-size:24px;font-weight:500;background:{{ bd.bg }};color:{{ bd.fg }}">{{ bd.label }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ST = { ok: ['var(--ok-bg)','var(--ok-text)'], warn: ['var(--warn-bg)','var(--warn)'], off: ['var(--danger-bg)','var(--danger-text)'], new: ['var(--new-bg)','var(--blue-h)'] };
+const APPTS = [
+  ['08:00','Rafael Mendes','Dr. Paulo Arantes','CRM-SP 98.214','Unimed Nacional','Sala 1','Confirmada','ok','R$ 280,00'],
+  ['08:30','Luciana Ferraz','Dra. Helena Prado','CRM-SP 148.392','Particular','Sala 2','Em atendimento','new','R$ 450,00'],
+  ['09:15','Antônio Carlos Ribeiro','Dra. Helena Prado','CRM-SP 148.392','Bradesco Saúde','Sala 2','Aguardando','warn','R$ 280,00'],
+  ['10:00','Beatriz Nogueira','Dr. Paulo Arantes','CRM-SP 98.214','SulAmérica','Sala 1','Cancelada','off','R$ 0']
+];
+const KPIS = [
+  ['Consultas hoje','38','Consultas hoje','38','+6 em relação a ontem','+6 vs. ontem','var(--ok)'],
+  ['Taxa de ocupação','86%','Ocupação','86%','Meta da semana: 80%','Meta: 80%','var(--muted)'],
+  ['Pacientes sem resposta','7','Sem resposta','7','+3 desde as 9h','+3 desde 9h','var(--danger-text)'],
+  ['A receber','R$ 12.480','A receber, R$','12.480','14 cobranças em aberto','14 em aberto','var(--muted)']
+];
+const HOURS = [[7,42],[8,78],[9,92],[10,96],[11,88],[12,54],[13,61],[14,90],[15,94],[16,86],[17,72],[18,48],[19,22]];
+// key, range, name, viewport, content w, vpW, vpH, kCols, kNum, rad, gap, cpad, card, rMd, btnH, chartH, barGap, panelW, modalCap
+const B = [
+  ['phone','≤ 767px','Telefone','390 × 844',358,390,844,2,'32px','20px','16px','16px','17px','12px','52px','220px','4px','100%','Folha de baixo para cima, alça 36 × 5, ações empilhadas acima da área segura'],
+  ['tabP','768 – 1023px','Tablet retrato','768 × 1024',662,768,1024,2,'32px','24px','16px','16px','17px','14px','48px','280px','8px','691px','Centralizado, 90vw · alvos de 48px por toque'],
+  ['tabL','1024 – 1279px','Tablet paisagem','1024 × 768',744,1024,768,2,'35px','24px','18px','18px','17px','14px','48px','280px','10px','720px','Centralizado, 90vw com teto de 720px'],
+  ['desk','≥ 1280px','Desktop','1440 × 900',1128,1440,900,4,'44px','24px','24px','24px','19px','14px','42px','280px','14px','560px','Centralizado, 560px · botões de 42px no ponteiro fino'],
+  ['big','≥ 1920px','Monitor grande','1920 × 1080',1312,1920,1080,4,'44px','24px','24px','24px','19px','14px','42px','280px','16px','560px','Centralizado, 560px · nada cresce acima de 1920']
+];
+const COLS = {
+  desk: '56px minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) 148px 104px 40px',
+  big: '56px minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr) 72px 148px 104px 40px'
+};
+
+class Component extends DCLogic {
+  componentWillUnmount() { this.motion && this.motion.destroy(); }
+  componentDidMount() { import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); }
+  renderVals() {
+    const appts = APPTS.map(([time, patient, doctor, crm, plan, room, status, k, value]) => ({ time, patient, doctor, crm, plan, room, status, value, bg: ST[k][0], fg: ST[k][1] }));
+    const bands = B.map(([key, range, name, vp, w, vpW, vpH, kc, kNum, rad, gap, cpad, card, rMd, btnH, chartH, barGap, panelW, modalCap]) => {
+      const isList = key === 'phone', isMid = key === 'tabP' || key === 'tabL';
+      const s = w / vpW;
+      return {
+        key, range, name, vp, w: w + 'px', wLabel: w + 'px',
+        isList, notList: !isList, isMid, isFull: !isList && !isMid, isBig: key === 'big',
+        tCols: COLS[key] || '', kCols: `repeat(${kc},minmax(0,1fr))`, kNum, rad, gap, cpad, card, rMd, btnH, chartH, barGap, panelW, modalCap,
+        formCols: isList ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+        vpW: vpW + 'px', vpH: vpH + 'px', mH: Math.round(vpH * s) + 'px', scaleT: `scale(${s})`,
+        kpis: KPIS.map(([l, n, ln, nn, d, ds, color]) => isList ? { label: ln, num: nn, delta: ds, color } : { label: l, num: n, delta: d, color }),
+        bars: HOURS.map(([hr, v], i) => ({ h: v + '%', op: v >= 80 ? 1 : .55, label: isList ? (i % 3 === 0 ? hr + 'h' : '') : hr + 'h' }))
+      };
+    });
+    return {
+      bands, appts,
+      badges: [['Confirmada','ok'],['Aguardando','warn'],['Cancelada','off'],['Em atendimento','new']].map(([label, k]) => ({ label, bg: ST[k][0], fg: ST[k][1] })),
+      notesKpi: ['2 colunas até 1279px, 4 a partir de 1280px.','Número em clamp(32px, 3,4vw, 44px).','Abaixo de 200px de card, a unidade sobe para o rótulo e o número fica limpo.'],
+      notesTbl: ['Até 760px de contêiner some a coluna secundária (Profissional). Estado e valor nunca saem.','Até 560px vira lista: card de canto 20, título em 17px, pares rótulo e valor em 14px.','Sem hover, o ícone dá lugar a três pontos sempre visíveis, que abrem uma folha de ações.','A partir de 1600px de janela aparece mais uma coluna (Sala) em vez de esticar as outras.'],
+      notesModal: ['Janelas em escala, para caber na coluna.','Foco preso no diálogo e devolvido ao fechar. Fecha por Esc, voltar do Android, toque fora e arrasto.','No telefone, dropdown segue o mesmo padrão de folha.','Data e hora usam o campo nativo, estilizado só na borda.'],
+      notesForm: ['Duas colunas de campo a partir de 768px, uma no telefone.','No telefone: etapas no topo e ação primária fixa no rodapé, acima da área segura e do teclado.','Campos em 16px em todas as faixas. inputmode e autocomplete corretos em CPF, celular e e-mail.','O card não passa de 880px: em tela larga o formulário não estica.'],
+      notesChart: ['Telefone: altura fixa de 220px, legenda abaixo, rótulo de hora a cada 3h.','Demais faixas: 280px de altura e legenda no cabeçalho.','Barra cheia acima da meta; o valor vem sempre por texto ao tocar ou passar o mouse.'],
+      notesBadge: ['O badge não muda entre telefone e desktop.','O rótulo em texto é o estado. Nunca só cor.','Só o modo TV aumenta: piso de 24px a três metros.']
+    };
+  }
+}
+</script>
+</body>
+</html>

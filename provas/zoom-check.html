@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Zoom check</title>
+<style>body{font:13px/1.4 system-ui;margin:12px;background:#fff;color:#111}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left;vertical-align:top}.bad{color:#b00020;font-weight:600}.ok{color:#0a7a3d}#frames{position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:-1}iframe{height:900px;border:0}</style></head><body>
+<div id="st">rodando…</div><table><thead><tr><th>Tela</th><th>125% (1152)</th><th>150% (960)</th><th>200% (720)</th></tr></thead><tbody id="tb"></tbody></table><div id="frames"></div>
+<script>
+const ONLY = new URLSearchParams(location.search).get('only'); const FILES0 = ["APIs.dc.html","Administração.dc.html","Agenda.dc.html","Agente da Plataforma.dc.html","Análise de IA.dc.html","Armazenamento.dc.html","Atendimentos.dc.html","Auditoria.dc.html","CRM WhatsApp.dc.html","Carreiras.dc.html","Chat da Equipe.dc.html","Checkout.dc.html","Configuração da Agenda.dc.html","Configurações.dc.html","Consultas.dc.html","Dashboard Clínica.dc.html","Documentação.dc.html","Estados.dc.html","Estoque.dc.html","Faturamento.dc.html","Ficha do Paciente.dc.html","Formulários v1.dc.html","Formulários.dc.html","Fundação.dc.html","Gestor Dashboard.dc.html","Icones Solidos.dc.html","Integrações de IA.dc.html","Kyon Pay Onboarding.dc.html","Kyon Pay.dc.html","Marca.dc.html","Medical AI.dc.html","Molde Conexão.dc.html","Molde Config.dc.html","Molde Lista.dc.html","Novidades.dc.html","Oncologia Triagem.dc.html","Oncologia.dc.html","Paciente.dc.html","Pacientes.dc.html","Painel Administrativo.dc.html","Planos e Slots.dc.html","Planos.dc.html","Policlínica.dc.html","Policlínicas.dc.html","Portfólio.dc.html","Prontuario Modal.dc.html","Prontuário.dc.html","Relacionamento.dc.html","Relatórios.dc.html","Responsivo Componentes.dc.html","Responsivo Impressão.dc.html","Responsivo Molduras.dc.html","Responsivo Shell.dc.html","Responsivo TV.dc.html","Sala de Espera.dc.html","Sidebar Fixados.dc.html","Sidebar Retratil.dc.html","Sidebar.dc.html","Tela Telefone.dc.html","Telemedicina Sala.dc.html","Telemedicina.dc.html","Tema Escuro.dc.html","Teste Molde.dc.html","Topbar.dc.html","Tour Guiado.dc.html","Usuários e Permissões.dc.html","WhatsApp.dc.html"];
+const FILES = ONLY ? FILES0.filter(f => ONLY.split(',').some(o => f.startsWith(o))) : FILES0;
+const W = [1152, 960, 720];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function check(doc, w) {
+  const out = [];
+  const se = doc.documentElement.scrollWidth;
+  if (se > w + 1) out.push('rolagem horizontal +' + (se - w) + 'px');
+  const els = doc.body ? doc.body.querySelectorAll('*') : [];
+  for (const el of els) {
+    if (out.length > 6) break;
+    const cs = doc.defaultView.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+    const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    const txt = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+    if (!txt) continue;
+    const ell = cs.textOverflow === 'ellipsis';
+    if ((cs.overflowX === 'hidden' || cs.overflowX === 'clip') && !ell && el.scrollWidth > el.clientWidth + 2 && own) out.push('corte H: ' + txt);
+    else if ((cs.overflowY === 'hidden' || cs.overflowY === 'clip') && el.scrollHeight > el.clientHeight + 3 && own && el.clientHeight > 0) out.push('corte V: ' + txt);
+    else if (own && cs.whiteSpace === 'nowrap' && !ell && el.scrollWidth > el.clientWidth + 2 && cs.display !== 'inline') out.push('vaza nowrap: ' + txt);
+  }
+  out.n = els.length; return out;
+}
+async function run(file, row) {
+  for (let k = 0; k < W.length; k++) {
+    const f = document.createElement('iframe'); f.style.width = W[k] + 'px';
+    document.getElementById('frames').appendChild(f);
+    await new Promise(r => { f.onload = r; f.src = '../' + encodeURI(file); setTimeout(r, 8000); });
+    await sleep(2600);
+    let res; try { res = check(f.contentDocument, W[k]); } catch (e) { res = ['erro: ' + e.message]; }
+    const td = row.children[k + 1];
+    td.className = res.length ? 'bad' : 'ok'; td.textContent = (res.length ? res.join(' · ') : '0') + ' [' + res.n + ' nós · ' + f.contentWindow.innerWidth + 'px]';
+    f.remove();
+  }
+}
+(async () => {
+  const tb = document.getElementById('tb'); const rows = {};
+  FILES.forEach(n => { const tr = document.createElement('tr'); tr.innerHTML = '<td>' + n.replace('.dc.html','') + '</td><td>…</td><td>…</td><td>…</td>'; tb.appendChild(tr); rows[n] = tr; });
+  const q = FILES.slice(); let done = 0;
+  const worker = async () => { while (q.length) { const n = q.shift(); await run(n, rows[n]); done++; document.getElementById('st').textContent = done + '/' + FILES.length; } };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  const bad = [...tb.querySelectorAll('tr')].filter(tr => tr.querySelector('.bad'));
+  document.getElementById('st').textContent = 'pronto: ' + bad.length + ' telas com problema de ' + FILES.length;
+  bad.forEach(tr => tb.prepend(tr));
+})();
+</script></body></html>

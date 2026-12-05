@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div data-motion-root="" style="min-height:100svh;background:var(--ice);position:relative">
+  <div aria-hidden="true" style="max-width:1100px;margin:0 auto;padding:40px 32px;display:flex;flex-direction:column;gap:20px;opacity:.6">
+    <span style="font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Antônio Carlos Ribeiro</span>
+    <div style="height:180px;border-radius:var(--r-card);background:var(--surface)"></div>
+    <div style="height:320px;border-radius:var(--r-card);background:var(--surface)"></div>
+  </div>
+  <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.5)"></div>
+
+  <div role="dialog" aria-modal="true" aria-labelledby="pr-titulo" data-pop="" style="position:fixed;z-index:61;left:{{ mL }};top:{{ mT }};right:{{ mR }};bottom:{{ mB }};width:{{ mW }};transform:{{ mX }};max-height:{{ mH }};background:var(--surface);border-radius:{{ mRad }};box-shadow:var(--elev-xl);display:flex;flex-direction:column;overflow:hidden">
+
+    <header style="flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);padding:var(--s4) var(--s5);border-bottom:1px solid var(--line)">
+      <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="34" height="24" style="display:block;width:34px;height:24px"></img>
+      <span style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;line-height:1.3">
+        <span id="pr-titulo" style="font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Consulta de retorno · Antônio Carlos Ribeiro</span>
+        <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">Prontuário 004821, 20/11/2026</span>
+      </span>
+      <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:var(--s2);height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--ice);color:var(--text);font-size:13px;font-weight:500"><span style="width:14px;height:14px;background:currentColor;-webkit-mask:url(icones/lock.svg) center/14px 14px no-repeat;mask:url(icones/lock.svg) center/14px 14px no-repeat"></span>Somente leitura</span></sc-if>
+      <span aria-label="Tempo da consulta" style="display:inline-flex;align-items:center;gap:var(--s2);height:36px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--ice);font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums"><span style="width:8px;height:8px;border-radius:var(--r-pill);background:{{ clockDot }}"></span>{{ clock }}</span>
+      <button onClick="{{ toggleAi }}" aria-pressed="{{ aiOpen }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ aiBg }};color:{{ aiFg }};font-size:14px;font-weight:500;cursor:pointer"><span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/sparkles.svg) center/16px 16px no-repeat;mask:url(icones/sparkles.svg) center/16px 16px no-repeat"></span>Assistente IA</button>
+      <a href="Ficha do Paciente.dc.html" aria-label="Fechar prontuário" style="width:40px;height:40px;border-radius:var(--r-pill);display:grid;place-items:center"><span style="width:20px;height:20px;background:var(--ink);-webkit-mask:url(icones/x.svg) center/20px 20px no-repeat;mask:url(icones/x.svg) center/20px 20px no-repeat"></span></a>
+    </header>
+
+    <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding:var(--s3) var(--s5);background:var(--warn-bg);color:var(--text);font-size:15px">
+        <span style="flex:1 1 320px;text-wrap:pretty">Prontuário salvo. Por segurança médica, este registro não pode mais ser editado. Para corrigir, abra uma retificação.</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ rectifying }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);padding:var(--s3) var(--s5);background:var(--new-bg);color:var(--text);font-size:15px">
+        <span style="flex:1 1 320px;text-wrap:pretty"><strong style="font-weight:600;color:var(--ink)">Retificação em andamento.</strong> O registro original de 20/11/2026 10:42 continua guardado e aparece no histórico. Diga o que está corrigindo antes de salvar.</span>
+      </div>
+    </sc-if>
+
+    <div style="flex:none;display:flex;flex-wrap:wrap;gap:var(--s2);padding:var(--s3) var(--s5);border-bottom:1px solid var(--line)">
+      <sc-for list="{{ actions }}" as="a" hint-placeholder-count="5">
+        <button disabled="{{ a.off }}" onClick="{{ a.onClick }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ a.bg }};color:{{ a.fg }};font-size:14px;font-weight:500;cursor:{{ a.cursor }};opacity:{{ a.op }}"><span style="width:16px;height:16px;background:currentColor;-webkit-mask:{{ a.mask }};mask:{{ a.mask }}"></span>{{ a.label }}</button>
+      </sc-for>
+    </div>
+
+    <nav role="tablist" aria-label="Seções do prontuário" style="flex:none;display:flex;gap:var(--s1);padding:0 var(--s3);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="8">
+        <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="flex:none;min-width:88px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s1);padding:0 var(--s3);border:0;background:transparent;color:{{ t.fg }};font-size:13px;font-weight:500;cursor:pointer;box-shadow:{{ t.line }};--fo:{{ t.fo }};transition:color var(--t-micro),box-shadow var(--t-micro)" style-hover="--fo:1"><span style="position:relative;width:18px;height:18px;flex:none"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span></span>{{ t.label }}</button>
+      </sc-for>
+    </nav>
+
+    <div style="flex:1;min-height:0;display:flex">
+      <div style="flex:1;min-width:0;overflow-y:auto;padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ tabTitle }}</span><span style="font-size:14px;color:var(--muted)">{{ tabHint }}</span></div>
+
+        <sc-if value="{{ isAnamnese }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s4)">
+            <sc-for list="{{ selects }}" as="sl" hint-placeholder-count="2"><label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">{{ sl.k }}</span><select disabled="{{ locked }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:{{ fieldBg }};font-size:16px;color:var(--ink)"><option>{{ sl.v }}</option></select></label></sc-for>
+          </div>
+        </sc-if>
+        <sc-for list="{{ fields }}" as="f" hint-placeholder-count="3">
+          <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.k }}</span><textarea readonly="{{ locked }}" rows="{{ f.rows }}" placeholder="{{ f.ph }}" style="padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:{{ fieldBg }};font-size:16px;line-height:1.55;color:var(--ink);resize:vertical;outline:0;user-select:text" style-focus="border-color:var(--blue)">{{ f.v }}</textarea></label>
+        </sc-for>
+
+        <sc-if value="{{ isSeguranca }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+            <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--danger-bg);color:var(--danger-text);font-size:13px;font-weight:500">Alergia a dipirona</span>
+            <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:500">Hipertenso</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isCirurgia }}" hint-placeholder-val="{{ false }}">
+          <div role="note" style="display:flex;gap:var(--s3);padding:var(--s4);border-radius:var(--r-fr);background:var(--new-bg);font-size:15px;color:var(--text)"><span style="width:20px;height:20px;flex:none;background:var(--blue-h);-webkit-mask:url(icones/calendar-plus.svg) center/20px 20px no-repeat;mask:url(icones/calendar-plus.svg) center/20px 20px no-repeat"></span><span style="text-wrap:pretty">Ao cadastrar a cirurgia, o agendamento entra na agenda automaticamente, com a duração estimada.</span></div>
+          <div style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s4)">
+            <sc-for list="{{ surg }}" as="sg" hint-placeholder-count="8"><label style="grid-column:{{ sg.span }};display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">{{ sg.k }}</span><input value="{{ sg.v }}" readonly="{{ locked }}" placeholder="{{ sg.ph }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:{{ fieldBg }};font-size:16px;color:var(--ink);outline:0"></input></label></sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:14px;font-weight:500;color:var(--muted)">Procedimentos da guia</span>
+            <sc-for list="{{ guide }}" as="g" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3);align-items:center;min-height:52px;padding:var(--s2) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px"><span style="font-family:ui-monospace,Menlo,monospace;color:var(--muted)">{{ g.code }}</span><span style="color:var(--ink);min-width:0">{{ g.name }}</span><span style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s2);border-radius:var(--r-pill);background:{{ g.bg }};color:{{ g.fg }};font-size:13px;font-weight:500">{{ g.role }}</span></div></sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isGravacao }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);padding:var(--s5);border-radius:var(--r-fr);background:var(--ice)">
+            <span style="font-size:32px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em">{{ recClock }}</span>
+            <button disabled="{{ locked }}" onClick="{{ toggleRec }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ recBg }};color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer;opacity:{{ editOp }}"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/mic.svg) center/18px 18px no-repeat;mask:url(icones/mic.svg) center/18px 18px no-repeat"></span>{{ recLabel }}</button>
+            <span style="font-size:14px;color:var(--muted)">Ou envie um arquivo MP3, MP4 ou WAV</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isLista }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ listItems }}" as="li" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:center;min-height:64px;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-md)">
+              <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ li.t }}</span><span style="font-size:13px;color:var(--muted)">{{ li.s }}</span></span>
+              <span style="display:inline-flex;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-pill);background:{{ li.bg }};color:{{ li.fg }};font-size:13px;font-weight:500">{{ li.b }}</span>
+            </div>
+          </sc-for>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ aiOpen }}" hint-placeholder-val="{{ false }}">
+        <aside aria-label="Assistente IA" style="width:{{ aiW }};flex:none;border-left:1px solid var(--line);background:var(--ice);overflow-y:auto;padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)">
+          <span style="font-size:17px;font-weight:600;color:var(--ink)">Assistente médico IA</span>
+          <span style="font-size:14px;color:var(--muted);text-wrap:pretty">Lê o prontuário inteiro e responde como rascunho para você revisar.</span>
+          <sc-for list="{{ aiActions }}" as="q" hint-placeholder-count="6"><button style="height:40px;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;text-align:left">{{ q }}</button></sc-for>
+          <span style="margin-top:auto;font-size:13px;color:var(--muted)">Resposta gerada por IA. Pode conter erros.</span>
+        </aside>
+      </sc-if>
+    </div>
+
+    <footer style="flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);padding:var(--s3) var(--s5);border-top:1px solid var(--line)">
+      <span style="flex:1 1 260px;display:flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted)"><span style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url(icones/lock.svg) center/14px 14px no-repeat;mask:url(icones/lock.svg) center/14px 14px no-repeat"></span>{{ stamp }}</span>
+      <a href="Ficha do Paciente.dc.html" style="height:44px;display:inline-flex;align-items:center;padding:0 var(--s5);border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500">Fechar</a>
+      <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}"><button onClick="{{ rectify }}" style="height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Retificar</button></sc-if>
+      <button disabled="{{ locked }}" onClick="{{ save }}" style="height:44px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:{{ saveBg }};color:{{ saveFg }};font-size:15px;font-weight:500;cursor:{{ saveCursor }}">{{ saveLabel }}</button>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;travado&quot;,&quot;aberto&quot;,&quot;retificando&quot;],&quot;default&quot;:&quot;travado&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;},&quot;aba&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;anamnese&quot;,&quot;exames&quot;,&quot;diagnostico&quot;,&quot;seguranca&quot;,&quot;cirurgia&quot;,&quot;gravacao&quot;,&quot;documentos&quot;,&quot;emitidos&quot;],&quot;default&quot;:&quot;anamnese&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const kyonCheio = n => (window.kyonIconeCheio ? window.kyonIconeCheio(n) : 'icones/' + n + '.svg');
+const IF = n => `url(${kyonCheio(n)}) center/18px 18px no-repeat`;
+const I = n => `url(${kyonIcone(n)}) center/18px 18px no-repeat`;
+const TABS = [['anamnese','Anamnese','stethoscope'],['exames','Exames','flask-conical'],['diagnostico','Diagnóstico','clipboard-check'],['seguranca','Segurança','shield-alert'],['cirurgia','Cirurgia','scissors'],['gravacao','Gravação','mic'],['documentos','Documentos','paperclip'],['emitidos','Emitidos','file-check-2']];
+const COPY = {
+  anamnese: ['Anamnese', 'Queixa, história da doença atual e exame físico', [['Queixa principal','Retorno de hipertensão. Pressão alta em casa nas últimas duas semanas, sem sintomas.',3],['História da doença atual','Em uso de losartana 50 mg há 5 semanas. PA domiciliar média de 142/88 mmHg.',3],['Exame físico','PA 148/92 mmHg sentado, FC 74 bpm, ausculta cardíaca sem sopros, sem edema.',3]]],
+  exames: ['Exames', 'Solicitados, realizados e resultados', [['Exames realizados','Ecocardiograma 28/10: hipertrofia ventricular esquerda leve. Perfil lipídico 12/11: LDL 128 mg/dL.',3],['Exames solicitados','MAPA de 24 horas.',2]]],
+  diagnostico: ['Diagnóstico', 'Impressão diagnóstica, CID e conduta', [['Impressão diagnóstica','Hipertensão arterial sistêmica estágio 1, fora da meta. CID-10 I10.',3],['Conduta','Aumentar losartana para 100 mg pela manhã. Retorno em 30 dias com o MAPA.',3]]],
+  seguranca: ['Segurança', 'Alergias, condições, medicações em uso e alertas', [['Alergias declaradas','Dipirona (urticária em 2019).',2],['Comorbidades','Dislipidemia.',2],['Medicações em uso','Losartana 50 mg, rosuvastatina 10 mg.',2]]],
+  cirurgia: ['Cirurgia', 'Pedido e autorização junto ao convênio', [['Indicação clínica para autorização','',3]]],
+  gravacao: ['Gravação', 'Áudio da consulta, com aviso ao paciente', []],
+  documentos: ['Documentos', 'Anexos do prontuário', []],
+  emitidos: ['Emitidos', 'O que já foi assinado e enviado', []]
+};
+const LISTS = {
+  documentos: [['Eletrocardiograma 14/10.pdf','Enviado pela recepção, 214 KB','PDF','var(--ice)','var(--text)'],['Ecocardiograma 28/10.pdf','Laboratório Vitta, 1,2 MB','PDF','var(--ice)','var(--text)']],
+  emitidos: [['Receita simples','Losartana 100 mg · assinada 20/11 10:42','Assinada','var(--ok-bg)','var(--ok-text)'],['Solicitação de exame SADT','MAPA de 24 horas · Unimed Nacional','Enviada','var(--new-bg)','var(--blue-h)'],['Atestado de comparecimento','20/11, das 09:15 às 10:00','Assinado','var(--ok-bg)','var(--ok-text)']]
+};
+const ACTIONS = [['Prescrever','pill'],['Telemedicina','video'],['Solicitar exame','flask-conical'],['Atestado','file-badge'],['Enviar documento','upload']];
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, tab: null, mode: null, secs: 0, rec: false, recSecs: 0, ai: false };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState({ w }); };
+    window.addEventListener('resize', this.onResize);
+    this.tick = setInterval(() => { if (document.hidden) return; this.setState(s => ({ secs: this.mode() === 'aberto' || this.mode() === 'retificando' ? s.secs + 1 : s.secs, recSecs: s.rec ? s.recSecs + 1 : s.recSecs })); }, 1000);
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), {}); }).catch(() => {});
+  }
+  componentWillUnmount() { clearInterval(this.tick); window.removeEventListener('resize', this.onResize); this.motion && this.motion.destroy(); }
+  mode() { return this.state.mode ?? (this.props.estado ?? 'travado'); }
+  renderVals() {
+    const s = this.state, mode = this.mode(), locked = mode === 'travado', rect = mode === 'retificando';
+    const tab = s.tab ?? (this.props.aba ?? 'anamnese'), [title, hint, fields] = COPY[tab];
+    const isMobile = s.w < 768;
+    const hms = n => [Math.floor(n / 3600), Math.floor(n / 60) % 60, n % 60].map(x => String(x).padStart(2, '0')).join(':');
+    return {
+      mL: isMobile ? '0' : '50%', mT: isMobile ? '0' : '50%', mR: isMobile ? '0' : 'auto', mB: isMobile ? '0' : 'auto', mW: isMobile ? '100%' : 'min(1120px, calc(100vw - 48px))', mX: isMobile ? 'none' : 'translate(-50%,-50%)', mH: isMobile ? '100svh' : 'calc(100svh - 48px)', mRad: isMobile ? '0' : 'var(--r-card)',
+      cols2: s.w < 900 ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))', aiW: s.w < 1000 ? '100%' : '320px',
+      locked, rectifying: rect,
+      clock: locked ? '00:14:36' : hms(s.secs + (rect ? 0 : 876)), clockDot: locked ? 'var(--hair)' : 'var(--ok)',
+      aiOpen: s.ai, toggleAi: () => this.setState(x => ({ ai: !x.ai })), aiBg: s.ai ? 'var(--new-bg)' : 'var(--ice)', aiFg: s.ai ? 'var(--blue-h)' : 'var(--ink)',
+      aiActions: ['Resumir o prontuário', 'Sugerir hipóteses', 'Checar interações', 'Sugerir CID-10', 'Evolução entre consultas', 'Exames pertinentes'],
+      actions: ACTIONS.map(([label, icon], i) => ({ label, mask: I(icon), off: locked, op: locked ? '.45' : '1', cursor: locked ? 'not-allowed' : 'pointer', bg: i === 0 ? 'var(--blue)' : 'var(--ice)', fg: i === 0 ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', onClick: () => {} })),
+      tabs: TABS.map(([k, label, icon]) => ({ label, mask: I(icon), maskF: IF(icon), fo: k === tab ? 1 : 0, on: k === tab, fg: k === tab ? 'var(--blue-h)' : 'var(--muted)', line: k === tab ? 'inset 0 -2px 0 var(--blue)' : 'none', pick: () => this.setState({ tab: k }) })),
+      tabTitle: title, tabHint: hint,
+      isAnamnese: tab === 'anamnese', isSeguranca: tab === 'seguranca', isCirurgia: tab === 'cirurgia', isGravacao: tab === 'gravacao', isLista: tab === 'documentos' || tab === 'emitidos',
+      selects: [['Tipo de consulta', 'Retorno'], ['Consulta cobrada', 'Sim, convênio']].map(([k, v]) => ({ k, v })),
+      fields: (rect && tab === 'anamnese' ? [['Motivo da retificação', '', 2, 'Ex: dose da losartana registrada errada']] : []).concat(fields).map(([k, v, rows, ph]) => ({ k, v, rows: String(rows), ph: ph || '' })),
+      fieldBg: locked ? 'var(--ice)' : 'var(--surface)', editOp: locked ? '.45' : '1',
+      surg: [['Nome da cirurgia', '', 'Ex: Angioplastia coronária', 'span 2'], ['Convênio', 'Unimed Nacional', '', '1'], ['Caráter do atendimento', 'Eletivo', '', '1'], ['CID-10, código', 'I25.1', '', '1'], ['CID-10, descrição', 'Doença aterosclerótica do coração', '', '1'], ['Data e hora', '', 'dd/mm/aaaa hh:mm', '1'], ['Duração estimada', '', 'Ex: 2 horas', '1']].map(([k, v, ph, span]) => ({ k, v, ph, span: s.w < 900 ? '1' : span })),
+      guide: [['30912024', 'Angioplastia transluminal percutânea', 'Principal', 'var(--new-bg)', 'var(--blue-h)'], ['30913063', 'Implante de stent coronário', 'Acessório', 'var(--ice)', 'var(--text)']].map(([code, name, role, bg, fg]) => ({ code, name, role, bg, fg })),
+      recClock: hms(s.recSecs).slice(3), recLabel: s.rec ? 'Parar gravação' : 'Iniciar gravação', recBg: s.rec ? 'var(--ink)' : 'var(--danger-text)', toggleRec: () => this.setState(x => ({ rec: !x.rec })),
+      listItems: (LISTS[tab] || []).map(([t, sub, b, bg, fg]) => ({ t, s: sub, b, bg, fg })),
+      stamp: locked ? 'Finalizado por Dra. Helena Prado em 20/11/2026 10:42 · somente leitura' : rect ? 'Retificação de 20/11/2026 10:42 · o original fica no histórico' : 'Ao salvar, o prontuário fica somente leitura',
+      rectify: () => this.setState({ mode: 'retificando', tab: 'anamnese', secs: 0 }),
+      saveLabel: locked ? 'Prontuário salvo' : rect ? 'Salvar retificação' : 'Salvar e finalizar',
+      saveBg: locked ? 'var(--ice)' : 'var(--blue)', saveFg: locked ? 'var(--muted)' : 'var(--on-accent,#FFFFFF)', saveCursor: locked ? 'default' : 'pointer',
+      save: () => this.setState({ mode: 'travado' })
+    };
+  }
+}
+</script>
+</body>
+</html>

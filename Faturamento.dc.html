@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="faturamento" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="faturamento" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Faturamento</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Lotes TISS, glosas e repasse por médico.</p>
+        </div>
+        <div data-tfa=".45" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
+          <span style="position:relative;display:block">
+            <select onChange="{{ onComp }}" value="{{ comp }}" style="height:52px;padding:0 44px 0 var(--s5);background:var(--surface);border:0;border-radius:var(--r-pill);font-size:16px;font-weight:500;color:var(--ink);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+              <option value="nov">Competência novembro 2026</option>
+              <option value="out">Competência outubro 2026</option>
+            </select>
+            <span style="position:absolute;right:18px;top:18px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+          </span>
+          <button style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)" onClick="{{ openLot }}">
+            <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Novo lote
+          </button>
+        </div>
+      </div>
+
+      <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s5)">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div data-rv="{{ k.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+            <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
+            <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
+            <span style="font-size:13px;color:{{ k.noteFg }}">{{ k.note }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div role="tablist" aria-label="Faturamento" style="display:flex;gap:var(--s1);border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none;margin-bottom:calc(-1 * var(--s4))">
+        <sc-for list="{{ ftabs }}" as="tb" hint-placeholder-count="5"><button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.pick }}" style="flex:none;height:48px;padding:0 var(--s4);border:0;background:transparent;cursor:pointer;font-size:16px;font-weight:500;color:{{ tb.color }};box-shadow:{{ tb.line }};transition:color var(--t-micro)">{{ tb.label }}</button></sc-for>
+      </div>
+      <sc-if value="{{ isConsultas }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Molde Lista" illus="faturamento" state="dados" pills="{{ cPills }}" filters="{{ cFilters }}" search="Paciente ou guia" columns="{{ cCols }}" rows="{{ cRows }}" pagination="Mostrando 1 a 7 de 218 consultas" dense="{{ true }}" hint-size="100%,640px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ isConvenios }}" hint-placeholder-val="{{ false }}">
+        <dc-import name="Molde Lista" illus="faturamento" state="dados" primary="Cadastrar convênio" on-primary="{{ openConv }}" columns="{{ vCols }}" rows="{{ vRows }}" dense="{{ true }}" hint-size="100%,520px"></dc-import>
+      </sc-if>
+      <sc-if value="{{ isRepasses }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
+          <button onClick="{{ openCalc }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Calcular repasse</button>
+          <button onClick="{{ openBatch }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Gerar repasses em lote</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ showLegacy }}" hint-placeholder-val="{{ true }}">
+
+      <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s4)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Lotes por operadora</h2>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+              <button onClick="{{ f.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}">{{ f.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden">
+            <div style="display:grid;grid-template-columns:{{ lotCols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
+              <span>Lote</span><span>Operadora</span><span style="text-align:right">Guias</span><span style="text-align:right">Valor</span><span>Envio</span><span>Estado</span><span></span>
+            </div>
+            <sc-for list="{{ lots }}" as="l" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:{{ lotCols }};gap:var(--s4);align-items:center;min-height:60px;padding:0 var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+                <span style="font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ l.id }}</span>
+                <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ l.op }}</span><span style="font-size:13px;color:var(--muted)">{{ l.comp }}</span></span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums">{{ l.guides }}</span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)">{{ l.value }}</span>
+                <span style="color:var(--muted);font-variant-numeric:tabular-nums">{{ l.sent }}</span>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ l.bg }};color:{{ l.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ l.state }}</span></span>
+                <span style="display:flex;justify-content:flex-end"><button aria-label="Baixar XML do lote" style="width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--surface);color:var(--blue)"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/file-down.svg) center/18px 18px no-repeat;mask:url(icones/file-down.svg) center/18px 18px no-repeat"></span></button></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ cardList }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:var(--s3)">
+            <sc-for list="{{ lots }}" as="l" hint-placeholder-count="5">
+              <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ l.op }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ l.bg }};color:{{ l.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ l.state }}</span></div>
+                <span style="font-size:15px;color:var(--muted)">{{ l.id }} · {{ l.guides }} guias, envio {{ l.sent }}</span>
+                <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ l.value }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ lotsEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)">
+            <p style="margin:0;font-size:17px;color:var(--muted)">Nenhum lote nesta situação. Os lotes aparecem aqui assim que forem gerados.</p>
+          </div>
+        </sc-if>
+      </section>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--s5);align-items:start">
+        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Glosas por motivo</h2>
+            <span style="font-size:13px;color:var(--muted)">{{ glosaTotal }}</span>
+          </div>
+          <sc-for list="{{ glosas }}" as="g" hint-placeholder-count="5">
+            <div style="display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4) var(--s6);border-top:1px solid var(--line)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s4)">
+                <div style="display:flex;flex-direction:column;line-height:1.4;min-width:0">
+                  <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ g.reason }}</span>
+                  <span style="font-size:13px;color:var(--muted)">{{ g.meta }}</span>
+                </div>
+                <button style="flex:none;border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer;line-height:21px" style-hover="color:var(--blue-h)">Recorrer</button>
+              </div>
+              <div style="height:6px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar="{{ g.delay }}" style="height:100%;width:{{ g.w }};border-radius:var(--r-pill);background:var(--blue);opacity:{{ g.op }};transform-origin:left center"></div></div>
+            </div>
+          </sc-for>
+        </section>
+
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Repasse por médico</h2>
+            <span style="font-size:13px;color:var(--muted)">Pagamento em 05/12</span>
+          </div>
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 104px;gap:var(--s3);align-items:center;height:40px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted);border-top:1px solid var(--line)">
+            <span>Médico</span><span style="text-align:right">Atend.</span><span style="text-align:right">Bruto</span><span style="text-align:right">Repasse</span>
+          </div>
+          <sc-for list="{{ repasse }}" as="r" hint-placeholder-count="4">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 104px;gap:var(--s3);align-items:center;min-height:60px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+              <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</span></span>
+              <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.count }}</span>
+              <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)">{{ r.gross }}</span>
+              <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ r.pay }}</span>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+    
+      </sc-if>
+    </main>
+  </div>
+
+    <sc-if value="{{ modalOn }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4)"></div>
+      <div data-pop="" role="dialog" aria-modal="true" aria-labelledby="fat-modal" style="position:fixed;z-index:61;left:{{ mL }};top:{{ mT }};right:{{ mR }};bottom:{{ mB }};transform:{{ mX }};width:{{ mW }};max-height:calc(100svh - 32px);overflow-y:auto;background:var(--surface);border-radius:{{ mRad }};box-shadow:var(--elev-xl);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)"><span style="display:flex;flex-direction:column;gap:2px"><span id="fat-modal" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ mTitle }}</span><span style="font-size:14px;color:var(--muted);text-wrap:pretty">{{ mSub }}</span></span><button onClick="{{ closeModal }}" aria-label="Fechar" style="width:40px;height:40px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button></div>
+        <div style="display:grid;grid-template-columns:{{ mCols }};gap:var(--s4)">
+          <sc-for list="{{ mFields }}" as="mf" hint-placeholder-count="4"><label style="grid-column:{{ mf.span }};display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ mf.k }}</span><input value="{{ mf.v }}" placeholder="{{ mf.ph }}" inputmode="{{ mf.im }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue)"></input></label></sc-for>
+        </div>
+        <sc-if value="{{ mHasNote }}" hint-placeholder-val="{{ false }}"><div role="note" style="padding:var(--s4);border-radius:var(--r-fr);background:var(--new-bg);font-size:15px;color:var(--text);text-wrap:pretty">{{ mNote }}</div></sc-if>
+        <div style="display:flex;justify-content:flex-end;gap:var(--s2)"><button onClick="{{ closeModal }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Cancelar</button><button onClick="{{ closeModal }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">{{ mCta }}</button></div>
+      </div>
+    </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const ST = { 'Em análise': ['var(--new-bg)','var(--blue-h)'], 'Enviado': ['var(--ok-bg)','var(--ok-text)'], 'Pago': ['var(--ok-bg)','var(--ok-text)'], 'Rascunho': ['var(--ice)','var(--muted)'], 'Devolvido': ['var(--danger-bg)','var(--danger-text)'] };
+const LOTS = {
+  nov: [
+    ['L-1142','Unimed Nacional','Novembro 2026',184,32640,'Em análise','18/11'],
+    ['L-1141','Bradesco Saúde','Novembro 2026',96,21380,'Enviado','17/11'],
+    ['L-1140','SulAmérica','Novembro 2026',61,14920,'Rascunho','pendente'],
+    ['L-1139','Amil','Novembro 2026',42,9860,'Devolvido','12/11'],
+    ['L-1138','Porto Saúde','Novembro 2026',27,7620,'Enviado','11/11']
+  ],
+  out: [
+    ['L-1131','Unimed Nacional','Outubro 2026',201,35110,'Pago','28/10'],
+    ['L-1130','Bradesco Saúde','Outubro 2026',88,19440,'Pago','27/10'],
+    ['L-1129','SulAmérica','Outubro 2026',57,13280,'Pago','27/10'],
+    ['L-1128','Amil','Outubro 2026',39,8950,'Em análise','24/10']
+  ]
+};
+const GLOSAS = [['Guia sem assinatura do beneficiário',12,1480],['Procedimento sem autorização prévia',4,1220],['Código TUSS incompatível com o procedimento',6,890],['Prazo de envio excedido',2,470],['Cobrança em duplicidade',3,250]];
+const REP = [['Dra. Helena Prado','Cardiologia · 60%',180,41200,.6],['Dr. Paulo Arantes','Clínica médica · 55%',180,28900,.55],['Dra. Camila Rocha','Endocrinologia · 60%',130,26300,.6],['Dr. Ricardo Tanaka','Ortopedia · 50%',131,31600,.5]];
+const FILTERS = [['todos','Todos'],['aberto','Em aberto'],['pago','Pagos']];
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+class Component extends DCLogic {
+  // abas do produto: Consultas, Convênios, Lotes, Glosas, Repasses; popups de cadastro e cálculo
+  fatTabs() {
+    const st = this.state, tab = st.ftab ?? (this.props.aba ?? 'lotes'), w = st.w || 1440, isMobile = w < 768;
+    const M = {
+      conv: ['Cadastrar convênio', 'Operadora, registro ANS e regras de envio das guias', [['Operadora', '', 'Ex: Unimed Nacional', 'span 2'], ['Registro ANS', '', '6 dígitos', '1', 'numeric'], ['Código do prestador', '', 'Na operadora', '1'], ['Prazo de envio do lote', '30 dias', '', '1'], ['Versão TISS', '4.01.00', '', '1']], 'Salvar convênio', ''],
+      lot: ['Gerar novo lote', 'Junta as guias prontas de uma operadora numa competência', [['Operadora', 'Unimed Nacional', '', 'span 2'], ['Competência', 'Novembro 2026', '', '1'], ['Guias prontas', '96 guias, R$ 21.380', '', '1']], 'Gerar lote', 'Guias com pendência ficam de fora e aparecem na aba Consultas com o motivo.'],
+      calc: ['Calcular repasse', 'Valor de um médico no período, antes de gerar', [['Médico', 'Dra. Helena Prado', '', 'span 2'], ['Período', '01 a 30/11/2026', '', '1'], ['Regra', '60% do recebido', '', '1']], 'Calcular', 'Conta só o que já foi recebido. Glosa em recurso entra quando for paga.'],
+      batch: ['Gerar repasses em lote', 'Um repasse por médico, pelas regras cadastradas', [['Período', '01 a 30/11/2026', '', 'span 2'], ['Médicos', '4 médicos com regra cadastrada', '', 'span 2']], 'Gerar repasses', 'Médico sem regra de repasse fica de fora e aparece na lista para configurar.']
+    };
+    const m = M[st.fmodal];
+    const tabs = [['consultas','Consultas'],['convenios','Convênios'],['lotes','Lotes'],['glosas','Glosas'],['repasses','Repasses']];
+    return {
+      ftabs: tabs.map(([k, label]) => ({ label, on: k === tab, color: k === tab ? 'var(--ink)' : 'var(--muted)', line: k === tab ? 'inset 0 -2px 0 var(--blue)' : 'none', pick: () => this.setState({ ftab: k }) })),
+      isConsultas: tab === 'consultas', isConvenios: tab === 'convenios', isRepasses: tab === 'repasses', showLegacy: tab === 'lotes' || tab === 'glosas' || tab === 'repasses',
+      cPills: [{ label: 'Todas', on: true }, { label: 'Particular', count: 61 }, { label: 'Convênio', count: 157 }],
+      cFilters: [{ label: 'Médico', value: 'Todos' }, { label: 'Convênio', value: 'Todos' }],
+      cCols: [{ label: 'Data', w: '96px' }, { label: 'Paciente', w: 'minmax(0,1.3fr)', title: true, strong: true }, { label: 'Médico', w: 'minmax(0,1fr)', hideBelow: 1100 }, { label: 'Pagamento', w: 'minmax(0,1fr)', hideBelow: 760 }, { label: 'Valor', w: '104px', align: 'right' }, { label: 'Guia', w: '128px', badge: true }],
+      cRows: [['20/11','Antônio Carlos Ribeiro','Dra. Helena Prado','Unimed Nacional','R$ 220','Pronta','ok'],['20/11','Beatriz Nogueira','Dra. Camila Rocha','Particular','R$ 400','Paga','ok'],['19/11','Rafael Mendes','Dr. Paulo Arantes','Bradesco Saúde','R$ 180','Sem carteirinha','warn'],['19/11','Luciana Ferraz','Dra. Camila Rocha','SulAmérica','R$ 210','No lote L-1140','info'],['18/11','Marcos Vinícius Teixeira','Dr. Ricardo Tanaka','Particular','R$ 380','Paga','ok'],['18/11','Juliana Siqueira','Dra. Helena Prado','Amil','R$ 190','Glosada','danger'],['17/11','Fernanda Moura Lima','Dra. Camila Rocha','Unimed Nacional','R$ 220','Pronta','ok']].map(([d, p, dr, pg, v, g, t]) => ({ cells: [d, p, dr, pg, { text: v, align: 'right' }, { text: g, badge: true, tone: t }] })),
+      vCols: [{ label: 'Operadora', w: 'minmax(0,1.4fr)', title: true, strong: true }, { label: 'Registro ANS', w: '120px' }, { label: 'Prazo de envio', w: '128px', hideBelow: 1000 }, { label: 'Pacientes', w: '96px', align: 'right', hideBelow: 760 }, { label: 'Estado', w: '110px', badge: true }],
+      vRows: [['Unimed Nacional','339679','30 dias','412','Ativo','ok'],['Bradesco Saúde','005711','30 dias','208','Ativo','ok'],['SulAmérica','006246','45 dias','141','Ativo','ok'],['Amil','326305','30 dias','96','Ativo','ok'],['Porto Seguro','000582','60 dias','0','Sem guias','neutral']].map(([o, a, p, n, e, t]) => ({ cells: [o, { text: a, mono: true }, p, { text: n, align: 'right' }, { text: e, badge: true, tone: t }] })),
+      openConv: () => this.setState({ fmodal: 'conv' }), openLot: () => this.setState({ fmodal: 'lot' }), openCalc: () => this.setState({ fmodal: 'calc' }), openBatch: () => this.setState({ fmodal: 'batch' }),
+      modalOn: !!m, closeModal: () => this.setState({ fmodal: null }),
+      mTitle: m ? m[0] : '', mSub: m ? m[1] : '', mCta: m ? m[3] : '', mNote: m ? m[4] : '', mHasNote: !!(m && m[4]),
+      mFields: m ? m[2].map(([k, v, ph, span, im]) => ({ k, v, ph, span: isMobile ? '1' : span, im: im || 'text' })) : [],
+      mCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      mL: isMobile ? '0' : '50%', mT: isMobile ? 'auto' : '50%', mR: isMobile ? '0' : 'auto', mB: isMobile ? '0' : 'auto', mX: isMobile ? 'none' : 'translate(-50%,-50%)', mW: isMobile ? '100%' : 'min(560px, calc(100vw - 32px))', mRad: isMobile ? 'var(--r-card) var(--r-card) 0 0' : 'var(--r-card)'
+    };
+  }
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, comp: 'nov', filter: 'todos' };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => {
+      this.motion = m.attach(this.rootRef.current, {
+        reduced: !!this.props.reduceMotion,
+        onHide: () => this.setState({ kpiT: 0 }),
+        onCount: k => { if (k === 'print') { this.stop && this.stop(); return this.setState({ kpiT: 1 }); } if (this.counted) return; this.counted = true; if (this.props.reduceMotion || m.prefersReduced()) return; this.stop = m.tween(1200, t => this.setState({ kpiT: t })); }
+      });
+    }).catch(() => {});
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+    this.stop && this.stop();
+  }
+  renderVals() {
+    const { w, menuOpen, kpiT: t, comp, filter } = this.state;
+    const isMobile = w < 768;
+    const nov = comp === 'nov';
+    const money = v => 'R$ ' + Math.round(v * t).toLocaleString('pt-BR');
+    const lots = LOTS[comp].filter(l => filter === 'todos' || (filter === 'pago' ? l[5] === 'Pago' : l[5] !== 'Pago'));
+    const gTotal = GLOSAS.reduce((s, g) => s + g[2], 0);
+    const gMax = Math.max(...GLOSAS.map(g => g[2]));
+    return {
+      ...this.fatTabs(),
+      rootRef: this.rootRef,
+      isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      comp, onComp: e => this.setState({ comp: e.target.value }),
+      kpis: [
+        ['Faturado na competência', money(nov ? 86420 : 76780), nov ? '410 guias em 5 lotes' : '385 guias em 4 lotes', 'var(--muted)'],
+        ['Glosado', money(nov ? 4310 : 2980), nov ? '5,0% do faturado' : '3,9% do faturado', 'var(--danger)'],
+        ['A receber das operadoras', money(nov ? 51780 : 8950), nov ? 'Previsão até 15/12' : 'Previsão até 15/11', 'var(--muted)'],
+        ['Repasse a médicos', money(nov ? 72195 : 68410), 'Pagamento em 05/12', 'var(--muted)']
+      ].map(([label, value, note, noteFg], i) => ({ label, value, note, noteFg, delay: String(i * .06) })),
+      filters: FILTERS.map(([k, label]) => ({ label, bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
+      lotCols: '88px minmax(0,1.4fr) 72px 120px 72px 120px 44px',
+      lots: lots.map(([id, op, c, guides, value, state, sent]) => ({ id, op, comp: c, guides: String(guides), value: brl(value), state, sent, bg: ST[state][0], fg: ST[state][1] })),
+      lotsEmpty: lots.length === 0,
+      glosaTotal: `${GLOSAS.reduce((s, g) => s + g[1], 0)} guias · ${brl(gTotal)}`,
+      glosas: GLOSAS.map(([reason, n, v], i) => ({ reason, meta: `${n} guias · ${brl(v)}`, w: Math.round(v / gMax * 100) + '%', op: 1 - i * .15, delay: String(i * .06) })),
+      repasse: REP.map(([name, meta, count, gross, pct]) => ({ name, meta, count: String(count), gross: 'R$ ' + gross.toLocaleString('pt-BR'), pay: 'R$ ' + Math.round(gross * pct).toLocaleString('pt-BR') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

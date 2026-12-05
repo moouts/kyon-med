@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:0 12px 32px rgba(16,24,40,.10);
+  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="inicio" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+        <dc-import name="Sidebar" active="inicio" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:720px">
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">{{ greet1 }}</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">{{ greet2 }}</span></span>
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">Helena</span></span>
+          </h1>
+          <p data-tfa="" style="margin:0 0 -4px;font-size:17px;color:#6B7189;text-wrap:pretty">A clínica tem 38 consultas em 4 salas hoje.</p>
+        </div>
+        <div data-tfa=".45" style="display:flex;flex-wrap:wrap;gap:var(--s3)">
+          <button style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 var(--s6) 0 27px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:#D7DDEB" style-active="transform:scale(.98)">
+            <span style="width:18px;height:18px;margin-left:-5px;background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/18px 18px no-repeat;mask:url(icones/calendar-days.svg) center/18px 18px no-repeat"></span>Abrir agenda
+          </button>
+          <button onClick="{{ newAppt }}" aria-keyshortcuts="N" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+            <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova consulta
+          </button>
+        </div>
+      </div>
+
+      <div data-tour="kpis" data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s5)">
+        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);container-type:inline-size">
+          <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">Consultas hoje</span>
+          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k1 }}</span>
+          <span style="display:inline-flex;align-items:center;gap:var(--s1);font-size:min(13.5px, calc((100cqw - 22px) / 15));white-space:nowrap;color:var(--ok-text)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/trending-up.svg) center/18px 18px no-repeat;mask:url(icones/trending-up.svg) center/18px 18px no-repeat"></span>+6 em relação a sexta passada</span>
+        </div>
+        <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2)">
+          <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">Taxa de ocupação</span>
+          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k2 }}</span>
+          <span style="display:inline-flex;align-items:center;gap:4.5px;font-size:13.5px;color:#6B7189"><span aria-hidden="true" style="width:15px;height:15px;flex:none;transform:translateY(-1px);background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/15px 15px no-repeat;mask:url(icones/calendar-days.svg) center/15px 15px no-repeat"></span>4 horários livres à tarde</span>
+        </div>
+        <div data-rv=".12" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2)">
+          <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">Pacientes sem resposta</span>
+          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k3 }}</span>
+          <span style="display:inline-flex;align-items:center;gap:var(--s1);font-size:13.5px;color:var(--danger-text)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;transform:scaleY(-1);background:currentColor;-webkit-mask:url(icones/trending-up.svg) center/18px 18px no-repeat;mask:url(icones/trending-up.svg) center/18px 18px no-repeat"></span>+3 desde as 9h</span>
+        </div>
+        <div data-rv=".18" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2)">
+          <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">A receber</span>
+          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k4 }}</span>
+          <span style="display:inline-flex;align-items:center;gap:4.5px;font-size:13.5px;color:#6B7189"><span aria-hidden="true" style="width:14px;height:14px;flex:none;transform:translateY(-1px);background:currentColor;-webkit-mask:url(icones/receipt-text.svg) center/14px 14px no-repeat;mask:url(icones/receipt-text.svg) center/14px 14px no-repeat"></span>14 cobranças em aberto</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s5);align-items:start">
+
+        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:20px 0 0;overflow:hidden;display:flex;flex-direction:column;min-width:0">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4);padding:0 var(--s6) var(--s4)">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Agenda de hoje</h2>
+              <span style="font-size:15px;color:#6B7189">Todos os profissionais</span>
+            </div>
+            <a href="Agenda.dc.html" style="display:inline-flex;align-items:center;gap:var(--s1);margin-top:3px;font-size:15px;font-weight:500;white-space:nowrap">Ver agenda<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></a>
+          </div>
+          <sc-if value="{{ dayDone }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);padding:var(--s6);border-top:1px solid var(--line)">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="var(--ok-bg)"></circle><path data-draw="{{ drawDelay }}" data-draw-dur="300" pathLength="1" stroke-dasharray="1" d="M15 24.5l6 6 12-13" stroke="var(--ok-text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Dia concluído</span>
+              <span style="font-size:15px;color:var(--muted);text-wrap:pretty">As 38 consultas de hoje foram finalizadas. A próxima é amanhã às 8h, com a Dra. Helena Prado.</span>
+            </div>
+          </sc-if>
+          <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="8">
+            <sc-if value="{{ a.isNow }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s6)">
+                <span style="font-size:14px;font-weight:500;color:#9A9FB3;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;margin-right:-4px;transform:translateY(-1.5px)">{{ a.time }}</span>
+                <span style="flex:1;height:2px;border-radius:var(--r-pill);background:#E0E3E9"></span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ a.isSlot }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:var(--s3) var(--s4);align-items:center;min-height:64px;padding:var(--s3) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s;--bh:{{ a.bg }};--bhh:{{ a.hoverBg }}" style-hover="background:var(--ice) !important;--bh:var(--bhh) !important">
+                <span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ a.time }}</span>
+                <div style="display:flex;flex-direction:column;min-width:0;line-height:1.35">
+                  <span style="font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.patient }}</span>
+                  <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.detail }}</span>
+                </div>
+                <span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 {{ a.padL }};border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:var(--bh);transition:background .16s;color:{{ a.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.mask }};mask:{{ a.mask }}"></span>{{ a.status }}</span>
+              </div>
+            </sc-if>
+          </sc-for>
+        </section>
+
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:20px 0 0;overflow:hidden;display:flex;flex-direction:column;min-width:0">
+          <div style="display:flex;flex-direction:column;gap:var(--s4);padding:0 var(--s6) var(--s4)">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4)">
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Fila do WhatsApp</h2>
+                <span style="font-size:15px;color:#6B7189">{{ queueHint }}</span>
+              </div>
+              <a href="CRM WhatsApp.dc.html" style="display:inline-flex;align-items:center;gap:var(--s1);margin-top:3px;font-size:15px;font-weight:500;white-space:nowrap">Abrir CRM<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></a>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+              <sc-for list="{{ queues }}" as="q" hint-placeholder-count="3">
+                <button onClick="{{ q.onClick }}" style="height:36px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4) 0 6px;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ q.bg }};color:{{ q.fg }};transition:background .16s,color .16s" style-hover="background:var(--new-bg) !important;color:var(--blue-h) !important;--rh:#B91C1C;--bh2:color-mix(in oklab, var(--blue), var(--blue-h) 50%);--th:color-mix(in oklab, var(--new-bg), var(--blue) 22%);--tf:var(--blue-h)">
+                  <span style="width:{{ q.countSz }};height:{{ q.countSz }};flex:none;display:block;border-radius:50%;background:{{ q.countBg }};transition:background .16s,color .16s;color:{{ q.countFg2 }};font-size:11.5px;font-weight:600;line-height:{{ q.countSz }};text-align:center;font-variant-numeric:tabular-nums">{{ q.count }}</span>
+                  <span>{{ q.label }}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <sc-for list="{{ chats }}" as="c" hint-placeholder-count="5">
+            <div data-pop="" style="display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:var(--s1) var(--s4);align-items:start;padding:var(--s4) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s" style-hover="background:var(--ice)">
+              <span style="width:20px;height:20px;margin-top:1px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/20px 20px no-repeat;mask:url(icones/whatsapp.png) center/20px 20px no-repeat"></span>
+              <div style="display:flex;flex-direction:column;min-width:0;line-height:1.4">
+                <span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</span>
+                <span style="font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.msg }}</span>
+              </div>
+              <span style="font-size:13.5px;color:{{ c.waitFg }};font-variant-numeric:tabular-nums;white-space:nowrap;line-height:21px">{{ c.wait }}</span>
+            </div>
+          </sc-for>
+          <sc-if value="{{ queueEmpty }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4)">
+              <img src="ilustracoes/whatsapp.svg" alt="" aria-hidden="true" width="160" height="160" style="display:block;width:{{ illusSize }};height:{{ illusSize }}"></img>
+              <p style="margin:0;font-size:17px;color:var(--muted)">Nenhum paciente esperando resposta. As novas mensagens aparecem aqui.</p>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </main>
+    <sc-if value="{{ showTip }}" hint-placeholder-val="{{ false }}">
+      <div data-pop="" role="status" style="position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:var(--s3);max-width:calc(100% - 32px);padding:var(--s2) var(--s2) var(--s2) var(--s5);border-radius:var(--r-pill);background:var(--inverse,#111315);color:var(--on-inverse,#FFFFFF);font-size:15px;box-shadow:var(--elev-lg)">
+        <span style="text-wrap:pretty">Atalho: tecle <kbd style="display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 var(--s2);border-radius:var(--r-sm);background:rgba(255,255,255,.16);font:inherit;font-weight:600">N</kbd> para criar uma consulta</span>
+        <button onClick="{{ closeTip }}" aria-label="Dispensar" style="width:40px;height:40px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer"><span style="width:18px;height:18px;background:var(--on-accent,#FFFFFF);-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;dayDone&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Estados&quot;},&quot;emptyQueue&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Estados&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const ST = { ok: ['var(--ok-bg)','var(--ok-text)'], warn: ['var(--warn-bg)','var(--warn)'], off: ['var(--danger-bg)','var(--danger-text)'], new: ['var(--new-bg)','var(--blue-h)'], done: ['var(--ice)','var(--muted)'] };
+const AGENDA = [
+  ['08:00','Rafael Mendes','Retorno · Dra. Helena Prado','Finalizada','done'],
+  ['08:30','Luciana Ferraz','Primeira consulta · Dr. Paulo Arantes','Finalizada','done'],
+  ['09:15','Antônio Carlos Ribeiro','Eletrocardiograma · Dra. Helena Prado','Em atendimento','new'],
+  ['now','09:32'],
+  ['09:40','Beatriz Nogueira','Teleconsulta · Dra. Camila Rocha','Na sala de espera','warn'],
+  ['10:20','Marcos Vinícius Teixeira','Retorno · Dr. Ricardo Tanaka','Confirmada','ok'],
+  ['11:00','Juliana Siqueira','Primeira consulta · Dra. Helena Prado','Sem confirmação','warn'],
+  ['11:30','Eduardo Lacerda','Retorno · Dr. Paulo Arantes','Cancelada','off'],
+  ['14:00','Fernanda Moura Lima','Check-up · Dra. Camila Rocha','Confirmada','ok']
+];
+const QUEUES = {
+  marcar: { label: 'Quer marcar', hint: 'Pacientes pedindo horário', items: [
+    ['Patrícia Gomes','Tem horário com a cardiologista na semana que vem?','12 min'],
+    ['Gustavo Henrique Alves','Queria marcar retorno pra mostrar os exames','18 min'],
+    ['Sônia Regina Batista','Pode ser na terça de manhã?','26 min'],
+    ['Leonardo Prates','Vocês atendem Bradesco Saúde? Queria agendar','41 min'],
+    ['Camila Duarte','Preciso marcar consulta para minha mãe','1h05 min']
+  ] },
+  sem: { label: 'Sem resposta', hint: 'Esperando a equipe há mais de 10 min', items: [
+    ['Roberto Farias','Recebi o resultado, está tudo normal?','34 min'],
+    ['Aline Castro','A receita saiu com a dose errada','52 min'],
+    ['Paulo Sérgio Viana','Consigo nota fiscal da consulta de ontem?','1h20 min'],
+    ['Helena Antunes','Bom dia, ainda estão atendendo hoje?','2h10 min']
+  ] },
+  todos: { label: 'Todos', hint: 'Conversas abertas hoje', items: [
+    ['Patrícia Gomes','Tem horário com a cardiologista na semana que vem?','12 min'],
+    ['Gustavo Henrique Alves','Queria marcar retorno pra mostrar os exames','18 min'],
+    ['Roberto Farias','Recebi o resultado, está tudo normal?','34 min'],
+    ['Mirela Santos','Obrigada, até amanhã!','agora'],
+    ['Aline Castro','A receita saiu com a dose errada','52 min']
+  ] }
+};
+const ST_ICON = { 'Finalizada': 'circle-check-badge', 'Em atendimento': 'stethoscope', 'Na sala de espera': 'armchair', 'Confirmada': 'circle-check-badge', 'Sem confirmação': 'circle-alert-badge', 'Cancelada': 'circle-x' };
+const COUNTS = { marcar: 7, sem: 4, todos: 23 };
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, queue: 'marcar' };
+  componentDidMount() {
+    this.onKey = e => { if (e.key && e.key.toLowerCase() === 'n' && !e.metaKey && !e.ctrlKey && !/input|textarea|select/i.test(e.target.tagName)) { this.dismissTip(); } };
+    window.addEventListener('keydown', this.onKey);
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => {
+      this.m = m;
+      this.motion = m.attach(this.rootRef.current, {
+        reduced: !!this.props.reduceMotion,
+        onHide: () => this.setState({ kpiT: 0 }),
+        onCount: k => { if (k === 'print') { this.stop && this.stop(); this.setState({ kpiT: 1 }); return; } if (this.counted) return; this.counted = true; if (this.props.reduceMotion || m.prefersReduced()) return; this.stop = m.tween(1200, t => this.setState({ kpiT: t })); }
+      });
+    }).catch(() => {});
+    // tour: depois que o esqueleto saiu e a entrada assentou; ?tour=clinica refaz mesmo já visto
+    const forcar = new URLSearchParams(location.search).get('tour') === 'clinica';
+    this.tourT = setTimeout(() => import('./js/tour.js').then(t => { if (forcar || !t.pendente()) t.start('clinica', { forcar }); }).catch(() => {}), 1600);
+  }
+  componentWillUnmount() {
+    clearTimeout(this.tourT);
+    window.removeEventListener('keydown', this.onKey);
+    clearTimeout(this.tipT);
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+    this.stop && this.stop();
+  }
+  // atalho revelado: na terceira vez pelo botão, um toast mostra a tecla; uma vez só
+  dismissTip() { clearTimeout(this.tipT); if (this.state.tip) this.setState({ tip: false }); try { localStorage.setItem('kyon-tip-nova-consulta', '1'); } catch (e) {} }
+  renderVals() {
+    const { w, menuOpen, kpiT: t, queue } = this.state;
+    const isMobile = w < 768;
+    const q = QUEUES[queue];
+    const empty = !!this.props.emptyQueue;
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? 'var(--s6) var(--s5) var(--s12)' : 'var(--s10) var(--s8) var(--s16)',
+      cols: w >= 1180 ? 'minmax(0,1.15fr) minmax(0,1fr)' : 'minmax(0,1fr)',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      k1: String(Math.round(38 * t)),
+      k2: Math.round(86 * t) + '%',
+      k3: String(Math.round(7 * t)),
+      k4: 'R$ ' + Math.round(12480 * t).toLocaleString('pt-BR'),
+      agenda: this.props.dayDone ? [] : AGENDA.map(r => r[0] === 'now'
+        ? { isNow: true, isSlot: false, time: 'acontecendo agora' }
+        : { isNow: false, isSlot: true, time: r[0], patient: r[1], detail: r[2], status: r[3], bg: ST[r[4]][0], fg: ST[r[4]][1], mask: 'url(icones/' + (ST_ICON[r[3]] || 'circle-check-badge') + '.svg) center/16px 16px no-repeat',
+          // ícone em círculo ocupa a caixa toda: menos folga à esquerda
+          padL: /^circle-/.test(ST_ICON[r[3]] || '') ? '7px' : '10px',
+          hoverBg: r[3] === 'Finalizada' ? 'var(--surface)' : ST[r[4]][0] }),
+      queueHint: q.hint,
+      newAppt: () => { this.clicks = (this.clicks || 0) + 1; let seen = false; try { seen = localStorage.getItem('kyon-tip-nova-consulta') === '1'; } catch (e) {} if (this.clicks === 3 && !seen) { this.setState({ tip: true }); this.tipT = setTimeout(() => this.dismissTip(), 6000); } },
+      showTip: !!this.state.tip, closeTip: () => this.dismissTip(),
+      // dia concluído: o traço do check desenha só na primeira vez no dia
+      dayDone: !!this.props.dayDone, drawDelay: (() => { if (!this.props.dayDone) return '0'; const k = 'kyon-dia-concluido', d = new Date().toDateString(); let first = true; try { first = localStorage.getItem(k) !== d; localStorage.setItem(k, d); } catch (e) {} this.drawD = this.drawD ?? (first ? '.2' : 'off'); return this.drawD; })(),
+      // saudação pelo horário, sem emoji
+      ...(() => { const h = new Date().getHours(); return h < 12 ? { greet1: 'Bom', greet2: 'dia,' } : h < 18 ? { greet1: 'Boa', greet2: 'tarde,' } : { greet1: 'Boa', greet2: 'noite,' }; })(),
+      queues: Object.keys(QUEUES).map(k => {
+        const on = k === queue;
+        // "Todos" é total, não pendência: círculo neutro
+        const total = k === 'todos';
+        return { countSz: total ? '24px' : '22px', countBg: k === 'marcar' ? 'var(--rh,#DC2626)' : total ? 'var(--th,var(--hair))' : 'var(--bh2,var(--blue))', countFg2: total ? 'var(--tf,var(--ink))' : 'var(--on-accent,#FFFFFF)', label: QUEUES[k].label, count: empty ? 0 : COUNTS[k], bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: 'var(--new-bg)', countFg: on ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ queue: k }) };
+      }),
+      chats: empty ? [] : q.items.map(([name, msg, wait]) => ({ name, msg, wait, waitFg: /h/.test(wait) || parseInt(wait) >= 30 ? '#D08A1A' : '#7A8099' })),
+      queueEmpty: empty, illusSize: isMobile ? '120px' : '160px'
+    };
+  }
+}
+</script>
+</body>
+</html>

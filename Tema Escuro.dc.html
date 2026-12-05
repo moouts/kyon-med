@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas"></meta>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<style>html,body{margin:0;background:#E2E7F2;color:#1F2937;font-family:"Inter",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}*{box-sizing:border-box}a{color:#0064FF;text-decoration:none}a:hover{color:#0042AD}</style>
+</helmet>
+<div style="padding:64px;display:flex;flex-direction:column;gap:40px;width:max-content">
+  <header style="display:flex;flex-direction:column;gap:8px;max-width:860px">
+    <span style="font-size:14px;font-weight:500;color:#0064FF">Tema escuro · Kyon Agents</span>
+    <h1 style="margin:0;font-size:44px;line-height:1.1;font-weight:600;color:#111315;letter-spacing:-.025em">Paleta clara e escura</h1>
+    <p style="margin:0;font-size:17px;color:#596079;text-wrap:pretty">O Kyon Med é sempre claro. O tema escuro existe só no Kyon Agents e liga com data-theme="dark" na raiz dele. Só a cor muda: raio, espaço, peso e tamanho são os mesmos.</p>
+  </header>
+  <div style="display:grid;grid-template-columns:repeat(2,640px);gap:24px">
+    <sc-for list="{{ palettes }}" as="p" hint-placeholder-count="2">
+      <div data-theme="{{ p.theme }}" style="border-radius:24px;padding:24px;background:var(--ice);display:flex;flex-direction:column;gap:16px">
+        <span style="font-size:15px;font-weight:600;color:var(--ink)">{{ p.title }}</span>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+          <sc-for list="{{ tokens }}" as="t" hint-placeholder-count="18">
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="height:48px;border-radius:14px;background:{{ t.v }};border:1px solid var(--line)"></span><span style="font-size:13px;color:var(--text);font-family:ui-monospace,Menlo,monospace">{{ t.k }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:24px;background:var(--surface)">
+          <span style="font-size:19px;font-weight:600;color:var(--ink)">Card de exemplo</span>
+          <span style="font-size:15px;color:var(--muted)">Texto de apoio sobre a superfície.</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px"><span style="display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500">Ação principal</span><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;background:var(--ok-bg);color:var(--ok-text);font-size:13px;font-weight:500">Confirmada</span><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:500">Aguardando</span><span style="display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;background:var(--danger-bg);color:var(--danger-text);font-size:13px;font-weight:500">Cancelada</span></div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TOK = ['--ice','--ice-2','--surface','--line','--hair','--ink','--text','--muted','--blue','--blue-h','--new-bg','--ok-bg','--ok-text','--warn-bg','--warn','--danger-bg','--danger-text','--inverse'];
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      palettes: [['light', 'Claro (Kyon Med e Kyon Agents)'], ['dark', 'Escuro (só Kyon Agents)']].map(([theme, title]) => ({ theme, title })),
+      tokens: TOK.map(k => ({ k, v: `var(${k})` }))
+    };
+  }
+}
+</script>
+</body>
+</html>
