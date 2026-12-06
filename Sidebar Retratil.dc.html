@@ -17,7 +17,7 @@
 <div style="padding:48px;display:flex;flex-direction:column;gap:40px;width:max-content">
   <div style="display:flex;flex-direction:column;gap:6px;max-width:880px">
     <h1 style="margin:0;font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Menu retrátil por aproximação</h1>
-    <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">A barra vive em 72px. O ponteiro parado 120ms sobre ela abre o menu completo por cima do conteúdo, sem empurrar. Sai, e ela recolhe em 240ms. Não há modo fixo: o espaço reservado é sempre 72px.</p>
+    <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">A barra vive em 72px. O ponteiro parado 120ms sobre ela abre o menu completo e empurra a tela para a direita, sem cobrir nada. Sai, e ela recolhe em 240ms. Não há modo fixo: o espaço reservado é sempre 72px.</p>
   </div>
   <sc-for list="{{ themes }}" as="t" hint-placeholder-count="2">
     <section data-theme="{{ t.theme }}" style="background:var(--ice);border-radius:var(--r-card);padding:32px;display:flex;flex-direction:column;gap:24px;color:var(--text)">
@@ -54,7 +54,7 @@
 const FRAMES = [
   ['trilho', 'Recolhida', 'Trilho de 72px, sempre reservado: símbolo de 22 × 31px no topo, ícones de contorno de 20px, ativo preenchido em --new-bg. Grupos viram uma lista única separada por fio.'],
   ['transicao', 'Em transição', 'Largura animando em .2s var(--e-soft). Rótulos já presentes, recortados pela borda. O alfinete ainda não aparece.'],
-  ['aberta', 'Aberta por aproximação', 'Abre 120ms depois que o ponteiro entra. Flutua sobre o conteúdo em vidro, sem sombra: fio de 1px em --line e véu de 6%. A página não se mexe. Recolhe ao sair.'],
+  ['aberta', 'Aberta por aproximação', 'Abre 120ms depois que o ponteiro entra. Sólida em --surface, com fio de 1px em --line. A tela desliza 200px junto, na mesma curva, e a borda direita sai de vista. Recolhe ao sair.'],
   ['trilho', 'Recolhida com dica', 'O rótulo aparece à direita do ícone 400ms depois do foco ou do ponteiro parado, quando a barra não abre.', { id: 'agenda', text: 'Agenda' }],
   ['tablet', 'Tablet', 'Sem ponteiro fino não há aproximação: o trilho fica fixo em 72px e tocar nele abre a navegação.'],
   ['tablet-folha', 'Tablet, navegação aberta', 'Toque no trilho abre o menu completo em folha, sobre um véu. Tocar fora fecha.']

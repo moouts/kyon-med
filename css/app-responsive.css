@@ -28,7 +28,7 @@
 
   --topbar-h: 64px;
   --tabbar-h: 56px;
-  --side-w:   72px;   /* trilho; 272px só na barra expandida, por cima do conteúdo */
+  --side-w:   72px;   /* trilho; aberta, a barra vai a 272px e empurra o conteúdo 200px para a direita */
   --side-w-open: 272px;
   --ease-shell: cubic-bezier(.2,.7,.2,1);
 }

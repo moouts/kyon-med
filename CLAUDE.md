@@ -18,6 +18,6 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 
 - Claro: `rgba(255,255,255,.72)` + `backdrop-filter: blur(24px) saturate(1.6)`. Escuro: `rgba(18,24,41,.72)`.
 - Sem suporte a `backdrop-filter`: sólido a 96%.
-- Onde vale: cards do site e a barra lateral **expandida** (`Sidebar.dc.html`). Trilho de 72px, folha e tela cheia ficam sólidos em `--surface`.
-- Na barra, a separação vem do fio de 1px em `--line` na borda direita e do véu `rgba(17,19,21,.06)` sobre o conteúdo. Os dois são obrigatórios.
-- O desfoque entra só quando a animação de largura termina. Nunca animar largura e desfoque juntos.
+- Onde vale: cards do site. A barra lateral (`Sidebar.dc.html`) fica sólida em `--surface` em todos os estados: trilho de 72px, expandida, folha e tela cheia.
+- Barra expandida empurra a tela: a coluna de conteúdo desliza 200px para a direita (`transform`, mesma curva e duração da largura) e o excesso é cortado com `overflow-x: clip`. Sem véu, sem cobrir conteúdo. A separação vem do fio de 1px em `--line` na borda direita.
+- Exceção: as páginas de demonstração da barra (sem a coluna de 72px) ainda abrem por cima, com vidro e véu `rgba(17,19,21,.06)`. Ali o desfoque entra só quando a animação de largura termina; nunca animar largura e desfoque juntos.

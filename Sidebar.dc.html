@@ -294,6 +294,7 @@ class Component extends DCLogic {
   later(k, fn, ms) { this.clear(k); this.T[k] = setTimeout(() => { this.T[k] = 0; fn(); }, ms); }
 
   componentDidMount() {
+    this.syncPush();
     const mq = window.matchMedia ? window.matchMedia('(hover: none)') : null;
     this.mq = mq;
     this.onMq = () => this.setState({ touch: !!(mq && mq.matches) });
@@ -369,7 +370,39 @@ class Component extends DCLogic {
     this.mq && this.mq.removeEventListener && this.mq.removeEventListener('change', this.onMq);
     this.endDragListeners();
   }
+  // ---------- empurrar a tela ----------
+  // Nas telas, a barra mora num trilho sticky de 72px ao lado da coluna de conteúdo. Aberta, ela não cobre a tela:
+  // a coluna desliza os mesmos 200px (transform, sem refluxo; o que passa da borda é cortado), no mesmo tempo e curva
+  // da largura da barra, e volta ao recolher. Sem trilho (pranchas de demonstração), a barra segue flutuando.
+  host() {
+    if (this._host !== undefined) return this._host;
+    const p = this.panelRef.current;
+    if (!p) return null;
+    this._host = null;
+    if (this.props.full || this.isDemo()) return null;
+    for (let n = p.parentElement; n && n !== document.body; n = n.parentElement) {
+      if (n.style && n.style.width === '72px' && n.style.position === 'sticky') { this._host = n; break; }
+    }
+    if (this._host && this._host.parentElement) this._host.parentElement.style.overflowX = 'clip';
+    return this._host;
+  }
+  syncPush() {
+    const h = this.host();
+    if (!h || !h.parentElement) return;
+    const open = !!this.state.open;
+    if (this._pushed === open) return;
+    this._pushed = open;
+    const cols = [...h.parentElement.children].filter(c => c !== h);
+    cols.forEach(c => {
+      c.style.transition = reduced() ? 'none' : 'transform .2s var(--e-soft)';
+      c.style.willChange = 'transform';
+      // recolhida volta a "none" (não translateX(0)): sem transform, nada fixo dentro da coluna muda de referência
+      c.style.transform = open ? 'translateX(200px)' : '';
+    });
+    this.later('pushWC', () => cols.forEach(c => { c.style.willChange = ''; }), 240);
+  }
   componentDidUpdate() {
+    this.syncPush();
     this.checkMore();
     if (this._logoKey !== this._logoPrev) {
       const box = this.logoBoxRef.current;
@@ -708,12 +741,14 @@ class Component extends DCLogic {
       z, groups, pinRows, footRows, expanded,
       asideRef: this.asideRef, panelRef: this.panelRef, navRef: this.navRef, fixRef: this.fixRef, ctxRef: this.ctxRef, sheetRef: this.sheetRef,
       minW: full ? '100%' : '0px', panelW,
-      veilOp: !full && !sheetNav && open ? 1 : 0,
+      // empurrando a tela (trilho nas telas) nada fica coberto: sem véu
+      veilOp: !full && !sheetNav && open && !this._host ? 1 : 0,
       height: full ? '100%' : (P.height || '100svh'),
       // vidro só aberta e assentada (largura já terminou); trilho, folha e tela cheia ficam sólidos
       ...(() => {
         const esc = P.tema === 'escuro';
-        const glass = !full && !sheetNav && expanded && settled;
+        // vidro só quando a barra flutua sobre o conteúdo; empurrando a tela ela fica sólida em --surface
+        const glass = !full && !sheetNav && expanded && settled && !this._host;
         const ok = this.blurOk ?? (this.blurOk = typeof CSS !== 'undefined' && !!CSS.supports && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
         return {
           panelBg: !glass ? 'var(--surface)' : !ok ? (esc ? 'rgba(18,24,41,.96)' : 'rgba(255,255,255,.96)') : (esc ? 'rgba(18,24,41,.72)' : 'rgba(255,255,255,.72)'),
