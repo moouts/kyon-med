@@ -47,12 +47,7 @@ a:hover{color:var(--blue-h)}
 </helmet>
 <header data-kyon-shell="topbar" data-tour-nome="{{ userName }}" style="height:64px;box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--line);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text)">
   <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
-    <div style="height:100%;display:flex;align-items:center;gap:var(--s1);padding:0 var(--s2) 0 0">
-      <button ref="{{ menuBtnRef }}" data-tour="menu" onClick="{{ onMenu }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="dialog" style="width:62px;height:62px;flex:none;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
-        <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transform-origin:center;transition:transform .2s var(--e-soft);transform:{{ l1 }}"></span>
-        <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transition:opacity .2s;opacity:{{ l2 }}"></span>
-        <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transform-origin:center;transition:transform .2s var(--e-soft);transform:{{ l3 }}"></span>
-      </button>
+    <div style="height:100%;display:flex;align-items:center;gap:var(--s1);padding:0 0 0 var(--s5)">
       <div style="display:flex;align-items:center;gap:var(--s3);flex:1;min-width:0">
         <a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="display:flex;align-items:center"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="34" height="24" loading="eager" fetchpriority="high" style="display:block;width:34px;height:24px"></img></a>
       </div>
@@ -62,6 +57,11 @@ a:hover{color:var(--blue-h)}
       <button aria-label="Notificações" style="position:relative;width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);--bf:0" style-hover="--bf:1;--nb:color-mix(in oklab, var(--blue), var(--blue-h) 50%)">
         <span style="position:relative;width:20px;height:20px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--bf,0));transition:opacity .16s;-webkit-mask:url(icones/bell.svg) center/20px 20px no-repeat;mask:url(icones/bell.svg) center/20px 20px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--bf);transition:opacity .16s;-webkit-mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat;mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat"></span></span>
         <span style="position:absolute;top:5px;right:4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--nb,var(--blue));transition:background .16s;color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:18px;text-align:center">3</span>
+      </button>
+      <button ref="{{ menuBtnRef }}" data-tour="menu" onClick="{{ onMenu }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="dialog" style="width:62px;height:62px;flex:none;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+        <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transform-origin:center;transition:transform .2s var(--e-soft);transform:{{ l1 }}"></span>
+        <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transition:opacity .2s;opacity:{{ l2 }}"></span>
+        <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transform-origin:center;transition:transform .2s var(--e-soft);transform:{{ l3 }}"></span>
       </button>
     </div>
   </sc-if>

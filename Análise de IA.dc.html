@@ -83,7 +83,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
-        <div aria-busy="true" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s5)">
+        <div aria-busy="true" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(20% + 1px,(1160px + 3 * var(--s5) - 100%) * 999,clamp(33.34%,(460px + var(--s5) - 100%) * 999,100%)),1fr));gap:var(--s5)">
           <sc-for list="{{ sk }}" as="s" hint-placeholder-count="4">
             <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
               <div style="height:13px;width:50%;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
@@ -94,7 +94,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ isData }}" hint-placeholder-val="{{ true }}">
-        <div style="display:grid;grid-template-columns:{{ kpiCols }};gap:var(--s5)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(20% + 1px,(1160px + 3 * var(--s5) - 100%) * 999,clamp(33.34%,(460px + var(--s5) - 100%) * 999,100%)),1fr));gap:var(--s5)">
           <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
             <div data-rv="2" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);min-width:0">
               <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
@@ -216,7 +216,6 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       isEmpty: st === 'vazio', isLoading: st === 'carregando', isData: st === 'dados', sk: [1, 2, 3, 4],
-      kpiCols: w >= 1280 ? 'repeat(4,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',
       twoCols: w >= 1100 ? 'minmax(0,1.6fr) minmax(0,1fr)' : 'minmax(0,1fr)',
       kpis: [['Conversas atendidas pelo agente',conv.toLocaleString('pt-BR'),'+12% nas duas semanas anteriores','var(--ok-text)'],['Taxa de agendamento','38%','Das conversas que pediram horário','var(--muted)'],['Passagens para a equipe',pass.toLocaleString('pt-BR'),`${Math.round(pass / conv * 100)}% das conversas`,'var(--muted)'],['Sugestões clínicas aceitas',`${accPct}%`,`De ${uses} saídas do Rede Neural`,'var(--muted)']].map(([label, value, note, noteColor]) => ({ label, value, note, noteColor })),
       barGap: isMobile ? '3px' : '8px',

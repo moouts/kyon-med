@@ -260,7 +260,7 @@ a:hover{color:var(--blue-h)}
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">KPI e fragmento</h2>
           <p style="margin:0;font-size:15px;color:var(--muted)">Um dado principal por card. Sem tint de fundo, sem ícone em quadro colorido, sem sombra.</p>
         </div>
-        <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s5)">
+        <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(20% + 1px,(1160px + 3 * var(--s5) - 100%) * 999,clamp(33.34%,(460px + var(--s5) - 100%) * 999,100%)),1fr));gap:var(--s5)">
           <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px">
             <span style="font-size:13px;color:var(--muted)">Consultas hoje</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k1 }}</span>

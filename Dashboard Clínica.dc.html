@@ -73,19 +73,19 @@ a:hover{color:var(--blue-h)}
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">{{ greet2 }}</span></span>
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">Helena</span></span>
           </h1>
-          <p data-tfa="" style="margin:0 0 -4px;font-size:17px;color:#6B7189;text-wrap:pretty">A clínica tem 38 consultas em 4 salas hoje.</p>
+          <p data-tfa="" style="margin:0 0 -4px;font-size:17px;color:#6B7189;text-wrap:{{ subWrap }}">A clínica tem 38 consultas em 4 salas hoje.</p>
         </div>
-        <div data-tfa=".45" style="display:flex;flex-wrap:wrap;gap:var(--s3)">
-          <button style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 var(--s6) 0 27px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:#D7DDEB" style-active="transform:scale(.98)" onClick="{{ openAgenda }}">
+        <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;gap:var(--s3)">
+          <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadA }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:#D7DDEB" style-active="transform:scale(.98)" onClick="{{ openAgenda }}">
             <span style="width:18px;height:18px;margin-left:-5px;background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/18px 18px no-repeat;mask:url(icones/calendar-days.svg) center/18px 18px no-repeat"></span>Abrir agenda
           </button>
-          <button onClick="{{ newAppt }}" aria-keyshortcuts="N" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+          <button onClick="{{ newAppt }}" aria-keyshortcuts="N" style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadB }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
             <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova consulta
           </button>
         </div>
       </div>
 
-      <div data-tour="kpis" data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:var(--s5)">
+      <div data-tour="kpis" data-count="" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(20% + 1px,(1160px + 3 * var(--s5) - 100%) * 999,clamp(33.34%,(460px + var(--s5) - 100%) * 999,100%)),1fr));gap:var(--s5)">
         <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);container-type:inline-size">
           <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">Consultas hoje</span>
           <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k1 }}</span>
@@ -139,7 +139,7 @@ a:hover{color:var(--blue-h)}
                   <span style="font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.patient }}</span>
                   <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.detail }}</span>
                 </div>
-                <span style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 {{ a.padL }};border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:var(--bh);transition:background .16s;color:{{ a.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.mask }};mask:{{ a.mask }}"></span>{{ a.status }}</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--s3) 0 {{ a.padL }};border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:var(--bh);transition:background .16s;color:{{ a.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.mask }};mask:{{ a.mask }}"></span>{{ a.status }}</span>
               </div>
             </sc-if>
           </sc-for>
@@ -296,6 +296,13 @@ class Component extends DCLogic {
       rootRef: this.rootRef,
       isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
       collapsed: !!this.props.collapsed,
+      // celular: subtítulo sem text-wrap pretty (deixa só "hoje." na 2ª linha); botões lado a lado, meio a meio
+      subWrap: isMobile ? 'wrap' : 'pretty',
+      // abaixo de 350px os dois não cabem lado a lado sem cortar o texto: voltam a empilhar
+      actBox: isMobile ? '1 1 100%' : '0 1 auto',
+      actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap', actFlex: isMobile && w >= 350 ? '1 1 0' : '0 0 auto',
+      actPadA: isMobile ? '0 var(--s3) 0 15px' : '0 var(--s6) 0 27px', actPadB: isMobile ? '0 var(--s3)' : '0 26px',
+      actFs: isMobile ? '15px' : '16px',
       mainPad: isMobile ? 'var(--s6) var(--s5) var(--s12)' : 'var(--s10) var(--s8) var(--s16)',
       cols: w >= 1180 ? 'minmax(0,1.15fr) minmax(0,1fr)' : 'minmax(0,1fr)',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
