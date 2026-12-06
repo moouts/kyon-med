@@ -46,6 +46,10 @@ a:hover{color:var(--blue-h)}
 </helmet>
 <aside ref="{{ asideRef }}" data-kyon-shell="sidebar" aria-label="Menu principal" style="position:relative;flex:none;width:72px;min-width:{{ minW }};height:{{ height }};font-family:Inter,system-ui,-apple-system,sans-serif">
   <div aria-hidden="true" style="position:fixed;inset:0;z-index:1;background:rgba(17,19,21,.06);opacity:{{ veilOp }};transition:opacity .16s var(--e-soft);pointer-events:none"></div>
+  <sc-if value="{{ faixaOn }}" hint-placeholder-val="{{ false }}">
+    <!-- o topo continua por baixo da barra até a borda da página: faixa branca de 64px com o mesmo fio de baixo -->
+    <div aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:64px;box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--fio-casca, #E0E3EA);pointer-events:none"></div>
+  </sc-if>
   <sc-if value="{{ scrimOn }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeSheetNav }}" aria-hidden="true" style="position:fixed;inset:0;z-index:1;background:rgba(17,19,21,.32)"></div>
   </sc-if>
@@ -384,7 +388,7 @@ class Component extends DCLogic {
   }
   syncPush() {
     const h = this.host();
-    if (h && !h.style.zIndex) h.style.zIndex = '40';
+    if (h && !this.state.temHost) this.setState({ temHost: true });
   }
   unpush() {}
   componentDidUpdate() {
@@ -736,10 +740,12 @@ class Component extends DCLogic {
       // empurrando a tela (trilho nas telas) nada fica coberto: sem véu
       // aberta, a barra cobre a tela: véu leve por baixo dela
       veilOp: pill && open ? 1 : 0,
+      faixaOn: pill && !!s.temHost,
       pIn: pill ? '8px' : '0px', pMin: pill ? '56px' : '72px',
-      panelR: !pill ? '0px' : expanded ? '24px' : '28px',
+      panelR: pill ? '24px' : '0px',
       panelBR: pill ? '0' : '1px solid var(--fio-casca, #E0E3EA)',
-      panelRing: pill ? 'inset 0 0 0 1px var(--fio-casca, #E0E3EA)' : 'none',
+      // vidro fosco: fio claro por dentro, contorno quase invisível e sombra suave (tokens --vidro-* em css/app-base.css)
+      panelRing: pill ? 'var(--vidro-fio),var(--vidro-borda),var(--vidro-sombra)' : 'none',
       logoBoxH: pill ? '56px' : '64px', logoTop: pill ? '11px' : '19px', logoLeft: pill ? '-8px' : '0px',
       footPad: pill ? '12px 4px 4px' : 'var(--s3)',
       height: full ? '100%' : (P.height || '100svh'),
@@ -750,8 +756,8 @@ class Component extends DCLogic {
         const glass = pill && !moving && (demo == null || demo !== 'transicao');
         const ok = this.blurOk ?? (this.blurOk = typeof CSS !== 'undefined' && !!CSS.supports && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
         return {
-          panelBg: !glass ? (pill ? (esc ? 'rgba(18,24,41,.96)' : 'rgba(255,255,255,.96)') : 'var(--surface)') : !ok ? (esc ? 'rgba(18,24,41,.96)' : 'rgba(255,255,255,.96)') : (esc ? 'rgba(18,24,41,.72)' : 'rgba(255,255,255,.72)'),
-          panelBlur: glass && ok ? 'blur(24px) saturate(1.6)' : 'none',
+          panelBg: !glass ? (pill ? 'var(--vidro-solido)' : 'var(--surface)') : ok ? 'var(--vidro-bg)' : 'var(--vidro-solido)',
+          panelBlur: glass && ok ? 'var(--vidro-blur)' : 'none',
           panelWC: !full && open && !settled ? 'opacity' : 'auto',
         };
       })(),

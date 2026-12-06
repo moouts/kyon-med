@@ -139,7 +139,7 @@ a:hover{color:var(--blue-h)}
                   <span style="font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.patient }}</span>
                   <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.detail }}</span>
                 </div>
-                <span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--s3) 0 {{ a.padL }};border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--bh);transition:background .16s;color:{{ a.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.mask }};mask:{{ a.mask }}"></span>{{ a.status }}</span>
+                <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--s3) 0 {{ a.padL }};border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--bh);transition:background .16s;color:{{ a.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.mask }};mask:{{ a.mask }}"></span>{{ a.status }}</span>
               </div>
             </sc-if>
           </sc-for>
@@ -313,7 +313,7 @@ class Component extends DCLogic {
       k4: Math.round(12480 * t).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
       agenda: this.props.dayDone ? [] : AGENDA.map(r => r[0] === 'now'
         ? { isNow: true, isSlot: false, time: 'acontecendo agora' }
-        : { isNow: false, isSlot: true, time: r[0], patient: r[1], detail: r[2], status: r[3], bg: ST[r[4]][0], fg: ST[r[4]][1], mask: 'url(icones/' + (ST_ICON[r[3]] || 'circle-check-badge') + '.svg) center/16px 16px no-repeat',
+        : { isNow: false, isSlot: true, time: r[0], patient: r[1], detail: r[2], status: r[3], bg: ST[r[4]][0], fg: ST[r[4]][1], mask: 'url(icones/preenchido/' + (ST_ICON[r[3]] || 'circle-check-badge') + '.svg?v=2) center/16px 16px no-repeat',
           // ícone em círculo ocupa a caixa toda: menos folga à esquerda
           padL: /^circle-/.test(ST_ICON[r[3]] || '') ? '7px' : '10px',
           hoverBg: r[3] === 'Finalizada' ? 'var(--surface)' : ST[r[4]][0] }),

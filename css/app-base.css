@@ -10,7 +10,7 @@
   --night:#16224A;
   /* neutros */
   --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
-  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --ink-h:color-mix(in oklab, var(--ink) 70%, var(--muted)); --fio-casca:#E0E3EA; --surface:#FFFFFF;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --vidro-bg:rgba(255,255,255,.55); --vidro-solido:rgba(255,255,255,.96); --vidro-blur:blur(36px) saturate(1.8); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.65); --vidro-borda:0 0 0 1px rgba(22,34,74,.06); --vidro-sombra:0 8px 32px rgba(22,34,74,.08); --ink-h:color-mix(in oklab, var(--ink) 70%, var(--muted)); --fio-casca:#E0E3EA; --surface:#FFFFFF;
   /* estado */
   --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
   --warn:#C27A00; --warn-bg:#FEF3C7;
@@ -50,7 +50,7 @@
 :root[data-theme="dark"],[data-theme="dark"]{
   --blue:#3A86FF; --kyon:#3A86FF; --blue-h:#8AB6FF; --blue-2:#5A9BFF; --night:#1B2440;
   --ink:#F4F6FF; --ink-soft:#8089A3; --text:#DCE2F2; --muted:#9AA4C2;
-  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --fio-casca:#272F4A; --surface:#121829;
+  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --vidro-bg:rgba(18,24,41,.58); --vidro-solido:rgba(18,24,41,.96); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.08); --vidro-borda:0 0 0 1px rgba(0,0,0,.35); --vidro-sombra:0 8px 32px rgba(0,0,0,.28); --fio-casca:#272F4A; --surface:#121829;
   --ok:#3DD17A; --ok-text:#5BD08A; --ok-bg:#10301F;
   --warn:#F2B84B; --warn-bg:#33270A;
   --danger:#FF6B6B; --danger-text:#FF8A8A; --danger-bg:#3A1518;
@@ -169,9 +169,9 @@ a:hover{color:var(--blue-h)}
 .kyon-sk--planta{display:block;overflow:hidden}
 .kyon-sk__c{position:absolute;display:block;box-sizing:border-box}
 .kyon-sk__sino{width:20px;height:20px;border-radius:6px;margin-right:12px}
-.kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;overflow:hidden}
-/* a barra flutua: pílula de 56px a 8px das bordas; as peças de dentro seguem nas mesmas coordenadas do trilho */
-.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:56px;border-radius:28px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;overflow:hidden;background:linear-gradient(var(--surface),var(--surface)) 0 0/100% 63px no-repeat,linear-gradient(var(--fio-casca),var(--fio-casca)) 0 63px/100% 1px no-repeat}
+/* a barra flutua: coluna de 56px com raio 24, a 8px das bordas; as peças de dentro seguem nas mesmas coordenadas do trilho */
+.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:56px;border-radius:24px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .kyon-sk__trilho img{position:absolute;top:19px;left:20.5px;display:block;width:31.258px;height:22px;max-width:none}
 .kyon-sk__item{position:absolute;left:12px;width:47px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}
 .kyon-sk__item.is-atual{background:var(--active)}
@@ -193,6 +193,16 @@ a:hover{color:var(--blue-h)}
   .kyon-sk__chips,.kyon-sk .kyon-sk__selo{display:none}
 }
 /* troca do esqueleto para a tela: o conteúdo nasce no lugar que o esqueleto desenhou e só acende; a entrada que sobe (motion.js) volta para o que aparece rolando depois */
+/* Badges de status: tinta clara e suave por trás, texto e ícone cheio na mesma cor, em semibold.
+   As cores de estado ganham, só dentro do badge, um fundo mais leve; o texto segue com contraste de leitura. */
+[data-badge]{font-weight:600!important;letter-spacing:-.005em}
+:root:not([data-theme="dark"]) [data-badge]{--ok-bg:#E9F7EE;--warn-bg:#FFF2E2;--warn:#B85C00;--danger-bg:#FDEEEC;--new-bg:#E7F0FE;--blue-h:#0057E0;--ice:#F1F3F8}
+/* Barra de abas (menu shell) em vidro fosco: o conteúdo que passa por baixo aparece desfocado. Sem suporte, sólido a 96%. */
+[data-kyon-shell="tabbar"]{background:var(--vidro-solido)!important;border-top-color:rgba(22,34,74,.06)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-kyon-shell="tabbar"]{background:var(--vidro-bg)!important;-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+}
+:root[data-theme="dark"] [data-kyon-shell="tabbar"]{border-top-color:rgba(0,0,0,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 html.kyon-sk-entrada.motion-ok :is([data-rv],[data-tfa],[data-tx]):not(.is-on){translate:none!important}
 /* Marcador do runtime (support.js) para componente importado que ainda não chegou: sem a caixa cinza de borda escura,
    no visual do esqueleto. Topo e barra lateral nascem na cor deles, com o fio claro. */

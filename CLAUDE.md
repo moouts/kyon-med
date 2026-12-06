@@ -16,6 +16,7 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 ## Cards
 - Card branco (`--surface` + `--r-card`): fio de 1px por dentro e sombra projetada suave, `box-shadow: var(--sombra-card)` (`inset 0 0 0 1px #E7EBF3, 0 8px 32px rgba(22,34,74,.08)`; token em `css/app-base.css`). Modal e card com anel próprio (alerta, seleção) mantêm a sombra deles.
 - Badges de status (texto de 13px, 24 a 28px de altura): retângulo de canto `--r-sm` (8px), não pílula. Pílula fica para botões, chips de filtro, contadores e pontos.
+- Estilo dos badges (`data-badge`): fundo tingido claro, texto em semibold e ícone cheio (`icones/preenchido`) na mesma cor. As tintas mais leves valem só dentro do badge (regra `[data-badge]` em `css/app-base.css`).
 
 ## Vidro
 Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra projetada (o vidro; os cards brancos seguem a regra acima).
@@ -23,7 +24,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Claro: `rgba(255,255,255,.72)` + `backdrop-filter: blur(24px) saturate(1.6)`. Escuro: `rgba(18,24,41,.72)`.
 - Sem suporte a `backdrop-filter`: sólido a 96%.
 - Onde vale: cards do site e a barra lateral do computador (`Sidebar.dc.html`).
-- Barra lateral no computador: flutua por cima da tela dentro da coluna de 72px. Fechada, pílula de 56px a 8px das bordas (raio 28); aberta, retângulo de 272px com raio 24, por cima do conteúdo (não empurra), com véu `rgba(17,19,21,.06)`. Fio de 1px por dentro (`inset` em `--fio-casca`). Ícones e logo no mesmo ponto de antes (8 de margem + 4 de respiro).
+- Barra lateral no computador: flutua por cima da tela dentro da coluna de 72px. Fechada, coluna de 56px a 8px das bordas; aberta, 272px; raio 24 nos dois estados (retângulo arredondado, não pílula), por cima do conteúdo (não empurra), com véu `rgba(17,19,21,.06)`. Vidro fosco da barra e da barra de abas: tokens `--vidro-*` (branco 55%, `blur(36px) saturate(1.8)`, fio claro por dentro, contorno quase invisível e sombra suave). O topo branco de 64px continua por baixo da barra até a borda da página. Ícones e logo no mesmo ponto de antes (8 de margem + 4 de respiro).
 - Enquanto a largura anima, a barra fica sólida a 96% e o desfoque volta quando a animação termina: nunca animar largura e desfoque juntos.
 - Folha do Menu (celular/tablet) e tela cheia ficam sólidas em `--surface`.
 

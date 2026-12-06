@@ -26,7 +26,8 @@
       if (el.__bt === t) continue;
       el.__bt = t;
       var ic = el.getAttribute('data-badge-ic') || pick(t);
-      el.style.setProperty('--bi', 'url(' + (window.kyonIcone ? window.kyonIcone(ic) : 'icones/' + ic + '.svg') + ')');
+      // ícone cheio (preenchido) quando existe, na cor do texto
+      el.style.setProperty('--bi', 'url(' + (window.kyonIconeCheio ? window.kyonIconeCheio(ic) : window.kyonIcone ? window.kyonIcone(ic) : 'icones/' + ic + '.svg') + ')');
       el.style.setProperty('--bd', 'block');
       el.style.setProperty('--bpl', /^circle-/.test(ic) ? '7px' : '10px');
     }
