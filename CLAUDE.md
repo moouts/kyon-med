@@ -31,3 +31,8 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Troca de aba: pílula `--active` atrás do ícone aceso (cheio), desliza com mola; o toque acende a aba na hora, o ícone dá um pulo e a tela troca em 220ms. O índice tocado vai para `sessionStorage` (`kyon-aba`) para o esqueleto e a tela nova acenderem a mesma aba.
 - Elemento fixo no rodapé ou raiz de altura fixa desconta `var(--abas, 0px)`.
 - Tour guiado: os passos apontam para as abas; com trilho, o campo `trilho` do passo (js/tour-roteiros.js) troca o alvo para o item da barra lateral. Alvo é `data-tour` na tela; passo sem alvo na tela é pulado.
+
+## Interação
+- Retorno ao toque vem de `js/interacao.js` (carregado pelo `tema.js`): só a propriedade `scale` via WAAPI, sem mexer em layout. Afunda menos quanto maior o alvo; acima de 720px de largura não mexe.
+- Quem já afunda no `:active` (style-active das telas), abas da barra (`data-aba`, `data-on`), arrastáveis, desabilitados e campos ficam de fora. Para excluir outro elemento: `data-no-press`.
+- `prefers-reduced-motion` desliga tudo.

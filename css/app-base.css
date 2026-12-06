@@ -98,6 +98,10 @@ a{color:var(--blue);text-decoration:none}
 a:hover{color:var(--blue-h)}
 
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+/* texto selecionado e cursor dos campos no azul da marca; o retorno ao toque dos botões vem de js/interacao.js */
+::selection{background:color-mix(in oklab,var(--blue) 22%,transparent)}
+:where(input,textarea,[contenteditable]){caret-color:var(--blue)}
+:where(button,a,[role="button"],[role="tab"]){-webkit-tap-highlight-color:transparent}
 
 /* Esqueleto de carregamento. Único no produto: js/esqueleto.js monta o HTML, a forma é esta.
    Geometria do shell atual: topo de 64px (compacto abaixo de 768, largo a partir daí), barra de abas de 56px + área segura

@@ -37,3 +37,12 @@ window.kyonIconeCheio = function (n) {
   var me = document.currentScript, src = new URL('tour.js', me && me.src ? me.src : location.href.replace(/[^/]*$/, '') + 'js/').href;
   setTimeout(function () { import(src).then(function (t) { if (q && !t.pendente()) t.start(q, { forcar: true }); }).catch(function () {}); }, 1600);
 })();
+
+// Microinterações (retorno ao toque em botões e links, sem mexer em layout): js/interacao.js
+(function () {
+  if (window.kyonInteracao !== undefined) return;
+  var me = document.currentScript, s = document.createElement('script');
+  s.src = new URL('interacao.js', me && me.src ? me.src : location.href.replace(/[^/]*$/, '') + 'js/').href;
+  s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
