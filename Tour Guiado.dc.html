@@ -107,7 +107,7 @@ a:hover{color:#0042AD}
                 <sc-if value="{{ f.showOpen }}" hint-placeholder-val="{{ false }}">
                   <div role="dialog" aria-modal="true" aria-label="Boas-vindas" style="position:absolute;left:510px;top:190px;z-index:6;width:420px;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:32px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
                     <span aria-hidden="true" style="display:block;flex:none;width:64px;height:64px;margin-bottom:6px;background:url({{ f.oIlu }}) center/64px 64px no-repeat"></span>
-                    <span style="font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ f.oTitle }}</span>
+                    <span style="font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em;white-space:pre-line">{{ f.oTitle }}</span>
                     <span style="font-size:17px;color:var(--text);text-wrap:pretty">{{ f.oText }}</span>
                     <button onClick="{{ f.onStart }}" style="margin-top:12px;min-height:52px;padding:8px 24px;border:0;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Começar</button>
                     <button onClick="{{ f.onSkip }}" style="min-height:44px;padding:8px 4px;border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;cursor:pointer">Agora não</button>
@@ -248,7 +248,7 @@ class Component extends DCLogic {
       helpZ: up('ajuda') ? '5' : 'auto', helpSh: up('ajuda') ? SH : 'none',
       nav: T.nav.map(([k, icon], i) => { const on = up(k), act = i === 0; return { mask: mk(icon, 20), y: NAVY(i) + 'px', bg: act ? 'var(--new-bg)' : on ? 'var(--surface)' : 'transparent', fg: act ? 'var(--blue-h)' : 'var(--muted)', z: on ? '5' : 'auto', sh: on ? SH : 'none' }; }),
       hasO: true, hasD: true, showB: !!p, showOpen: !!o.open, showDone: !!o.done, dash: o.drawn === false ? '1' : '0',
-      oIlu: ilu((rot && rot[tk].abertura.ilu) || 'boas-vindas'), oTitle: tk === 'clinica' ? 'Bem-vindo à Kyon Med, Helena.' : (rot && rot[tk].abertura.titulo) || 'Bem-vindo à Kyon Med.', oText: rot ? rot[tk].abertura.frase : '',
+      oIlu: ilu((rot && rot[tk].abertura.ilu) || 'boas-vindas'), oTitle: tk === 'clinica' ? 'Bem-vinda à Kyon Med,\nDra. Helena.' : (rot && rot[tk].abertura.titulo) || 'Boas-vindas à Kyon Med.', oText: rot ? rot[tk].abertura.frase : '',
       dIlu: ilu((rot && rot[tk].conclusao.ilu) || 'concluido'), dText: rot ? rot[tk].conclusao.frase : '', dCta: rot ? rot[tk].conclusao.acao : '',
       onStart: o.onStart || noop, onSkip: o.onSkip || noop, onPrev: o.onPrev || noop, onNext: o.onNext || noop,
       onClose: o.onClose || noop, onRestart: o.onRestart || noop, onRedo: o.onRedo || noop

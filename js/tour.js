@@ -85,10 +85,13 @@ function cartao({ nome, check, titulo, frase, primario, onPrimario, secundario, 
  [ui.cTitulo, ui.cFrase, ui.cPrimario, ui.cSecundario].forEach((n, k) => entra(n, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 220, d0 + k * 40));
  ui.cartao.focus();
 }
-function primeiroNome() { const n = document.querySelector('[data-tour-nome]'); return n ? n.getAttribute('data-tour-nome').replace(/^(Dra?\.\s)/, '').split(' ')[0] : ''; }
+// tratamento + primeiro nome ("Dra. Helena"); sem tratamento, só o primeiro nome
+function primeiroNome() { const n = document.querySelector('[data-tour-nome]'); if (!n) return ''; const m = n.getAttribute('data-tour-nome').match(/^((?:Dra?\.\s)?)(\S+)/); return m ? m[1] + m[2] : ''; }
+// saudação pelo tratamento que já vem no nome: Dra. → Bem-vinda, Dr. → Bem-vindo; sem tratamento, neutra (não adivinha pelo nome)
+function saudacao() { const n = document.querySelector('[data-tour-nome]'), t = n ? n.getAttribute('data-tour-nome') : ''; return /^Dra\.\s/.test(t) ? 'Bem-vinda' : /^Dr\.\s/.test(t) ? 'Bem-vindo' : 'Boas-vindas'; }
 function abertura() {
  const a = st.r.abertura || {}, nome = primeiroNome();
- cartao({ nome: a.ilu || 'boas-vindas', titulo: a.titulo || `Bem-vindo à Kyon Med${nome ? ', ' + nome : ''}.`, frase: a.frase, primario: 'Começar', onPrimario: () => ir(0, 1), secundario: 'Agora não', onSecundario: () => fechar('pulado') });
+ cartao({ nome: a.ilu || 'boas-vindas', titulo: a.titulo || `${saudacao()} à Kyon Med${nome ? ',\n' + nome : ''}.`, frase: a.frase, primario: 'Começar', onPrimario: () => ir(0, 1), secundario: 'Agora não', onSecundario: () => fechar('pulado') });
 }
 function conclusao() {
  const c = st.r.conclusao;
