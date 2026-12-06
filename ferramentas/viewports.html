@@ -6,7 +6,8 @@
 <title>Viewports · Kyon Med</title>
 <!-- Ferramenta de trabalho, não é tela do produto. Cada quadro é um iframe na largura real do aparelho,
      então as media queries e o isMobile das telas respondem como no aparelho; o quadro só é reduzido para caber.
-     Não emula toque, user agent nem safe area. -->
+     Nos celulares o app fica entre a barra de status e a barra inferior do sistema (insets do Responsivo Molduras),
+     como num app que respeita a área segura. Não emula toque nem user agent. -->
 <style>
   :root{ color-scheme:dark; --bg:#0E1117; --painel:#161B24; --fio:#262D3A; --texto:#E6E9F0; --apagado:#8A93A6; --azul:#3B82F6 }
   *{ box-sizing:border-box }
@@ -25,8 +26,15 @@
   figcaption a{ margin-left:auto; color:var(--apagado); font-size:13px; text-decoration:none }
   figcaption a:hover{ color:var(--texto) }
   .moldura{ overflow:hidden; border-radius:12px; outline:1px solid var(--fio); background:#fff }
-  .moldura.aparelho{ border-radius:28px }
-  iframe{ display:block; border:0; transform-origin:0 0; background:#fff }
+  .moldura.aparelho{ border-radius:0; outline:0; background:transparent; overflow:visible }
+  .escalado{ transform-origin:0 0 }
+  iframe{ display:block; border:0; background:#fff }
+  /* aparelho: corpo escuro, tela arredondada, barras do sistema por cima */
+  .corpo{ background:#111315; box-shadow:0 0 0 1px #2A303C }
+  .tela{ position:relative; overflow:hidden; background:#fff; color:#111315 }
+  .tela iframe{ position:absolute; left:0 }
+  .ico{ display:block; background:currentColor; -webkit-mask:var(--m) center/var(--s) var(--s) no-repeat; mask:var(--m) center/var(--s) var(--s) no-repeat }
+  .abs{ position:absolute }
 </style>
 </head>
 <body>
@@ -34,14 +42,16 @@
   <strong>Viewports</strong>
   <select id="pagina" aria-label="Tela"></select>
   <label>Escala <input id="escala" type="range" min="25" max="100" step="5" value="45"> <output id="pct">45%</output></label>
+  <label>Android <select id="android" aria-label="Navegação do Android"><option value="gestos">Gestos</option><option value="botoes">Três botões</option></select></label>
   <button id="recarregar" type="button">Recarregar todos</button>
 </header>
 <main id="quadros"></main>
 <script>
   // dimensões CSS (px) de cada alvo; app desktop = área útil da janela do navegador
+  // insets e barras iguais às do Responsivo Molduras
   const ALVOS = [
-    { nome: 'App iPhone', w: 393, h: 852, aparelho: true },     // iPhone 15/16
-    { nome: 'App Android', w: 412, h: 915, aparelho: true },    // Pixel 8 / Galaxy S24
+    { nome: 'App iPhone', w: 393, h: 852, aparelho: 'ios' },        // iPhone 15/16 · inset 59 em cima, 34 embaixo
+    { nome: 'App Android', w: 412, h: 915, aparelho: 'android' },   // Pixel 8 / Galaxy S24 · inset 40 em cima, 24 (gestos) ou 48 (botões)
     { nome: 'App Mac', w: 1440, h: 900 },
     { nome: 'App Windows', w: 1366, h: 768 },
   ];
@@ -50,8 +60,36 @@
   const params = new URLSearchParams(location.hash.slice(1));
   let pagina = params.get('p') || 'Dashboard Clínica.dc.html';
   let escala = +(params.get('e') || 45) / 100;
+  let android = params.get('a') === 'botoes' ? 'botoes' : 'gestos';
 
-  function guardar() { location.replace('#' + new URLSearchParams({ p: pagina, e: Math.round(escala * 100) })); }
+  function guardar() { location.replace('#' + new URLSearchParams({ p: pagina, e: Math.round(escala * 100), a: android })); }
+  const ico = (nome, tam, estilo = '') => `<span class="ico" style="--m:url(../icones/${nome}.svg);--s:${tam}px;width:${tam}px;height:${tam}px;${estilo}"></span>`;
+
+  // corpo do aparelho com a tela, a barra de status e a barra inferior; o iframe ocupa só a área segura
+  function aparelho(a, fr) {
+    const ios = a.aparelho === 'ios', botoes = !ios && android === 'botoes';
+    const pad = ios ? 12 : 10, raioCorpo = ios ? 60 : 44, raioTela = ios ? 48 : 34;
+    const topo = ios ? 59 : 40, base = ios ? 34 : (botoes ? 48 : 24);
+    const corpo = document.createElement('div'); corpo.className = 'corpo escalado';
+    Object.assign(corpo.style, { width: a.w + pad * 2 + 'px', height: a.h + pad * 2 + 'px', padding: pad + 'px', borderRadius: raioCorpo + 'px' });
+    const tela = document.createElement('div'); tela.className = 'tela';
+    Object.assign(tela.style, { width: a.w + 'px', height: a.h + 'px', borderRadius: raioTela + 'px' });
+    fr.style.top = topo + 'px'; fr.style.height = a.h - topo - base + 'px'; fr.height = a.h - topo - base;
+    tela.appendChild(fr);
+    tela.insertAdjacentHTML('beforeend', ios ? `
+      <span class="abs" style="top:18px;left:44px;font-size:16px;font-weight:600">9:41</span>
+      <span class="abs" style="top:11px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:999px;background:#000"></span>
+      <span class="abs" style="top:20px;right:32px;display:flex;gap:8px">${ico('signal', 18)}${ico('wifi', 18)}${ico('battery-full', 22, 'height:18px')}</span>
+      <span class="abs" style="bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:999px;background:#111315"></span>` : `
+      <span class="abs" style="top:12px;left:24px;font-size:14px;font-weight:500">9:41</span>
+      <span class="abs" style="top:10px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:999px;background:#000"></span>
+      <span class="abs" style="top:13px;right:22px;display:flex;gap:8px">${ico('wifi', 16)}${ico('battery-full', 18, 'width:16px;height:16px')}</span>` + (botoes ? `
+      <div class="abs" style="bottom:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-around;padding:0 64px;color:#1F2937">${ico('triangle', 18, 'transform:rotate(-90deg)')}${ico('circle', 18)}${ico('square', 16, 'width:18px;height:18px')}</div>` : `
+      <span class="abs" style="bottom:10px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:999px;background:#111315"></span>`));
+    corpo.appendChild(tela);
+    a.dims = { w: a.w + pad * 2, h: a.h + pad * 2 };
+    return corpo;
+  }
 
   function montar() {
     const main = $('quadros'); main.textContent = '';
@@ -64,17 +102,19 @@
       const mold = document.createElement('div'); mold.className = 'moldura' + (a.aparelho ? ' aparelho' : '');
       const fr = document.createElement('iframe'); fr.title = a.nome; fr.width = a.w; fr.height = a.h;
       fr.style.width = a.w + 'px'; fr.style.height = a.h + 'px';
-      mold.appendChild(fr); fig.append(cap, mold); main.appendChild(fig);
+      if (a.aparelho) a.esc = aparelho(a, fr);
+      else { fr.className = 'escalado'; a.esc = fr; a.dims = { w: a.w, h: a.h }; }
+      mold.appendChild(a.esc); fig.append(cap, mold); main.appendChild(fig);
       a.fr = fr; a.mold = mold; a.abrir = abrir;
     }
     escalar(); carregar();
   }
   function escalar() {
-    // os aparelhos aparecem com o dobro da escala dos desktops, para o texto continuar legível ao lado deles
+    // os aparelhos aparecem com 1,5× a escala dos desktops, para o texto continuar legível ao lado deles
     for (const a of ALVOS) {
-      const k = a.aparelho ? Math.min(1, escala * 2) : escala;
-      a.fr.style.transform = `scale(${k})`;
-      a.mold.style.width = Math.round(a.w * k) + 'px'; a.mold.style.height = Math.round(a.h * k) + 'px';
+      const k = a.aparelho ? Math.min(1, escala * 1.5) : escala;
+      a.esc.style.transform = `scale(${k})`;
+      a.mold.style.width = Math.round(a.dims.w * k) + 'px'; a.mold.style.height = Math.round(a.dims.h * k) + 'px';
     }
     $('escala').value = Math.round(escala * 100); $('pct').textContent = Math.round(escala * 100) + '%';
   }
@@ -97,6 +137,8 @@
 
   $('pagina').onchange = e => { pagina = e.target.value; guardar(); carregar(); };
   $('escala').oninput = e => { escala = e.target.value / 100; guardar(); escalar(); };
+  $('android').value = android;
+  $('android').onchange = e => { android = e.target.value; guardar(); montar(); };
   $('recarregar').onclick = carregar;
   listar(); montar();
 </script>
