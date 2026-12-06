@@ -123,15 +123,21 @@
     for (const a of ALVOS) { a.fr.src = url; a.abrir.href = url; }
   }
 
+  // telas publicadas; no ar (Vercel) não há listagem de diretório, então a lista mora aqui.
+  // Tela nova: acrescentar o nome. No servidor local a listagem de diretório completa o que faltar.
+  const TELAS = ["Administração.dc.html", "Agenda.dc.html", "Agente da Plataforma.dc.html", "Análise de IA.dc.html", "APIs.dc.html", "Armazenamento.dc.html", "Atendimentos.dc.html", "Auditoria.dc.html", "Carreiras.dc.html", "Chat da Equipe.dc.html", "Checkout.dc.html", "Configuração da Agenda.dc.html", "Configurações.dc.html", "Consultas.dc.html", "CRM WhatsApp.dc.html", "Dashboard Clínica.dc.html", "Documentação.dc.html", "Estados.dc.html", "Estoque.dc.html", "Faturamento.dc.html", "Ficha do Paciente.dc.html", "Formulários v1.dc.html", "Formulários.dc.html", "Fundação.dc.html", "Gestor Dashboard.dc.html", "Icones Solidos.dc.html", "Integrações de IA.dc.html", "Kyon Pay Onboarding.dc.html", "Kyon Pay.dc.html", "Marca.dc.html", "Medical AI.dc.html", "Molde Conexão.dc.html", "Molde Config.dc.html", "Molde Lista.dc.html", "Novidades.dc.html", "Oncologia Triagem.dc.html", "Oncologia.dc.html", "Paciente.dc.html", "Pacientes.dc.html", "Painel Administrativo.dc.html", "Planos e Slots.dc.html", "Planos.dc.html", "Policlínica.dc.html", "Policlínicas.dc.html", "Portfólio.dc.html", "Prontuario Modal.dc.html", "Prontuário.dc.html", "Relacionamento.dc.html", "Relatórios.dc.html", "Responsivo Componentes.dc.html", "Responsivo Impressão.dc.html", "Responsivo Molduras.dc.html", "Responsivo Shell.dc.html", "Responsivo TV.dc.html", "Sala de Espera.dc.html", "Sidebar Fixados.dc.html", "Sidebar Retratil.dc.html", "Sidebar.dc.html", "Tela Telefone.dc.html", "Telemedicina Sala.dc.html", "Telemedicina.dc.html", "Tema Escuro.dc.html", "Teste Molde.dc.html", "Topbar.dc.html", "Tour Guiado.dc.html", "Usuários e Permissões.dc.html", "WhatsApp.dc.html"];
+
   async function listar() {
     const sel = $('pagina');
-    let nomes = [];
-    try {   // listagem de diretório do servidor local (python -m http.server)
-      const html = await (await fetch(raiz)).text();
-      nomes = [...html.matchAll(/href="([^"]+\.dc\.html)"/g)].map(m => decodeURIComponent(m[1])).sort((x, y) => x.localeCompare(y, 'pt-BR'));
+    const nomes = new Set(TELAS);
+    try {   // listagem de diretório do servidor local (python -m http.server); só conta se for mesmo uma listagem
+      const r = await fetch(raiz, { redirect: 'manual' });
+      const html = r.ok ? await r.text() : '';
+      if (/<title>Directory listing/i.test(html)) for (const m of html.matchAll(/href="([^"]+\.dc\.html)"/g)) nomes.add(decodeURIComponent(m[1]).normalize('NFC'));
     } catch (e) {}
-    if (!nomes.includes(pagina)) nomes.unshift(pagina);
-    for (const n of nomes) { const o = document.createElement('option'); o.value = n; o.textContent = n.replace(/\.dc\.html$/, ''); sel.appendChild(o); }
+    nomes.add(pagina);
+    const lista = [...nomes].sort((x, y) => x.localeCompare(y, 'pt-BR'));
+    for (const n of lista) { const o = document.createElement('option'); o.value = n; o.textContent = n.replace(/\.dc\.html$/, ''); sel.appendChild(o); }
     sel.value = pagina;
   }
 

@@ -369,6 +369,7 @@ class Component extends DCLogic {
     window.removeEventListener('pagehide', this.onWinBlur);
     this.mq && this.mq.removeEventListener && this.mq.removeEventListener('change', this.onMq);
     this.endDragListeners();
+    this.unpush();
   }
   // ---------- empurrar a tela ----------
   // Nas telas, a barra mora num trilho sticky de 72px ao lado da coluna de conteúdo. Aberta, ela não cobre a tela:
@@ -400,6 +401,15 @@ class Component extends DCLogic {
       c.style.transform = open ? 'translateX(200px)' : '';
     });
     this.later('pushWC', () => cols.forEach(c => { c.style.willChange = ''; }), 240);
+  }
+  // a barra sai da tela (abaixo de 768 o trilho é desmontado): a coluna volta ao lugar na hora, sem animação,
+  // senão fica deslocada 200px e o que é fixo dentro dela (a barra de abas do telefone) perde a referência
+  unpush() {
+    const h = this._host;
+    if (!h || !h.parentElement) return;
+    [...h.parentElement.children].filter(c => c !== h).forEach(c => { c.style.transition = c.style.willChange = c.style.transform = ''; });
+    h.parentElement.style.overflowX = '';
+    this._pushed = false;
   }
   componentDidUpdate() {
     this.syncPush();

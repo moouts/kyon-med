@@ -54,7 +54,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Sidebar" active="chat" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
     </div>
   </sc-if>
-  <div style="flex:1;min-width:0;display:flex;flex-direction:column;height:100svh">
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;height:calc(100svh - var(--abas, 0px))">
     <div style="position:sticky;top:0;z-index:var(--z-topbar,10);flex:none">
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>

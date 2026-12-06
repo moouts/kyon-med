@@ -183,7 +183,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </main>
     <sc-if value="{{ showTip }}" hint-placeholder-val="{{ false }}">
-      <div data-pop="" role="status" style="position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:var(--s3);max-width:calc(100% - 32px);padding:var(--s2) var(--s2) var(--s2) var(--s5);border-radius:var(--r-pill);background:var(--inverse,#111315);color:var(--on-inverse,#FFFFFF);font-size:15px;box-shadow:var(--elev-lg)">
+      <div data-pop="" role="status" style="position:fixed;left:50%;bottom:calc(var(--abas, env(safe-area-inset-bottom)) + 24px);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:var(--s3);max-width:calc(100% - 32px);padding:var(--s2) var(--s2) var(--s2) var(--s5);border-radius:var(--r-pill);background:var(--inverse,#111315);color:var(--on-inverse,#FFFFFF);font-size:15px;box-shadow:var(--elev-lg)">
         <span style="text-wrap:pretty">Atalho: tecle <kbd style="display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 var(--s2);border-radius:var(--r-sm);background:rgba(255,255,255,.16);font:inherit;font-weight:600">N</kbd> para criar uma consulta</span>
         <button onClick="{{ closeTip }}" aria-label="Dispensar" style="width:40px;height:40px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer"><span style="width:18px;height:18px;background:var(--on-accent,#FFFFFF);-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button>
       </div>

@@ -173,14 +173,17 @@ class Component extends DCLogic {
     document.removeEventListener('keydown', this.onDocKey);
     document.removeEventListener('pointerdown', this.onDocDown, true);
     if (this._lock) document.documentElement.style.overflow = document.body.style.overflow = '';
-    if (this._abas) document.body.style.paddingBottom = '';
+    if (this._abas) { document.body.style.paddingBottom = ''; document.documentElement.style.removeProperty('--abas'); }
   }
   // componentDidUpdate só recebe prevProps: o estado anterior fica guardado aqui
   syncAbas() {
     const on = !!this.props.compact && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)];
     if (on === this._abas) return;
     this._abas = on;
-    document.body.style.paddingBottom = on ? 'calc(56px + env(safe-area-inset-bottom))' : '';
+    // telas que rolam o documento ganham o respiro no body; telas de altura fixa (chat, IA, sala) descontam --abas
+    const alt = 'calc(56px + env(safe-area-inset-bottom))';
+    document.body.style.paddingBottom = on ? alt : '';
+    if (on) document.documentElement.style.setProperty('--abas', alt); else document.documentElement.style.removeProperty('--abas');
   }
   componentDidUpdate() {
     this.syncAbas();
