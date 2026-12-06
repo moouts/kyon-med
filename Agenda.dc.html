@@ -124,9 +124,14 @@ a:hover{color:var(--blue-h)}
         <div style="min-width:0;display:flex;flex-direction:column;gap:var(--s4)">
 
           <sc-if value="{{ mobileDocs }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
-              <sc-for list="{{ docChips }}" as="dc" hint-placeholder-count="4">
-                <button onClick="{{ dc.onClick }}" style="min-height:36px;padding:var(--s1) var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ dc.bg }};color:{{ dc.fg }};transition:background .16s;line-height:1.25">{{ dc.label }}</button>
+            <!-- médicos num carrossel sem fim: três cópias da lista, a rolagem volta para a do meio sem salto; corta nas bordas da tela -->
+            <div data-carrossel="" style="display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px">
+              <sc-for list="{{ docChips }}" as="dc" hint-placeholder-count="15">
+                <button onClick="{{ dc.onClick }}" aria-pressed="{{ dc.on }}" aria-hidden="{{ dc.dup }}" tabindex="{{ dc.tab }}" style="flex:none;height:52px;display:inline-flex;align-items:center;gap:10px;padding:{{ dc.pad }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:16px;font-weight:500;white-space:nowrap;background:{{ dc.bg }};color:{{ dc.fg }};transition:background .16s">
+                  <sc-if value="{{ dc.isAll }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/users.svg) center/20px 20px no-repeat;mask:url(icones/users.svg) center/20px 20px no-repeat"></span></sc-if>
+                  <sc-if value="{{ dc.isDoc }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;letter-spacing:.02em;background:{{ dc.avBg }};color:{{ dc.avFg }}">{{ dc.ini }}</span></sc-if>
+                  {{ dc.label }}
+                </button>
               </sc-for>
             </div>
           </sc-if>
@@ -320,22 +325,44 @@ function weekAppts(doc, day = DAY) {
 // consultas de um dia da semana para os 4 médicos, no formato de DAY: [doc, start, slots, patient, type, state]
 const dayAppts = (di, day = DAY) => di === HOJE ? day : [0, 1, 2, 3].flatMap(doc => weekAppts(doc).filter(a => a[0] === di).map(a => [doc, a[1], a[2], a[3], a[4], a[5]]));
 // chave estável por consulta (dia, médico, horário original, paciente): não depende da posição na lista
+const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
+const AV = [['#E0E7FD', '#0042AD'], ['#DCFCE7', '#15803D'], ['#EDE7FE', '#6D28D9'], ['#FFEDD5', '#C2410C'], ['#FCE7F3', '#BE185D'], ['#E0F2FE', '#0369A1']];
+const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
 const apptKey = (di, doc, a) => `${di}-${doc}-${a[1]}-${a[3]}`;
 const noShow = a => a[5] !== 'hole';
 
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: 'dia', doc: 0, dia: HOJE, added: [], fitsDone: [], selected: null };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: 'dia', doc: 0, todos: false, dia: HOJE, added: [], fitsDone: [], selected: null };
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
+    // carrossel dos médicos: três cópias; ao chegar perto de uma ponta volta uma cópia inteira, sem salto visível
+    this.onCarrossel = e => { const el = e.target; if (el && el.matches && el.matches('[data-carrossel]')) this.loopCarrossel(el); };
+    document.addEventListener('scroll', this.onCarrossel, true);
+    this.initCarrossel();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
   // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
-  componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
+  componentDidUpdate() { this.syncMenu(this.state.menuOpen); this.initCarrossel(); }
+  periodo(el) { const n = el.children.length / 3; return n >= 1 ? el.children[n].offsetLeft - el.children[0].offsetLeft : 0; }
+  initCarrossel() {
+    const el = document.querySelector('[data-carrossel]');
+    if (!el || el.__pronto) return;
+    const p = this.periodo(el);
+    if (!p) return;
+    el.__pronto = true;
+    el.scrollLeft = p - 20;   // a cópia do meio começa alinhada ao conteúdo (20px da borda)
+  }
+  loopCarrossel(el) {
+    const p = this.periodo(el);
+    if (!p) return;
+    if (el.scrollLeft < p * .5) el.scrollLeft += p;
+    else if (el.scrollLeft > p * 1.5) el.scrollLeft -= p;
+  }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
   syncMenu(open) {
@@ -354,7 +381,7 @@ class Component extends DCLogic {
       btn && btn.focus();
     }
   }
-  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
+  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); document.removeEventListener('scroll', this.onCarrossel, true); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
@@ -385,6 +412,9 @@ class Component extends DCLogic {
   renderVals() {
     const { w, menuOpen, view, doc, dia, added, fitsDone } = this.state;
     const isMobile = w < 768;
+    // Todos (só no celular): os quatro médicos na grade com rolagem lateral, e a semana de todos na lista
+    const todosOn = isMobile && this.state.todos;
+    const mobAll = todosOn && view === 'dia';
     const sideRight = w >= 1440;
     const tabletDay = !isMobile && w < 1280 && view === 'dia';
     const grid = view === 'dia' || (view === 'semana' && !isMobile);
@@ -395,7 +425,7 @@ class Component extends DCLogic {
     const maxFor = di => di === 5 ? toIdx('12:00') : 20;
     let heads, items, nCols;
     if (view === 'dia') {
-      const docs = isMobile ? [doc] : [0, 1, 2, 3];
+      const docs = isMobile && !todosOn ? [doc] : [0, 1, 2, 3];
       const today = dayAppts(dia, day);
       nCols = docs.length;
       heads = docs.map((d, k) => ({ col: String(k + 2), title: DOCS[d].name, color: 'var(--ink)', meta: `${DOCS[d].spec}, ${DOCS[d].room} · ${today.filter(a => a[0] === d && noShow(a)).length} consultas` }));
@@ -448,7 +478,7 @@ class Component extends DCLogic {
         onClick: () => inWeek && this.setState({ view: 'dia', dia: dnum - 16 })
       };
     });
-    const wa = weekAppts(doc, day).filter(noShow);
+    const wa = (todosOn ? [0, 1, 2, 3].flatMap(d => weekAppts(d, day).map(a => a.concat(d))).sort((x, y) => x[0] - y[0] || x[1].localeCompare(y[1])) : weekAppts(doc, day)).filter(noShow);
     const monthTotal = month.reduce((n, m) => n + m.count, 0);
     // navegação: na visão Dia anda pelos dias da semana carregada (16 a 21); semana e mês só têm a atual
     const canPrev = view === 'dia' && dia > 0, canNext = view === 'dia' && dia < WEEK.length - 1;
@@ -463,7 +493,7 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       // horário furado vai num badge ao lado, sem o ponto separador, tudo numa linha
       temFuro: view === 'dia' && nHoles > 0, furoLabel: `${nHoles} ${nHoles === 1 ? 'horário furado' : 'horários furados'}`,
-      subtitle: view === 'dia' ? `${nAppts} consultas em 4 salas` : view === 'semana' ? `${DOCS[doc].name} · ${wa.length} consultas na semana` : `Novembro de 2026 · ${monthTotal.toLocaleString('pt-BR')} consultas marcadas`,
+      subtitle: view === 'dia' ? `${nAppts} consultas em 4 salas` : view === 'semana' ? `${todosOn ? 'Todos os médicos' : DOCS[doc].name} · ${wa.length} consultas na semana` : `Novembro de 2026 · ${monthTotal.toLocaleString('pt-BR')} consultas marcadas`,
       // celular: a data desce para a linha de baixo, inteira e sem recuo (antes passava da borda e era cortada)
       segAqui: isMobile, segLa: !isMobile, navGap: isMobile ? '6px' : 'var(--s2)', hojePad: isMobile ? 'var(--s2) 12px' : 'var(--s2) var(--s5)',
       dataML: isMobile ? '0' : 'var(--s2)', dataLinha: isMobile ? 'flex-basis:100%;margin-top:var(--s1)' : '',
@@ -481,16 +511,20 @@ class Component extends DCLogic {
       docOptions: DOCS.map((d, i) => ({ value: String(i), label: d.name })),
       onDocSelect: e => this.setState({ doc: +e.target.value }),
       mobileDocs: isMobile && view !== 'mes',
-      docChips: DOCS.map((d, i) => ({ label: d.name.replace(/^Dra?\. /, ''), bg: i === doc ? 'var(--new-bg)' : 'var(--surface)', fg: i === doc ? 'var(--blue-h)' : 'var(--text)', onClick: () => this.setState({ doc: i }) })),
+      docChips: [0, 1, 2].flatMap(c => [{ all: true }].concat(DOCS.map((d, i) => ({ i, d }))).map(o => {
+        const on = o.all ? todosOn : !todosOn && o.i === doc, nome = o.all ? 'Todos' : o.d.name.replace(/^Dra?\. /, ''), [avBg, avFg] = o.all ? ['', ''] : corAvatar(nome);
+        return { label: nome, isAll: !!o.all, isDoc: !o.all, ini: o.all ? '' : iniciais(nome), avBg: on ? 'var(--surface)' : avBg, avFg, pad: o.all ? '0 20px 0 18px' : '0 20px 0 6px', on: String(on), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1',
+          bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', onClick: () => this.setState(o.all ? { todos: true } : { todos: false, doc: o.i }) };
+      })),
       layoutCols: sideRight ? 'minmax(0,1fr) 340px' : 'minmax(0,1fr)',
       isGrid: grid, isWeekList: view === 'semana' && isMobile, isMonth: view === 'mes',
       // tablet: três médicos por vez, com rolagem lateral só dentro do calendário
-      gridCols: tabletDay ? `56px repeat(${nCols}, calc((100% - 56px - 16px) / 3))` : `56px repeat(${nCols}, minmax(0,1fr))`,
-      gridOv: tabletDay ? 'auto' : 'visible', gridSnap: tabletDay ? 'x proximity' : 'none', gridMinW: '0', gridBleed: '0', gridBleedPad: '0',
+      gridCols: mobAll ? `56px repeat(4, calc((100% - 56px - 8px) * .8))` : tabletDay ? `56px repeat(${nCols}, calc((100% - 56px - 16px) / 3))` : `56px repeat(${nCols}, minmax(0,1fr))`,
+      gridOv: tabletDay || mobAll ? 'auto' : 'visible', gridSnap: tabletDay || mobAll ? 'x proximity' : 'none', gridMinW: '0', gridBleed: '0', gridBleedPad: '0',
       heads, rows, blocks,
       showNow: view === 'dia' && dia === HOJE,
       nowRow: String(nowRow), nowOffset, nowLabel: '09:32', nowCols: '2 / -1',
-      weekList: WEEK.map(([d, n], k) => ({ title: `${d}, ${n} de novembro`, color: k === HOJE ? 'var(--blue)' : 'var(--ink)', count: `${wa.filter(a => a[0] === k).length} consultas`, items: wa.filter(a => a[0] === k).map(a => ({ time: a[1], patient: a[3], type: a[4] })) })),
+      weekList: WEEK.map(([d, n], k) => ({ title: `${d}, ${n} de novembro`, color: k === HOJE ? 'var(--blue)' : 'var(--ink)', count: `${wa.filter(a => a[0] === k).length} consultas`, items: wa.filter(a => a[0] === k).map(a => ({ time: a[1], patient: a[3], type: a.length > 6 ? `${a[4]} · ${DOCS[a[6]].name}` : a[4] })) })),
       weekdays: isMobile ? ['D','S','T','Q','Q','S','S'] : ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],
       month, cellH: isMobile ? '48px' : '104px', cellPad: isMobile ? '8px' : '12px', monthPad: isMobile ? '12px' : '20px', monthGap: isMobile ? '4px' : '8px',
       freeCount: String(free),

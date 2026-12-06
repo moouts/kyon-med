@@ -65,3 +65,8 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 
 ## Pessoas
 - Paciente e médico aparecem com a foto em bolinha. Sem fotos no protótipo: iniciais (nome e sobrenome) numa tinta fixa por nome (`iniciais`/`corAvatar` no CRM WhatsApp e em Pacientes). No CRM, o WhatsApp vai num selo no canto inferior direito da bolinha.
+
+## Agenda no celular
+- Médicos num carrossel sem fim (três cópias da lista, a rolagem volta para a do meio), cortado pelas bordas da tela. Primeiro "Todos" (ícone `users`), depois cada médico com a bolinha de iniciais. Chips de 52px, a altura do botão Novo agendamento.
+- Todos: os quatro médicos na grade do dia, com rolagem lateral; na Semana, a lista junta todos com o nome do médico em cada consulta.
+- Dia/Semana/Mês ficam ao lado do Hoje; a data desce para a linha de baixo.

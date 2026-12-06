@@ -67,14 +67,15 @@ a:hover{color:var(--blue-h)}
 
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
 
-      <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
-        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+      <!-- celular: Novo paciente na mesma linha do título, o subtítulo embaixo ocupando a largura toda -->
+      <div data-cab="8" style="{{ cabBox }}">
+        <div style="{{ cabTit }}">
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Pacientes</span></span>
           </h1>
-          <p data-tfa="" style="margin:0;font-size:clamp(15px, 4.2vw, 17px);color:var(--muted);display:flex;align-items:center;gap:var(--s2);white-space:nowrap">1.284 pacientes ativos <span data-badge="" data-badge-ic="calendar-check" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">38 com consulta hoje</span></p>
+          <p data-tfa="" style="{{ cabSub }}margin:0;font-size:clamp(14px, 3.8vw, 17px);color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap">1.284 pacientes ativos <span data-badge="" data-badge-ic="calendar-check" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">38 com consulta hoje</span></p>
         </div>
-        <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+        <button data-tfa=".45" style="{{ cabBtn }}display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:{{ btnPad }};border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/user-plus.svg) center/18px 18px no-repeat;mask:url(icones/user-plus.svg) center/18px 18px no-repeat"></span>Novo paciente
         </button>
       </div>
@@ -117,7 +118,7 @@ a:hover{color:var(--blue-h)}
                 <span style="display:flex;flex-direction:column;gap:var(--s1);min-width:0">
                   <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.name }}</span>
                   <!-- convênio e particular em badge (azul com escudo / cinza com carteira), sem o ponto separador -->
-                  <span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);font-size:15px;color:var(--muted)"><span>{{ r.age }} anos</span><span data-badge="" data-badge-ic="{{ r.planIc }}" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.planBg }};color:{{ r.planFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.plan }}</span></span>
+                  <span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);font-size:15px;color:var(--muted)"><span>{{ r.age }} anos</span><span data-badge="" data-badge-ic="{{ r.planIc }}" style="--bi:url(icones/preenchido/{{ r.planIc }}.svg?v=2);--bd:block;--bpl:10px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.planBg }};color:{{ r.planFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.plan }}</span></span>
                   <span style="font-size:15px;color:{{ r.nextFg }}">Próxima: {{ r.next }}</span>
                 </span>
               </button>
@@ -277,6 +278,9 @@ class Component extends DCLogic {
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      cabBox: isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s3);row-gap:var(--s2)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)',
+      cabTit: isMobile ? 'display:contents' : 'display:flex;flex-direction:column;gap:var(--s2)',
+      cabSub: isMobile ? 'grid-column:1 / -1;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;' : '', btnPad: isMobile ? '0 18px' : '0 26px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       query, onQuery: e => this.setState({ query: e.target.value }),
@@ -290,7 +294,7 @@ class Component extends DCLogic {
           planIc: p.plan === 'Particular' ? 'wallet' : 'shield-check', planBg: p.plan === 'Particular' ? 'var(--ice)' : 'var(--new-bg)', planFg: p.plan === 'Particular' ? 'var(--text)' : 'var(--blue-h)',
           idx: String(i), name: p.name, cpf: p.cpf, age: String(p.age), plan: p.plan, last: p.last, next: p.next,
           lastFg: p.f.includes('sumido') ? 'var(--warn)' : 'var(--text)',
-          nextFg: p.next.startsWith('Hoje') ? 'var(--blue-h)' : p.next === 'Nenhuma' ? 'var(--muted)' : 'var(--text)',
+          nextFg: p.next.startsWith('Hoje') ? 'var(--blue-h)' : p.next === 'Nenhuma' ? 'var(--muted)' : p.next === 'A confirmar' ? 'var(--warn)' : 'var(--text)',
           bg: on ? 'var(--ice)' : 'var(--surface)', ring: on ? 'inset 0 0 0 2px var(--blue)' : 'none',
           onClick: () => this.setState({ sel: i, open: true })
         };

@@ -78,12 +78,17 @@ a:hover{color:var(--blue-h)}
               <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
               <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Buscar nome ou telefone" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:15px;color:var(--text)"></input>
             </label>
+            <!-- celular: duas linhas de três, cada filtro na largura do próprio texto -->
             <div style="{{ chipsBox }}">
-              <sc-for list="{{ queues }}" as="q" hint-placeholder-count="6">
-                <button onClick="{{ q.onClick }}" style="min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s1) {{ chipPadX }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:13px;font-weight:500;background:{{ q.bg }};color:{{ q.fg }};box-shadow:{{ q.ring }};transition:background .16s,color .16s;line-height:1.25" style-hover="background:{{ q.hover }}">
-                  <span>{{ q.label }}</span>
-                  <sc-if value="{{ q.hasCount }}" hint-placeholder-val="{{ true }}"><span style="font-variant-numeric:tabular-nums;color:{{ q.countFg }}">{{ q.count }}</span></sc-if>
-                </button>
+              <sc-for list="{{ chipRows }}" as="row" hint-placeholder-count="1">
+                <div style="{{ rowBox }}">
+                  <sc-for list="{{ row.items }}" as="q" hint-placeholder-count="6">
+                    <button onClick="{{ q.onClick }}" style="min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s1) {{ chipPadX }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:13px;font-weight:500;background:{{ q.bg }};color:{{ q.fg }};box-shadow:{{ q.ring }};transition:background .16s,color .16s;line-height:1.25" style-hover="background:{{ q.hover }}">
+                      <span>{{ q.label }}</span>
+                      <sc-if value="{{ q.hasCount }}" hint-placeholder-val="{{ true }}"><span style="font-variant-numeric:tabular-nums;color:{{ q.countFg }}">{{ q.count }}</span></sc-if>
+                    </button>
+                  </sc-for>
+                </div>
               </sc-for>
             </div>
           </div>
@@ -387,8 +392,9 @@ class Component extends DCLogic {
       listCount: `${list.length} ${list.length === 1 ? 'conversa' : 'conversas'}`,
       query, onQuery: e => this.setState({ query: e.target.value }),
       // celular: filtros numa grade de 3 colunas, sempre em duas linhas
-      chipsBox: w < 768 ? 'display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:var(--s2)' : 'display:flex;flex-wrap:wrap;gap:var(--s2)',
+      chipsBox: 'display:flex;flex-direction:column;gap:var(--s2)', rowBox: 'display:flex;flex-wrap:wrap;gap:var(--s2)',
       chipPadX: w < 768 ? '10px' : 'var(--s3)',
+      get chipRows() { return w < 768 ? [{ items: this.queues.slice(0, 3) }, { items: this.queues.slice(3) }] : [{ items: this.queues }]; },
       queues: QUEUES.map(([k, label]) => {
         const on = k === queue;
         const hi = k === 'marcar';

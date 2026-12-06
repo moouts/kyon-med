@@ -23,9 +23,10 @@
     var els = document.querySelectorAll('[data-badge]');
     for (var i = 0; i < els.length; i++) {
       var el = els[i], t = (el.textContent || '').trim();
-      if (el.__bt === t) continue;
-      el.__bt = t;
       var ic = el.getAttribute('data-badge-ic') || pick(t);
+      // a tela pode reescrever o style do badge sem mudar o texto: refaz se o --bd sumiu ou o ícone mudou
+      if (el.__bt === t && el.__bic === ic && el.style.getPropertyValue('--bd')) continue;
+      el.__bt = t; el.__bic = ic;
       // ícone cheio (preenchido) quando existe, na cor do texto
       el.style.setProperty('--bi', 'url(' + (window.kyonIconeCheio ? window.kyonIconeCheio(ic) : window.kyonIcone ? window.kyonIcone(ic) : 'icones/' + ic + '.svg') + ')');
       el.style.setProperty('--bd', 'block');
