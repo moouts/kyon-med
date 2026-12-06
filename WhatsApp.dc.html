@@ -161,7 +161,7 @@ a:hover{color:var(--blue-h)}
               </button>
             </sc-for>
           </div>
-          <div style="display:flex;justify-content:flex-end"><button onClick="{{ next }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;width:{{ btnW }}">Continuar</button></div>
+          <div style="display:flex;justify-content:flex-end"><button onClick="{{ next }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;width:{{ btnW }};transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Continuar</button></div>
         </sc-if>
 
         <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
@@ -204,7 +204,7 @@ a:hover{color:var(--blue-h)}
             </sc-for>
             <span style="font-size:13px;color:var(--muted);text-wrap:pretty">Emergência, resultado de exame, reclamação e pergunta clínica sempre passam para uma pessoa da equipe.</span>
           </div>
-          <div style="display:flex;justify-content:flex-end"><button onClick="{{ finish }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;width:{{ btnW }}">Concluir</button></div>
+          <div style="display:flex;justify-content:flex-end"><button onClick="{{ finish }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;width:{{ btnW }};transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Concluir</button></div>
         </sc-if>
       </div>
     </div>
@@ -221,7 +221,7 @@ a:hover{color:var(--blue-h)}
       </div>
       <span style="font-size:13px;color:var(--muted)">Aceita com ou sem o 9 adicional, e com ou sem o +55.</span>
       <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Motivo</span><textarea rows="2" maxlength="100" placeholder="Ex: fornecedor, não é paciente" style="padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);resize:vertical;outline:0"></textarea></label>
-      <div style="display:flex;justify-content:flex-end;gap:var(--s2)"><button onClick="{{ closeExcl }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Cancelar</button><button onClick="{{ closeExcl }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Adicionar à lista</button></div>
+      <div style="display:flex;justify-content:flex-end;gap:var(--s2)"><button onClick="{{ closeExcl }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Cancelar</button><button onClick="{{ closeExcl }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Adicionar à lista</button></div>
     </div>
   </sc-if>
 </div>

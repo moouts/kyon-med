@@ -109,7 +109,7 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ isRepasses }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
           <button onClick="{{ openCalc }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Calcular repasse</button>
-          <button onClick="{{ openBatch }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Gerar repasses em lote</button>
+          <button onClick="{{ openBatch }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Gerar repasses em lote</button>
         </div>
       </sc-if>
       <sc-if value="{{ showLegacy }}" hint-placeholder-val="{{ true }}">
@@ -210,7 +210,7 @@ a:hover{color:var(--blue-h)}
           <sc-for list="{{ mFields }}" as="mf" hint-placeholder-count="4"><label style="grid-column:{{ mf.span }};display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ mf.k }}</span><input value="{{ mf.v }}" onChange="{{ mf.onChange }}" placeholder="{{ mf.ph }}" inputmode="{{ mf.im }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue)"></input></label></sc-for>
         </div>
         <sc-if value="{{ mHasNote }}" hint-placeholder-val="{{ false }}"><div role="note" style="padding:var(--s4);border-radius:var(--r-fr);background:var(--new-bg);font-size:15px;color:var(--text);text-wrap:pretty">{{ mNote }}</div></sc-if>
-        <div style="display:flex;justify-content:flex-end;gap:var(--s2)"><button onClick="{{ closeModal }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Cancelar</button><button onClick="{{ closeModal }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">{{ mCta }}</button></div>
+        <div style="display:flex;justify-content:flex-end;gap:var(--s2)"><button onClick="{{ closeModal }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Cancelar</button><button onClick="{{ closeModal }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">{{ mCta }}</button></div>
       </div>
     </sc-if>
 </div>

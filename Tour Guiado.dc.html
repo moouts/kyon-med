@@ -98,7 +98,7 @@ a:hover{color:#0042AD}
                     <div style="position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 0 12px">
                       <button onClick="{{ f.onSkip }}" style="min-height:44px;padding:8px 4px;margin-right:auto;border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;cursor:pointer">Pular</button>
                       <sc-if value="{{ f.hasPrev }}" hint-placeholder-val="{{ true }}"><button onClick="{{ f.onPrev }}" style="min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button></sc-if>
-                      <button onClick="{{ f.onNext }}" style="min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:15px;font-weight:500;cursor:pointer">{{ f.nextLabel }}</button>
+                      <button onClick="{{ f.onNext }}" style="min-height:44px;padding:8px 20px;border:0;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">{{ f.nextLabel }}</button>
                     </div>
                     <span style="position:relative;display:block;height:3px;margin-bottom:16px;background:var(--ice-2);border-radius:999px;overflow:hidden"><span style="display:block;height:100%;background:var(--blue);border-radius:999px;transform-origin:left;transform:scaleX({{ f.prog }});transition:transform .3s cubic-bezier(.2,.7,.2,1)"></span></span>
                   </div>
@@ -109,7 +109,7 @@ a:hover{color:#0042AD}
                     <span aria-hidden="true" style="display:block;flex:none;width:64px;height:64px;margin-bottom:6px;background:url({{ f.oIlu }}) center/64px 64px no-repeat"></span>
                     <span style="font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ f.oTitle }}</span>
                     <span style="font-size:17px;color:var(--text);text-wrap:pretty">{{ f.oText }}</span>
-                    <button onClick="{{ f.onStart }}" style="margin-top:12px;min-height:52px;padding:8px 24px;border:0;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:16px;font-weight:500;cursor:pointer">Começar</button>
+                    <button onClick="{{ f.onStart }}" style="margin-top:12px;min-height:52px;padding:8px 24px;border:0;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Começar</button>
                     <button onClick="{{ f.onSkip }}" style="min-height:44px;padding:8px 4px;border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;cursor:pointer">Agora não</button>
                   </div>
                 </sc-if>
@@ -122,7 +122,7 @@ a:hover{color:#0042AD}
                     </span>
                     <span style="font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em">Pronto.</span>
                     <span style="font-size:17px;color:var(--text);text-wrap:pretty">{{ f.dText }}</span>
-                    <a href="WhatsApp.dc.html" style="margin-top:12px;min-height:52px;display:inline-flex;align-items:center;padding:8px 24px;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:16px;font-weight:500">{{ f.dCta }}</a>
+                    <a href="WhatsApp.dc.html" style="margin-top:12px;min-height:52px;display:inline-flex;align-items:center;padding:8px 24px;border-radius:999px;background:var(--blue);color:#FFFFFF;font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">{{ f.dCta }}</a>
                     <button onClick="{{ f.onClose }}" style="min-height:44px;padding:8px 4px;border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;cursor:pointer">Fechar</button>
                   </div>
                 </sc-if>

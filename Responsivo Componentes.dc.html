@@ -174,7 +174,7 @@ a:hover{color:var(--blue-h)}
                 <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Data</span><input type="date" defaultValue="2026-11-27" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:12px;font-size:16px;color:var(--text);background:var(--surface)"></input></label>
                 <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Horário</span><input type="time" defaultValue="14:30" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:12px;font-size:16px;color:var(--text);background:var(--surface)"></input></label>
                 <div style="display:flex;flex-direction:column;gap:var(--s2)">
-                  <button style="height:52px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Remarcar</button>
+                  <button style="height:52px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Remarcar</button>
                   <button style="height:52px;border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500">Cancelar</button>
                 </div>
               </div>
@@ -195,7 +195,7 @@ a:hover{color:var(--blue-h)}
                   </div>
                   <div style="display:flex;justify-content:flex-end;gap:var(--s3)">
                     <button style="height:{{ b.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500">Cancelar</button>
-                    <button style="height:{{ b.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Remarcar</button>
+                    <button style="height:{{ b.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Remarcar</button>
                   </div>
                 </div>
               </div>
@@ -236,13 +236,13 @@ a:hover{color:var(--blue-h)}
           </div>
           <sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
             <div style="padding:var(--s3) var(--s4) 46px;border-top:1px solid var(--line);display:flex;gap:var(--s2);background:var(--surface)">
-              <button style="flex:1;height:52px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Continuar</button>
+              <button style="flex:1;height:52px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Continuar</button>
             </div>
           </sc-if>
           <sc-if value="{{ b.notList }}" hint-placeholder-val="{{ true }}">
             <div style="padding:0 {{ b.cpad }} {{ b.cpad }};display:flex;justify-content:flex-end;gap:var(--s3)">
               <button style="height:{{ b.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500">Cancelar</button>
-              <button style="height:{{ b.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Salvar paciente</button>
+              <button style="height:{{ b.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Salvar paciente</button>
             </div>
           </sc-if>
         </div>

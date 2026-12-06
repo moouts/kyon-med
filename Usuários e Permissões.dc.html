@@ -81,7 +81,7 @@ a:hover{color:var(--blue-h)}
           <div data-rv="0" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)">
             <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Só você acessa a carteira por enquanto</span>
             <span style="font-size:17px;color:var(--muted);text-wrap:pretty">Convide quem ajuda na gestão e escolha, clínica por clínica, o que cada pessoa pode ver e fazer.</span>
-            <button onClick="{{ openInvite }}" style="margin-top:var(--s3);height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Convidar pessoa</button>
+            <button onClick="{{ openInvite }}" style="margin-top:var(--s3);height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Convidar pessoa</button>
           </div>
         </div>
       </sc-if>
@@ -141,7 +141,7 @@ a:hover{color:var(--blue-h)}
         </label>
         <div style="display:flex;justify-content:flex-end;gap:var(--s3)">
           <button onClick="{{ closeInvite }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Cancelar</button>
-          <button onClick="{{ sendInvite }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Enviar convite</button>
+          <button onClick="{{ sendInvite }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Enviar convite</button>
         </div>
       </div>
     </div>

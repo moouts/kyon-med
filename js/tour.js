@@ -19,8 +19,11 @@ async function montar() {
  const html = await fetch(new URL('../partials/tour.html', import.meta.url)).then(r => r.text());
  const t = new DOMParser().parseFromString(html, 'text/html').querySelector('#kyon-tour');
  const frag = t.content.cloneNode(true);
+ const css = frag.querySelector('[data-t="estilo"]');
+ if (css && !document.getElementById('kyon-tour-css')) { css.id = 'kyon-tour-css'; document.head.appendChild(css); }
  ui = {};
  'veu balao cartao seta contador miolo b-ilu titulo frase barra pular voltar proximo c-ilu c-ilu-img check traco c-titulo c-frase c-primario c-secundario'.split(' ').forEach(n => { ui[n.replace(/-(\w)/g, (m, c) => c.toUpperCase())] = frag.querySelector(`[data-t="${n}"]`); });
+ ui.balao.setAttribute('data-kyon-tour', ''); ui.cartao.setAttribute('data-kyon-tour', '');
  ui.veu.addEventListener('click', e => e.stopPropagation());
  ui.pular.onclick = () => fechar('pulado');
  ui.voltar.onclick = () => ir(st.i - 1, -1);

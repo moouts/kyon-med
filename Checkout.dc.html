@@ -133,7 +133,7 @@ a:hover{color:var(--blue-h)}
               <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Pagamento aprovado</span>
               <span style="font-size:19px;font-weight:600;color:var(--ink)">Bem-vindo ao Growth</span>
               <span style="font-size:17px;color:var(--muted);text-wrap:pretty">O plano já está ativo. A equipe de implantação liga em até 1 dia útil para marcar o início. O recibo foi para o e-mail da clínica.</span>
-              <a href="Dashboard Clínica.dc.html" style="margin-top:var(--s2);height:52px;padding:0 26px;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Voltar ao início</a>
+              <a href="Dashboard Clínica.dc.html" style="margin-top:var(--s2);height:52px;padding:0 26px;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Voltar ao início</a>
             </div>
           </sc-if>
           <sc-if value="{{ isFail }}" hint-placeholder-val="{{ false }}">
@@ -142,7 +142,7 @@ a:hover{color:var(--blue-h)}
               <span style="font-size:19px;font-weight:600;color:var(--ink)">O banco recusou o cartão final 4412</span>
               <span style="font-size:17px;color:var(--muted);text-wrap:pretty">Motivo informado: limite insuficiente para {{ total }}. Nada foi cobrado e o plano atual continua ativo.</span>
               <div style="display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s2)">
-                <button onClick="{{ retryPix }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Pagar com Pix</button>
+                <button onClick="{{ retryPix }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Pagar com Pix</button>
                 <button onClick="{{ retry }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Usar outro cartão</button>
               </div>
             </div>

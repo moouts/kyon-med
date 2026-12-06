@@ -95,7 +95,7 @@ a:hover{color:var(--blue-h)}
           </div>
           <div style="position:sticky;bottom:0;display:flex;justify-content:space-between;gap:var(--s3);padding:var(--s4) var(--s6);border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 var(--r-card) var(--r-card)">
             <button onClick="{{ back }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;visibility:{{ backVis }}">Voltar</button>
-            <button onClick="{{ next }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">{{ nextLabel }}</button>
+            <button onClick="{{ next }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">{{ nextLabel }}</button>
           </div>
         </section>
       </sc-if>
@@ -126,7 +126,7 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-for>
           </div>
-          <button style="align-self:flex-end;height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Reenviar para análise</button>
+          <button style="align-self:flex-end;height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Reenviar para análise</button>
         </div>
       </sc-if>
     </main>

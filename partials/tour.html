@@ -2,6 +2,18 @@
      Estilo inline com os tokens de css/app-base.css. Os data-t marcam onde o JS escreve.
      Sem anel no alvo: quem separa é o véu (.62) e a elevação --elev-lg do próprio alvo. Movimento todo no JS. -->
 <template id="kyon-tour">
+  <!-- hover dos botões: o JS leva este <style> para o <head>. O fundo de repouso fica inline (vale mesmo com o JS antigo em cache);
+       o :hover vence com !important. Azul escurece para --blue-h, como nos botões azuis das telas; Voltar vai a --ice-2;
+       os sem fundo ganham pílula cinza --ice, com 16px de respiro lateral e -12px de margem: o texto fica onde estava e a pílula cabe em volta. -->
+  <style data-t="estilo">
+    [data-kyon-tour] button{transition:background-color var(--t-micro),color var(--t-micro)}
+    [data-kyon-tour] [data-t="pular"],[data-kyon-tour] [data-t="c-secundario"]{border-radius:var(--r-pill);padding-left:var(--s4)!important;padding-right:var(--s4)!important;margin-left:calc(-1 * var(--s3))}
+    @media (hover:hover){
+      [data-kyon-tour] [data-t="proximo"]:hover,[data-kyon-tour] [data-t="c-primario"]:hover{background:var(--blue-h)!important}
+      [data-kyon-tour] [data-t="voltar"]:hover{background:var(--ice-2)!important}
+      [data-kyon-tour] [data-t="pular"]:hover,[data-kyon-tour] [data-t="c-secundario"]:hover{background:var(--ice)!important;color:var(--ink)!important}
+    }
+  </style>
   <div data-t="veu" aria-hidden="true" style="position:fixed;inset:0;z-index:1000;background:rgba(17,19,21,.62)"></div>
 
   <div data-t="balao" role="dialog" aria-modal="true" aria-labelledby="kt-titulo" aria-describedby="kt-frase" tabindex="-1"
