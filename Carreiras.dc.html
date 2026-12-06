@@ -63,7 +63,7 @@ a:hover{color:var(--blue-h)}
         <dc-import name="Sidebar" profile="admin" active="carreiras" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
-    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }}">
+    <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }}">
       <sc-if value="{{ isJobs }}" hint-placeholder-val="{{ true }}">
         <dc-import name="Molde Lista" illus="usuarios" title="Carreiras" sub="Vagas publicadas em kyon.med/carreiras e as candidaturas de cada uma." state="{{ estado }}" tabs="{{ tabs }}" primary="Nova vaga" on-primary="{{ openEditor }}" pills="{{ jobPills }}" search="Buscar vaga" columns="{{ jobCols }}" rows="{{ jobRows }}" empty="{{ jobEmpty }}" dense="{{ true }}" hint-size="100%,560px"></dc-import>
       </sc-if>

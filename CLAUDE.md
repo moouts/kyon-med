@@ -44,7 +44,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 
 ## Esqueleto de carregamento
 - `js/esqueleto.js` mede a tela pronta ao sair (caixas, ícones, imagens, linhas de texto; em três camadas: fluxo, sticky e fixo) e guarda a planta no `localStorage` (`kyon-sk:<tela>`). Na próxima carga, com a mesma largura, altura e casca, desenha essa planta no lugar exato: a troca para a tela não tem degrau.
-- Primeira visita: forma genérica com as medidas do Dashboard (cabeçalho a 24px, coluna de 1312px, topo e trilho iguais aos reais). Mudou a casca ou o topo? Ajustar a genérica em `css/app-base.css` (.kyon-sk) e subir `VERSAO` no esqueleto para descartar plantas velhas.
+- Primeira visita: forma genérica com as medidas do Dashboard (cabeçalho a 24px, coluna de até 1600px com 32px de margem, topo e trilho iguais aos reais). Mudou a casca ou o topo? Ajustar a genérica em `css/app-base.css` (.kyon-sk) e subir `VERSAO` no esqueleto para descartar plantas velhas.
 - Logo depois do esqueleto, a entrada do `motion.js` só acende (opacidade), sem subir (`html.kyon-sk-entrada`).
 - Fios do esqueleto só em `--line`, nunca `--hair`. Carregando: brilho diagonal que atravessa a tela e respiro dos blocos (1 a .7); `prefers-reduced-motion` desliga os dois.
 

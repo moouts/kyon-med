@@ -63,7 +63,7 @@ a:hover{color:var(--blue-h)}
         <dc-import name="Sidebar" active="apis" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
-    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s5)">
+    <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s5)">
       <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
         <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6)">
           <span style="display:flex;flex-direction:column;gap:var(--s1);max-width:640px"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">API e webhooks fazem parte do plano Scale</span><span style="font-size:17px;color:var(--muted);text-wrap:pretty">Com eles, o sistema do laboratório, do ERP ou do seu site conversa direto com a Kyon. Seu plano atual é o Growth.</span></span>

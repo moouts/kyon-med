@@ -69,7 +69,7 @@ a:hover{color:var(--blue-h)}
         <dc-import name="Sidebar" profile="admin" active="painel" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
-    <main style="width:100%;max-width:1440px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s5)">
+    <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s5)">
       <div data-cab="12" style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
         <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Painel administrativo</h1>
         <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">A operação da Kyon de uma vez: contas, uso e quem precisa de atenção agora.</p>
@@ -135,7 +135,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '20px 16px 48px' : '24px 24px 48px',
+      mainPad: isMobile ? '20px 16px 48px' : '24px 32px 48px',
       estado: this.props.estado ?? 'dados',
       inCtx: !!ctx, ctxName: ctx ? ctx.name : '', ctxTime: ctx ? ctx.time : '', leaveCtx: () => this.setState({ ctx: null }),
       kpiCols: w >= 1280 ? 'repeat(5,minmax(0,1fr))' : w >= 640 ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',

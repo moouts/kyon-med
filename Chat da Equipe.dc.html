@@ -65,7 +65,7 @@ a:hover{color:var(--blue-h)}
     </sc-if>
 
     <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
-      <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+      <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
         <div style="display:flex;flex-direction:column;gap:var(--s2)">
           <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Chat da Equipe</h1>
           <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted)">Conversa interna da clínica, fora do WhatsApp dos pacientes.</p>
@@ -81,7 +81,7 @@ a:hover{color:var(--blue-h)}
     </sc-if>
 
     <sc-if value="{{ isData }}" hint-placeholder-val="{{ true }}">
-      <main style="flex:1;min-height:0;width:100%;max-width:1312px;margin:0 auto;padding:{{ chatPad }};display:grid;grid-template-columns:{{ cols }};gap:{{ gap }}">
+      <main style="flex:1;min-height:0;width:100%;max-width:1600px;margin:0 auto;padding:{{ chatPad }};display:grid;grid-template-columns:{{ cols }};gap:{{ gap }}">
         <sc-if value="{{ showList }}" hint-placeholder-val="{{ true }}">
           <aside style="background:var(--surface);border-radius:{{ radius }};display:flex;flex-direction:column;min-height:0;overflow:hidden">
             <div style="flex:none;display:flex;align-items:center;justify-content:space-between;padding:var(--s4) var(--s3) var(--s2) var(--s5)">

@@ -63,7 +63,7 @@ a:hover{color:var(--blue-h)}
         <dc-import name="Sidebar" profile="admin" active="oncologia" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
-    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s4)">
+    <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s4)">
       <a href="Oncologia.dc.html" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:32px;font-size:15px;font-weight:500"><span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/16px 16px no-repeat;mask:url(icones/chevron-left.svg) center/16px 16px no-repeat"></span>Painel Oncologia SUS</a>
       <dc-import name="Molde Lista" illus="triagem" title="Triagem oncológica" sub="Pacientes diagnosticados ainda sem tratamento, do prazo mais curto ao mais longo da Lei 12.732: 60 dias entre diagnóstico e início." state="{{ estado }}" counters="{{ counters }}" pills="{{ pills }}" filters="{{ filters }}" search="Número do prontuário ou CID" columns="{{ columns }}" rows="{{ rows }}" empty="{{ empty }}" pagination="Mostrando 8 de 702 sem tratamento" hint-size="100%,720px"></dc-import>
     </main>

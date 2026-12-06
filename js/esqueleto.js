@@ -4,7 +4,7 @@
 //   imagens, linhas de texto) e guarda no localStorage (kyon-sk:<tela>). Na próxima carga desenha exatamente essa planta, no
 //   mesmo lugar e tamanho, e a troca para a tela pronta não tem degrau. Só vale com a mesma largura, altura e casca (trilho/abas).
 // - Genérica (primeira visita ou janela de outro tamanho): topo de 64px, trilho de 72px no navegador do computador ou barra de
-//   abas no celular, tablet/iPad e app instalado; cabeçalho a 24px do topo e coluna de 1312px, como as telas.
+//   abas no celular, tablet/iPad e app instalado; cabeçalho a 24px do topo e coluna de até 1600px com 32px de margem, como as telas.
 // A aba acesa é a que a pessoa acabou de tocar (sessionStorage, gravado pelo Topbar) ou, sem isso, a da própria tela.
 // Mín. 250ms, máx. 3000ms; sai com a casca montada e o layout parado (sai também por CSS se os timers morrerem). Saída: opacity .2s, sem deslocamento.
 (function () {
@@ -35,7 +35,7 @@
     if (g && Date.now() - g.t < 5000 && g.tela === tela) { tocou = g.i !== atual; atual = g.i; }
   } catch (e) {}
 
-  var CHAVE = 'kyon-sk:' + tela, VERSAO = 3;
+  var CHAVE = 'kyon-sk:' + tela, VERSAO = 4;
   var planta = null;
   try {
     var p = JSON.parse(localStorage.getItem(CHAVE) || 'null');

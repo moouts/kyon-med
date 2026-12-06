@@ -63,7 +63,7 @@ a:hover{color:var(--blue-h)}
         <dc-import name="Sidebar" active="integracoes-ia" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
-    <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
+    <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
       <dc-import name="Molde Conexão" title="Integrações de IA" sub="Provedores externos de modelo, opcionais. A rede neural Kyon funciona sem nenhum deles." state="{{ estado }}" primary="Conectar provedor" items="{{ items }}" empty="{{ empty }}" error="{{ error }}" hint-size="100%,560px"></dc-import>
       <sc-if value="{{ showNote }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;gap:var(--s3);padding:var(--s4) var(--s5);border-radius:var(--r-fr);background:var(--surface);font-size:15px;color:var(--text);line-height:1.45;text-wrap:pretty"><span style="width:18px;height:18px;flex:none;margin-top:2px;background:var(--muted);-webkit-mask:url(icones/shield-check.svg) center/18px 18px no-repeat;mask:url(icones/shield-check.svg) center/18px 18px no-repeat"></span><span>Dados de paciente nunca saem para um provedor externo sem anonimização. Revelar ou trocar uma chave fica registrado na auditoria.</span></div>

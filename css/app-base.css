@@ -136,7 +136,7 @@ a:hover{color:var(--blue-h)}
 .kyon-sk__nome{display:flex;flex-direction:column;gap:8px}
 .kyon-sk__l{height:10px;border-radius:5px}
 /* corpo */
-.kyon-sk__body{flex:1;min-height:0;width:100%;max-width:1312px;margin:0 auto;padding:24px 32px 32px;display:flex;flex-direction:column;gap:var(--s8);overflow:hidden}
+.kyon-sk__body{flex:1;min-height:0;width:100%;max-width:1600px;margin:0 auto;padding:24px 32px 32px;display:flex;flex-direction:column;gap:var(--s8);overflow:hidden}
 .kyon-sk__head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5)}
 .kyon-sk__txt{display:flex;flex-direction:column;min-width:0;flex:1;padding-bottom:2px}
 .kyon-sk__title{height:23px;width:260px;max-width:70%;margin-top:7px;border-radius:12px}
