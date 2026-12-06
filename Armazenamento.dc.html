@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="armazenamento" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -71,11 +71,12 @@ a:hover{color:var(--blue-h)}
 
       <sc-if value="{{ isAlert }}" hint-placeholder-val="{{ false }}">
         <div role="status" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:var(--s4) var(--s4) var(--s4) var(--s5);border-radius:var(--r-fr);background:var(--warn-bg);color:var(--warn)">
-          <span style="font-size:15px;font-weight:500;text-wrap:pretty">Você usou 91% do espaço do plano. Quando chegar a 100%, gravações novas de teleconsulta deixam de ser salvas.</span>
+          <span style="font-size:15px;font-weight:500;text-wrap:pretty">Você usou {{ pct }} do espaço do plano. Quando chegar a 100%, gravações novas de teleconsulta deixam de ser salvas.</span>
           <a href="Planos.dc.html" style="height:42px;padding:0 var(--s5);display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap">Ampliar espaço</a>
         </div>
       </sc-if>
 
+      <span role="status" aria-live="polite" style="font-size:15px;font-weight:500;color:var(--ok-text)">{{ toast }}</span>
       <section data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
         <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s4)">
           <span style="display:flex;align-items:baseline;gap:var(--s3)"><span style="font-size:clamp(32px,3.4vw,44px);line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ used }}</span><span style="font-size:17px;color:var(--muted)">de 200 GB do plano Growth</span></span>
@@ -98,7 +99,7 @@ a:hover{color:var(--blue-h)}
 
       <div style="display:grid;grid-template-columns:{{ twoCols }};gap:var(--s5);align-items:start">
         <section data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s1);min-width:0">
-          <h2 style="margin:0 0 var(--s2);font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Arquivos maiores</h2>
+          <h2 data-files-h="" tabindex="-1" style="margin:0 0 var(--s2);font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;outline:0">Arquivos maiores</h2>
           <sc-for list="{{ files }}" as="f" hint-placeholder-count="5">
             <div style="display:grid;grid-template-columns:{{ fileCols }};gap:var(--s1) var(--s4);align-items:center;min-height:64px;padding:var(--s2) 0;border-top:1px solid var(--line)">
               <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.name }}</span><span style="font-size:13px;color:var(--muted)">{{ f.meta }}</span></span>
@@ -122,13 +123,13 @@ a:hover{color:var(--blue-h)}
   </div>
 
   <sc-if value="{{ confirm }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
-      <div data-rv="3" role="alertdialog" aria-modal="true" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
-        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Excluir {{ confirmName }}?</span>
-        <span style="font-size:15px;color:var(--text);text-wrap:pretty">O arquivo sai do armazenamento e do histórico do paciente. Libera {{ confirmSize }}. Não dá para recuperar depois.</span>
+    <div onClick="{{ closeConfirm }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div data-rv="3" ref="{{ dlgRef }}" onClick="{{ stop }}" role="alertdialog" aria-modal="true" aria-labelledby="arm-confirm-t" aria-describedby="arm-confirm-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <span id="arm-confirm-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Excluir {{ confirmName }}?</span>
+        <span id="arm-confirm-d" style="font-size:15px;color:var(--text);text-wrap:pretty">O arquivo sai do armazenamento e do histórico do paciente. Libera {{ confirmSize }}. Não dá para recuperar depois.</span>
         <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">
-          <button onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
-          <button onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">Excluir arquivo</button>
+          <button data-cancel="" onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
+          <button onClick="{{ doDelete }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">Excluir arquivo</button>
         </div>
       </div>
     </div>
@@ -139,16 +140,54 @@ a:hover{color:var(--blue-h)}
 const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
 const ICON = 'icones/';
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, confirm: null };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, confirm: null, removed: [], toast: '' };
+  dlgRef = React.createRef();
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  // confirmação de exclusão: Esc fecha, foco entra (em "Voltar") e volta ao botão de excluir
+  onDlgKey = e => { if (e.key === 'Escape') this.setState({ confirm: null }); };
+  componentDidUpdate() {
+    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+    const open = !!this.state.confirm;
+    if (open !== !!this._dlgWas) {
+      this._dlgWas = open;
+      if (open) { this._dlgFrom = document.activeElement; document.addEventListener('keydown', this.onDlgKey); setTimeout(() => { const b = this.dlgRef.current && this.dlgRef.current.querySelector('[data-cancel]'); b && b.focus(); }, 0); }
+      else { document.removeEventListener('keydown', this.onDlgKey); const f = this._dlgFrom; if (f && f.isConnected) f.focus(); else { const h = document.querySelector('[data-files-h]'); h && h.focus && h.focus(); } }
+    }
+  }
   componentDidMount() {
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() {
-    this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); }
+    this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); document.removeEventListener('keydown', this.onDlgKey); document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; }
   renderVals() {
-    const { w, menuOpen, confirm } = this.state, isMobile = w < 768;
+    const { w, menuOpen, confirm, removed } = this.state, isMobile = w < 768;
     const alert = (this.props.estado ?? 'normal') === 'alerta';
     const k = alert ? 1.4 : 1;
-    const TYPES = [['Gravações de teleconsulta','312 gravações',68.4 * k,'var(--blue)'],['Exames anexados','4.120 arquivos',41.2 * k,'var(--blue-2)'],['Documentos e receitas','9.870 arquivos',12.6 * k,'var(--night)'],['Prontuário','2.184 pacientes',6.1 * k,'var(--muted)']];
+    const FILES = [['Teleconsulta · Beatriz Nogueira','Gravação de 14/11/2026 · Dra. Camila Rocha','1,8 GB',false],['Teleconsulta · Rafael Mendes','Gravação de 07/11/2026 · Dr. Paulo Arantes','1,6 GB',false],['Ecocardiograma em vídeo · Antônio C. Ribeiro','Exame · 28/10/2026','840 MB',false],['Holter 24 h · Luciana Ferraz','Exame · 22/10/2026','612 MB',false],['Prontuário completo · Sérgio Amaral','Prontuário · guarda legal até 2046','48 MB',true]];
+    // arquivo excluído sai da lista e libera o espaço no tipo dele (gravação → teleconsulta; exame → exames)
+    const gb = sz => { const [n, u] = sz.split(' '); const v = parseFloat(n.replace(',', '.')); return u === 'MB' ? v / 1000 : v; };
+    const typeOf = meta => /^Gravação/.test(meta) ? 0 : /^Exame/.test(meta) ? 1 : 3;
+    const freed = [0, 0, 0, 0], gone = [0, 0, 0, 0];
+    FILES.filter(f => removed.includes(f[0])).forEach(f => { const t = typeOf(f[1]); freed[t] += gb(f[2]); gone[t] += 1; });
+    const cnt = (n, i, word) => (n - gone[i]).toLocaleString('pt-BR') + ' ' + word;
+    const TYPES = [['Gravações de teleconsulta',cnt(312, 0, 'gravações'),68.4 * k - freed[0],'var(--blue)'],['Exames anexados',cnt(4120, 1, 'arquivos'),41.2 * k - freed[1],'var(--blue-2)'],['Documentos e receitas','9.870 arquivos',12.6 * k,'var(--night)'],['Prontuário','2.184 pacientes',6.1 * k,'var(--muted)']];
     const total = TYPES.reduce((a, t) => a + t[2], 0);
     const fmt = v => v.toFixed(1).replace('.', ',') + ' GB';
     return {
@@ -160,14 +199,16 @@ class Component extends DCLogic {
       types: TYPES.map(([label, count, size, c], i) => ({ label, count, c, size: fmt(size), pct: Math.round(size / total * 100) + '%', border: i ? '1px solid var(--line)' : '1px solid var(--line)' })),
       twoCols: w >= 1100 ? 'minmax(0,1.4fr) minmax(0,1fr)' : 'minmax(0,1fr)',
       fileCols: isMobile ? 'minmax(0,1fr) auto' : 'minmax(0,1fr) 88px 92px',
-      files: [['Teleconsulta · Beatriz Nogueira','Gravação de 14/11/2026 · Dra. Camila Rocha','1,8 GB',false],['Teleconsulta · Rafael Mendes','Gravação de 07/11/2026 · Dr. Paulo Arantes','1,6 GB',false],['Ecocardiograma em vídeo · Antônio C. Ribeiro','Exame · 28/10/2026','840 MB',false],['Holter 24 h · Luciana Ferraz','Exame · 22/10/2026','612 MB',false],['Prontuário completo · Sérgio Amaral','Prontuário · guarda legal até 2046','48 MB',true]].map(([name, meta, size, locked]) => ({
+      files: FILES.filter(f => !removed.includes(f[0])).map(([name, meta, size, locked]) => ({
         name, meta, size, locked, op: locked ? .45 : 1, cursor: locked ? 'not-allowed' : 'pointer', lockTitle: locked ? 'Prontuário não pode ser excluído' : 'Excluir',
         delColor: locked ? 'var(--muted)' : 'var(--danger-text)', delMask: `url(${kyonIcone(locked ? 'lock' : 'trash-2')}) center/18px 18px no-repeat`,
         del: () => !locked && this.setState({ confirm: { name, size } })
       })),
       retention: [['Gravações de teleconsulta','5 anos'],['Exames anexados','20 anos, junto ao prontuário'],['Documentos e receitas','20 anos'],['Mensagens do WhatsApp','2 anos'],['Prontuário','20 anos, prazo legal']].map(([k2, v]) => ({ k: k2, v })),
       confirm: !!confirm, confirmName: confirm ? confirm.name : '', confirmSize: confirm ? confirm.size : '',
-      closeConfirm: () => this.setState({ confirm: null })
+      closeConfirm: () => this.setState({ confirm: null }), stop: e => e.stopPropagation(), dlgRef: this.dlgRef, toast: this.state.toast,
+      // confirmar exclui de fato: some da lista, libera o espaço e avisa
+      doDelete: () => { const c = this.state.confirm; if (!c) return; this._dlgFrom = null; this.setState(s => ({ confirm: null, removed: s.removed.concat([c.name]), toast: `${c.name} excluído. ${c.size} liberados.` })); }
     };
   }
 }

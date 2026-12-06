@@ -108,7 +108,8 @@ a:hover{color:var(--blue-h)}
                     <label style="display:flex;flex-direction:column;gap:var(--s2)">
                       <span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span>
                       <span style="position:relative;display:block">
-                        <input defaultValue="{{ f.value }}" placeholder="{{ f.placeholder }}" inputmode="{{ f.inputmode }}" style="width:100%;height:48px;padding:0 {{ f.padR }} 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-family:{{ f.font }};transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>
+                        <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}"><select value="{{ f.selValue }}" onChange="{{ f.onSelect }}" style="width:100%;height:48px;padding:0 44px 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for></select></sc-if>
+                        <sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}"><input defaultValue="{{ f.value }}" onInput="{{ f.onEdit }}" placeholder="{{ f.placeholder }}" inputmode="{{ f.inputmode }}" style="width:100%;height:48px;padding:0 {{ f.padR }} 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-family:{{ f.font }};transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></sc-if>
                         <sc-if value="{{ f.isSelect }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;right:16px;top:16px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span></sc-if>
                       </span>
                       <sc-if value="{{ f.hasHelp }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--muted);text-wrap:pretty">{{ f.help }}</span></sc-if>
@@ -118,7 +119,7 @@ a:hover{color:var(--blue-h)}
                   <sc-if value="{{ f.isTextarea }}" hint-placeholder-val="{{ false }}">
                     <label style="display:flex;flex-direction:column;gap:var(--s2)">
                       <span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span>
-                      <textarea defaultValue="{{ f.value }}" rows="{{ f.rows }}" style="width:100%;padding:var(--s3) var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;line-height:1.5;color:var(--text);outline:0;resize:vertical;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></textarea>
+                      <textarea defaultValue="{{ f.value }}" onInput="{{ f.onEdit }}" rows="{{ f.rows }}" style="width:100%;padding:var(--s3) var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;line-height:1.5;color:var(--text);outline:0;resize:vertical;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></textarea>
                     </label>
                     <sc-if value="{{ f.hasVars }}" hint-placeholder-val="{{ false }}">
                       <span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted)">Variáveis
@@ -185,8 +186,8 @@ a:hover{color:var(--blue-h)}
 
                   <sc-if value="{{ f.isDanger }}" hint-placeholder-val="{{ false }}">
                     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-md)">
-                      <span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 240px"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ f.label }}</span><span style="font-size:14px;color:var(--muted);text-wrap:pretty">{{ f.help }}</span></span>
-                      <button onClick="{{ f.confirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ f.btnBg }};color:{{ f.btnFg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap">{{ f.cta }}</button>
+                      <span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 240px"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ f.label }}</span><span style="font-size:14px;color:var(--muted);text-wrap:pretty">{{ f.help }}</span><span role="status" aria-live="polite" style="font-size:14px;font-weight:500;color:var(--ok-text);text-wrap:pretty">{{ f.doneText }}</span></span>
+                      <button onClick="{{ f.confirm }}" disabled="{{ f.isDone }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ f.btnBg }};color:{{ f.btnFg }};font-size:15px;font-weight:500;cursor:{{ f.ctaCur }};opacity:{{ f.ctaOp }};white-space:nowrap">{{ f.cta }}</button>
                     </div>
                   </sc-if>
 
@@ -206,13 +207,13 @@ a:hover{color:var(--blue-h)}
   </sc-if>
 
   <sc-if value="{{ hasConfirm }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
-      <div data-rv="3" role="alertdialog" aria-modal="true" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
-        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ confirmTitle }}</span>
-        <span style="font-size:15px;color:var(--text);text-wrap:pretty">{{ confirmText }}</span>
+    <div onClick="{{ closeConfirm }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div data-rv="3" ref="{{ dlgRef }}" onClick="{{ stop }}" onKeyDown="{{ dlgKey }}" role="alertdialog" aria-modal="true" aria-labelledby="cfg-confirm-t" aria-describedby="cfg-confirm-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <span id="cfg-confirm-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ confirmTitle }}</span>
+        <span id="cfg-confirm-d" style="font-size:15px;color:var(--text);text-wrap:pretty">{{ confirmText }}</span>
         <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">
-          <button onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
-          <button onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">{{ confirmCta }}</button>
+          <button data-cancel="" onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
+          <button onClick="{{ runConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ confirmBg }};color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">{{ confirmCta }}</button>
         </div>
       </div>
     </div>
@@ -224,7 +225,8 @@ a:hover{color:var(--blue-h)}
 // field kinds: text | select | textarea | toggle | choice | rows | hours | note | danger
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { w: 1100, tog: {}, pick: {}, dirty: {}, confirm: null, saving: {}, saved: {} };
+  state = { w: 1100, tog: {}, pick: {}, dirty: {}, confirm: null, saving: {}, saved: {}, done: {} };
+  dlgRef = React.createRef();
   componentDidMount() {
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
     const el = this.rootRef.current;
@@ -234,16 +236,26 @@ class Component extends DCLogic {
     }
     this.sweep();
   }
-  componentDidUpdate(pp) { if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep()); }
+  componentDidUpdate(pp) {
+    if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep());
+    // diálogo de confirmação: foco entra (em "Voltar") e volta ao botão que abriu; Esc fecha (dlgKey + documento)
+    const open = !!this.state.confirm;
+    if (open !== !!this._dlgWas) {
+      this._dlgWas = open;
+      if (open) { this._dlgFrom = document.activeElement; document.addEventListener('keydown', this.onDocKey); setTimeout(() => { const b = this.dlgRef.current && this.dlgRef.current.querySelector('[data-cancel]'); b && b.focus(); }, 0); }
+      else { document.removeEventListener('keydown', this.onDocKey); this._dlgFrom && this._dlgFrom.isConnected && this._dlgFrom.focus(); }
+    }
+  }
+  onDocKey = e => { if (e.key === 'Escape' && this.state.confirm) this.setState({ confirm: null }); };
   componentWillUnmount() {
-    this.motion && this.motion.destroy(); this.ro && this.ro.disconnect(); }
+    this.motion && this.motion.destroy(); this.ro && this.ro.disconnect(); document.removeEventListener('keydown', this.onDocKey); }
   sweep() {
     const el = this.rootRef.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     el.querySelectorAll('[data-sweep]').forEach(s => { if (!s._a) s._a = s.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(260%)' }], { duration: 1400, iterations: Infinity, easing: 'cubic-bezier(.4,0,.2,1)' }); });
   }
   renderVals() {
-    const p = this.props, { w, tog, pick, dirty, confirm, saving, saved } = this.state;
+    const p = this.props, { w, tog, pick, dirty, confirm, saving, saved, done } = this.state;
     const st = p.state || 'dados';
     if (st === 'carregando') requestAnimationFrame(() => this.sweep());
     const narrow = w < 640;
@@ -278,7 +290,11 @@ class Component extends DCLogic {
           const full = f.full || ['textarea','rows','hours','choice','note','danger'].includes(kind) && f.full !== false;
           return {
             span: full || narrow ? '1 / -1' : 'auto',
-            isInput: kind === 'text' || kind === 'select', isSelect: kind === 'select', isTextarea: kind === 'textarea', isToggle: kind === 'toggle',
+            isInput: kind === 'text' || kind === 'select', isSelect: kind === 'select', isText: kind !== 'select',
+            // select de verdade: opções do campo (sem lista, ao menos o valor atual)
+            options: kind === 'select' ? Array.from(new Set([f.value].concat(f.options || []).filter(x => x != null && x !== ''))) : [],
+            selValue: chosen ?? '', onSelect: e => { const v = e.target.value; this.setState(s => ({ pick: { ...s.pick, [key]: v } })); mark(gi); },
+            onEdit: () => { if (!dirty[gi]) mark(gi); }, isTextarea: kind === 'textarea', isToggle: kind === 'toggle',
             isChoice: kind === 'choice', isRows: kind === 'rows', isHours: kind === 'hours', isNote: kind === 'note', isDanger: kind === 'danger',
             label: f.label || '', hasLabel: !!f.label, value: f.value ?? '', placeholder: f.placeholder || '', inputmode: f.inputmode || 'text',
             font: f.mono ? 'ui-monospace,SFMono-Regular,Menlo,monospace' : 'inherit', padR: kind === 'select' ? '44px' : '16px',
@@ -298,12 +314,18 @@ class Component extends DCLogic {
             }),
             text: f.text || '', noteBg: f.tone === 'warn' ? 'var(--warn-bg)' : 'var(--ice)', noteFg: f.tone === 'warn' ? 'var(--warn)' : 'var(--text)',
             cta: f.cta || '', btnBg: f.destructive ? 'var(--danger-bg)' : 'var(--ice)', btnFg: f.destructive ? 'var(--danger-text)' : 'var(--ink)',
-            confirm: () => this.setState({ confirm: f.confirm || { title: f.cta, text: f.help, cta: f.cta } })
+            // depois de confirmada: o resultado aparece na linha; ação única (destrutiva) fica desabilitada
+            doneText: done[key] || '', isDone: !!done[key] && !!f.destructive, ctaOp: done[key] && f.destructive ? .5 : 1, ctaCur: done[key] && f.destructive ? 'default' : 'pointer',
+            confirm: () => { if (done[key] && f.destructive) return; this.setState({ confirm: { ...(f.confirm || { title: f.cta, text: f.help, cta: f.cta }), key, destructive: !!f.destructive, run: f.onConfirm, doneMsg: (f.confirm && f.confirm.done) || f.done || 'Pedido registrado.' } }); }
           };
         })
       })),
       hasConfirm: !!confirm, confirmTitle: confirm ? confirm.title : '', confirmText: confirm ? confirm.text : '', confirmCta: confirm ? confirm.cta : '',
-      closeConfirm: () => this.setState({ confirm: null })
+      closeConfirm: () => this.setState({ confirm: null }), stop: e => e.stopPropagation(), dlgRef: this.dlgRef,
+      dlgKey: e => { if (e.key === 'Escape') { e.stopPropagation(); this.setState({ confirm: null }); } },
+      confirmBg: confirm && confirm.destructive ? 'var(--danger)' : 'var(--blue)',
+      // confirmar executa: chama a ação da tela (se houver) e registra o resultado na linha
+      runConfirm: () => { const c = this.state.confirm; if (!c) return; c.run && c.run(); this.setState(s => ({ confirm: null, done: { ...s.done, [c.key]: c.doneMsg } })); }
     };
   }
 }

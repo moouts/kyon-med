@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="clinica" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -104,11 +104,10 @@ a:hover{color:var(--blue-h)}
               </div>
               <sc-if value="{{ isCard }}" hint-placeholder-val="{{ true }}">
                 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)">
-                  <label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Número do cartão</span><input inputmode="numeric" autocomplete="cc-number" defaultValue="•••• •••• •••• 4412" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
-                  <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Validade</span><input inputmode="numeric" data-field="exp" aria-invalid="{{ expBad }}" onInput="{{ clearErr }}" autocomplete="cc-exp" defaultValue="08/29" style="height:48px;padding:0 var(--s4);border:1px solid {{ expBorder }};border-radius:var(--r-md);font-size:16px;outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
-                  <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">CVV</span><input inputmode="numeric" data-field="csc" aria-invalid="{{ cscBad }}" onInput="{{ clearErr }}" autocomplete="cc-csc" placeholder="3 dígitos" style="height:48px;padding:0 var(--s4);border:1px solid {{ cscBorder }};border-radius:var(--r-md);font-size:16px;outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+                  <label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Número do cartão</span><input inputmode="numeric" data-field="num" aria-invalid="{{ numBad }}" aria-describedby="err-num" onInput="{{ clearErr }}" autocomplete="cc-number" defaultValue="•••• •••• •••• 4412" style="height:48px;padding:0 var(--s4);border:1px solid {{ numBorder }};border-radius:var(--r-md);font-size:16px;outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><sc-if value="{{ numBad }}" hint-placeholder-val="{{ false }}"><span id="err-num" role="alert" style="font-size:13px;color:var(--danger-text)">{{ numMsg }}</span></sc-if></label>
+                  <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Validade</span><input inputmode="numeric" data-field="exp" aria-invalid="{{ expBad }}" aria-describedby="err-exp" onInput="{{ clearErr }}" autocomplete="cc-exp" placeholder="MM/AA" defaultValue="08/29" style="height:48px;padding:0 var(--s4);border:1px solid {{ expBorder }};border-radius:var(--r-md);font-size:16px;outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><sc-if value="{{ expBad }}" hint-placeholder-val="{{ false }}"><span id="err-exp" role="alert" style="font-size:13px;color:var(--danger-text)">{{ expMsg }}</span></sc-if></label>
+                  <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">CVV</span><input inputmode="numeric" data-field="csc" aria-invalid="{{ cscBad }}" aria-describedby="err-csc" maxlength="4" onInput="{{ clearErr }}" autocomplete="cc-csc" placeholder="3 ou 4 dígitos" style="height:48px;padding:0 var(--s4);border:1px solid {{ cscBorder }};border-radius:var(--r-md);font-size:16px;outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><sc-if value="{{ cscBad }}" hint-placeholder-val="{{ false }}"><span id="err-csc" role="alert" style="font-size:13px;color:var(--danger-text)">{{ cscMsg }}</span></sc-if></label>
                 </div>
-                <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:13px;color:var(--danger-text)">Preencha a validade e o CVV do cartão.</span></sc-if>
               </sc-if>
               <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:var(--text);padding:var(--s4) var(--s4);border-radius:var(--r-md);background:var(--ice);text-wrap:pretty">{{ otherText }}</span></sc-if>
               <div style="display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:var(--s2)">
@@ -141,7 +140,7 @@ a:hover{color:var(--blue-h)}
             <div role="alert" style="padding:var(--s10) var(--s8);display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start">
               <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Pagamento recusado</span>
               <span style="font-size:19px;font-weight:600;color:var(--ink)">O banco recusou o cartão final 4412</span>
-              <span style="font-size:17px;color:var(--muted);text-wrap:pretty">Motivo informado: limite insuficiente para R$ 6.899,00. Nada foi cobrado e o plano atual continua ativo.</span>
+              <span style="font-size:17px;color:var(--muted);text-wrap:pretty">Motivo informado: limite insuficiente para {{ total }}. Nada foi cobrado e o plano atual continua ativo.</span>
               <div style="display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s2)">
                 <button onClick="{{ retryPix }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Pagar com Pix</button>
                 <button onClick="{{ retry }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Usar outro cartão</button>
@@ -156,11 +155,39 @@ a:hover{color:var(--blue-h)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;formulario&quot;,&quot;processando&quot;,&quot;aprovado&quot;,&quot;recusado&quot;],&quot;default&quot;:&quot;formulario&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;},&quot;primeiraContratacao&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
 const brl = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// cartão salvo (mascarado) vindo do cadastro: aceito sem redigitar o número
+const SAVED_CARD = '•••• •••• •••• 4412';
+// mês de referência do cenário (cartão vale até o fim do mês impresso)
+const HOJE_ANO = 2026, HOJE_MES = 11;
+const luhn = d => { let s = 0; for (let i = 0; i < d.length; i++) { let n = +d[d.length - 1 - i]; if (i % 2) { n *= 2; if (n > 9) n -= 9; } s += n; } return s % 10 === 0; };
+// devolve a mensagem de erro do campo, ou '' quando está válido
+const checkCard = {
+  num: v => { if (v.trim() === SAVED_CARD) return ''; const d = v.replace(/[\s.-]/g, ''); if (!d) return 'Informe o número do cartão.'; if (!/^\d+$/.test(d) || d.length < 13 || d.length > 19) return 'O número do cartão tem de 13 a 19 dígitos.'; return luhn(d) ? '' : 'Número do cartão inválido. Confira os dígitos.'; },
+  exp: v => { const m = v.trim().match(/^(\d{2})\s*\/\s*(\d{2})$/); if (!v.trim()) return 'Informe a validade.'; if (!m) return 'Use o formato MM/AA.'; const mm = +m[1], aa = 2000 + +m[2]; if (mm < 1 || mm > 12) return 'Mês da validade deve ser de 01 a 12.'; return aa < HOJE_ANO || (aa === HOJE_ANO && mm < HOJE_MES) ? 'Cartão vencido. Use outro cartão.' : ''; },
+  csc: v => { const d = v.trim(); if (!d) return 'Informe o CVV.'; return /^\d{3,4}$/.test(d) ? '' : 'O CVV tem 3 ou 4 dígitos.'; }
+};
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, yearly: false, method: 0, phase: null };
+  // ?ciclo=anual (vindo de Planos) abre já no ciclo anual
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, yearly: typeof location !== 'undefined' && new URLSearchParams(location.search).get('ciclo') === 'anual', method: 0, phase: null };
   componentDidMount() {
+    document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
     import('./motion.js?v=20261122b').then(m => { this.m = m; this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  // menu do telefone: Esc fecha, trava a rolagem do corpo, foco entra no menu e volta ao hambúrguer, aria-expanded no gatilho
+  onMenuKey = e => { if (e.key === 'Escape' && this.state.menuOpen && this.state.w < 768) this.setState({ menuOpen: false }); };
+  syncMenu() {
+    const open = !!this.state.menuOpen && this.state.w < 768;
+    const btn = document.querySelector('button[aria-label="Abrir menu"],button[aria-label="Fechar menu"]');
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-controls', 'menu-movel'); }
+    if (open !== !!this._menuWas) {
+      document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+      if (open) requestAnimationFrame(() => { const f = document.querySelector('#menu-movel a[href], #menu-movel button'); f && f.focus(); });
+      else if (btn && document.getElementById('menu-movel') == null && (!document.activeElement || document.activeElement === document.body)) btn.focus();
+    }
+    this._menuWas = open;
+  }
+  componentDidUpdate() { this.syncMenu(); }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); clearTimeout(this.t); }
   renderVals() {
     const { w, menuOpen, yearly, method } = this.state, isMobile = w < 768;
@@ -189,14 +216,16 @@ class Component extends DCLogic {
       lines: lines.map((l, i) => ({ k: l.k, v: l.v, note: l.note || '', hasNote: !!l.note, fs: l.total ? '19px' : '15px', fw: l.total ? 600 : 400, color: l.total ? 'var(--ink)' : 'var(--text)', border: i ? '1px solid var(--line)' : '0' })),
       total,
       // campo com erro: borda --danger e deslocamento de 3px, ida e volta, uma vez
-      expBorder: (this.state.err || {}).exp ? 'var(--danger)' : 'var(--line)', cscBorder: (this.state.err || {}).csc ? 'var(--danger)' : 'var(--line)',
-      expBad: !!(this.state.err || {}).exp, cscBad: !!(this.state.err || {}).csc, hasErr: !!((this.state.err || {}).exp || (this.state.err || {}).csc),
-      clearErr: e => { const k = e.target.dataset.field; if (k && (this.state.err || {})[k]) this.setState(s => ({ err: { ...s.err, [k]: false } })); },
+      numBorder: (this.state.err || {}).num ? 'var(--danger)' : 'var(--line)', expBorder: (this.state.err || {}).exp ? 'var(--danger)' : 'var(--line)', cscBorder: (this.state.err || {}).csc ? 'var(--danger)' : 'var(--line)',
+      numBad: !!(this.state.err || {}).num, expBad: !!(this.state.err || {}).exp, cscBad: !!(this.state.err || {}).csc,
+      numMsg: (this.state.err || {}).num || '', expMsg: (this.state.err || {}).exp || '', cscMsg: (this.state.err || {}).csc || '',
+      clearErr: e => { const k = e.target.dataset.field; if (k && (this.state.err || {})[k]) this.setState(s => ({ err: { ...s.err, [k]: '' } })); },
       pay: () => {
         if (this.state.method === 0 || this.state.method == null) {
           const root = document.querySelector('[data-motion-root]') || document;
-          const bad = {}; root.querySelectorAll('[data-field]').forEach(el => { if (!el.value.trim()) bad[el.dataset.field] = el; });
-          if (Object.keys(bad).length) { this.setState({ err: Object.fromEntries(Object.keys(bad).map(k => [k, true])) }); Object.values(bad).forEach(el => this.m && this.m.shake(el)); return; }
+          // número (Luhn, 13–19 dígitos), validade MM/AA não vencida e CVV de 3–4 dígitos
+          const bad = {}, msg = {}; root.querySelectorAll('[data-field]').forEach(el => { const f = checkCard[el.dataset.field]; const e = f ? f(el.value) : (el.value.trim() ? '' : 'Campo obrigatório.'); if (e) { bad[el.dataset.field] = el; msg[el.dataset.field] = e; } });
+          if (Object.keys(bad).length) { this.setState({ err: msg }); Object.values(bad).forEach(el => this.m && this.m.shake(el)); Object.values(bad)[0].focus(); return; }
         }
         this.setState({ phase: 'processando' }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ phase: 'aprovado' }), 1800); },
       retry: () => this.setState({ phase: 'formulario', method: 0 }), retryPix: () => this.setState({ phase: 'formulario', method: 1 })

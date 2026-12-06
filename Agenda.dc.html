@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="agenda" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -80,13 +80,13 @@ a:hover{color:var(--blue-h)}
 
       <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
         <div style="display:flex;align-items:center;gap:var(--s2)">
-          <button aria-label="Anterior" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+          <button aria-label="Dia anterior" onClick="{{ goPrev }}" disabled="{{ prevOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ prevCur }};opacity:{{ prevOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
             <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/18px 18px no-repeat;mask:url(icones/chevron-left.svg) center/18px 18px no-repeat"></span>
           </button>
-          <button aria-label="Próximo" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+          <button aria-label="Próximo dia" onClick="{{ goNext }}" disabled="{{ nextOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ nextCur }};opacity:{{ nextOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
             <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-right.svg) center/18px 18px no-repeat;mask:url(icones/chevron-right.svg) center/18px 18px no-repeat"></span>
           </button>
-          <button style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Hoje</button>
+          <button onClick="{{ goToday }}" style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;opacity:{{ todayOp }};transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Hoje</button>
           <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-left:var(--s2);white-space:nowrap">{{ rangeLabel }}</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
@@ -279,14 +279,20 @@ const WAIT = [
   ['Helena Antunes','Clínica médica · Bradesco Saúde','ontem',false]
 ];
 const WEEK = [['Seg','16'],['Ter','17'],['Qua','18'],['Qui','19'],['Sex','20'],['Sáb','21']];
+const WEEK_LONG = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const HOJE = 4; // sexta, 20/11 (índice em WEEK)
+// agora: 09:32 → o primeiro horário que ainda não começou é 10:00 (índice 4 da grade)
+const NOW_MIN = 92, NOW_IDX = Math.ceil(NOW_MIN / 30);
 const POOL = ['Rafael Mendes','Joana Pires','Ricardo Almeida','Sandra Melo','Clara Bittencourt','Otávio Rezende','Marina Coelho','Wagner Lima','Débora Fontes','Igor Sampaio','Tereza Gouveia','Fábio Nunes','Lívia Carvalho','Roberta Paiva'];
 const TYPES = ['Retorno','Primeira consulta','ECG e consulta','Retorno','Teste ergométrico'];
 const toIdx = t => { const [h, m] = t.split(':').map(Number); return (h - 8) * 2 + (m >= 30 ? 1 : 0); };
 const toTime = i => `${String(8 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`;
 
-function weekAppts(doc) {
+// semana do médico: a sexta (hoje) vem da mesma fonte da visão Dia (DAY + encaixes); os outros dias são gerados
+function weekAppts(doc, day = DAY) {
   const out = [];
   WEEK.forEach((d, di) => {
+    if (di === HOJE) { day.filter(a => a[0] === doc).forEach(a => out.push([di, a[1], a[2], a[3], a[4], a[5]])); return; }
     const pattern = di === 5 ? [0, 1, 2, 4, 5] : [0, 1, 2, 3, 5, 6, 8, 12, 13, 14, 16, 17].filter((_, k) => (k + di + doc) % 4 !== 0);
     pattern.forEach((s, k) => {
       const past = di < 4 || (di === 4 && s < 3);
@@ -296,10 +302,15 @@ function weekAppts(doc) {
   });
   return out;
 }
+// consultas de um dia da semana para os 4 médicos, no formato de DAY: [doc, start, slots, patient, type, state]
+const dayAppts = (di, day = DAY) => di === HOJE ? day : [0, 1, 2, 3].flatMap(doc => weekAppts(doc).filter(a => a[0] === di).map(a => [doc, a[1], a[2], a[3], a[4], a[5]]));
+// chave estável por consulta (dia, médico, horário original, paciente): não depende da posição na lista
+const apptKey = (di, doc, a) => `${di}-${doc}-${a[1]}-${a[3]}`;
+const noShow = a => a[5] !== 'hole';
 
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: 'dia', doc: 0, added: [], fitsDone: [], selected: null };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: 'dia', doc: 0, dia: HOJE, added: [], fitsDone: [], selected: null };
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
@@ -308,12 +319,32 @@ class Component extends DCLogic {
     this.onResize();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
-  componentWillUnmount() {
+  // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
+  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
   }
-  block(col, [_, start, slots, patient, type, state], key) {
+  block(col, [_, start, slots, patient, type, state], key, min, max) {
     const moved = this.state.moved || {};
     const i = moved[key] ?? toIdx(start);
     const drag = this.state.drag;
@@ -328,42 +359,59 @@ class Component extends DCLogic {
       op: state === 'done' ? .72 : 1, strike: state === 'off' ? 'line-through' : 'none',
       ring: isDrag ? 'var(--elev-lg)' : sel ? '0 0 0 2px var(--blue)' : 'none',
       // arrastar para remarcar: o bloco reduz e ganha sombra; o destino mostra uma linha de 2px
-      draggable: state !== 'done' ? 'true' : 'false', dragT: isDrag ? 'scale(.98)' : 'none', z: isDrag ? '4' : 'auto',
+      // finalizada e cancelada não se remarcam
+      draggable: state !== 'done' && state !== 'off' ? 'true' : 'false', dragT: isDrag ? 'scale(.98)' : 'none', z: isDrag ? '4' : 'auto',
       pe: drag && !isDrag ? 'none' : 'auto',
-      onDragStart: e => { try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', key); } catch (x) {} this.setState({ drag: { key, slots }, over: null }); },
+      onDragStart: e => { if (state === 'done' || state === 'off') { e.preventDefault(); return; } try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', key); } catch (x) {} this.setState({ drag: { key, slots, col, min, max }, over: null }); },
       onDragEnd: () => this.setState({ drag: null, over: null }),
       onClick: () => this.setState(s => ({ selected: s.selected === key ? null : key }))
     };
   }
   renderVals() {
-    const { w, menuOpen, view, doc, added, fitsDone } = this.state;
+    const { w, menuOpen, view, doc, dia, added, fitsDone } = this.state;
     const isMobile = w < 768;
     const sideRight = w >= 1440;
     const tabletDay = !isMobile && w < 1280 && view === 'dia';
     const grid = view === 'dia' || (view === 'semana' && !isMobile);
     const day = DAY.concat(added);
-    let heads, blocks, nCols;
+    // primeiro horário remarcável de cada dia: dias passados nenhum, hoje a partir de 10:00, amanhã todos
+    const minFor = di => di < HOJE ? 99 : di === HOJE ? NOW_IDX : 0;
+    // fim do expediente na grade (Configuração da Agenda): sábado até 12:00, demais dias até 18:00
+    const maxFor = di => di === 5 ? toIdx('12:00') : 20;
+    let heads, items, nCols;
     if (view === 'dia') {
       const docs = isMobile ? [doc] : [0, 1, 2, 3];
+      const today = dayAppts(dia, day);
       nCols = docs.length;
-      heads = docs.map((d, k) => ({ col: String(k + 2), title: DOCS[d].name, color: 'var(--ink)', meta: `${DOCS[d].spec}, ${DOCS[d].room} · ${day.filter(a => a[0] === d && a[5] !== 'hole').length} consultas` }));
-      blocks = day.filter(a => docs.includes(a[0])).map((a, k) => this.block(docs.indexOf(a[0]) + 2, a, 'd' + k));
+      heads = docs.map((d, k) => ({ col: String(k + 2), title: DOCS[d].name, color: 'var(--ink)', meta: `${DOCS[d].spec}, ${DOCS[d].room} · ${today.filter(a => a[0] === d && noShow(a)).length} consultas` }));
+      items = today.filter(a => docs.includes(a[0])).map(a => ({ col: docs.indexOf(a[0]) + 2, a, key: apptKey(dia, a[0], a), min: minFor(dia), max: maxFor(dia) }));
     } else {
       nCols = 6;
-      const wa = weekAppts(doc);
-      heads = WEEK.map(([d, n], k) => ({ col: String(k + 2), title: `${d} ${n}`, color: k === 4 ? 'var(--blue)' : 'var(--ink)', meta: `${wa.filter(a => a[0] === k).length} consultas` }));
-      blocks = wa.map((a, k) => this.block(a[0] + 2, a, 'w' + k));
+      const wa = weekAppts(doc, day);
+      heads = WEEK.map(([d, n], k) => ({ col: String(k + 2), title: `${d} ${n}`, color: k === HOJE ? 'var(--blue)' : 'var(--ink)', meta: `${wa.filter(a => a[0] === k && noShow(a)).length} consultas` }));
+      items = wa.map(a => ({ col: a[0] + 2, a, key: apptKey(a[0], doc, a), min: minFor(a[0]), max: maxFor(a[0]) }));
     }
+    const blocks = items.map(({ col, a, key, min, max }) => this.block(col, a, key, min, max));
+    // remarcar só para intervalo livre na mesma coluna e que ainda não passou
+    const movedNow = this.state.moved || {};
+    const occ = items.map(({ col, a, key }) => ({ col, key, i: movedNow[key] ?? toIdx(a[1]), n: a[2] }));
+    const fits = (d, i) => { const t = Math.min(i, 20 - d.slots); return t >= d.min && t + d.slots <= d.max && !occ.some(o => o.col === d.col && o.key !== d.key && o.i < t + d.slots && t < o.i + o.n) ? t : -1; };
     const { drag, over } = this.state;
-    const rows = Array.from({ length: 20 }, (_, i) => ({ row: String(i + 2), label: i % 2 ? '' : toTime(i), color: 'var(--muted)', z: drag ? '3' : 'auto', line: drag && over === i ? '2px solid var(--blue)' : i % 2 ? '1px dashed var(--ice-2)' : '1px solid var(--ice-2)', onOver: e => { if (!this.state.drag) return; e.preventDefault(); if (this.state.over !== i) this.setState({ over: i }); }, onDrop: e => { e.preventDefault(); const d = this.state.drag; if (!d) return; this.setState(st => ({ moved: { ...(st.moved || {}), [d.key]: Math.min(i, 20 - d.slots) }, drag: null, over: null })); } }));
+    const rows = Array.from({ length: 20 }, (_, i) => ({ row: String(i + 2), label: i % 2 ? '' : toTime(i), color: 'var(--muted)', z: drag ? '3' : 'auto', line: drag && over === i ? '2px solid var(--blue)' : i % 2 ? '1px dashed var(--ice-2)' : '1px solid var(--ice-2)', onOver: e => { const d = this.state.drag; if (!d) return; if (fits(d, i) < 0) { try { e.dataTransfer.dropEffect = 'none'; } catch (x) {} if (this.state.over !== null) this.setState({ over: null }); return; } e.preventDefault(); if (this.state.over !== i) this.setState({ over: i }); }, onDrop: e => { e.preventDefault(); const d = this.state.drag; if (!d) return; const t = fits(d, i); if (t < 0) return this.setState({ drag: null, over: null }); this.setState(st => ({ moved: { ...(st.moved || {}), [d.key]: t }, drag: null, over: null })); } }));
     // now: 09:32
     const nowMin = 92;
     const nowRow = Math.floor(nowMin / 30) + 2;
     const nowOffset = ((nowMin % 30) / 30 * 56).toFixed(1) + 'px';
-    const free = [0,1,2,3].reduce((n, d) => n + 0, 0);
+    // horários livres hoje à tarde (13:00–18:00, meias horas da grade) nos 4 médicos, com encaixes e remarcações
+    const busy = new Set();
+    day.filter(a => a[5] !== 'hole' && a[5] !== 'off').forEach(a => { const i0 = movedNow[apptKey(HOJE, a[0], a)] ?? toIdx(a[1]); for (let j = i0; j < i0 + a[2]; j++) busy.add(a[0] + ':' + j); });
+    const free = [0, 1, 2, 3].reduce((n, d) => n + Array.from({ length: 10 }, (_, j) => j + 10).filter(j => !busy.has(d + ':' + j)).length, 0);
+    // contagens do dia saem da própria grade
+    const shown = dayAppts(dia, day), nAppts = shown.filter(noShow).length, nHoles = shown.length - nAppts;
+    const weekCount = di => [0, 1, 2, 3].reduce((n, d) => n + weekAppts(d, day).filter(a => a[0] === di && noShow(a)).length, 0);
     const views = [['dia','Dia'],['semana','Semana'],['mes','Mês']];
     const vi = views.findIndex(v => v[0] === view);
-    const fits = FITS.map((f, k) => ({ ...f, k })).filter(f => !fitsDone.includes(f.k));
+    const pend = FITS.map((f, k) => ({ ...f, k })).filter(f => !fitsDone.includes(f.k));
     // month: Nov 2026 starts Sunday
     const month = Array.from({ length: 35 }, (_, i) => {
       const dnum = i + 1;
@@ -371,18 +419,24 @@ class Component extends DCLogic {
       const sunday = i % 7 === 0;
       const isToday = dnum === 20;
       const past = dnum < 20;
-      const count = inMonth && !sunday ? (i % 7 === 6 ? 14 : 30 + ((dnum * 7) % 11)) : 0;
+      // semana de 16 a 21 vem da mesma fonte das visões Dia e Semana; o resto do mês é estimado
+      const inWeek = dnum >= 16 && dnum <= 21;
+      const count = inMonth && !sunday ? (inWeek ? weekCount(dnum - 16) : i % 7 === 6 ? 14 : 30 + ((dnum * 7) % 11)) : 0;
       const occ = inMonth && !sunday ? Math.min(100, Math.round(count / (i % 7 === 6 ? 16 : 44) * 100)) : 0;
       return {
-        day: inMonth ? String(dnum) : '', showInfo: inMonth && !sunday && !isMobile,
+        count, day: inMonth ? String(dnum) : '', showInfo: inMonth && !sunday && !isMobile,
         info: `${count} consultas`, occ: occ + '%', occOp: past ? .4 : 1,
-        bg: inMonth ? (sunday ? 'var(--surface)' : 'var(--ice)') : 'var(--surface)', hover: inMonth && !sunday ? 'var(--ice-2)' : 'var(--surface)',
+        bg: inMonth ? (sunday ? 'var(--surface)' : 'var(--ice)') : 'var(--surface)', hover: inWeek ? 'var(--ice-2)' : inMonth && !sunday ? 'var(--ice)' : 'var(--surface)',
         color: isToday ? 'var(--blue)' : inMonth && !sunday ? 'var(--ink)' : 'var(--muted)', weight: isToday ? 600 : 500,
-        ring: isToday ? 'inset 0 0 0 2px var(--blue)' : 'none', cursor: inMonth && !sunday ? 'pointer' : 'default',
-        onClick: () => inMonth && !sunday && dnum === 20 && this.setState({ view: 'dia' })
+        // só os dias com agenda carregada (16 a 21) abrem a visão Dia
+        ring: isToday ? 'inset 0 0 0 2px var(--blue)' : 'none', cursor: inWeek ? 'pointer' : 'default',
+        onClick: () => inWeek && this.setState({ view: 'dia', dia: dnum - 16 })
       };
     });
-    const wa = weekAppts(doc);
+    const wa = weekAppts(doc, day).filter(noShow);
+    const monthTotal = month.reduce((n, m) => n + m.count, 0);
+    // navegação: na visão Dia anda pelos dias da semana carregada (16 a 21); semana e mês só têm a atual
+    const canPrev = view === 'dia' && dia > 0, canNext = view === 'dia' && dia < WEEK.length - 1;
     return {
       rootRef: this.rootRef,
       isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
@@ -390,8 +444,12 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      subtitle: view === 'dia' ? '25 consultas em 4 salas · 1 horário furado' : view === 'semana' ? `${DOCS[doc].name} · ${wa.length} consultas na semana` : 'Novembro de 2026 · 684 consultas marcadas',
-      rangeLabel: view === 'dia' ? 'Sexta, 20 de novembro' : view === 'semana' ? '16 a 21 de novembro' : 'Novembro de 2026',
+      subtitle: view === 'dia' ? `${nAppts} consultas em 4 salas` + (nHoles ? ` · ${nHoles} ${nHoles === 1 ? 'horário furado' : 'horários furados'}` : '') : view === 'semana' ? `${DOCS[doc].name} · ${wa.length} consultas na semana` : `Novembro de 2026 · ${monthTotal.toLocaleString('pt-BR')} consultas marcadas`,
+      rangeLabel: view === 'dia' ? `${WEEK_LONG[dia]}, ${WEEK[dia][1]} de novembro` : view === 'semana' ? '16 a 21 de novembro' : 'Novembro de 2026',
+      prevOff: !canPrev, nextOff: !canNext, prevOp: canPrev ? '1' : '.4', nextOp: canNext ? '1' : '.4', prevCur: canPrev ? 'pointer' : 'default', nextCur: canNext ? 'pointer' : 'default',
+      todayOp: view === 'dia' && dia === HOJE ? '.4' : '1',
+      goPrev: () => canPrev && this.setState({ dia: dia - 1, selected: null }), goNext: () => canNext && this.setState({ dia: dia + 1, selected: null }),
+      goToday: () => this.setState({ view: 'dia', dia: HOJE, selected: null }),
       views: views.map(([k, label], i) => ({ label, color: i === vi ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ view: k }) })),
       segX: `translateX(${vi * 88}px)`,
       showDocSelect: view === 'semana' && !isMobile,
@@ -406,16 +464,16 @@ class Component extends DCLogic {
       gridCols: tabletDay ? `56px repeat(${nCols}, calc((100% - 56px - 16px) / 3))` : `56px repeat(${nCols}, minmax(0,1fr))`,
       gridOv: tabletDay ? 'auto' : 'visible', gridSnap: tabletDay ? 'x proximity' : 'none', gridMinW: '0', gridBleed: '0', gridBleedPad: '0',
       heads, rows, blocks,
-      showNow: view === 'dia',
+      showNow: view === 'dia' && dia === HOJE,
       nowRow: String(nowRow), nowOffset, nowLabel: '09:32', nowCols: '2 / -1',
-      weekList: WEEK.map(([d, n], k) => ({ title: `${d}, ${n} de novembro`, color: k === 4 ? 'var(--blue)' : 'var(--ink)', count: `${wa.filter(a => a[0] === k).length} consultas`, items: wa.filter(a => a[0] === k).map(a => ({ time: a[1], patient: a[3], type: a[4] })) })),
+      weekList: WEEK.map(([d, n], k) => ({ title: `${d}, ${n} de novembro`, color: k === HOJE ? 'var(--blue)' : 'var(--ink)', count: `${wa.filter(a => a[0] === k).length} consultas`, items: wa.filter(a => a[0] === k).map(a => ({ time: a[1], patient: a[3], type: a[4] })) })),
       weekdays: isMobile ? ['D','S','T','Q','Q','S','S'] : ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],
       month, cellH: isMobile ? '48px' : '104px', cellPad: isMobile ? '8px' : '12px', monthPad: isMobile ? '12px' : '20px', monthGap: isMobile ? '4px' : '8px',
-      freeCount: String(Math.max(0, 6 - added.length)),
+      freeCount: String(free),
       freeLabel: 'horários livres hoje à tarde',
-      fitCount: `${fits.length} pedidos`,
-      fits: fits.map(f => ({ name: f.name, want: f.want, pref: f.pref, slot: f.slot, doc: DOCS[f.doc].name, onFit: () => this.setState(s => ({ fitsDone: s.fitsDone.concat(f.k), added: s.added.concat([[f.doc, f.slot, 1, f.name, f.type, 'ok']]), view: 'dia' })) })),
-      fitsEmpty: fits.length === 0,
+      fitCount: `${pend.length} ${pend.length === 1 ? 'pedido' : 'pedidos'}`,
+      fits: pend.map(f => ({ name: f.name, want: f.want, pref: f.pref, slot: f.slot, doc: DOCS[f.doc].name, onFit: () => this.setState(s => ({ fitsDone: s.fitsDone.concat(f.k), added: s.added.concat([[f.doc, f.slot, 1, f.name, f.type, 'ok']]), view: 'dia', dia: HOJE })) })),
+      fitsEmpty: pend.length === 0,
       waitlist: WAIT.map(([name, meta, since, old]) => ({ name, meta, since, sinceFg: old ? 'var(--warn)' : 'var(--muted)' }))
     };
   }

@@ -68,7 +68,7 @@ a:hover{color:var(--blue-h)}
         <div ref="{{ fixRef }}" style="position:relative;display:flex;flex-direction:column;gap:2px">
           <sc-for list="{{ pinRows }}" as="it" hint-placeholder-count="1">
             <div data-sb-row="{{ it.id }}" onMouseEnter="{{ it.enter }}" onMouseLeave="{{ it.leave }}" onContextMenu="{{ it.ctx }}" onPointerDown="{{ it.down }}" onPointerUp="{{ it.up }}" onPointerCancel="{{ it.up }}" style="position:relative;flex:none;border-radius:var(--r-md);transform:{{ it.tf }};transition:{{ it.tr }};z-index:{{ it.z }};box-shadow:{{ it.shadow }};background:{{ it.rowBg }}">
-              <button data-tour="nav-{{ it.id }}" data-sb-focus="item:{{ it.id }}" aria-current="{{ it.current }}" onClick="{{ it.onClick }}" onKeyDown="{{ it.key }}" style="width:100%;height:{{ z.itemH }};border:0;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:0 {{ it.padR }} 0 14px;border-radius:var(--r-md);background:{{ it.bg }};color:{{ it.color }};--ic:{{ it.icon }};--fo:{{ it.fo }};font:inherit;font-size:{{ z.fs }};font-weight:{{ it.weight }};text-align:left;white-space:nowrap;transition:background .16s,color .16s" style-hover="background:var(--new-bg);color:var(--blue-h);--ic:var(--blue-h);--fo:1">
+              <button data-tour="nav-{{ it.id }}" data-sb-focus="item:{{ it.id }}" aria-label="{{ it.aria }}" aria-current="{{ it.current }}" onClick="{{ it.onClick }}" onKeyDown="{{ it.key }}" style="width:100%;height:{{ z.itemH }};border:0;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:0 {{ it.padR }} 0 14px;border-radius:var(--r-md);background:{{ it.bg }};color:{{ it.color }};--ic:{{ it.icon }};--fo:{{ it.fo }};font:inherit;font-size:{{ z.fs }};font-weight:{{ it.weight }};text-align:left;white-space:nowrap;transition:background .16s,color .16s" style-hover="background:var(--new-bg);color:var(--blue-h);--ic:var(--blue-h);--fo:1">
                 <span style="position:relative;width:{{ z.isz }};height:{{ z.isz }};flex:none">
                   <span style="position:absolute;inset:0;opacity:{{ it.iconOp }};transition:opacity .16s">
                     <span style="position:absolute;inset:0;background:var(--ic);opacity:calc(1 - var(--fo,0));transition:background .16s,opacity .16s;-webkit-mask:{{ it.mask }};mask:{{ it.mask }}"></span>
@@ -103,7 +103,7 @@ a:hover{color:var(--blue-h)}
         <sc-for list="{{ groups }}" as="g" hint-placeholder-count="6">
           <div style="display:flex;flex-direction:column;gap:2px;padding-top:{{ g.padTop }};border-top:{{ g.divider }}">
             <sc-if value="{{ g.showHeader }}" hint-placeholder-val="{{ true }}">
-              <button onClick="{{ g.toggle }}" aria-expanded="{{ g.ariaOpen }}" style="height:{{ z.headH }};padding:0 var(--s3) 0 14px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font:inherit;font-size:{{ z.headFs }};font-weight:{{ z.headFw }};color:{{ z.headFg }};border-radius:var(--r-sm);white-space:nowrap;transition:color .16s" style-hover="color:var(--ink)">
+              <button data-sb-focus="group:{{ g.id }}" onClick="{{ g.toggle }}" aria-expanded="{{ g.ariaOpen }}" style="height:{{ z.headH }};padding:0 var(--s3) 0 14px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font:inherit;font-size:{{ z.headFs }};font-weight:{{ z.headFw }};color:{{ z.headFg }};border-radius:var(--r-sm);white-space:nowrap;transition:color .16s" style-hover="color:var(--ink)">
                 <span>{{ g.label }}</span>
                 <span style="width:{{ z.chev }};height:{{ z.chev }};flex:none;background:currentColor;transform:{{ g.chev }};transition:transform .2s var(--e-soft);-webkit-mask:url(icones/chevron-down.svg) center/100% 100% no-repeat;mask:url(icones/chevron-down.svg) center/100% 100% no-repeat"></span>
               </button>
@@ -111,7 +111,7 @@ a:hover{color:var(--blue-h)}
             <sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
               <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="5">
                 <div data-sb-row="{{ it.id }}" onMouseEnter="{{ it.enter }}" onMouseLeave="{{ it.leave }}" onContextMenu="{{ it.ctx }}" onPointerDown="{{ it.down }}" onPointerUp="{{ it.up }}" onPointerCancel="{{ it.up }}" style="position:relative;flex:none;border-radius:var(--r-md);background:{{ it.rowBg }}">
-                  <button data-tour="nav-{{ it.id }}" data-sb-focus="item:{{ it.id }}" aria-current="{{ it.current }}" onClick="{{ it.onClick }}" onKeyDown="{{ it.key }}" style="width:100%;height:{{ z.itemH }};border:0;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:0 {{ it.padR }} 0 14px;border-radius:var(--r-md);background:{{ it.bg }};color:{{ it.color }};--ic:{{ it.icon }};--fo:{{ it.fo }};font:inherit;font-size:{{ z.fs }};font-weight:{{ it.weight }};text-align:left;white-space:nowrap;transition:background .16s,color .16s" style-hover="background:var(--new-bg);color:var(--blue-h);--ic:var(--blue-h);--fo:1">
+                  <button data-tour="nav-{{ it.id }}" data-sb-focus="item:{{ it.id }}" aria-label="{{ it.aria }}" aria-current="{{ it.current }}" onClick="{{ it.onClick }}" onKeyDown="{{ it.key }}" style="width:100%;height:{{ z.itemH }};border:0;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:0 {{ it.padR }} 0 14px;border-radius:var(--r-md);background:{{ it.bg }};color:{{ it.color }};--ic:{{ it.icon }};--fo:{{ it.fo }};font:inherit;font-size:{{ z.fs }};font-weight:{{ it.weight }};text-align:left;white-space:nowrap;transition:background .16s,color .16s" style-hover="background:var(--new-bg);color:var(--blue-h);--ic:var(--blue-h);--fo:1">
                     <span style="position:relative;width:{{ z.isz }};height:{{ z.isz }};flex:none">
                       <span style="position:absolute;inset:0;background:var(--ic);opacity:calc(1 - var(--fo,0));transition:background .16s,opacity .16s;-webkit-mask:{{ it.mask }};mask:{{ it.mask }}"></span>
                       <span style="position:absolute;inset:0;background:var(--ic);opacity:var(--fo,0);transition:background .16s,opacity .16s;-webkit-mask:{{ it.maskF }};mask:{{ it.maskF }}"></span>
@@ -137,7 +137,7 @@ a:hover{color:var(--blue-h)}
     <div style="flex:none;padding:var(--s3);display:flex;flex-direction:column;gap:2px">
       <sc-for list="{{ footRows }}" as="it" hint-placeholder-count="1">
         <div data-sb-row="{{ it.id }}" onMouseEnter="{{ it.enter }}" onMouseLeave="{{ it.leave }}" onContextMenu="{{ it.ctx }}" onPointerDown="{{ it.down }}" onPointerUp="{{ it.up }}" onPointerCancel="{{ it.up }}" style="position:relative;flex:none;border-radius:var(--r-md);background:{{ it.rowBg }}">
-          <button data-tour="nav-{{ it.id }}" data-sb-focus="item:{{ it.id }}" aria-current="{{ it.current }}" onClick="{{ it.onClick }}" onKeyDown="{{ it.key }}" style="width:100%;height:{{ z.itemH }};border:0;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:0 {{ it.padR }} 0 14px;border-radius:var(--r-md);background:{{ it.bg }};color:{{ it.footFg }};--ic:{{ it.footFg }};--fo:{{ it.fo }};font:inherit;font-size:{{ z.fs }};font-weight:{{ it.weight }};text-align:left;white-space:nowrap;transition:background .16s,color .16s" style-hover="background:var(--ice);--fo:1">
+          <button data-tour="nav-{{ it.id }}" data-sb-focus="item:{{ it.id }}" aria-label="{{ it.aria }}" aria-current="{{ it.current }}" onClick="{{ it.onClick }}" onKeyDown="{{ it.key }}" style="width:100%;height:{{ z.itemH }};border:0;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:0 {{ it.padR }} 0 14px;border-radius:var(--r-md);background:{{ it.bg }};color:{{ it.footFg }};--ic:{{ it.footFg }};--fo:{{ it.fo }};font:inherit;font-size:{{ z.fs }};font-weight:{{ it.weight }};text-align:left;white-space:nowrap;transition:background .16s,color .16s" style-hover="background:var(--ice);--fo:1">
             <span style="position:relative;width:{{ z.isz }};height:{{ z.isz }};flex:none">
               <span style="position:absolute;inset:0;background:var(--ic);opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:{{ it.mask }};mask:{{ it.mask }}"></span>
               <span style="position:absolute;inset:0;background:var(--ic);opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:{{ it.maskF }};mask:{{ it.maskF }}"></span>
@@ -201,7 +201,7 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ sheetOn }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ sheetClose }}" style="position:fixed;inset:0;z-index:5;background:rgba(17,19,21,.32);display:flex;align-items:flex-end;justify-content:center">
-      <div role="dialog" aria-label="{{ sheetTitle }}" onClick="{{ stop }}" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card) var(--r-card) 0 0;padding:var(--s2) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px">
+      <div ref="{{ sheetRef }}" role="dialog" aria-modal="true" aria-label="{{ sheetTitle }}" onClick="{{ stop }}" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card) var(--r-card) 0 0;padding:var(--s2) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px">
         <span style="padding:var(--s3) 14px var(--s2);font-size:15px;color:var(--muted)">{{ sheetTitle }}</span>
         <button onClick="{{ sheetToggle }}" aria-disabled="{{ sheetDis }}" style="height:52px;border:0;border-radius:var(--r-md);background:transparent;display:flex;align-items:center;gap:var(--s3);padding:0 14px;font:inherit;font-size:17px;color:{{ sheetFg }};cursor:pointer;text-align:left" style-hover="background:var(--ice)">
           <span style="width:22px;height:22px;flex:none;background:currentColor;-webkit-mask:{{ sheetMask }};mask:{{ sheetMask }}"></span>
@@ -272,7 +272,7 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia && wind
 
 class Component extends DCLogic {
   state = { closed: {}, more: false, open: false, settled: false, pins: null, hover: null, focusPin: null, tip: null, ctx: null, drag: null, sheet: null, edit: false, live: '', touch: false, sheetNav: false };
-  asideRef = React.createRef(); panelRef = React.createRef(); navRef = React.createRef(); fixRef = React.createRef(); ctxRef = React.createRef();
+  asideRef = React.createRef(); panelRef = React.createRef(); navRef = React.createRef(); fixRef = React.createRef(); ctxRef = React.createRef(); sheetRef = React.createRef();
   T = {};
 
   profile() { return this.props.profile || 'clinica'; }
@@ -330,9 +330,24 @@ class Component extends DCLogic {
     document.addEventListener('visibilitychange', this.onHide);
     window.addEventListener('blur', this.onWinBlur);
     window.addEventListener('pagehide', this.onWinBlur);
-    this.onDocKey = e => { if (e.key === 'Escape') { if (this.state.ctx) this.closeCtx(true); else if (this.state.sheetNav) this.setState({ sheetNav: false }); } };
+    // Esc: menu de contexto, folha, navegação em folha e, por fim, a barra aberta por ponteiro ou foco (WCAG 1.4.13).
+    // Recolhida por Esc, o foco fica onde está e a barra não reabre por foco até ele sair dela.
+    this.onDocKey = e => {
+      if (e.key !== 'Escape') return;
+      if (this.state.ctx) this.closeCtx(true);
+      else if (this.state.sheet) this.closeSheet();
+      else if (this.state.sheetNav) this.setState({ sheetNav: false });
+      else if (this.state.open && !this.props.full && this.props.demo == null) {
+        // o alfinete some no trilho: o foco passa para o item da mesma linha
+        const f = document.activeElement, k = f && f.dataset && f.dataset.sbFocus;
+        if (k && k.startsWith('pin:') && this.panelRef.current && this.panelRef.current.contains(f)) this.refocus = 'item:' + k.slice(4);
+        this.escHold = true; this.forceClose();
+      }
+    };
     document.addEventListener('pointerdown', this.onDocDown, true);
     document.addEventListener('keydown', this.onDocKey);
+    // tela cheia do telefone (menu aberto): o foco entra no menu
+    if (this.props.full && !this.isDemo()) this.later('fullFocus', () => { const a = this.asideRef.current; if (a && !a.contains(document.activeElement)) { const f = a.querySelector('a[href], button'); f && f.focus(); } }, 0);
     const dt = this.props.demoTip;
     if (dt) this.later('demotip', () => {
       const p = this.panelRef.current; if (!p) return;
@@ -367,10 +382,16 @@ class Component extends DCLogic {
     if (this.flip) { const snap = this.flip; this.flip = null; this.runFlip(snap); }
     if (this.refocus) {
       const f = this.refocus; this.refocus = null;
-      const p = this.panelRef.current;
-      const el = p && (p.querySelector(`[data-sb-focus="${f}"]`) || p.querySelector(`[data-sb-focus="item:${f.split(':')[1]}"]`));
-      el && el.focus({ preventScroll: false });
+      const p = this.panelRef.current, id = f.split(':')[1], c = this.catalog()[id];
+      // o item pode ter voltado para um grupo recolhido: o foco vai para o cabeçalho desse grupo
+      const el = p && (p.querySelector(`[data-sb-focus="${f}"]`) || p.querySelector(`[data-sb-focus="item:${id}"]`) || (c && p.querySelector(`[data-sb-focus="group:${c.group}"]`)));
+      if (el) el.focus({ preventScroll: false });
+      // sem alvo, o elemento focado saiu do DOM sem blur: zera o foco interno para a barra poder recolher
+      else if (!p || !p.contains(document.activeElement)) { this.focusInside = false; this.recheck(); }
     }
+    // folha aberta (estado anterior guardado aqui; componentDidUpdate só recebe prevProps): o foco entra na 1ª ação
+    if (this.state.sheet && !this._sheetWas) { const b = this.sheetRef.current && this.sheetRef.current.querySelector('button'); b && b.focus(); }
+    this._sheetWas = !!this.state.sheet;
     if (this.focusCtx) { this.focusCtx = false; const m = this.ctxRef.current; const b = m && m.querySelector('[data-sb-ctx]'); b && b.focus(); }
   }
   checkMore = () => {
@@ -411,7 +432,7 @@ class Component extends DCLogic {
   };
   onFocusIn = e => {
     const vis = e.target && e.target.matches && e.target.matches(':focus-visible');
-    if (!vis) return;
+    if (!vis || this.escHold) return;
     this.focusInside = true; this.clear('close');
     if (this.canHover() && !this.state.open) this.doOpen();
   };
@@ -419,7 +440,7 @@ class Component extends DCLogic {
     const p = this.panelRef.current;
     if (p && e.relatedTarget && p.contains(e.relatedTarget)) return;
     if (this.ctxRef.current && e.relatedTarget && this.ctxRef.current.contains(e.relatedTarget)) return;
-    this.focusInside = false;
+    this.focusInside = false; this.escHold = false;
     if (this.canHover()) this.recheck();
   };
   // tablet sem ponteiro fino: tocar no trilho abre a navegação em folha
@@ -501,6 +522,8 @@ class Component extends DCLogic {
     if (refocus && c.id) this.refocus = 'item:' + c.id;
     this.setState({ ctx: null }, () => this.recheck());
   };
+  // folha de toque longo: fecha e devolve o foco ao item
+  closeSheet = () => { const sh = this.state.sheet; if (!sh) return; this.refocus = 'item:' + sh.id; this.setState({ sheet: null }); };
   ctxKey = e => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     const items = [...this.ctxRef.current.querySelectorAll('button')]; const i = items.indexOf(document.activeElement);
@@ -592,7 +615,7 @@ class Component extends DCLogic {
         this.move(id, to, 'item:' + id);
       };
       return {
-        id, label: c.label, badge: c.badge, hasBadge: !!c.badge && expanded, count: c.count, hasCount: !!c.count && expanded, dot: !!c.count && !expanded,
+        id, label: c.label, aria: expanded ? undefined : c.label, badge: c.badge, hasBadge: !!c.badge && expanded, count: c.count, hasCount: !!c.count && expanded, dot: !!c.count && !expanded,
         current: on ? 'page' : 'false',
         padR: expanded ? '44px' : '14px',
         mask: c.icon === 'wa' ? 'url(icones/whatsapp.png) center/100% 100% no-repeat' : LIN(c.icon),
@@ -653,7 +676,7 @@ class Component extends DCLogic {
     const groups = visGroups.map(({ g, items }, gi) => {
       const open = !expanded || !g.label || !s.closed[g.id];
       return {
-        label: g.label, open, showHeader: expanded && !!g.label, ariaOpen: open ? 'true' : 'false',
+        id: g.id, label: g.label, open, showHeader: expanded && !!g.label, ariaOpen: open ? 'true' : 'false',
         chev: open ? 'rotate(180deg)' : 'rotate(0deg)',
         divider: !expanded && gi > 0 ? '1px solid var(--line)' : '0',
         padTop: !expanded && gi > 0 ? '12px' : '0',
@@ -683,7 +706,7 @@ class Component extends DCLogic {
     const panelW = full ? '100%' : demo === 'transicao' ? '168px' : expanded ? '272px' : '72px';
     return {
       z, groups, pinRows, footRows, expanded,
-      asideRef: this.asideRef, panelRef: this.panelRef, navRef: this.navRef, fixRef: this.fixRef, ctxRef: this.ctxRef,
+      asideRef: this.asideRef, panelRef: this.panelRef, navRef: this.navRef, fixRef: this.fixRef, ctxRef: this.ctxRef, sheetRef: this.sheetRef,
       minW: full ? '100%' : '0px', panelW,
       veilOp: !full && !sheetNav && open ? 1 : 0,
       height: full ? '100%' : (P.height || '100svh'),
@@ -695,7 +718,7 @@ class Component extends DCLogic {
         return {
           panelBg: !glass ? 'var(--surface)' : !ok ? (esc ? 'rgba(18,24,41,.96)' : 'rgba(255,255,255,.96)') : (esc ? 'rgba(18,24,41,.72)' : 'rgba(255,255,255,.72)'),
           panelBlur: glass && ok ? 'blur(24px) saturate(1.6)' : 'none',
-          panelLine: glass && esc ? 'rgba(150,170,255,.14)' : 'var(--line)',
+          panelLine: 'var(--line)',   // fio de 1px em --line nos dois temas (CLAUDE.md · Vidro)
           panelWC: !full && open && !settled ? 'opacity' : 'auto',
         };
       })(),
@@ -738,8 +761,8 @@ class Component extends DCLogic {
       sheetOn: !!shItem, sheetTitle: shItem ? shItem.label : '',
       sheetLabel: shPinned ? 'Desafixar' : 'Fixar', sheetMask: LIN(shPinned ? 'pin-off' : 'pin').replace('100% 100%', '22px 22px'),
       sheetDis: shDis ? 'true' : 'false', sheetFg: shDis ? 'var(--muted)' : 'var(--ink)', sheetLimit: !!shDis,
-      sheetToggle: () => { if (shDis || !shItem) return; const id = shItem.id; this.setState({ sheet: null }); this.togglePin(id); },
-      sheetClose: () => this.setState({ sheet: null }), stop: e => e.stopPropagation(),
+      sheetToggle: () => { if (shDis || !shItem) return; const id = shItem.id; this.setState({ sheet: null }); this.togglePin(id, 'item:' + id); },
+      sheetClose: this.closeSheet, stop: e => e.stopPropagation(),
       live: s.live
     };
   }

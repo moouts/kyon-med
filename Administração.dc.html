@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="{{ section }}" full="{{ true }}" on-navigate="{{ onNav }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -78,9 +78,9 @@ a:hover{color:var(--blue-h)}
         </sc-for>
       </div>
 
-      <form onInput="{{ markDirty }}" onChange="{{ markDirty }}" onSubmit="{{ onSave }}" data-rv="" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;position:relative">
+      <form key="{{ formKey }}" ref="{{ formRef }}" onInput="{{ markDirty }}" onChange="{{ markDirty }}" onSubmit="{{ onSave }}" data-rv="" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;position:relative">
 
-        <sc-if value="{{ isPerfil }}" hint-placeholder-val="{{ false }}">
+        <div style="display:{{ perfilDisp }}">
           <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Dados pessoais</h2>
             <div style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5)">
@@ -109,9 +109,9 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-for>
           </div>
-        </sc-if>
+        </div>
 
-        <sc-if value="{{ isClinica }}" hint-placeholder-val="{{ true }}">
+        <div style="display:{{ clinicaDisp }}">
           <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s3)">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Dados da clínica</h2>
@@ -149,9 +149,9 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-for>
           </div>
-        </sc-if>
+        </div>
 
-        <sc-if value="{{ isCert }}" hint-placeholder-val="{{ false }}">
+        <div style="display:{{ certDisp }}">
           <div style="padding:var(--s6);display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5);align-items:stretch">
             <div style="background:var(--ice);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
               <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">267 dias</span>
@@ -186,12 +186,13 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-for>
           </div>
-        </sc-if>
+        </div>
 
-        <sc-if value="{{ isPerm }}" hint-placeholder-val="{{ false }}">
+        <div style="display:{{ permDisp }}">
           <div style="padding:var(--s6) var(--s6) var(--s2);display:flex;flex-direction:column;gap:var(--s1)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Permissões por função</h2>
             <span style="font-size:15px;color:var(--muted)">Vale para todas as pessoas com a mesma função nesta clínica.</span>
+            <span role="status" aria-live="polite" style="font-size:14px;font-weight:500;color:var(--warn);min-height:0">{{ permMsg }}</span>
           </div>
           <div style="overflow-x:auto">
             <div style="min-width:620px">
@@ -218,7 +219,7 @@ a:hover{color:var(--blue-h)}
               </sc-for>
             </div>
           </div>
-        </sc-if>
+        </div>
 
         <sc-if value="{{ isInteg }}" hint-placeholder-val="{{ false }}">
           <div style="padding:var(--s2) 0">
@@ -278,6 +279,9 @@ const INTEG = [
   ['nfse','Nota fiscal de serviço','Prefeitura de São Paulo · emissão automática','off','file-text','var(--muted)'],
   ['conta','Exportação para contabilidade','Arquivo mensal para o escritório contábil','off','file-spreadsheet','var(--muted)']
 ];
+// permissão que depende de outra: marcar a de cima marca a base; desmarcar a base desmarca a de cima
+const DEPS = { 'pr-ed': 'pr-ver', 'ag-ed': 'ag-ver', 'wa-ia': 'wa-resp', 'fi-est': 'fi-ver', 'fi-rep': 'fi-ver' };
+const PLABEL = Object.fromEntries(PERMS.filter(p => p[0] !== 'g').map(p => [p[0], p[1]]));
 const IST = { ok: ['Conectado','var(--ok-bg)','var(--ok-text)','Configurar'], err: ['Erro na conexão','var(--danger-bg)','var(--danger-text)','Reconectar'], off: ['Desconectado','var(--ice)','var(--muted)','Conectar'] };
 
 class Component extends DCLogic {
@@ -289,8 +293,34 @@ class Component extends DCLogic {
     days: Object.fromEntries(DAYS.map(d => [d[0], d[1]])),
     perms: Object.fromEntries(PERMS.filter(p => p[0] !== 'g').map(p => [p[0], p[2].slice()])),
     integ: Object.fromEntries(INTEG.map(i => [i[0], i[3]])),
-    certFile: null, formKey: 0
+    certFile: null, formKey: 0, permMsg: ''
   };
+  formRef = React.createRef();
+  // o que foi salvo por último: Descartar volta para cá
+  saved = { toggles: this.state.toggles, days: this.state.days, perms: this.state.perms, certFile: null };
+  savedFields = null;
+  // campos de texto/seleção do formulário (não controlados): lê e reaplica pelo índice
+  fields() { const f = this.formRef.current; return f ? [...f.elements].filter(el => /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && el.type !== 'file') : []; }
+  discard() {
+    const keep = this.savedFields;
+    this.setState(s => ({ ...this.saved, dirty: false, permMsg: '', formKey: s.formKey + 1 }), () => {
+      if (keep) this.fields().forEach((el, i) => { if (i < keep.length) { if (el.type === 'checkbox' || el.type === 'radio') el.checked = keep[i]; else el.value = keep[i]; } });
+    });
+  }
+  togglePerm(key, ri) {
+    this.setState(s => {
+      const perms = { ...s.perms };
+      const row = perms[key].slice();
+      const turnOn = !row[ri];
+      // ao menos uma função precisa poder alterar permissões, senão a clínica fica sem administração
+      if (key === 'ad-perm' && !turnOn && row.filter(Boolean).length <= 1) return { permMsg: 'Ao menos uma função precisa poder alterar permissões e usuários.' };
+      row[ri] = turnOn ? 1 : 0; perms[key] = row;
+      let permMsg = '';
+      if (turnOn && DEPS[key] && !perms[DEPS[key]][ri]) { const b = perms[DEPS[key]].slice(); b[ri] = 1; perms[DEPS[key]] = b; permMsg = `“${PLABEL[DEPS[key]]}” foi marcado junto para ${ROLES[ri]}: é necessário para “${PLABEL[key]}”.`; }
+      if (!turnOn) Object.keys(DEPS).filter(k => DEPS[k] === key && perms[k][ri]).forEach(k => { const t = perms[k].slice(); t[ri] = 0; perms[k] = t; permMsg = `“${PLABEL[k]}” foi desmarcado junto para ${ROLES[ri]}: depende de “${PLABEL[key]}”.`; });
+      return { perms, dirty: true, permMsg };
+    });
+  }
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
@@ -301,8 +331,29 @@ class Component extends DCLogic {
   }
   componentDidUpdate(prev) {
     if (prev.section !== this.props.section && this.props.section) this.setState({ section: this.props.section, dirty: false, savedAt: null });
+    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+  }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
   }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; 
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
@@ -313,7 +364,8 @@ class Component extends DCLogic {
     const { w, menuOpen, section, dirty, savedAt, toggles, days, perms, integ, certFile } = this.state;
     const isMobile = w < 768;
     const narrow = w < 1000;
-    const go = k => SECTIONS[k] && this.setState({ section: k, menuOpen: false, dirty: false, savedAt: null });
+    // trocar de aba não apaga nada: as seções ficam montadas (só escondidas) e a pendência continua valendo
+    const go = k => SECTIONS[k] && this.setState({ section: k, menuOpen: false, permMsg: '' });
     return {
       rootRef: this.rootRef,
       isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
@@ -324,14 +376,22 @@ class Component extends DCLogic {
       section, title: SECTIONS[section][0], subtitle: SECTIONS[section][1],
       tabs: TABS.map(([k, label]) => ({ label, bg: k === section ? 'var(--new-bg)' : 'var(--surface)', fg: k === section ? 'var(--blue-h)' : 'var(--text)', hover: k === section ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => go(k) })),
       isPerfil: section === 'perfil', isClinica: section === 'clinica', isCert: section === 'certificado', isPerm: section === 'permissoes', isInteg: section === 'integracoes',
+      perfilDisp: section === 'perfil' ? 'contents' : 'none', clinicaDisp: section === 'clinica' ? 'contents' : 'none', certDisp: section === 'certificado' ? 'contents' : 'none', permDisp: section === 'permissoes' ? 'contents' : 'none',
+      formKey: this.state.formKey, formRef: this.formRef, permMsg: this.state.permMsg,
       hasFooter: section !== 'integracoes',
       cols2: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
       cols3: narrow ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
       colsAddr: narrow ? 'minmax(0,1fr)' : '160px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)',
       hourCols: isMobile ? '88px 44px minmax(0,1fr)' : '120px 44px minmax(0,1fr)',
       markDirty: e => { if (e.target && e.target.type !== 'submit') this.setState({ dirty: true }); },
-      onSave: e => { e.preventDefault(); const d = new Date(); this.setState({ dirty: false, savedAt: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` }); },
-      onDiscard: () => this.setState({ dirty: false }),
+      onSave: e => {
+        e.preventDefault(); const d = new Date();
+        this.saved = { toggles, days, perms, certFile };
+        this.savedFields = this.fields().map(el => el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value);
+        this.setState({ dirty: false, permMsg: '', savedAt: `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` });
+      },
+      // Descartar: volta ao último salvo (estado + campos); a key do formulário remonta os campos
+      onDiscard: () => this.discard(),
       dirty,
       status: dirty ? 'Alterações não salvas' : savedAt ? `Salvo às ${savedAt}` : 'Tudo salvo',
       statusFg: dirty ? 'var(--warn)' : savedAt ? 'var(--ok-text)' : 'var(--muted)',
@@ -345,7 +405,7 @@ class Component extends DCLogic {
       roles: ROLES,
       perms: PERMS.map(p => p[0] === 'g'
         ? { isGroup: true, isRow: false, label: p[1], cells: [] }
-        : { isGroup: false, isRow: true, label: p[1], cells: perms[p[0]].map((v, ri) => ({ on: !!v, aria: `${p[1]} · ${ROLES[ri]}`, bg: v ? 'var(--blue)' : 'var(--surface)', ring: v ? 'none' : 'inset 0 0 0 1.5px var(--hair)', op: v ? 1 : 0, onClick: () => this.setState(s => { const row = s.perms[p[0]].slice(); row[ri] = row[ri] ? 0 : 1; return { perms: { ...s.perms, [p[0]]: row }, dirty: true }; }) })) }),
+        : { isGroup: false, isRow: true, label: p[1], cells: perms[p[0]].map((v, ri) => ({ on: !!v, aria: `${p[1]} · ${ROLES[ri]}`, bg: v ? 'var(--blue)' : 'var(--surface)', ring: v ? 'none' : 'inset 0 0 0 1.5px var(--hair)', op: v ? 1 : 0, onClick: () => this.togglePerm(p[0], ri) })) }),
       integrations: INTEG.map(([k, name, meta, , icon, color], i) => {
         const st = IST[integ[k]];
         return { name, meta: integ[k] === 'err' ? 'Credencial expirou em 17/11. Resultados novos não estão chegando.' : meta, metaFg: integ[k] === 'err' ? 'var(--danger-text)' : 'var(--muted)', state: st[0], bg: st[1], fg: st[2], action: st[3], mask: I(icon), iconColor: color, border: i ? '1px solid var(--line)' : '0', onClick: () => integ[k] !== 'ok' && this.setState(s => ({ integ: { ...s.integ, [k]: 'ok' } })) };

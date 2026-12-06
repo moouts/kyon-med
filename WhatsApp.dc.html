@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="whatsapp" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -232,19 +232,20 @@ const AGENTS = [['Lia · agendamento e dúvidas','Marca, remarca e responde pre�
 class Component extends DCLogic {
   waTabs() {
     const st = this.state, tab = st.wtab ?? (this.props.aba ?? 'conexao'), w = st.w || 1440, isMobile = w < 768;
-    const msgs = st.sb || [], agent = st.agent || '';
-    const REPLY = ['Olá, aqui é a Ana, da Clínica Vitta Cardio. Posso marcar sua consulta. Qual o seu nome completo?', 'Obrigada. Temos horário com a Dra. Helena na terça, 25/11, às 9h ou às 14h30. Qual prefere?', 'Pronto, ficou marcado. Você recebe o lembrete um dia antes.'];
+    // sbAgent: agente do Testar agente (string do select); o fluxo de conexão usa flowAgent (índice)
+    const msgs = st.sb || [], agent = st.sbAgent || '';
+    const REPLY = ['Olá, aqui é a Ana, da Clínica Vitta Cardio. Posso marcar sua consulta. Qual o seu nome completo?', 'Obrigada. Temos horário com a Dra. Helena na quarta, 25/11, às 9h ou às 14h30. Qual prefere?', 'Pronto, ficou marcado. Você recebe o lembrete um dia antes.'];
     const excl = this.props.listaVazia ? [] : [['+55 11 98765-4321','Fornecedor de material','20/11/2026'],['+55 11 3051-8800','Número fixo da própria clínica','02/09/2026'],['+55 21 99812-0045','Pediu para não receber mensagens','14/10/2026']];
     return {
       wtabs: [['conexao','Conexão'],['sandbox','Testar agente'],['exclusao','Lista de exclusão']].map(([k, label]) => ({ label, on: k === tab, color: k === tab ? 'var(--ink)' : 'var(--muted)', line: k === tab ? 'inset 0 -2px 0 var(--blue)' : 'none', pick: () => this.setState({ wtab: k }) })),
       isConn: tab === 'conexao', isSandbox: tab === 'sandbox', isExcl: tab === 'exclusao',
       sbCols: w >= 900 ? '320px minmax(0,1fr)' : 'minmax(0,1fr)', sbBorder: w >= 900 ? '1px solid var(--line)' : '0', sbBorderB: w >= 900 ? '0' : '1px solid var(--line)',
-      agent, hasAgent: !!agent, noAgent: !agent, pickAgent: e => this.setState({ agent: e.target.value, sb: [] }),
+      agent, hasAgent: !!agent, noAgent: !agent, pickAgent: e => { clearTimeout(this.sbTimer); this.setState({ sbAgent: e.target.value, sb: [] }); },
       sbMsgs: msgs.map(([who, text]) => ({ text, align: who === 'p' ? 'flex-end' : 'flex-start', bg: who === 'p' ? 'var(--new-bg)' : 'var(--surface)' })),
-      noMsgs: !msgs.length, toolOp: msgs.length ? '1' : '.5', clearChat: () => this.setState({ sb: [] }),
+      noMsgs: !msgs.length, toolOp: msgs.length ? '1' : '.5', clearChat: () => { clearTimeout(this.sbTimer); this.setState({ sb: [] }); },
       draft: st.draft || '', onDraft: e => this.setState({ draft: e.target.value }), draftPh: agent ? 'Escreva como se fosse o paciente' : 'Escolha um agente primeiro',
       cantSend: !agent || !(st.draft || '').trim(), sendBg: agent && (st.draft || '').trim() ? 'var(--blue)' : 'var(--hair)',
-      send: e => { e.preventDefault(); const d = (this.state.draft || '').trim(); if (!d || !agent) return; const n = (this.state.sb || []).filter(m => m[0] === 'a').length; this.setState(x => ({ draft: '', sb: (x.sb || []).concat([['p', d]]) })); setTimeout(() => this.setState(x => ({ sb: (x.sb || []).concat([['a', REPLY[Math.min(n, REPLY.length - 1)]]]) })), 700); },
+      send: e => { e.preventDefault(); const d = (this.state.draft || '').trim(); if (!d || !agent) return; const n = (this.state.sb || []).filter(m => m[0] === 'a').length; this.setState(x => ({ draft: '', sb: (x.sb || []).concat([['p', d]]) })); clearTimeout(this.sbTimer); this.sbTimer = setTimeout(() => { if ((this.state.sbAgent || '') !== agent) return; this.setState(x => ({ sb: (x.sb || []).concat([['a', REPLY[Math.min(n, REPLY.length - 1)]]]) })); }, 700); },
       exclState: excl.length ? 'dados' : 'vazio',
       exclBanner: { text: 'Vale para todos os agentes desta conta. Dá para remover um número a qualquer momento.', tone: 'plain' },
       exclCols: [{ label: 'Número', w: 'minmax(0,1fr)', title: true, strong: true }, { label: 'Motivo', w: 'minmax(0,1.4fr)' }, { label: 'Desde', w: '120px', hideBelow: 760 }],
@@ -255,14 +256,35 @@ class Component extends DCLogic {
     };
   }
   qrRef = React.createRef();
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, flow: false, step: 1, type: 0, agent: 0, exp: 60, seed: 1, days: {}, connected: false };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, flow: false, step: 1, type: 0, flowAgent: 0, exp: 60, seed: 1, days: {}, connected: false };
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.onKey = e => { if (e.key === 'Escape' && this.state.flow) this.setState({ flow: false }); };
     window.addEventListener('keydown', this.onKey);
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); clearInterval(this.tick); }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); clearInterval(this.tick); clearTimeout(this.sbTimer);
+    document.removeEventListener('keydown', this.onMenuKey);
+    document.documentElement.style.overflow = document.body.style.overflow = '';
+  }
+  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      let n = 0; const go = () => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (this._menuWas && n++ < 20) setTimeout(go, 50); }; setTimeout(go, 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
   enterQr() { requestAnimationFrame(() => requestAnimationFrame(() => { this.drawQr(); this.startTimer(); })); }
   startTimer() {
     clearInterval(this.tick);
@@ -280,7 +302,7 @@ class Component extends DCLogic {
     finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
   }
   renderVals() {
-    const { w, menuOpen, flow, step, type, agent, exp, days } = this.state;
+    const { w, menuOpen, flow, step, type, flowAgent, exp, days } = this.state;
     const isMobile = w < 768;
     const estado = this.state.connected ? 'conectado' : (this.props.estado ?? 'conectado');
     const desc = { title: 'Desconectar este número?', text: 'O agente para de responder e as mensagens novas deixam de entrar no CRM. O histórico de conversas continua guardado.', cta: 'Desconectar' };
@@ -320,7 +342,7 @@ class Component extends DCLogic {
       expLabel: exp === 0 ? 'O código expirou' : `Expira em ${Math.floor(exp / 60)}:${String(exp % 60).padStart(2, '0')}`, expColor: exp <= 10 ? 'var(--warn)' : 'var(--muted)',
       regen: () => this.setState(s => ({ seed: s.seed + 1, exp: 60 }), () => this.enterQr()),
       steps: ['Abra o WhatsApp no celular da clínica.','Toque em Mais opções no Android ou em Configurações no iPhone.','Toque em Aparelhos conectados e depois em Conectar aparelho.','Aponte a câmera para este código e espere a confirmação.'].map((text, i) => ({ n: i + 1, text })),
-      agents: AGENTS.map(([label, d], i) => ({ label, desc: d, on: i === agent, border: i === agent ? '2px solid var(--blue)' : '1px solid var(--line)', bg: i === agent ? 'var(--ice)' : 'var(--surface)', pick: () => this.setState({ agent: i }) })),
+      agents: AGENTS.map(([label, d], i) => ({ label, desc: d, on: i === flowAgent, border: i === flowAgent ? '2px solid var(--blue)' : '1px solid var(--line)', bg: i === flowAgent ? 'var(--ice)' : 'var(--surface)', pick: () => this.setState({ flowAgent: i }) })),
       finish: () => { clearInterval(this.tick); this.setState({ flow: false, connected: true }); }
     };
   }

@@ -6,7 +6,9 @@
    Regras: @media só para o shell · @container para componente · pointer/hover para toque · JS só troca classe. */
 
 /* 1 · Escala fluida ------------------------------------------------------- */
-:root{
+/* :root:root — a cópia de app-base.css embutida nos dc-import (Sidebar/Topbar e telas) entra no <head> depois deste
+   arquivo e o :root dela anularia a escala e os raios do telefone; a especificidade dobrada vence sem depender da ordem. */
+:root:root{
   --fit-vw:  tan(atan2(100vw, 1px));
   --fit-vwc: min(var(--fit-vw), 1920);
 
@@ -71,7 +73,7 @@ input, select, textarea, .inp{ font-size:max(1rem, 16px) } /* abaixo de 16px o S
 
 /* ≤767 · telefone */
 @media (max-width:767px){
-  :root{ --topbar-h:56px; --r-card:20px; --r-fr:16px; --r-md:12px }
+  :root:root{ --topbar-h:56px; --r-card:20px; --r-fr:16px; --r-md:12px }
   .app{ grid-template-columns:minmax(0,1fr) }
   .sidebar{ display:none }
   .topbar__search, .topbar__clinic, .topbar__user{ display:none }
@@ -92,11 +94,11 @@ input, select, textarea, .inp{ font-size:max(1rem, 16px) } /* abaixo de 16px o S
   /* teclado aberto: a barra sai e o campo sobe (classe trocada por focusin/focusout) */
   .kb-open .tabbar{ display:none }
 }
-@media (max-width:389px){ :root{ --fs-kpi:1.75rem } } /* SE: único degrau abaixo do piso do KPI */
+@media (max-width:389px){ :root:root{ --fs-kpi:1.75rem } } /* SE: único degrau abaixo do piso do KPI */
 
 /* 768–1023 · tablet retrato: trilho de 72px */
 @media (min-width:768px) and (max-width:1023px){
-  :root{ --topbar-h:60px; --side-w:72px }
+  :root:root{ --topbar-h:60px; --side-w:72px }
   .sidebar .nav__label, .sidebar .nav__group-title, .sidebar__brand-word{ display:none }
   .sidebar .nav__item{ justify-content:center; width:48px; margin-inline:auto }
   .sidebar .nav__icon{ width:24px; height:24px }
@@ -107,7 +109,7 @@ input, select, textarea, .inp{ font-size:max(1rem, 16px) } /* abaixo de 16px o S
 
 /* 1024–1279 · tablet paisagem e notebook pequeno: sidebar 240, recolhível */
 @media (min-width:1024px) and (max-width:1279px){
-  :root{ --side-w:240px }
+  :root:root{ --side-w:240px }
   .sidebar__collapse{ display:grid }
   .app.is-rail{ --side-w:72px }
   .app.is-rail .sidebar .nav__label, .app.is-rail .sidebar .nav__group-title{ display:none }
@@ -117,13 +119,13 @@ input, select, textarea, .inp{ font-size:max(1rem, 16px) } /* abaixo de 16px o S
 
 /* ≥1280 · desktop */
 @media (min-width:1280px){
-  :root{ --side-w:72px }
+  :root:root{ --side-w:72px }
   .content__cols{ grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) }
   .content__cols--3{ grid-template-columns:repeat(3, minmax(0,1fr)) }
 }
 /* ≥1600 · não estica coluna: abre respiro e mostra mais coluna de tabela */
 @media (min-width:1600px){
-  :root{ --pad:clamp(20px, calc((var(--fit-vwc) - 1600) * .1px + 20px), 48px) }
+  :root:root{ --pad:clamp(20px, calc((var(--fit-vwc) - 1600) * .1px + 20px), 48px) }
   .tbl .is-wide-only{ display:table-cell }
 }
 /* ≥1920 · nada cresce; o gelo preenche */

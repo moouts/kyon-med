@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="chat" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -110,11 +110,11 @@ a:hover{color:var(--blue-h)}
               <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toList }}" aria-label="Voltar aos canais" style="width:48px;height:48px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer"><span style="width:24px;height:24px;background:var(--ink);-webkit-mask:url(icones/chevron-left.svg) center/24px 24px no-repeat;mask:url(icones/chevron-left.svg) center/24px 24px no-repeat"></span></button></sc-if>
               <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:17px;font-weight:600;color:var(--ink)">{{ curLabel }}</span><span style="font-size:13px;color:var(--muted)">{{ curMeta }}</span></span>
             </div>
-            <div style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)">
+            <div ref="{{ msgRef }}" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)">
               <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="5">
                 <div style="display:flex;flex-direction:column;align-items:{{ m.align }};gap:var(--s1)">
                   <span style="font-size:13px;color:var(--muted)">{{ m.who }} · {{ m.time }}</span>
-                  <div style="max-width:min(560px,86%);padding:var(--s3) var(--s4);border-radius:var(--r-fr);background:{{ m.bg }};border:{{ m.border }};font-size:16px;line-height:1.45;color:var(--text);user-select:text;text-wrap:pretty">{{ m.text }}</div>
+                  <div style="max-width:min(560px,86%);padding:var(--s3) var(--s4);border-radius:var(--r-fr);background:{{ m.bg }};border:{{ m.border }};font-size:16px;line-height:1.45;color:var(--text);user-select:text;text-wrap:pretty;white-space:pre-wrap">{{ m.text }}</div>
                   <sc-if value="{{ m.hasCite }}" hint-placeholder-val="{{ false }}">
                     <a href="#" style="max-width:min(360px,86%);display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-fr);background:var(--surface);border:1px solid var(--line);color:var(--ink)">
                       <span style="width:36px;height:36px;flex:none;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;font-size:13px;font-weight:600">{{ m.citeIni }}</span>
@@ -124,10 +124,11 @@ a:hover{color:var(--blue-h)}
                 </div>
               </sc-for>
             </div>
-            <div style="flex:none;display:flex;gap:var(--s2);padding:var(--s3) var(--s4);border-top:1px solid var(--line)">
-              <input placeholder="Escreva para {{ curLabel }} · @ cita um paciente" style="flex:1;min-width:0;height:48px;padding:0 var(--s5);border:1px solid var(--line);border-radius:var(--r-pill);font-size:16px;color:var(--text);outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>
-              <button aria-label="Enviar" style="width:48px;height:48px;flex:none;border:0;border-radius:var(--r-pill);background:var(--blue);display:grid;place-items:center;cursor:pointer"><span style="width:20px;height:20px;background:var(--on-accent,#FFFFFF);-webkit-mask:url(icones/send.svg) center/20px 20px no-repeat;mask:url(icones/send.svg) center/20px 20px no-repeat"></span></button>
-            </div>
+            <!-- Enter envia, Shift+Enter quebra a linha; rascunho guardado por canal -->
+            <form onSubmit="{{ onSend }}" style="flex:none;display:flex;align-items:flex-end;gap:var(--s2);padding:var(--s3) var(--s4);border-top:1px solid var(--line);margin:0">
+              <textarea ref="{{ inputRef }}" rows="1" enterkeyhint="send" aria-label="Mensagem para {{ curLabel }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" placeholder="Escreva para {{ curLabel }} · @ cita um paciente" style="flex:1;min-width:0;height:48px;max-height:144px;padding:12px var(--s5);border:1px solid var(--line);border-radius:24px;font-size:16px;line-height:22px;color:var(--text);outline:0;resize:none;overflow-y:auto" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></textarea>
+              <button type="submit" aria-label="Enviar" style="width:48px;height:48px;flex:none;border:0;border-radius:var(--r-pill);background:{{ sendBg }};display:grid;place-items:center;cursor:pointer;transition:background var(--t-micro)"><span style="width:20px;height:20px;background:var(--on-accent,#FFFFFF);-webkit-mask:url(icones/send.svg) center/20px 20px no-repeat;mask:url(icones/send.svg) center/20px 20px no-repeat"></span></button>
+            </form>
           </section>
         </sc-if>
 
@@ -166,15 +167,71 @@ const MSGS = {
   'dm-carla': [['Carla Menezes','Segunda','Repasse de novembro sai dia 5.',null,false]]
 };
 const MEMBERS = [['Dra. Helena Prado','Cardiologia',1],['Dr. Paulo Arantes','Cardiologia',1],['Dra. Camila Rocha','Endocrinologia',0],['Dr. Ricardo Tanaka','Cardiologia',1],['Renata Alves','Recepção',1],['Marcos Lima','Recepção',1],['Carla Menezes','Gestão',0]];
+// membros de cada canal e conversa direta (a Dra. Helena Prado é você); bate com "N membros" do cabeçalho
+const ROSTER = {
+  recepcao: MEMBERS.map(m => m[0]),
+  medicos: ['Dra. Helena Prado','Dr. Paulo Arantes','Dra. Camila Rocha','Dr. Ricardo Tanaka'],
+  financeiro: ['Dra. Helena Prado','Renata Alves','Carla Menezes'],
+  'dm-paulo': ['Dra. Helena Prado','Dr. Paulo Arantes'],
+  'dm-renata': ['Dra. Helena Prado','Renata Alves'],
+  'dm-carla': ['Dra. Helena Prado','Carla Menezes']
+};
 const ini = n => n.replace(/^(Dra?\.)\s/, '').split(' ').map(w => w[0]).slice(0, 2).join('');
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, cur: 'recepcao', read: {}, view: 'list' };
+  msgRef = React.createRef();
+  inputRef = React.createRef();
+  // drafts: rascunho por canal; sent: mensagens enviadas nesta sessão, por canal
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, cur: 'recepcao', read: {}, view: 'list', drafts: {}, sent: {} };
+  // o runtime chama componentDidUpdate(prevProps) sem prevState: o que precisa comparar fica em this
+  componentDidUpdate() {
+    const n = (this.state.sent[this.state.cur] || []).length;
+    const el = this.msgRef.current;
+    if (el && (this._prevCur !== this.state.cur || this._prevSent !== n)) el.scrollTop = el.scrollHeight;
+    this._prevCur = this.state.cur; this._prevSent = n;
+    this.fitInput();
+    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+  }
+  // a caixa cresce com as linhas (até o max-height) e volta a uma linha quando esvazia
+  fitInput() {
+    const t = this.inputRef.current;
+    if (!t) return;
+    t.style.height = '48px';
+    if (t.scrollHeight > 48) t.style.height = t.scrollHeight + 2 + 'px';
+  }
+  send() {
+    const { cur, drafts } = this.state;
+    const t = (drafts[cur] || '').trim();
+    if (!t) return;
+    const now = new Date();
+    const hh = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    this.setState(s => ({ drafts: { ...s.drafts, [cur]: '' }, sent: { ...s.sent, [cur]: (s.sent[cur] || []).concat([['Você', hh, t, null, true]]) } }));
+  }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      let n = 0; const go = () => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (this._menuWas && n++ < 20) setTimeout(go, 50); }; setTimeout(go, 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
   componentDidMount() {
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() {
-    this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); }
+    this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize);
+    document.removeEventListener('keydown', this.onMenuKey);
+    document.documentElement.style.overflow = document.body.style.overflow = ''; }
   renderVals() {
-    const { w, menuOpen, cur, read, view } = this.state, isMobile = w < 768, three = w >= 1280;
+    const { w, menuOpen, cur, read, view, drafts, sent } = this.state, isMobile = w < 768, three = w >= 1280;
+    const draft = drafts[cur] || '';
+    const roster = MEMBERS.filter(m => (ROSTER[cur] || []).includes(m[0]));
     const estado = this.props.estado ?? 'dados';
     const all = CHANNELS.concat(DMS);
     const c = all.find(x => x[0] === cur);
@@ -190,9 +247,14 @@ class Component extends DCLogic {
       headPadL: isMobile ? '4px' : '20px', toList: () => this.setState({ view: 'list' }),
       sections: [{ label: 'Canais', items: CHANNELS.map(item) }, { label: 'Conversas diretas', items: DMS.map(item) }],
       curLabel: c[1], curMeta: c[3],
-      msgs: (MSGS[cur] || []).map(([who, time, text, cite, mine]) => ({ who, time, text, align: mine ? 'flex-end' : 'flex-start', bg: mine ? 'var(--ice)' : 'var(--surface)', border: mine ? '1px solid var(--ice)' : '1px solid var(--line)', hasCite: !!cite, citeName: cite || '', citeIni: cite ? ini(cite) : '' })),
-      memberCount: MEMBERS.length,
-      members: MEMBERS.map(([name, role, on]) => ({ name, role, ini: ini(name), dot: on ? 'var(--ok)' : 'var(--hair)' }))
+      msgRef: this.msgRef, inputRef: this.inputRef,
+      draft, sendBg: draft.trim() ? 'var(--blue)' : 'var(--hair)',
+      onDraft: e => { const v = e.target.value; this.setState(s => ({ drafts: { ...s.drafts, [cur]: v } })); },
+      onKey: e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); this.send(); } },
+      onSend: e => { e.preventDefault(); this.send(); },
+      msgs: (MSGS[cur] || []).concat(sent[cur] || []).map(([who, time, text, cite, mine]) => ({ who, time, text, align: mine ? 'flex-end' : 'flex-start', bg: mine ? 'var(--ice)' : 'var(--surface)', border: mine ? '1px solid var(--ice)' : '1px solid var(--line)', hasCite: !!cite, citeName: cite || '', citeIni: cite ? ini(cite) : '' })),
+      memberCount: roster.length,
+      members: roster.map(([name, role, on]) => ({ name, role, ini: ini(name), dot: on ? 'var(--ok)' : 'var(--hair)' }))
     };
   }
 }

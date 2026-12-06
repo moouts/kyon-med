@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="pay" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -80,15 +80,16 @@ a:hover{color:var(--blue-h)}
           <div style="padding:var(--s5) var(--s6) var(--s6);display:grid;grid-template-columns:{{ twoCols }};gap:var(--s5) var(--s4)">
             <sc-for list="{{ cur.fields }}" as="f" hint-placeholder-count="4">
               <div style="grid-column:{{ f.span }};display:flex;flex-direction:column;gap:var(--s2)">
-                <span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span>
-                <sc-if value="{{ f.isInput }}" hint-placeholder-val="{{ true }}"><input defaultValue="{{ f.value }}" inputmode="{{ f.im }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></sc-if>
+                <label for="{{ f.id }}" style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</label>
+                <sc-if value="{{ f.isInput }}" hint-placeholder-val="{{ true }}"><input id="{{ f.id }}" data-ob="{{ f.k }}" value="{{ f.val }}" onChange="{{ f.onChange }}" aria-invalid="{{ f.bad }}" aria-describedby="{{ f.errId }}" inputmode="{{ f.im }}" style="height:48px;padding:0 var(--s4);border:1px solid {{ f.border }};border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></sc-if>
                 <sc-if value="{{ f.isFile }}" hint-placeholder-val="{{ false }}">
-                  <div style="min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s3) var(--s3) var(--s4);border:1px {{ f.borderStyle }} {{ f.borderColor }};border-radius:var(--r-md)">
+                  <div data-ob="{{ f.k }}" tabindex="-1" style="min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s3) var(--s3) var(--s4);border:1px {{ f.borderStyle }} {{ f.borderColor }};border-radius:var(--r-md)">
                     <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.value }}</span><span style="font-size:13px;color:var(--muted)">{{ f.hint }}</span></span>
                     <button style="flex:none;height:42px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ f.cta }}</button>
                   </div>
                 </sc-if>
                 <sc-if value="{{ f.hasHelp }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--muted)">{{ f.help }}</span></sc-if>
+                <sc-if value="{{ f.bad }}" hint-placeholder-val="{{ false }}"><span id="{{ f.errId }}" role="alert" style="font-size:13px;color:var(--danger-text)">{{ f.err }}</span></sc-if>
               </div>
             </sc-for>
           </div>
@@ -135,21 +136,56 @@ a:hover{color:var(--blue-h)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;cadastro&quot;,&quot;analise&quot;,&quot;pendencia&quot;],&quot;default&quot;:&quot;cadastro&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
 const F = (label, value, o = {}) => ({ label, value, ...o });
 const STEPS = [
-  { label: 'Empresa', title: 'Dados da empresa', desc: 'Como está no cartão CNPJ.', fields: [F('Razão social', 'Vitta Cardio Serviços Médicos Ltda.', { full: true }), F('CNPJ', '41.287.553/0001-09', { im: 'numeric' }), F('Nome fantasia', 'Clínica Vitta Cardio'), F('Endereço', 'Av. Ibirapuera, 2120, conj. 84 · São Paulo, SP, 04028-001', { full: true })] },
-  { label: 'Representante', title: 'Representante legal', desc: 'A pessoa que assina pela empresa no contrato social.', fields: [F('Nome completo', 'Helena Martins Prado'), F('CPF', '318.•••.•••-42', { im: 'numeric', help: 'Mascarado depois de salvo' }), F('Data de nascimento', '22/06/1979', { im: 'numeric' }), F('Celular', '(11) 99820-1144', { im: 'tel' })] },
-  { label: 'Conta', title: 'Conta para repasse', desc: 'Precisa estar no CNPJ da clínica. O dinheiro cai aqui em até 1 dia útil.', fields: [F('Banco', '341 · Itaú Unibanco'), F('Agência', '0472', { im: 'numeric' }), F('Conta corrente', '•••••-8', { im: 'numeric', help: 'Mascarada depois de salva' }), F('Titular', 'Vitta Cardio Serviços Médicos Ltda.')] },
+  { label: 'Empresa', title: 'Dados da empresa', desc: 'Como está no cartão CNPJ.', fields: [F('Razão social', 'Vitta Cardio Serviços Médicos Ltda.', { full: true }), F('CNPJ', '41.287.553/0001-54', { im: 'numeric', check: 'cnpj' }), F('Nome fantasia', 'Clínica Vitta Cardio'), F('Endereço', 'Av. Ibirapuera, 2120, conj. 84 · São Paulo, SP, 04028-001', { full: true })] },
+  { label: 'Representante', title: 'Representante legal', desc: 'A pessoa que assina pela empresa no contrato social.', fields: [F('Nome completo', 'Helena Martins Prado'), F('CPF', '318.•••.•••-42', { im: 'numeric', help: 'Mascarado depois de salvo', check: 'cpf' }), F('Data de nascimento', '22/06/1979', { im: 'numeric', check: 'nasc' }), F('Celular', '(11) 99820-1144', { im: 'tel', check: 'cel' })] },
+  { label: 'Conta', title: 'Conta para repasse', desc: 'Precisa estar no CNPJ da clínica. O dinheiro cai aqui em até 1 dia útil.', fields: [F('Banco', '341 · Itaú Unibanco'), F('Agência', '0472', { im: 'numeric', check: 'agencia' }), F('Conta corrente', '•••••-8', { im: 'numeric', help: 'Mascarada depois de salva', check: 'conta' }), F('Titular', 'Vitta Cardio Serviços Médicos Ltda.')] },
   { label: 'Documentos', title: 'Documentos', desc: 'PDF ou foto legível, até 10 MB cada.', fields: [F('Contrato social', 'contrato-social-vitta.pdf', { file: true, hint: 'Enviado · 1,2 MB', cta: 'Trocar' }), F('Documento do representante', 'Nenhum arquivo', { file: true, hint: 'RG ou CNH, frente e verso', cta: 'Enviar', missing: true }), F('Comprovante da conta', 'extrato-itau-outubro.pdf', { file: true, hint: 'Enviado · 340 KB', cta: 'Trocar' })] }
 ];
+// validação por campo: devolve a mensagem de erro, ou '' quando está válido
+const digits = v => String(v || '').replace(/\D/g, '');
+const dv = (d, w) => { const r = w.reduce((s, x, i) => s + x * d[i], 0) % 11; return r < 2 ? 0 : 11 - r; };
+const W_CNPJ = [6,5,4,3,2,9,8,7,6,5,4,3,2], W_CPF = [11,10,9,8,7,6,5,4,3,2];
+const cnpjOk = v => { const d = digits(v); return d.length === 14 && !/^(\d)\1+$/.test(d) && dv(d, W_CNPJ.slice(1)) === +d[12] && dv(d, W_CNPJ) === +d[13]; };
+const cpfOk = v => { const d = digits(v); return d.length === 11 && !/^(\d)\1+$/.test(d) && dv(d, W_CPF.slice(1)) === +d[9] && dv(d, W_CPF) === +d[10]; };
+// valor mascarado que veio salvo do cadastro (ex.: 318.•••.•••-42): aceito sem redigitar
+const isSavedMask = (v, orig) => v === orig && v.includes('•');
+const CHECK = {
+  cnpj: v => !digits(v) ? 'Informe o CNPJ.' : cnpjOk(v) ? '' : 'CNPJ inválido. Confira os dígitos.',
+  cpf: (v, o) => isSavedMask(v, o) ? '' : !digits(v) ? 'Informe o CPF.' : cpfOk(v) ? '' : 'CPF inválido. Confira os dígitos.',
+  nasc: v => { const m = v.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if (!m) return 'Use o formato DD/MM/AAAA.'; const [d, mo, y] = [+m[1], +m[2], +m[3]]; const dt = new Date(y, mo - 1, d); if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return 'Data inexistente.'; return new Date(y + 18, mo - 1, d) > new Date(2026, 10, 20) ? 'O representante precisa ter 18 anos ou mais.' : ''; },
+  cel: v => /^\d{10,11}$/.test(digits(v)) ? '' : 'Celular com DDD: 10 ou 11 dígitos.',
+  agencia: v => /^\d{3,5}$/.test(digits(v)) && /^[\d\s-]+$/.test(v.trim()) ? '' : 'Agência: só números, de 3 a 5 dígitos.',
+  conta: (v, o) => isSavedMask(v, o) ? '' : /^\d{4,12}-?[\dXx]?$/.test(v.trim().replace(/\s/g, '')) ? '' : 'Informe a conta corrente com o dígito.'
+};
+const fieldErr = (f, v) => { if (f.file) return f.missing ? 'Envie este documento para continuar.' : ''; if (!String(v).trim()) return 'Campo obrigatório.'; return f.check ? CHECK[f.check](String(v), f.value) : ''; };
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, step: 0, sent: false };
+  // vals guarda o que foi digitado em cada passo (chave passo:campo); errs, a mensagem de cada campo inválido
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, step: 0, sent: false, vals: {}, errs: {} };
   componentDidMount() {
+    document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  // menu do telefone: Esc fecha, trava a rolagem do corpo, foco entra no menu e volta ao hambúrguer, aria-expanded no gatilho
+  onMenuKey = e => { if (e.key === 'Escape' && this.state.menuOpen && this.state.w < 768) this.setState({ menuOpen: false }); };
+  syncMenu() {
+    const open = !!this.state.menuOpen && this.state.w < 768;
+    const btn = document.querySelector('button[aria-label="Abrir menu"],button[aria-label="Fechar menu"]');
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-controls', 'menu-movel'); }
+    if (open !== !!this._menuWas) {
+      document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+      if (open) requestAnimationFrame(() => { const f = document.querySelector('#menu-movel a[href], #menu-movel button'); f && f.focus(); });
+      else if (btn && document.getElementById('menu-movel') == null && (!document.activeElement || document.activeElement === document.body)) btn.focus();
+    }
+    this._menuWas = open;
+  }
+  componentDidUpdate() { this.syncMenu(); }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); }
   renderVals() {
     const { w, menuOpen, step, sent } = this.state, isMobile = w < 768;
     const st = sent ? 'analise' : (this.props.estado ?? 'cadastro');
-    const s = STEPS[step];
+    const s = STEPS[step], errs = this.state.errs;
+    const valOf = (si, i) => this.state.vals[si + ':' + i] ?? STEPS[si].fields[i].value;
     return {
       isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
       toggleMenu: () => this.setState(x => ({ menuOpen: !x.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
@@ -157,10 +193,15 @@ class Component extends DCLogic {
       isSteps: st === 'cadastro', isReview: st === 'analise', isPending: st === 'pendencia',
       steps: STEPS.map((x, i) => ({ label: x.label, bar: i <= step ? 'var(--blue)' : 'var(--hair)', color: i === step ? 'var(--ink)' : 'var(--muted)', weight: i === step ? 600 : 400 })),
       twoCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
-      cur: { title: s.title, desc: s.desc, fields: s.fields.map(f => ({ ...f, isInput: !f.file, isFile: !!f.file, im: f.im || 'text', hasHelp: !!f.help, span: f.full || f.file || isMobile ? '1 / -1' : 'auto', borderStyle: f.missing ? 'dashed' : 'solid', borderColor: f.missing ? 'var(--warn)' : 'var(--line)' })) },
+      cur: { title: s.title, desc: s.desc, fields: s.fields.map((f, i) => { const k = step + ':' + i, err = errs[k] || ''; return ({ ...f, k, id: 'ob-' + step + '-' + i, errId: 'ob-err-' + step + '-' + i, val: valOf(step, i), err, bad: !!err, border: err ? 'var(--danger)' : 'var(--line)', onChange: e => { const v = e.target.value; this.setState(x => ({ vals: { ...x.vals, [k]: v }, errs: { ...x.errs, [k]: '' } })); }, isInput: !f.file, isFile: !!f.file, im: f.im || 'text', hasHelp: !!f.help, span: f.full || f.file || isMobile ? '1 / -1' : 'auto', borderStyle: f.missing ? 'dashed' : 'solid', borderColor: err ? 'var(--danger)' : f.missing ? 'var(--warn)' : 'var(--line)' }); }) },
       backVis: step ? 'visible' : 'hidden', back: () => this.setState(x => ({ step: Math.max(0, x.step - 1) })),
       nextLabel: step === 3 ? 'Enviar para análise' : 'Continuar',
-      next: () => step === 3 ? this.setState({ sent: true }) : this.setState({ step: step + 1 }),
+      // só avança (ou envia) com os campos do passo válidos: obrigatórios, DV de CNPJ/CPF, data, documentos anexados
+      next: () => {
+        const bad = {}; s.fields.forEach((f, i) => { const e = fieldErr(f, valOf(step, i)); if (e) bad[step + ':' + i] = e; });
+        if (Object.keys(bad).length) { this.setState(x => ({ errs: { ...x.errs, ...bad } })); setTimeout(() => { const el = document.querySelector('[data-ob="' + Object.keys(bad)[0] + '"]'); el && el.focus(); }); return; }
+        step === 3 ? this.setState({ sent: true }) : this.setState({ step: step + 1 });
+      },
       meanwhile: ['Configurar preços de consulta e procedimentos', 'Ligar a cobrança automática pelo agente de IA', 'Cadastrar os médicos que recebem repasse'],
       pend: [{ title: 'Documento do representante ilegível', text: 'A foto da CNH está cortada no canto. Envie de novo com o documento inteiro aparecendo.', cta: 'Enviar de novo' }, { title: 'Conta em nome de outra pessoa', text: 'A conta informada está no CPF da Dra. Helena. Para repasse, ela precisa estar no CNPJ da clínica.', cta: 'Trocar conta' }]
     };

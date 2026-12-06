@@ -105,7 +105,7 @@ a:hover{color:var(--blue-h)}
   <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;justify-content:center;padding:var(--s6) 0">
       <div data-rv="1" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)">
-        <sc-if value="{{ hasIllus }}" hint-placeholder-val="{{ false }}"><img src="ilustracoes/{{ illus }}.svg" alt="" aria-hidden="true" width="160" height="160" style="display:block;width:{{ illusSize }};height:{{ illusSize }};margin-bottom:var(--s2)"></img></sc-if>
+        <sc-if value="{{ hasIllus }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display:block;width:{{ illusSize }};height:{{ illusSize }};margin-bottom:var(--s2);background:url({{ illusSrc }}) center/contain no-repeat"></span></sc-if>
         <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">{{ emptyTitle }}</span>
         <span style="font-size:17px;color:var(--muted);text-wrap:pretty">{{ emptyText }}</span>
         <sc-if value="{{ hasTemplates }}" hint-placeholder-val="{{ false }}">
@@ -142,12 +142,12 @@ a:hover{color:var(--blue-h)}
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center">
           <sc-for list="{{ filters }}" as="f" hint-placeholder-count="2">
-            <button style="min-height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3) var(--s1) var(--s4);border:0;border-radius:var(--r-md);background:var(--surface);cursor:pointer;text-align:left;line-height:1.3;font-size:14px"><span style="color:var(--muted)">{{ f.label }}</span><span style="color:var(--ink);font-weight:500">{{ f.value }}</span><span style="width:14px;height:14px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/14px 14px no-repeat;mask:url(icones/chevron-down.svg) center/14px 14px no-repeat"></span></button>
+            <label style="position:relative;min-height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3) var(--s1) var(--s4);border:0;border-radius:var(--r-md);background:{{ f.bg }};cursor:pointer;text-align:left;line-height:1.3;font-size:14px" style-focus-within="box-shadow:var(--ring)"><span style="color:var(--muted)">{{ f.label }}</span><span style="color:var(--ink);font-weight:500">{{ f.value }}</span><span style="width:14px;height:14px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/14px 14px no-repeat;mask:url(icones/chevron-down.svg) center/14px 14px no-repeat"></span><select aria-label="{{ f.label }}" value="{{ f.sel }}" onChange="{{ f.onChange }}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;cursor:pointer;font-size:16px;appearance:none;-webkit-appearance:none"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></label>
           </sc-for>
           <sc-if value="{{ hasSearch }}" hint-placeholder-val="{{ true }}">
             <label style="min-height:40px;width:{{ searchW }};max-width:100%;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border-radius:var(--r-md);background:var(--surface)">
               <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/16px 16px no-repeat;mask:url(icones/search.svg) center/16px 16px no-repeat"></span>
-              <input placeholder="{{ searchPh }}" enterkeyhint="search" style="flex:1;min-width:0;align-self:stretch;text-overflow:ellipsis;border:0;outline:0;background:transparent;font-size:16px;color:var(--text)"></input>
+              <input type="search" aria-label="{{ searchPh }}" placeholder="{{ searchPh }}" enterkeyhint="search" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onQKey }}" style="flex:1;min-width:0;align-self:stretch;text-overflow:ellipsis;border:0;outline:0;background:transparent;font-size:16px;color:var(--text)"></input>
             </label>
           </sc-if>
         </div>
@@ -167,6 +167,7 @@ a:hover{color:var(--blue-h)}
         <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s2)">
           <span style="font-size:17px;font-weight:600;color:var(--ink)">{{ noMatchTitle }}</span>
           <span style="font-size:15px;color:var(--muted)">{{ noMatchText }}</span>
+          <sc-if value="{{ canClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearFilters }}" style="align-self:flex-start;margin-top:var(--s2);min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer" style-hover="background:var(--ice-2)">Limpar filtros</button></sc-if>
         </div>
       </sc-if>
 
@@ -205,7 +206,7 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ showList }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:var(--s3)">
           <sc-for list="{{ rowsV }}" as="r" hint-placeholder-count="4">
-            <div style="background:{{ r.cardBg }};border-radius:var(--r-fr);padding:var(--s4);display:flex;flex-direction:column;gap:10px">
+            <div onClick="{{ r.onRow }}" style="cursor:{{ r.cursor }};background:{{ r.cardBg }};border-radius:var(--r-fr);padding:var(--s4);display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
                 <span style="display:flex;flex-direction:column;min-width:0;line-height:1.3">
                   <span style="font-size:17px;font-weight:600;color:var(--ink);text-wrap:pretty">{{ r.title }}</span>
@@ -218,7 +219,7 @@ a:hover{color:var(--blue-h)}
               </sc-for>
               <sc-if value="{{ r.hasAction }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;gap:var(--s2);margin-top:var(--s1)">
-                  <button style="flex:1;min-height:48px;padding:var(--s2) var(--s4);line-height:1.25;border:0;border-radius:var(--r-pill);background:{{ r.actBg }};color:{{ r.actFg }};font-size:16px;font-weight:500;cursor:pointer">{{ r.action }}</button>
+                  <button onClick="{{ r.onAction }}" style="flex:1;min-height:48px;padding:var(--s2) var(--s4);line-height:1.25;border:0;border-radius:var(--r-pill);background:{{ r.actBg }};color:{{ r.actFg }};font-size:16px;font-weight:500;cursor:pointer">{{ r.action }}</button>
                   <sc-if value="{{ r.hasMenu }}" hint-placeholder-val="{{ false }}"><button aria-label="Mais ações" style="width:48px;height:48px;flex:none;border:0;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;cursor:pointer"><span style="width:20px;height:20px;background:var(--ink);-webkit-mask:url(icones/ellipsis.svg) center/20px 20px no-repeat;mask:url(icones/ellipsis.svg) center/20px 20px no-repeat"></span></button></sc-if>
                 </div>
               </sc-if>
@@ -251,10 +252,10 @@ a:hover{color:var(--blue-h)}
 
       <sc-if value="{{ hasPagination }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-size:14px;color:var(--muted)">
-          <span>{{ pagination }}</span>
+          <span aria-live="polite">{{ pagination }}</span>
           <span style="display:flex;gap:var(--s2)">
-            <button aria-label="Página anterior" style="width:42px;height:42px;border:0;border-radius:var(--r-pill);background:var(--surface);display:grid;place-items:center;cursor:pointer"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/chevron-left.svg) center/18px 18px no-repeat;mask:url(icones/chevron-left.svg) center/18px 18px no-repeat"></span></button>
-            <button aria-label="Próxima página" style="width:42px;height:42px;border:0;border-radius:var(--r-pill);background:var(--surface);display:grid;place-items:center;cursor:pointer"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/chevron-right.svg) center/18px 18px no-repeat;mask:url(icones/chevron-right.svg) center/18px 18px no-repeat"></span></button>
+            <button aria-label="Página anterior" onClick="{{ prevPage }}" disabled="{{ prevOff }}" style="width:42px;height:42px;border:0;border-radius:var(--r-pill);background:var(--surface);display:grid;place-items:center;cursor:{{ prevCur }};opacity:{{ prevOp }}"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/chevron-left.svg) center/18px 18px no-repeat;mask:url(icones/chevron-left.svg) center/18px 18px no-repeat"></span></button>
+            <button aria-label="Próxima página" onClick="{{ nextPage }}" disabled="{{ nextOff }}" style="width:42px;height:42px;border:0;border-radius:var(--r-pill);background:var(--surface);display:grid;place-items:center;cursor:{{ nextCur }};opacity:{{ nextOp }}"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/chevron-right.svg) center/18px 18px no-repeat;mask:url(icones/chevron-right.svg) center/18px 18px no-repeat"></span></button>
           </span>
         </div>
       </sc-if>
@@ -270,9 +271,32 @@ const TONE = { ok: ['var(--ok-bg)','var(--ok-text)'], warn: ['var(--warn-bg)','v
 const TXT = { ok: 'var(--ok-text)', warn: 'var(--warn)', danger: 'var(--danger-text)', info: 'var(--blue-h)', muted: 'var(--muted)', ink: 'var(--ink)' };
 // fundos dos círculos de contador: todos aguentam número branco (≥ 4.5:1)
 const CIRCLE = { ok: 'var(--ok-text)', warn: '#B45309', danger: '#DC2626', info: 'var(--blue-h)' };
+// ── Filtragem própria do molde: pills, busca, filtros e paginação valem sobre os rows recebidos,
+// sem a tela precisar passar handler. Regras opcionais que a tela pode dar:
+//   pill:   { match(row) }  ou  { tag }  (casa com row.tags)  ou  { all:true }
+//   filtro: { options:[string | {label, match(row)}], col?: índice da coluna }
+//   row:    { tags?:string[], search?:string }
+// Sem regra: pill "Tudo/Todas/Todos" mostra tudo; os demais casam pelas palavras do rótulo no texto da linha.
+const norm = s => String(s == null ? '' : s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const cellTxt = c => c == null ? '' : typeof c === 'object' ? [c.text, c.sub].filter(x => x != null && x !== '').join(' ') : String(c);
+const cellMain = c => c == null ? '' : typeof c === 'object' ? String(c.text ?? '') : String(c);
+const STOP = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'a', 'o', 'em', 'na', 'no', 'com', 'para', 'por']);
+const isAllPill = x => !!x.all || /^(tud|todo|toda)/.test(norm(x.label));
+function pillTest(x) {
+  if (typeof x.match === 'function') return it => !!x.match(it.r);
+  if (isAllPill(x)) return null;
+  const tag = norm(x.tag || x.label);
+  const words = norm(x.label).split(/[^a-z0-9]+/).filter(t => t && !STOP.has(t));
+  // rótulo com número (faixas de dias, etc.) não dá para casar por texto: sem tags, não filtra
+  const res = words.length && !words.some(t => /\d/.test(t)) ? words.map(t => new RegExp('(^|[^a-z0-9])' + t.slice(0, Math.max(3, Math.min(t.length - 1, 5))))) : null;
+  return it => {
+    if (Array.isArray(it.r.tags)) return it.r.tags.some(g => norm(g) === tag);
+    return !res || res.every(re => re.test(it.txt));
+  };
+}
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { w: 1100, pill: null, sel: {} };
+  state = { w: 1100, pill: null, sel: {}, q: '', fsel: {}, page: 0 };
   componentDidMount() {
     import('./motion.js?v=20261122b').then(m => { this.m = m; this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
     const el = this.rootRef.current;
@@ -282,7 +306,12 @@ class Component extends DCLogic {
     }
     this.sweep();
   }
-  componentDidUpdate(pp) { if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep()); }
+  componentDidUpdate(pp) {
+    if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep());
+    // outra lista na mesma instância (troca de aba): pill, filtros, busca e página voltam ao início
+    const sig = x => (x.pills || []).map(t => t.label).join('|') + '#' + (x.filters || []).map(t => t.label).join('|');
+    if (sig(pp) !== sig(this.props)) this.setState({ pill: null, fsel: {}, q: '', page: 0, sel: {} });
+  }
   componentWillUnmount() {
     this.motion && this.motion.destroy(); this.ro && this.ro.disconnect(); }
   sweep() {
@@ -307,6 +336,24 @@ class Component extends DCLogic {
       align, items: align === 'right' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start'
     };
   }
+  // opções de um filtro: as que a tela passou, ou os valores distintos da coluna de mesmo nome
+  filterOpts(f, cols, items) {
+    const ci = f.col != null ? f.col : cols.findIndex(c => norm(c.label) === norm(f.label));
+    const colOf = it => ci >= 0 && it.r.cells ? norm(cellTxt(it.r.cells[ci])) : it.txt;
+    let opts;
+    if (Array.isArray(f.options) && f.options.length) {
+      opts = f.options.map(o => typeof o === 'object' ? o : { label: o });
+      opts = opts.map(o => ({ label: o.label, test: typeof o.match === 'function' ? it => !!o.match(it.r) : norm(o.label) === norm(f.value) ? null : it => colOf(it).includes(norm(o.label)) }));
+      if (!opts.some(o => norm(o.label) === norm(f.value))) opts.unshift({ label: f.value, test: null });
+    } else {
+      opts = [{ label: f.value, test: null }];
+      if (ci >= 0) {
+        const seen = new Set();
+        items.forEach(it => { const v = cellMain(it.r.cells && it.r.cells[ci]); if (v && !seen.has(v)) { seen.add(v); opts.push({ label: v, test: x => cellMain(x.r.cells && x.r.cells[ci]) === v }); } });
+      }
+    }
+    return opts;
+  }
   renderVals() {
     const p = this.props, { w, sel } = this.state;
     const st = p.state || 'dados';
@@ -314,20 +361,47 @@ class Component extends DCLogic {
     const allCols = p.columns || [];
     const vis = allCols.map((c, j) => !(c.hideBelow && this.state.w < c.hideBelow) ? j : -1).filter(j => j >= 0);
     const cols = allCols;
-    const rows = p.rows || [];
     const narrow = w < 640;
     const layout = p.layout || 'table';
     const pillList = p.pills || [];
     const activePill = this.state.pill ?? pillList.findIndex(x => x.on);
+    // ── filtragem: pill ativo → filtros → busca → página (sobre rows ou cards, conforme o layout)
+    const isCards = layout === 'cards';
+    const src = (isCards ? p.cards : p.rows) || [];
+    const items = src.map((r, i) => ({ r, i, txt: norm(r.search != null ? r.search : isCards ? [r.title, r.meta, r.badge].concat((r.facts || []).map(f => f.k + ' ' + f.v)).join(' ') : (r.cells || []).map(cellTxt).join(' ')) }));
+    const pt = activePill >= 0 && pillList[activePill] ? pillTest(pillList[activePill]) : null;
+    const filterDefs = (p.filters || []).map((f, fi) => { const opts = this.filterOpts(f, allCols, items); const k = Math.min(this.state.fsel[fi] || 0, opts.length - 1); return { f, fi, opts, k }; });
+    const qn = norm(this.state.q).trim(), qd = this.state.q.replace(/\D/g, ''), qPhone = qd.length >= 3 && !/[a-z]/.test(qn);
+    const searchOn = !!p.search && !!qn && !p.onSearch;
+    let shown = items;
+    if (pt) shown = shown.filter(pt);
+    filterDefs.forEach(d => { const t = d.opts[d.k].test; if (t) shown = shown.filter(t); });
+    if (searchOn) shown = shown.filter(it => it.txt.includes(qn) || (qPhone && it.txt.replace(/\D/g, '').includes(qd)));
+    const filtering = !!pt || filterDefs.some(d => d.k > 0) || searchOn;
+    const pageSize = p.pageSize || 25;
+    const pages = Math.max(1, Math.ceil(shown.length / pageSize));
+    const page = Math.min(this.state.page, pages - 1);
+    const pageItems = shown.slice(page * pageSize, page * pageSize + pageSize);
+    const localEmpty = filtering && shown.length === 0 && src.length > 0;
+    // linhas da página atual, já filtradas (pill → filtros → busca)
+    const pageRows = isCards ? [] : pageItems.map(it => it.r);
+    const rowIdx = isCards ? [] : pageItems.map(it => it.i);
+    const cardsShown = isCards ? pageItems.map(it => it.r) : [];
+    const fmtN = n => n.toLocaleString('pt-BR');
+    const pagText = filtering || page > 0 || shown.length > pageSize
+      ? (shown.length ? 'Mostrando ' + fmtN(page * pageSize + 1) + ' a ' + fmtN(page * pageSize + pageItems.length) + ' de ' + fmtN(shown.length) + (filtering ? ' com estes filtros' : '') : 'Nenhum resultado com estes filtros')
+      : (p.pagination || '');
+    const goPage = n => this.setState({ page: Math.max(0, Math.min(pages - 1, n)) });
     const selectable = !!p.selectable && !narrow;
-    const hasActionCol = rows.some(r => r.action || r.menu);
+    const allRows = p.rows || [];
+    const hasActionCol = allRows.some(r => r.action || r.menu);
     const selCount = Object.values(sel).filter(Boolean).length;
     const titleIdx = cols.findIndex(c => c.title);
     const tIdx = titleIdx < 0 ? 0 : titleIdx;
     const badgeIdx = cols.findIndex(c => c.badge);
     const bt = p.banner ? (p.banner.tone === 'plain' ? ['var(--surface)', 'var(--text)'] : TONE[p.banner.tone || 'warn']) : TONE.warn;
-    const longest = rows.reduce((m, r) => Math.max(m, r.action ? String(r.action).length : 0), 0);
-    const anyMenu = rows.some(r => r.menu);
+    const longest = allRows.reduce((m, r) => Math.max(m, r.action ? String(r.action).length : 0), 0);
+    const anyMenu = allRows.some(r => r.menu);
     const actW = p.actionW && p.actionW !== 'auto' ? p.actionW : ((longest ? Math.ceil(longest * 8.6 + 40) : 0) + (anyMenu ? (longest ? 50 : 42) : 0)) + 'px';
     const grid = [selectable ? '32px' : null].concat(vis.map(j => cols[j].w || 'minmax(0,1fr)')).concat(hasActionCol ? [actW] : []).filter(Boolean).join(' ');
     return {
@@ -341,23 +415,32 @@ class Component extends DCLogic {
       tabsV: (p.tabs || []).map(t => ({ label: t.label, on: !!t.on, color: t.on ? 'var(--ink)' : 'var(--muted)', line: t.on ? 'inset 0 -2px 0 var(--blue)' : 'none', onClick: () => t.onClick && t.onClick() })),
       hasBanner: !!p.banner, onBanner: () => p.onBanner && p.onBanner(), bannerText: p.banner ? p.banner.text : '', bannerBg: bt[0], bannerFg: bt[1], bannerCta: p.banner && p.banner.cta || '', hasBannerCta: !!(p.banner && p.banner.cta),
       isLoading: st === 'carregando', isEmpty: st === 'vazio', isError: st === 'erro', isData: st === 'dados' || st === 'semresultado',
-      noMatch: st === 'semresultado', noMatchTitle: (p.noMatch && p.noMatch.title) || 'Nenhum resultado com estes filtros', noMatchText: (p.noMatch && p.noMatch.text) || 'Limpe um filtro ou amplie o período.',
+      noMatch: st === 'semresultado' || localEmpty, noMatchTitle: localEmpty ? 'Nenhum resultado com estes filtros' : (p.noMatch && p.noMatch.title) || 'Nenhum resultado com estes filtros', noMatchText: localEmpty ? (searchOn ? 'Nada encontrado para “' + this.state.q.trim() + '”. ' : '') + 'Limpe a busca ou um filtro.' : (p.noMatch && p.noMatch.text) || 'Limpe um filtro ou amplie o período.',
+      canClear: localEmpty, clearFilters: () => this.setState({ q: '', fsel: {}, pill: Math.max(0, pillList.findIndex(isAllPill)), page: 0 }),
       skeletons: [['72%','44%'],['58%','36%'],['66%','50%'],['54%','40%'],['62%','46%']].map(([w1, w2]) => ({ w1, w2 })),
-      emptyTitle: (p.empty && p.empty.title) || '', hasIllus: !!p.illus, illus: p.illus || '', illusSize: narrow ? '120px' : '160px', emptyText: (p.empty && p.empty.text) || '', emptyCta: (p.empty && p.empty.cta) || p.primary || '',
+      emptyTitle: (p.empty && p.empty.title) || '', hasIllus: !!p.illus, illusSrc: 'ilustracoes/' + (p.illus || '') + '.svg', illusSize: narrow ? '120px' : '160px', emptyText: (p.empty && p.empty.text) || '', emptyCta: (p.empty && p.empty.cta) || p.primary || '',
       templates: (p.empty && p.empty.templates) || [], hasTemplates: !!(p.empty && p.empty.templates),
       errorTitle: (p.error && p.error.title) || 'Não conseguimos carregar agora', errorText: (p.error && p.error.text) || 'Nada foi perdido. Tente de novo em alguns segundos.',
       pills: pillList.map((x, i) => {
         const on = i === activePill;
-        return { label: x.label, count: x.count, hasCount: x.count != null, on, bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', cfg: on ? 'var(--blue-h)' : 'var(--muted)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ pill: i }) };
+        return { label: x.label, count: x.count, hasCount: x.count != null, on, bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', cfg: on ? 'var(--blue-h)' : 'var(--muted)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => { this.setState({ pill: i, page: 0, sel: {} }); x.onClick && x.onClick(); p.onPill && p.onPill(i, x); } };
       }),
-      filters: p.filters || [], hasSearch: !!p.search, searchPh: p.search || '', searchW: narrow ? '100%' : '260px',
+      filters: filterDefs.map(({ f, fi, opts, k }) => ({
+        label: f.label, value: opts[k].label, sel: String(k), bg: k > 0 ? 'var(--new-bg)' : 'var(--surface)',
+        opts: opts.map((o, oi) => ({ value: String(oi), label: o.label })),
+        onChange: e => { const v = +e.target.value; this.setState(s => ({ fsel: { ...s.fsel, [fi]: v }, page: 0, sel: {} })); p.onFilter && p.onFilter(fi, opts[v].label); }
+      })),
+      hasSearch: !!p.search, searchPh: p.search || '', searchW: narrow ? '100%' : '260px',
+      q: this.state.q, onQ: e => { const q = e.target.value; this.setState({ q, page: 0, sel: {} }); p.onSearch && p.onSearch(q); },
+      onQKey: e => { if (e.key === 'Escape' && this.state.q) { e.preventDefault(); this.setState({ q: '', page: 0 }); p.onSearch && p.onSearch(''); } },
       hasBulk: selCount > 0 && !!p.bulk, bulkLabel: selCount + (selCount === 1 ? ' selecionada' : ' selecionadas'),
       bulkActions: (p.bulk || []).map((label, i) => ({ label, bg: i === 0 ? 'var(--surface)' : 'rgba(255,255,255,.14)', fg: i === 0 ? 'var(--ink)' : 'var(--on-accent,#FFFFFF)' })),
       clearSel: () => this.setState({ sel: {} }),
-      showTable: layout === 'table' && !narrow && st !== 'semresultado', showList: layout === 'table' && narrow && st !== 'semresultado', showCards: layout === 'cards' && st !== 'semresultado',
+      showTable: layout === 'table' && !narrow && st !== 'semresultado' && !localEmpty, showList: layout === 'table' && narrow && st !== 'semresultado' && !localEmpty, showCards: layout === 'cards' && st !== 'semresultado' && !localEmpty,
       selectable, hasActionCol, gridCols: grid, rowH: p.dense ? '52px' : '60px',
       heads: vis.map(j => ({ label: cols[j].label, align: cols[j].align || 'left' })),
-      rowsV: rows.map((r, i) => {
+      rowsV: pageRows.map((r, ri) => {
+        const i = rowIdx[ri];
         const cells = r.cells || [];
         const on = !!sel[i];
         const tc = cells[tIdx]; const tObj = typeof tc === 'object' && tc ? tc : { text: tc };
@@ -382,8 +465,11 @@ class Component extends DCLogic {
         };
       }),
       cardCols: w >= 1000 ? 'repeat(3,minmax(0,1fr))' : w >= 600 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
-      cardsV: (p.cards || []).map(c => { const t = TONE[c.tone || 'neutral']; return { ...c, badgeBg: t[0], badgeFg: t[1], action: c.action || 'Abrir', onAction: () => { if (c.href) window.location.href = c.href; else if (c.onAction) c.onAction(); } }; }),
-      pagination: p.pagination || '', hasPagination: !!p.pagination && st === 'dados'
+      cardsV: cardsShown.map(c => { const t = TONE[c.tone || 'neutral']; return { ...c, badgeBg: t[0], badgeFg: t[1], action: c.action || 'Abrir', onAction: () => { if (c.href) window.location.href = c.href; else if (c.onAction) c.onAction(); } }; }),
+      pagination: pagText, hasPagination: (!!p.pagination || pages > 1) && st === 'dados' && !localEmpty,
+      prevPage: () => goPage(page - 1), nextPage: () => goPage(page + 1),
+      prevOff: page <= 0, nextOff: page >= pages - 1,
+      prevOp: page <= 0 ? .4 : 1, nextOp: page >= pages - 1 ? .4 : 1, prevCur: page <= 0 ? 'default' : 'pointer', nextCur: page >= pages - 1 ? 'default' : 'pointer'
     };
   }
 }

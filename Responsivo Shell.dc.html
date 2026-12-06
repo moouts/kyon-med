@@ -81,7 +81,7 @@ a:hover{color:var(--blue-h)}
         <div style="flex:1;min-height:0;overflow:hidden;padding:var(--s6) var(--s4) 106px;display:flex;flex-direction:column;gap:var(--s6)">
           <div style="display:flex;flex-direction:column;gap:var(--s1)">
             <span style="font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em">Bom dia, Helena</span>
-            <span style="font-size:15px;color:var(--muted)">Quinta, 20 de novembro · 38 consultas</span>
+            <span style="font-size:15px;color:var(--muted)">Sexta, 20 de novembro · 38 consultas</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)">
             <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
@@ -238,7 +238,7 @@ a:hover{color:var(--blue-h)}
           <div style="flex:1;min-height:0;overflow:hidden;padding:var(--s6) 17px;display:flex;flex-direction:column;gap:var(--s6)">
             <div style="display:flex;flex-direction:column;gap:var(--s1)">
               <span style="font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em">Bom dia, Helena</span>
-              <span style="font-size:15px;color:var(--muted)">Quinta, 20 de novembro · 38 consultas em 4 salas</span>
+              <span style="font-size:15px;color:var(--muted)">Sexta, 20 de novembro · 38 consultas em 4 salas</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)">
               <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
@@ -344,7 +344,7 @@ a:hover{color:var(--blue-h)}
           <div style="flex:1;min-height:0;overflow:hidden;padding:30px var(--s5);display:flex;flex-direction:column;gap:30px">
             <div style="display:flex;flex-direction:column;gap:var(--s1)">
               <span style="font-size:25px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em">Bom dia, Helena</span>
-              <span style="font-size:15px;color:var(--muted)">Quinta, 20 de novembro · 38 consultas em 4 salas</span>
+              <span style="font-size:15px;color:var(--muted)">Sexta, 20 de novembro · 38 consultas em 4 salas</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)">
               <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
@@ -428,7 +428,7 @@ a:hover{color:var(--blue-h)}
           <div style="flex:1;min-height:0;overflow:hidden;width:100%;max-width:1312px;margin:0 auto;padding:var(--s8) var(--s5);display:flex;flex-direction:column;gap:var(--s8)">
             <div style="display:flex;flex-direction:column;gap:var(--s2)">
               <span style="font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Bom dia, Helena</span>
-              <span style="font-size:17px;color:var(--muted)">Quinta, 20 de novembro · 38 consultas em 4 salas</span>
+              <span style="font-size:17px;color:var(--muted)">Sexta, 20 de novembro · 38 consultas em 4 salas</span>
             </div>
             <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s6)">
               <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
@@ -494,9 +494,9 @@ a:hover{color:var(--blue-h)}
       <sc-for list="{{ tabsets }}" as="ts" hint-placeholder-count="3">
         <div style="display:flex;flex-direction:column;gap:var(--s3);width:390px">
           <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ ts.label }}</span>
-          <div style="min-height:99px;padding-top:9px;padding-bottom:34px;background:var(--surface);border-radius:16px;border:1px solid var(--hair);display:flex;justify-content:space-evenly;position:relative;overflow:hidden">
+          <div style="min-height:90px;padding-bottom:34px;background:var(--surface);border-radius:16px;border:1px solid var(--hair);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;overflow:hidden">
             <sc-for list="{{ ts.items }}" as="t" hint-placeholder-count="5">
-              <div style="position:relative;min-width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:{{ t.color }};font-size:13px;font-weight:500">
+              <div style="position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:{{ t.color }};font-size:13px;font-weight:500">
                 <span style="width:24px;height:24px;background:currentColor;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>
                 <span>{{ t.label }}</span>
                 <sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}">
@@ -535,7 +535,7 @@ const APPTS = [
   ['08:00','Rafael Mendes','Dr. Paulo Arantes','CRM-SP 98.214','Unimed Nacional','Confirmada','ok','R$ 280,00'],
   ['08:30','Luciana Ferraz','Dra. Helena Prado','CRM-SP 148.392','Particular','Em atendimento','new','R$ 450,00'],
   ['09:15','Antônio Carlos Ribeiro','Dra. Helena Prado','CRM-SP 148.392','Bradesco Saúde','Aguardando','warn','R$ 280,00'],
-  ['10:00','Beatriz Nogueira','Dr. Paulo Arantes','CRM-SP 98.214','SulAmérica','Cancelada','off','R$ 0'],
+  ['10:00','Beatriz Nogueira','Dr. Paulo Arantes','CRM-SP 98.214','SulAmérica','Cancelada','off','R$ 0,00'],
   ['10:45','Marcos Vinícius Teixeira','Dra. Camila Rocha','CRM-SP 172.055','Particular','Confirmada','ok','R$ 450,00']
 ];
 const KPIS = [

@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="relacionamento" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -171,7 +171,25 @@ const DRAFT = 'Olá, {primeiro_nome}! Aqui é da Clínica Vitta Cardio. Faz um t
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, tab: 0, builder: false, step: 1, aud: 0, msg: '', draft: false, ok: false };
   componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      let n = 0; const go = () => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (this._menuWas && n++ < 20) setTimeout(go, 50); }; setTimeout(go, 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = ''; window.removeEventListener('resize', this.onResize); }
   renderVals() {
     const { w, menuOpen, tab, builder, step, aud, msg, draft, ok } = this.state, isMobile = w < 768;
     const pub = PUBS[aud];
@@ -203,7 +221,7 @@ class Component extends DCLogic {
       twoCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
       reviewTitle: `Esta mensagem vai para ${pub[2]} pacientes reais da clínica`,
       sumCols: isMobile ? 'minmax(0,1fr)' : '160px minmax(0,1fr)',
-      summary: [['Público', `${pub[0]} · ${pub[2]} pacientes`], ['Mensagem', msg || 'Sem mensagem'], ['Canal', 'WhatsApp · +55 11 3051-7720'], ['Envio', 'Segunda, 24/11, a partir das 09:30 · termina por volta de 10:50']].map(([k, v], i) => ({ k, v, border: i ? '1px solid var(--line)' : '0' })),
+      summary: [['Público', `${pub[0]} · ${pub[2]} pacientes`], ['Mensagem', msg || 'Sem mensagem'], ['Canal', 'WhatsApp · +55 11 3051-7720'], ['Envio', 'Terça, 24/11, a partir das 09:30 · termina por volta de 10:50']].map(([k, v], i) => ({ k, v, border: i ? '1px solid var(--line)' : '0' })),
       ok, toggleOk: e => { e.preventDefault(); this.setState(s => ({ ok: !s.ok })); },
       okBorder: ok ? 'var(--blue)' : 'var(--hair)', okBg: ok ? 'var(--blue)' : 'var(--surface)', okOp: ok ? 1 : 0,
       okLabel: `Revisei a mensagem e confirmo o envio para ${pub[2]} pacientes`,

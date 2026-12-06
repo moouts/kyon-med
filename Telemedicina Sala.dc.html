@@ -61,7 +61,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="telemedicina" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -203,7 +203,27 @@ class Component extends DCLogic {
   }
   // toque: controles somem após 3s sem interação e voltam ao tocar no vídeo
   armIdle() { clearTimeout(this.idleT); this.idleT = setTimeout(() => { if (!document.hidden) this.setState({ idle: true }); }, 3000); }
-  componentWillUnmount() {
+  // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
+  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     clearTimeout(this.idleT);
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();

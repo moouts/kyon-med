@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="{{ ctxShort }}" user-name="Marcelo Andrade" user-meta="Gestor · Rede Vitta Saúde" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" profile="gestor" active="gestor" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -164,12 +164,12 @@ a:hover{color:var(--blue-h)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
 const CLINICS = [
-  { name: 'Vitta Cardio · Moema', short: 'Vitta Cardio · Moema', city: 'São Paulo, SP', plan: 'Growth', slots: 14, used: 12, doctors: 11, rev: 18400, cnpj: '34.218.770/0001-52', consultas: 684 },
-  { name: 'Vitta Cardio · Campinas', short: 'Vitta Cardio · Campinas', city: 'Campinas, SP', plan: 'Growth', slots: 10, used: 8, doctors: 7, rev: 12900, cnpj: '34.218.770/0002-33', consultas: 452 },
-  { name: 'Clínica Santa Luzia', short: 'Santa Luzia', city: 'Ribeirão Preto, SP', plan: 'Scale', slots: 18, used: 18, doctors: 14, rev: 27600, cnpj: '11.904.553/0001-08', consultas: 1210 },
-  { name: 'OrtoVida', short: 'OrtoVida', city: 'Belo Horizonte, MG', plan: 'Starter', slots: 6, used: 4, doctors: 4, rev: 5300, cnpj: '40.661.219/0001-77', consultas: 236 },
-  { name: 'Instituto Endócrino Paulista', short: 'Endócrino Paulista', city: 'Santo André, SP', plan: 'Growth', slots: 10, used: 9, doctors: 8, rev: 13800, cnpj: '27.330.145/0001-90', consultas: 518 },
-  { name: 'Clínica Bem Viver', short: 'Bem Viver', city: 'Curitiba, PR', plan: 'Teste grátis', slots: 6, used: 2, doctors: 4, rev: 0, cnpj: '52.087.316/0001-41', consultas: 41 }
+  { name: 'Vitta Cardio · Moema', short: 'Vitta Cardio · Moema', city: 'São Paulo, SP', plan: 'Growth', slots: 14, used: 12, doctors: 11, rev: 18400, cnpj: '34.218.770/0001-27', consultas: 684 },
+  { name: 'Vitta Cardio · Campinas', short: 'Vitta Cardio · Campinas', city: 'Campinas, SP', plan: 'Growth', slots: 10, used: 8, doctors: 7, rev: 12900, cnpj: '34.218.770/0002-08', consultas: 452 },
+  { name: 'Clínica Santa Luzia', short: 'Santa Luzia', city: 'Ribeirão Preto, SP', plan: 'Scale', slots: 18, used: 18, doctors: 14, rev: 27600, cnpj: '11.904.553/0001-95', consultas: 1210 },
+  { name: 'OrtoVida', short: 'OrtoVida', city: 'Belo Horizonte, MG', plan: 'Starter', slots: 6, used: 4, doctors: 4, rev: 5300, cnpj: '40.661.219/0001-56', consultas: 236 },
+  { name: 'Instituto Endócrino Paulista', short: 'Endócrino Paulista', city: 'Santo André, SP', plan: 'Growth', slots: 10, used: 9, doctors: 8, rev: 13800, cnpj: '27.330.145/0001-07', consultas: 518 },
+  { name: 'Clínica Bem Viver', short: 'Bem Viver', city: 'Curitiba, PR', plan: 'Teste grátis', slots: 6, used: 2, doctors: 4, rev: 0, cnpj: '52.087.316/0001-66', consultas: 41 }
 ];
 const PLAN = { Growth: ['var(--new-bg)','var(--blue-h)'], Scale: ['var(--new-bg)','var(--blue-h)'], Starter: ['var(--ice)','var(--text)'], 'Teste grátis': ['var(--warn-bg)','var(--warn)'] };
 
@@ -177,6 +177,7 @@ class Component extends DCLogic {
   rootRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, ctx: 0, switching: false };
   componentDidMount() {
+    document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -190,7 +191,22 @@ class Component extends DCLogic {
       });
     }).catch(() => {});
   }
+  // menu do telefone: Esc fecha, trava a rolagem do corpo, foco entra no menu e volta ao hambúrguer, aria-expanded no gatilho
+  onMenuKey = e => { if (e.key === 'Escape' && this.state.menuOpen && this.state.w < 768) this.setState({ menuOpen: false }); };
+  syncMenu() {
+    const open = !!this.state.menuOpen && this.state.w < 768;
+    const btn = document.querySelector('button[aria-label="Abrir menu"],button[aria-label="Fechar menu"]');
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-controls', 'menu-movel'); }
+    if (open !== !!this._menuWas) {
+      document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+      if (open) requestAnimationFrame(() => { const f = document.querySelector('#menu-movel a[href], #menu-movel button'); f && f.focus(); });
+      else if (btn && document.getElementById('menu-movel') == null && (!document.activeElement || document.activeElement === document.body)) btn.focus();
+    }
+    this._menuWas = open;
+  }
+  componentDidUpdate() { this.syncMenu(); }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();

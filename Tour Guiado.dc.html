@@ -189,6 +189,7 @@ const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n +
 const mk = (n, s) => `url(${n === 'wa' ? 'icones/whatsapp.png' : kyonIcone(n)}) center/${s}px ${s}px no-repeat`;
 const SH = 'var(--elev-lg)';
 const lim = (v, a, z) => Math.max(a, Math.min(z, v));
+const BH = 320; // altura máxima estimada do balão, para limitá-lo ao quadro
 // maquete de 1440 × 900 com o shell real: trilho de 72px, topbar de 64px, conteúdo a partir de 104px
 const TRACK = {
   clinica: {
@@ -196,7 +197,7 @@ const TRACK = {
     kpis: [['Consultas hoje','38'],['Taxa de ocupação','86%'],['Pacientes sem resposta','7'],['A receber','R$ 12.480']],
     p1: 'Agenda de hoje', p2: 'Fila do WhatsApp',
     lines: [['08:00','Rafael Mendes'],['08:30','Luciana Ferraz'],['09:15','Antônio Carlos Ribeiro'],['09:40','Beatriz Nogueira'],['10:20','Marcos Vinícius Teixeira']],
-    nav: [['inicio','layout-dashboard'],['nav-agenda','calendar-days'],['pacientes','users'],['sala','armchair'],['nav-whatsapp','wa'],['crm','messages-square'],['nav-medical-ai','rede-neural'],['pay','wallet']]
+    nav: [['inicio','layout-dashboard'],['nav-agenda','calendar-days'],['pacientes','users'],['sala','armchair'],['nav-whatsapp','wa'],['crm','messages-square'],['nav-ai','rede-neural'],['pay','wallet']]
   },
   gestor: {
     initials: 'RA', context: 'Carteira · 4 clínicas', greet: 'Bom dia, Rodrigo', sub: 'Sua carteira tem 4 clínicas ativas e 2 slots livres.',
@@ -256,8 +257,9 @@ class Component extends DCLogic {
       const [x0, y0, w, h] = rect(alvo, tk, ky, py), cx = x0 + w / 2, cy = y0 + h / 2;
       const lado = p.lado || 'baixo';
       let bT, aTop, aLeft;
-      if (lado === 'direita') { bT = `translate(${x0 + w + 18}px, ${cy}px) translateY(-50%)`; aTop = 'calc(50% - 10px)'; aLeft = '-10px'; }
-      else { const x = lim(cx - 160, 16, 1440 - 336); aLeft = lim(cx - x - 10, 20, 280) + 'px'; if (lado === 'cima') { bT = `translate(${x}px, ${y0 - 18}px) translateY(-100%)`; aTop = 'calc(100% - 10px)'; } else { bT = `translate(${x}px, ${y0 + h + 18}px)`; aTop = '-10px'; } }
+      // o balão (320 × até BH) nunca sai do quadro de 1440 × 900, em nenhum lado
+      if (lado === 'direita') { const x = lim(x0 + w + 18, 16, 1440 - 336), y = lim(cy, 16 + BH / 2, 900 - 16 - BH / 2); bT = `translate(${x}px, ${y}px) translateY(-50%)`; aTop = `calc(50% - 10px + ${lim(cy - y, 20 - BH / 2, BH / 2 - 20)}px)`; aLeft = '-10px'; }
+      else { const x = lim(cx - 160, 16, 1440 - 336); aLeft = lim(cx - x - 10, 20, 280) + 'px'; if (lado === 'cima') { bT = `translate(${x}px, ${lim(y0 - 18, 16 + BH, 900 - 16)}px) translateY(-100%)`; aTop = 'calc(100% - 10px)'; } else { bT = `translate(${x}px, ${lim(y0 + h + 18, 16, 900 - 16 - BH)}px)`; aTop = '-10px'; } }
       Object.assign(f, { bT, aTop, aLeft, hasB: true, bIlu: ilu(p.ilu || 'boas-vindas'), bCount: `${o.step + 1} de ${passos.length}`, bTitle: p.titulo, bText: p.frase, hasPrev: o.step > 0, nextLabel: o.step === passos.length - 1 ? 'Concluir' : 'Próximo', prog: String((o.step + 1) / passos.length) });
     } else Object.assign(f, { bT: 'none', aTop: '0', aLeft: '0', hasB: false, bIlu: '', bCount: '', bTitle: '', bText: '', hasPrev: false, nextLabel: '', prog: '0' });
     return f;

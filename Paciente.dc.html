@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Clínica Vitta Cardio" user-name="Beatriz Nogueira" user-meta="Paciente desde 2024" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" profile="paciente" active="{{ section }}" full="{{ true }}" on-navigate="{{ onNav }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -204,9 +204,11 @@ const SECTIONS = {
   exames: ['Meus exames', 'Resultados liberados pela clínica'],
   prescricoes: ['Minhas prescrições', 'Receitas assinadas digitalmente pelos seus médicos']
 };
+// rótulo "Dia, dd/mm, hh:mm" gerado da data, para o dia da semana nunca divergir do calendário
+const quando = (y, m, d, hora) => { const wd = new Intl.DateTimeFormat('pt-BR', { weekday: 'long' }).format(new Date(y, m - 1, d)).split('-')[0]; return wd[0].toUpperCase() + wd.slice(1) + ', ' + String(d).padStart(2, '0') + '/' + String(m).padStart(2, '0') + ', ' + hora; };
 const UP = [
   ['Hoje, 09:40','Dra. Camila Rocha · Endocrinologia','Teleconsulta pelo link enviado no WhatsApp','Confirmada','ok','Entrar'],
-  ['Quinta, 15/01, 10:30','Dra. Camila Rocha · Endocrinologia','Presencial · Av. Ibirapuera, 2120, conjunto 84','Aguardando sua confirmação','warn','Confirmar']
+  [quando(2027, 1, 15, '10:30'),'Dra. Camila Rocha · Endocrinologia','Presencial · Av. Ibirapuera, 2120, conjunto 84','Aguardando sua confirmação','warn','Confirmar']
 ];
 const PAST = [
   ['02/09/2026','Dra. Camila Rocha · retorno','A doutora aumentou a metformina e pediu hemoglobina glicada para o próximo retorno.'],
@@ -238,8 +240,27 @@ class Component extends DCLogic {
   }
   componentDidUpdate(prev) {
     if (prev.section !== this.props.section && this.props.section) this.setState({ section: this.props.section });
+    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
   }
-  componentWillUnmount() {
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();

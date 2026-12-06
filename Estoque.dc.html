@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="estoque" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -255,6 +255,7 @@ class Component extends DCLogic {
   rootRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, tab: 'produtos', cat: 'todos', query: '', dismissed: [] };
   componentDidMount() {
+    document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -262,7 +263,22 @@ class Component extends DCLogic {
     this.onResize();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
+  // menu do telefone: Esc fecha, trava a rolagem do corpo, foco entra no menu e volta ao hambúrguer, aria-expanded no gatilho
+  onMenuKey = e => { if (e.key === 'Escape' && this.state.menuOpen && this.state.w < 768) this.setState({ menuOpen: false }); };
+  syncMenu() {
+    const open = !!this.state.menuOpen && this.state.w < 768;
+    const btn = document.querySelector('button[aria-label="Abrir menu"],button[aria-label="Fechar menu"]');
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-controls', 'menu-movel'); }
+    if (open !== !!this._menuWas) {
+      document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+      if (open) requestAnimationFrame(() => { const f = document.querySelector('#menu-movel a[href], #menu-movel button'); f && f.focus(); });
+      else if (btn && document.getElementById('menu-movel') == null && (!document.activeElement || document.activeElement === document.body)) btn.focus();
+    }
+    this._menuWas = open;
+  }
+  componentDidUpdate() { this.syncMenu(); }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();

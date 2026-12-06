@@ -64,7 +64,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" profile="gestor" active="policlinicas" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -123,6 +123,8 @@ a:hover{color:var(--blue-h)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;vista&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;resumo&quot;,&quot;pay&quot;],&quot;default&quot;:&quot;resumo&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;},&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;vazio&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
 const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
 const ICON = 'icones/';
+// o atalho do Kyon Pay e o KPI "Pendente" da visão Kyon Pay usam o mesmo valor
+const PENDENTE = 'R$ 44.120';
 const PAY = [
   ['20/11 10:12','Luciana Ferraz','Consulta particular','Pix','R$ 450,00','R$ 22,50','Recebido','ok'],
   ['20/11 09:40','Beatriz Nogueira','Teleconsulta','Cartão 1x','R$ 320,00','R$ 16,00','Recebido','ok'],
@@ -134,7 +136,27 @@ const PAY = [
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: null };
   componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; window.removeEventListener('resize', this.onResize); }
   renderVals() {
     const { w, menuOpen } = this.state, isMobile = w < 768;
     const view = this.state.view ?? (this.props.vista ?? 'resumo');
@@ -145,9 +167,9 @@ class Component extends DCLogic {
       isResumo: view === 'resumo', isPay: view === 'pay', toResumo: () => this.setState({ view: 'resumo' }),
       kpiCols: w >= 1280 ? 'repeat(5,minmax(0,1fr))' : w >= 640 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
       summary: [['Médicos','6','4 cardiologistas, 1 endócrino, 1 clínico','var(--muted)','40px'],['Consultas no mês','612','+8% em outubro','var(--ok-text)','40px'],['Receita no mês','R$ 186 mil','Até 20/11','var(--muted)','40px'],['WhatsApp','Conectado','2 números','var(--ok-text)','24px'],['Agente de IA','Ativo','38% de agendamento','var(--muted)','24px']].map(([label, value, note, noteColor, fs]) => ({ label, value, note, noteColor, fs })),
-      shortcuts: [['Usuários','users-round','11 pessoas','Usuários e Permissões.dc.html'],['Formulários','clipboard-list','6 publicados','Formulários.dc.html'],['WhatsApp','wa','2 números conectados','WhatsApp.dc.html'],['Agenda','calendar-days','38 consultas hoje','Agenda.dc.html'],['Kyon Pay','wallet','R$ 4.120 a receber',null]].map(([label, icon, meta, href]) => ({ label, meta, mask: `url(${icon === 'wa' ? 'icones/wa.svg' : kyonIcone(icon)}) center/24px 24px no-repeat`, go: () => href ? (window.location.href = href) : this.setState({ view: 'pay' }) })),
+      shortcuts: [['Usuários','users-round','11 pessoas','Usuários e Permissões.dc.html'],['Formulários','clipboard-list','6 publicados','Formulários.dc.html'],['WhatsApp','wa','2 números conectados','WhatsApp.dc.html'],['Agenda','calendar-days','38 consultas hoje','Agenda.dc.html'],['Kyon Pay','wallet',PENDENTE + ' a receber',null]].map(([label, icon, meta, href]) => ({ label, meta, mask: `url(${icon === 'wa' ? 'icones/wa.svg' : kyonIcone(icon)}) center/24px 24px no-repeat`, go: () => href ? (window.location.href = href) : this.setState({ view: 'pay' }) })),
       payCols: w >= 900 ? 'repeat(3,minmax(0,1fr))' : 'minmax(0,1fr)',
-      payKpis: [['Entrou em novembro','R$ 142.380','418 recebimentos','var(--muted)'],['Pendente','R$ 44.120','Inclui R$ 38.420 do lote Unimed','var(--warn)'],['Sua comissão · 5%','R$ 7.119','Repasse em 05/12','var(--muted)']].map(([label, value, note, noteColor]) => ({ label, value, note, noteColor })),
+      payKpis: [['Entrou em novembro','R$ 142.380','418 recebimentos','var(--muted)'],['Pendente',PENDENTE,'Inclui R$ 38.420 do lote Unimed','var(--warn)'],['Sua comissão · 5%','R$ 7.119','Repasse em 05/12','var(--muted)']].map(([label, value, note, noteColor]) => ({ label, value, note, noteColor })),
       payState: this.props.estado ?? 'dados',
       payPills: [{ label: 'Todos', on: true }, { label: 'Recebidos', count: 402 }, { label: 'A receber', count: 11 }, { label: 'Vencidos', count: 5 }],
       payFilters: [{ label: 'Período', value: 'Novembro' }],
@@ -160,7 +182,7 @@ class Component extends DCLogic {
         { label: 'Sua comissão', w: '112px', align: 'right' },
         { label: 'Estado', w: '140px', badge: true }
       ],
-      payRows: PAY.map(([d, who, o, f, v, c, s, tone]) => ({ cells: [d, { text: who, sub: o }, o, f, { text: v, weight: 500, color: 'ink' }, c, { text: s, badge: true, tone }] })),
+      payRows: PAY.map(([d, who, o, f, v, c, s, tone]) => ({ tags: [{ ok: 'Recebidos', warn: 'A receber', info: 'A receber', danger: 'Vencidos' }[tone]], cells: [d, { text: who, sub: o }, o, f, { text: v, weight: 500, color: 'ink' }, c, { text: s, badge: true, tone }] })),
       payEmpty: { title: 'Esta clínica ainda não recebe pelo Kyon Pay', text: 'O cadastro de recebimento precisa ser concluído pela clínica. Enquanto isso, nenhuma comissão é calculada.', cta: 'Ver onboarding do Kyon Pay' }
     };
   }

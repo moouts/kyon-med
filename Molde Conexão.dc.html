@@ -125,12 +125,12 @@ a:hover{color:var(--blue-h)}
   </sc-if>
 
   <sc-if value="{{ hasConfirm }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
-      <div role="alertdialog" aria-modal="true" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
-        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ confirmTitle }}</span>
-        <span style="font-size:15px;color:var(--text);text-wrap:pretty">{{ confirmText }}</span>
+    <div onClick="{{ closeConfirm }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div ref="{{ dlgRef }}" onClick="{{ stop }}" role="alertdialog" aria-modal="true" aria-labelledby="cx-confirm-t" aria-describedby="cx-confirm-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <span id="cx-confirm-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ confirmTitle }}</span>
+        <span id="cx-confirm-d" style="font-size:15px;color:var(--text);text-wrap:pretty">{{ confirmText }}</span>
         <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">
-          <button onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
+          <button data-cancel="" onClick="{{ closeConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
           <button onClick="{{ doConfirm }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ confirmBg }};color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">{{ confirmCta }}</button>
         </div>
       </div>
@@ -143,7 +143,10 @@ a:hover{color:var(--blue-h)}
 const TONE = { ok: ['var(--ok-bg)','var(--ok-text)'], warn: ['var(--warn-bg)','var(--warn)'], danger: ['var(--danger-bg)','var(--danger-text)'], info: ['var(--new-bg)','var(--blue-h)'], neutral: ['var(--ice)','var(--text)'] };
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { w: 1100, shown: {}, test: {}, confirm: null };
+  state = { w: 1100, shown: {}, test: {}, confirm: null, gone: {} };
+  dlgRef = React.createRef();
+  // um timer por item: testar a 2ª conexão não pode cancelar o teste da 1ª
+  tt = {};
   componentDidMount() {
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
     const el = this.rootRef.current;
@@ -153,16 +156,26 @@ class Component extends DCLogic {
     }
     this.sweep();
   }
-  componentDidUpdate(pp) { if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep()); }
+  componentDidUpdate(pp) {
+    if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep());
+    // confirmação: foco entra (em "Voltar") e volta ao botão que abriu; Esc fecha
+    const open = !!this.state.confirm;
+    if (open !== !!this._dlgWas) {
+      this._dlgWas = open;
+      if (open) { this._dlgFrom = document.activeElement; document.addEventListener('keydown', this.onDocKey); setTimeout(() => { const b = this.dlgRef.current && this.dlgRef.current.querySelector('[data-cancel]'); b && b.focus(); }, 0); }
+      else { document.removeEventListener('keydown', this.onDocKey); this._dlgFrom && this._dlgFrom.isConnected && this._dlgFrom.focus(); }
+    }
+  }
+  onDocKey = e => { if (e.key === 'Escape' && this.state.confirm) this.setState({ confirm: null }); };
   componentWillUnmount() {
-    this.motion && this.motion.destroy(); this.ro && this.ro.disconnect(); clearTimeout(this.tt); }
+    this.motion && this.motion.destroy(); this.ro && this.ro.disconnect(); Object.values(this.tt).forEach(clearTimeout); document.removeEventListener('keydown', this.onDocKey); }
   sweep() {
     const el = this.rootRef.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     el.querySelectorAll('[data-sweep]').forEach(s => { if (!s._a) s._a = s.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(260%)' }], { duration: 1400, iterations: Infinity, easing: 'cubic-bezier(.4,0,.2,1)' }); });
   }
   renderVals() {
-    const p = this.props, { w, shown, test, confirm } = this.state;
+    const p = this.props, { w, shown, test, confirm, gone } = this.state;
     const st = p.state || 'conectado';
     if (st === 'carregando') requestAnimationFrame(() => this.sweep());
     const items = p.items || [];
@@ -179,28 +192,30 @@ class Component extends DCLogic {
       hasItems: connected && items.length > 0,
       cardCols: w >= 900 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
       itemsV: items.map((it, i) => {
-        const tone = TONE[(st === 'erro' && it.errorTone) || it.tone || 'neutral'];
+        const off = gone[i];
+        const tone = TONE[off ? 'neutral' : (st === 'erro' && it.errorTone) || it.tone || 'neutral'];
         const t = test[i];
         return {
-          title: it.title, meta: it.meta || '', badge: (st === 'erro' && it.errorBadge) || it.badge, badgeBg: tone[0], badgeFg: tone[1],
+          title: it.title, meta: it.meta || '', badge: off || (st === 'erro' && it.errorBadge) || it.badge, badgeBg: tone[0], badgeFg: tone[1],
           facts: it.facts || [],
-          hasSecret: !!it.secret, secretLabel: it.secret ? it.secret.label : '',
+          hasSecret: !!it.secret && !off, secretLabel: it.secret ? it.secret.label : '',
           secretShown: it.secret ? (shown[i] ? it.secret.full : it.secret.masked) : '',
           revealLabel: shown[i] ? 'Ocultar' : 'Revelar',
           reveal: () => shown[i] ? this.setState(s => ({ shown: { ...s.shown, [i]: false } })) : ask({ title: 'Revelar a chave?', text: 'A chave completa fica visível na tela e o acesso é registrado na auditoria com seu nome e horário.', cta: 'Revelar', bg: 'var(--blue)', run: () => this.setState(s => ({ shown: { ...s.shown, [i]: true } })) }),
           testLabel: t === 'run' ? 'Testando…' : 'Testar conexão', hasTest: !!t && t !== 'run',
           testResult: t === 'ok' ? (it.secret && it.secret.okText) || 'Conexão funcionando · 320 ms' : (it.secret && it.secret.failText) || 'Sem resposta do provedor',
           testColor: t === 'ok' ? 'var(--ok-text)' : 'var(--danger-text)',
-          test: () => { this.setState(s => ({ test: { ...s.test, [i]: 'run' } })); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState(s => ({ test: { ...s.test, [i]: it.secret && it.secret.fails ? 'fail' : 'ok' } })), 900); },
-          actions: (it.actions || []).map(a => {
+          test: () => { this.setState(s => ({ test: { ...s.test, [i]: 'run' } })); clearTimeout(this.tt[i]); this.tt[i] = setTimeout(() => this.setState(s => ({ test: { ...s.test, [i]: it.secret && it.secret.fails ? 'fail' : 'ok' } })), 900); },
+          // desconectado pela confirmação: sobra só reconectar
+          actions: (off ? [{ label: 'Reconectar', tone: 'primary', onClick: () => this.setState(s => { const g = { ...s.gone }; delete g[i]; return { gone: g }; }) }] : (it.actions || [])).map(a => {
             const o = typeof a === 'string' ? { label: a } : a;
             const c = o.tone === 'danger' ? ['var(--danger-bg)', 'var(--danger-text)', 'var(--danger-bg)'] : o.tone === 'primary' ? ['var(--blue)', 'var(--surface)', 'var(--blue-h)'] : ['var(--ice)', 'var(--ink)', 'var(--ice-2)'];
-            return { label: o.label, bg: c[0], fg: c[1], hover: c[2], onClick: () => o.confirm ? ask({ ...o.confirm, bg: 'var(--danger)', run: () => {} }) : (o.onClick && o.onClick()) };
+            return { label: o.label, bg: c[0], fg: c[1], hover: c[2], onClick: () => o.confirm ? ask({ ...o.confirm, bg: o.tone === 'danger' ? 'var(--danger)' : 'var(--blue)', run: () => { o.onConfirm && o.onConfirm(); this.setState(s => ({ gone: { ...s.gone, [i]: o.confirm.done || 'Desconectado' } })); } }) : (o.onClick && o.onClick()) };
           })
         };
       }),
       hasConfirm: !!confirm, confirmTitle: confirm ? confirm.title : '', confirmText: confirm ? confirm.text : '', confirmCta: confirm ? confirm.cta : '', confirmBg: confirm ? confirm.bg || 'var(--danger)' : 'var(--danger)',
-      closeConfirm: () => this.setState({ confirm: null }),
+      closeConfirm: () => this.setState({ confirm: null }), stop: e => e.stopPropagation(), dlgRef: this.dlgRef,
       doConfirm: () => { const c = this.state.confirm; this.setState({ confirm: null }); c && c.run && c.run(); }
     };
   }

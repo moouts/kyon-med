@@ -1,7 +1,7 @@
 // Kyon Med · roteiros do tour guiado. Dado, não lógica: trocar um passo de lugar é editar esta lista.
 // Cada passo: alvo (valor de data-tour), titulo, frase (até 25 palavras), lado preferido do balão
 // ('baixo' | 'cima' | 'direita' | 'esquerda'), ilu (arquivo em ilustracoes/, sem extensão) e, quando o passo mora
-// em outra tela, tela. Abertura usa boas-vindas e conclusão usa concluido, salvo se o roteiro disser outra.
+// em outra tela, tela. <perfil>Movel, se existir, substitui o roteiro abaixo de 768px. Abertura usa boas-vindas e conclusão usa concluido, salvo se o roteiro disser outra.
 export const ROTEIROS = {
   clinica: {
     inicio: 'Dashboard Clínica.dc.html',
@@ -14,6 +14,16 @@ export const ROTEIROS = {
       { alvo: 'nav-agenda', ilu: 'agenda', titulo: 'A agenda que confirma sozinha', frase: 'Lembrete automático, encaixe e lista de espera para o horário que furar.', lado: 'direita' },
       { alvo: 'nav-ai', ilu: 'agentes', titulo: 'A rede neural durante a consulta', frase: 'Resumo do paciente, hipóteses, conduta por diretriz. Tudo chega como rascunho para você revisar.', lado: 'direita' },
       { alvo: 'ajuda', ilu: 'busca', titulo: 'Qualquer dúvida, aqui', frase: 'Documentação, novidades e suporte. O tour fica aqui também.', lado: 'baixo' }
+    ]
+  },
+  // clínica no telefone (<768): sem barra lateral nem topo largo, o resto da navegação mora no menu (data-tour="menu")
+  clinicaMovel: {
+    inicio: 'Dashboard Clínica.dc.html',
+    abertura: { frase: 'Vou te mostrar dois lugares em menos de um minuto.' },
+    conclusao: { frase: 'Comece conectando o WhatsApp da clínica. Leva dois minutos e liga o agente de IA.', acao: 'Conectar o WhatsApp', href: 'WhatsApp.dc.html' },
+    passos: [
+      { alvo: 'kpis', ilu: 'relatorios', titulo: 'O dia em quatro números', frase: 'Consultas de hoje, ocupação da agenda, pacientes sem resposta e o que está a receber.', lado: 'baixo' },
+      { alvo: 'menu', ilu: 'busca', titulo: 'Todo o resto, no menu', frase: 'Agenda, WhatsApp, Rede Neural e as demais áreas da clínica ficam aqui, a um toque.', lado: 'baixo' }
     ]
   },
   gestor: {

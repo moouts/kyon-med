@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="ai" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -263,7 +263,9 @@ class Component extends DCLogic {
   inputRef = React.createRef();
   state = {
     w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
-    chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, popover: null, docs: {}, typing: null
+    chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, popover: null, docs: {}, typing: null,
+    // mensagens guardadas por conversa do histórico (só a conversa 1 tem dados neste protótipo)
+    byChat: {}
   };
   componentDidMount() {
     const vv = window.visualViewport;
@@ -280,9 +282,29 @@ class Component extends DCLogic {
       this.t = setTimeout(() => this.ask('/receita ajustar losartana para 100 mg'), 700);
     }).catch(() => {});
   }
-  componentDidUpdate(_, prev) {
+  // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior fica guardado aqui
+  componentDidUpdate() {
+    const { msgs, typing } = this.state;
     const el = this.msgRef.current;
-    if (el && (prev.msgs !== this.state.msgs || prev.typing !== this.state.typing)) el.scrollTop = el.scrollHeight;
+    if (el && (this._prevMsgs !== msgs || this._prevTyping !== typing)) el.scrollTop = el.scrollHeight;
+    this._prevMsgs = msgs; this._prevTyping = typing;
+    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+  }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      let n = 0; const go = () => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (this._menuWas && n++ < 20) setTimeout(go, 50); }; setTimeout(go, 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
   }
   componentWillUnmount() {
     window.visualViewport && window.visualViewport.removeEventListener('resize', this.onVV);
@@ -291,6 +313,21 @@ class Component extends DCLogic {
     this.motion && this.motion.destroy();
     this.stopType && this.stopType();
     clearTimeout(this.t);
+    document.removeEventListener('keydown', this.onMenuKey);
+    document.documentElement.style.overflow = document.body.style.overflow = '';
+  }
+  // troca de conversa: guarda as mensagens da atual e carrega as da escolhida (vazia quando não há dados)
+  openChat(id) {
+    clearTimeout(this.t);
+    this.stopType && this.stopType();
+    this.stopType = null;
+    this.setState(s => {
+      let msgs = s.msgs;
+      if (s.typing && this.pending) msgs = msgs.concat([this.pending]);
+      this.pending = null;
+      const byChat = { ...s.byChat, [s.chat]: msgs };
+      return { byChat, chat: id, msgs: id === 0 ? [] : (byChat[id] || []).slice(), typing: null, histOpen: false, popover: null };
+    });
   }
   ask(text) {
     if (this.state.typing) return;
@@ -298,7 +335,9 @@ class Component extends DCLogic {
     const ans = ANSWERS[cmd] || FALLBACK;
     const id = Date.now();
     this.setState(s => ({ msgs: s.msgs.concat([{ role: 'user', text }]), draft: '', popover: null }));
-    const finish = () => this.setState(s => ({ typing: null, msgs: s.msgs.concat([{ role: 'ai', id, text: ans.text, doc: ans.doc, sources: ans.sources }]) }));
+    // a resposta completa fica guardada para não se perder se a conversa for trocada no meio da digitação
+    this.pending = { role: 'ai', id, text: ans.text, doc: ans.doc, sources: ans.sources };
+    const finish = () => { const msg = this.pending; this.pending = null; if (msg) this.setState(s => ({ typing: null, msgs: s.msgs.concat([msg]) })); };
     if (!this.m || this.props.reduceMotion || this.m.prefersReduced()) return finish();
     this.setState({ typing: { text: '' } });
     this.stopType = this.m.typeText(ans.text, t => this.setState({ typing: { text: t } }), 70, finish);
@@ -347,10 +386,10 @@ class Component extends DCLogic {
       showHistory: histDocked || histOpen, historyStyle, historyFloating: !histDocked, historyToggle: !histDocked,
       openHistory: () => this.setState({ histOpen: true }), closeHistory: () => this.setState({ histOpen: false }),
       sidePad: isMobile ? '16px' : '32px', bottomPad: isMobile ? '16px' : '24px',
-      newChat: () => { this.stopType && this.stopType(); this.setState({ chat: 0, msgs: [], typing: null, docs: {}, histOpen: false }); },
+      newChat: () => this.openChat(0),
       history: HISTORY.map(([label, items]) => ({ label, items: items.map(([id, title, meta]) => {
         const on = id === chat;
-        return { title, meta, bg: on ? 'var(--new-bg)' : 'transparent', hover: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--text)', weight: on ? 500 : 400, onClick: () => this.setState({ chat: id, histOpen: false }) };
+        return { title, meta, bg: on ? 'var(--new-bg)' : 'transparent', hover: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--text)', weight: on ? 500 : 400, onClick: () => this.openChat(id) };
       }) })),
       hasPatient, patientLabel: 'Antônio Carlos Ribeiro · 62 anos',
       isEmpty: all.length === 0,

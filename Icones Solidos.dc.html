@@ -44,7 +44,7 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-const N = ['layout-dashboard','calendar-check','calendar-days','users','users-round','user-round','armchair','video','rede-neural','messages-square','headset','message-square-text','wallet','receipt-text','chart-column','clipboard-list','building-2','shield-check','key-round','plug','hospital','briefcase-business','briefcase','layers','bot','house','flask-conical','pill','heart-pulse','party-popper','bell','circle-check-badge','circle-alert-badge','circle-x','stethoscope','sparkles','code-xml','list-checks'];
+const N = ['layout-dashboard','calendar-check','calendar-days','users','users-round','user-round','armchair','video','rede-neural','messages-square','headset','message-square-text','wallet','receipt-text','chart-column','clipboard-list','building-2','shield-check','key-round','plug','hospital','briefcase-business','briefcase','layers','bot','house','flask-conical','pill','heart-pulse','party-popper','bell','circle-check-badge','circle-alert-badge','circle-x','stethoscope','sparkles']; // code-xml e list-checks são linha por natureza: ficam de contorno (Fundação)
 class Component extends DCLogic {
   renderVals() {
     return { icons: N.map(n => ({ n, o: `url(icones/${n}.svg?v=3)`, s: `url(icones/preenchido/${n}.svg?v=3)`, oi: `icones/${n}.svg?v=3`, si: `icones/preenchido/${n}.svg?v=3` })) };

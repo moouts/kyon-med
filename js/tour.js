@@ -1,4 +1,4 @@
-// Kyon Med · tour guiado. Um mecanismo, quatro roteiros (js/tour-roteiros.js). Mede, posiciona e anima o balão.
+// Kyon Med · tour guiado. Um mecanismo, um roteiro por perfil (js/tour-roteiros.js). Mede, posiciona e anima o balão.
 // Movimento só com transform e opacity. Sem anel no alvo: véu .62 com vão no alvo + --elev-lg + um pulso único.
 // Um temporizador por passo (st.t); pular ou fechar cancela tudo.
 import { ROTEIROS } from './tour-roteiros.js';
@@ -40,8 +40,10 @@ const visivel = n => n && n.isConnected && n.style.display !== 'none';
 function mostrar(el, on) { el.style.display = on ? '' : 'none'; if (on && !el.isConnected) document.body.appendChild(el); }
 const vivo = s => st === s && !s.saindo;
 
+// abaixo de 768 o shell é outro (sem barra lateral nem topo largo): usa o roteiro <perfil>Movel quando existir
+const roteiro = perfil => (innerWidth < 768 && ROTEIROS[perfil + 'Movel']) || ROTEIROS[perfil];
 export async function start(perfil, { forcar = false, passo = -1 } = {}) {
- const r = ROTEIROS[perfil];
+ const r = roteiro(perfil);
  if (!r || (!forcar && passo < 0 && visto(perfil))) return;
  sessao[perfil] = true; set(sessionStorage, KEY(perfil), 'sessao');
  await montar();
@@ -84,8 +86,11 @@ function conclusao() {
  cartao({ nome: c.ilu || 'concluido', check: true, titulo: 'Pronto.', frase: c.frase, primario: c.acao, onPrimario: () => { fechar('concluido'); location.href = c.href; }, secundario: 'Fechar', onSecundario: () => fechar('concluido') });
 }
 
-const aqui = tela => !tela || decodeURIComponent(location.pathname).endsWith('/' + tela) || decodeURIComponent(location.pathname).endsWith(tela);
-function esperar(sel, ms = 2000) {
+const aqui = tela => { if (!tela) return true; const p = decodeURIComponent(location.pathname).normalize('NFC'); tela = tela.normalize('NFC'); return p.endsWith('/' + tela) || p.endsWith(tela); };
+// a tela pode ainda estar montando (logo depois de carregar ou de trocar de tela): só então espera o alvo até 2s.
+// Com a tela assentada, alvo ausente ou oculto na largura atual é pulado na hora, sem véu vazio.
+const montando = () => performance.now() < 4000;
+function esperar(sel, ms = montando() ? 2000 : 0) {
  return new Promise(res => { const t0 = performance.now(); const tick = () => { const el = document.querySelector(sel); if (el && el.getClientRects().length) return res(el); if (performance.now() - t0 > ms) return res(null); setTimeout(tick, 100); }; tick(); });
 }
 async function ir(i, dir) {
@@ -95,7 +100,7 @@ async function ir(i, dir) {
  if (i < 0) return;
  if (i >= passos.length) return conclusao();
  const p = passos[i];
- if (!aqui(p.tela) || (!p.tela && i > 0 && passos[i - 1].tela && !aqui(s.r.inicio))) {
+ if (!aqui(p.tela || s.r.inicio)) {   // passo sem tela mora na tela de início (vale também para Voltar de uma tela de passo)
   const destino = p.tela || s.r.inicio;
   set(sessionStorage, RUN, JSON.stringify({ perfil: s.perfil, i }));
   return void (location.href = destino);
@@ -305,4 +310,4 @@ export function fechar(como) {
  });
 }
 const r = pendente();
-if (r && ROTEIROS[r.perfil]) start(r.perfil, { passo: r.i });
+if (r && roteiro(r.perfil)) start(r.perfil, { passo: r.i });

@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="analise-ia" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -77,7 +77,7 @@ a:hover{color:var(--blue-h)}
           <div data-rv="0" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)">
             <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ainda não há conversas para analisar</span>
             <span style="font-size:17px;color:var(--muted);text-wrap:pretty">Os números aparecem depois que o agente atender as primeiras conversas no WhatsApp ou que um médico usar o Rede Neural.</span>
-            <a href="Agentes de IA.dc.html" style="margin-top:var(--s3);height:52px;padding:0 26px;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Configurar agente</a>
+            <a href="WhatsApp.dc.html" style="margin-top:var(--s3);height:52px;padding:0 26px;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500">Configurar agente</a>
           </div>
         </div>
       </sc-if>
@@ -123,7 +123,7 @@ a:hover{color:var(--blue-h)}
           <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
             <div style="display:flex;flex-direction:column;gap:2px">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Por que passou para a equipe</h2>
-              <span style="font-size:14px;color:var(--muted)">206 passagens no período</span>
+              <span style="font-size:14px;color:var(--muted)">{{ passLabel }}</span>
             </div>
             <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="5">
               <div style="display:flex;flex-direction:column;gap:var(--s2)">
@@ -161,7 +161,8 @@ a:hover{color:var(--blue-h)}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;vazio&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
-const DAYS = [[52,11],[61,14],[58,12],[34,6],[18,3],[66,17],[71,15],[63,14],[59,13],[48,9],[22,4],[12,2],[69,18],[74,16]];
+// [agente, passagens para a equipe] por dia; os KPIs e o total de passagens saem daqui (equipe soma 206, igual aos motivos)
+const DAYS = [[52,15],[61,19],[58,16],[34,8],[18,4],[66,23],[71,20],[63,19],[59,17],[48,12],[22,5],[12,3],[69,24],[74,21]];
 const LABELS = ['07','08','09','10','11','12','13','14','15','16','17','18','19','20'];
 class Component extends DCLogic {
   rootRef = React.createRef();
@@ -176,7 +177,25 @@ class Component extends DCLogic {
       el.querySelectorAll('[data-bar-x]').forEach((b, i) => b.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 1200, delay: i * 50, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
     });
   }
+  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      let n = 0; const go = () => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (this._menuWas && n++ < 20) setTimeout(go, 50); }; setTimeout(go, 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); }
   sweep() { const el = this.rootRef.current; if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; el.querySelectorAll('[data-sweep]').forEach(s => { if (!s._a) s._a = s.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(260%)' }], { duration: 1400, iterations: Infinity, easing: 'cubic-bezier(.4,0,.2,1)' }); }); }
   renderVals() {
@@ -185,6 +204,12 @@ class Component extends DCLogic {
     if (st === 'carregando') requestAnimationFrame(() => this.sweep());
     const max = Math.max(...DAYS.map(([a, h]) => a + h));
     const reasons = [['Pedido de informação clínica', 64], ['Paciente pediu uma pessoa', 48], ['Resultado de exame', 37], ['Reclamação', 29], ['Não entendeu o pedido', 28]];
+    const CMDS = [['/resumo','Resumo do prontuário',124,'96%','18%'],['/conduta','Condutas com referência',71,'72%','41%'],['/laudo','Rascunho de laudo',48,'88%','63%'],['/receita','Rascunho de receita',42,'93%','27%'],['/interacao','Interações medicamentosas',27,'100%','4%']];
+    // KPIs derivados das séries desta tela (barras por dia e tabela de comandos)
+    const conv = DAYS.reduce((t, [a]) => t + a, 0);
+    const pass = DAYS.reduce((t, [, h]) => t + h, 0);
+    const uses = CMDS.reduce((t, c) => t + c[2], 0);
+    const accPct = Math.round(CMDS.reduce((t, c) => t + c[2] * parseInt(c[3], 10), 0) / uses);
     return {
       rootRef: this.rootRef,
       isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
@@ -193,12 +218,13 @@ class Component extends DCLogic {
       isEmpty: st === 'vazio', isLoading: st === 'carregando', isData: st === 'dados', sk: [1, 2, 3, 4],
       kpiCols: w >= 1280 ? 'repeat(4,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',
       twoCols: w >= 1100 ? 'minmax(0,1.6fr) minmax(0,1fr)' : 'minmax(0,1fr)',
-      kpis: [['Conversas atendidas pelo agente','707','+12% nas duas semanas anteriores','var(--ok-text)'],['Taxa de agendamento','38%','Das conversas que pediram horário','var(--muted)'],['Passagens para a equipe','206','29% das conversas','var(--muted)'],['Sugestões clínicas aceitas','81%','De 312 saídas do Rede Neural','var(--muted)']].map(([label, value, note, noteColor]) => ({ label, value, note, noteColor })),
+      kpis: [['Conversas atendidas pelo agente',conv.toLocaleString('pt-BR'),'+12% nas duas semanas anteriores','var(--ok-text)'],['Taxa de agendamento','38%','Das conversas que pediram horário','var(--muted)'],['Passagens para a equipe',pass.toLocaleString('pt-BR'),`${Math.round(pass / conv * 100)}% das conversas`,'var(--muted)'],['Sugestões clínicas aceitas',`${accPct}%`,`De ${uses} saídas do Rede Neural`,'var(--muted)']].map(([label, value, note, noteColor]) => ({ label, value, note, noteColor })),
       barGap: isMobile ? '3px' : '8px',
       days: DAYS.map(([a, h], i) => ({ a: (a / max * 100).toFixed(1) + '%', h: (h / max * 100).toFixed(1) + '%', label: isMobile ? (i % 3 === 0 ? LABELS[i] : '') : LABELS[i], title: `${LABELS[i]}/11 · agente ${a}, equipe ${h}` })),
       reasons: reasons.map(([label, n]) => ({ label, n, w: (n / 64 * 100).toFixed(0) + '%' })),
       wideCmd: w >= 640, cmdCols: w >= 640 ? 'minmax(0,1.2fr) 72px 80px minmax(0,1.4fr)' : 'minmax(0,1fr) 56px 64px',
-      cmds: [['/resumo','Resumo do prontuário',124,'96%','18%'],['/conduta','Condutas com referência',71,'72%','41%'],['/laudo','Rascunho de laudo',48,'88%','63%'],['/receita','Rascunho de receita',42,'93%','27%'],['/interacao','Interações medicamentosas',27,'100%','4%']].map(([cmd, desc, uses, acc, ed]) => ({ cmd, desc, uses, acc, ed }))
+      passLabel: `${pass} passagens no período`,
+      cmds: CMDS.map(([cmd, desc, uses, acc, ed]) => ({ cmd, desc, uses, acc, ed }))
     };
   }
 }

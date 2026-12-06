@@ -202,10 +202,10 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ sessionOpen }}" hint-placeholder-val="{{ false }}">
     <div data-fade="" style="position:fixed;inset:0;z-index:var(--z-modal,60);background:var(--night);display:grid;place-items:center;padding:var(--s5)">
-      <form onSubmit="{{ relogin }}" data-pop="" style="width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4)">
-        <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Sua sessão expirou</span>
+      <form onSubmit="{{ relogin }}" role="dialog" aria-modal="true" aria-labelledby="sess-t" data-pop="" style="width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4)">
+        <span id="sess-t" style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Sua sessão expirou</span>
         <p style="margin:0;font-size:15px;color:var(--muted);text-wrap:pretty">Por segurança, saímos depois de 30 minutos sem uso. O rascunho do prontuário de Antônio Carlos Ribeiro foi salvo.</p>
-        <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Senha de Dra. Helena Prado</span><input type="password" autofocus="" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+        <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Senha de Dra. Helena Prado</span><input type="password" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
         <button type="submit" style="height:52px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Entrar de novo</button>
         <button type="button" onClick="{{ closeSession }}" style="align-self:center;border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--muted);cursor:pointer" style-hover="color:var(--ink)">Sair e entrar com outra conta</button>
       </form>
@@ -243,7 +243,18 @@ class Component extends DCLogic {
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
-    this.onKey = e => { if (e.key === 'Escape') this.setState({ modal: false }); };
+    this.onKey = e => {
+      if (!this.state.modal && !this.state.session) return;
+      if (e.key === 'Escape') { this.setState({ modal: false, session: false }); return; }
+      if (e.key !== 'Tab') return;
+      // Tab fica preso no diálogo aberto
+      const dlg = this.dialogEl();
+      const f = dlg ? [...dlg.querySelectorAll('button,input,select,textarea,a[href]')].filter(el => !el.disabled) : [];
+      if (!f.length) return;
+      const a = f[0], z = f[f.length - 1], at = document.activeElement;
+      if (!dlg.contains(at) || (e.shiftKey && at === a)) { e.preventDefault(); (e.shiftKey ? z : a).focus(); }
+      else if (!e.shiftKey && at === z) { e.preventDefault(); a.focus(); }
+    };
     window.addEventListener('keydown', this.onKey);
     this.loadT = setTimeout(() => this.setState({ loading: false }), 2400);
     this.retryT = setInterval(() => this.setState(s => ({ retryIn: s.retryIn <= 1 ? 12 : s.retryIn - 1 })), 1000);
@@ -255,12 +266,28 @@ class Component extends DCLogic {
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
     clearTimeout(this.loadT); clearInterval(this.retryT);
+    document.body.style.overflow = '';
     (this.toastTimers || []).forEach(clearTimeout);
   }
-  componentDidUpdate(_, prev) {
+  dialogEl() { const root = this.rootRef.current; return root && root.querySelector('[role="dialog"]'); }
+  componentDidUpdate() {
+    // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior fica guardado aqui
+    const prev = this._prev || { modal: false, session: false };
+    const { modal, session } = this.state;
+    this._prev = { modal, session };
+    const opened = (modal && !prev.modal) || (session && !prev.session);
+    const open = modal || session, wasOpen = prev.modal || prev.session;
+    if (opened) {
+      // foco entra no diálogo e volta ao gatilho ao fechar; o fundo não rola
+      if (!wasOpen) this._trigger = document.activeElement;
+      const dlg = this.dialogEl(), first = dlg && dlg.querySelector('input,select,button');
+      first && first.focus();
+    }
+    if (open !== wasOpen) document.body.style.overflow = open ? 'hidden' : '';
+    if (!open && wasOpen && this._trigger) { const t = this._trigger; this._trigger = null; t.isConnected && t.focus(); }
     const root = this.rootRef.current;
     if (!root || this.reduced) return;
-    if ((this.state.modal && !prev.modal) || (this.state.session && !prev.session)) {
+    if (opened) {
       root.querySelectorAll('[data-fade]').forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'linear' }));
       root.querySelectorAll('[data-pop]').forEach(el => el.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 240, easing: 'cubic-bezier(.16,1,.3,1)' }));
     }
@@ -274,6 +301,8 @@ class Component extends DCLogic {
     const id = Date.now() + Math.random();
     const t = kind === 'ok'
       ? { id, kind, title: 'Consulta remarcada', text: 'Joana Pires recebeu o novo horário pelo WhatsApp.', action: 'Desfazer' }
+      : kind === 'cancel'
+      ? { id, kind, title: 'Consulta cancelada', text: 'Joana Pires recebeu o aviso pelo WhatsApp e o horário das 10:00 ficou livre para encaixe.', action: 'Desfazer' }
       : { id, kind, title: 'Receita não foi assinada', text: 'O certificado não respondeu. Nada foi enviado ao paciente.', action: 'Tentar de novo' };
     this.setState(s => ({ toasts: s.toasts.concat(t).slice(-3) }));
     this.toastTimers = (this.toastTimers || []).concat(setTimeout(() => this.dismiss(id), 5000));
@@ -306,7 +335,7 @@ class Component extends DCLogic {
       retryNote: `Nova tentativa automática em ${retryIn} s`,
       modalOpen: modal, openModal: () => this.setState({ modal: true }), closeModal: () => this.setState({ modal: false }),
       stop: e => e.stopPropagation(),
-      confirmCancel: () => { this.setState({ modal: false }); this.pushToast('ok'); },
+      confirmCancel: () => { this.setState({ modal: false }); this.pushToast('cancel'); },
       sessionOpen: session, openSession: () => this.setState({ session: true }), closeSession: () => this.setState({ session: false }),
       relogin: e => { e.preventDefault(); this.setState({ session: false }); },
       sessPad: isMobile ? '24px 16px' : '48px 24px',
@@ -314,7 +343,7 @@ class Component extends DCLogic {
       toastLeft: isMobile ? '20px' : 'auto',
       toasts: toasts.map(t => ({
         id: String(t.id), title: t.title, text: t.text, action: t.action,
-        color: t.kind === 'ok' ? 'var(--ok)' : 'var(--danger)', mask: I(t.kind === 'ok' ? 'circle-check' : 'circle-alert'),
+        color: t.kind === 'err' ? 'var(--danger)' : 'var(--ok)', mask: I(t.kind === 'err' ? 'circle-alert' : 'circle-check'),
         onAction: () => this.dismiss(t.id), onClose: () => this.dismiss(t.id)
       }))
     };

@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Rede Vitta Saúde" user-name="Marcelo Andrade" user-meta="Gestor · Rede Vitta Saúde" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" profile="gestor" active="slots" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -173,12 +173,13 @@ const SLOTS = [
   ['S-0477','IA de atendimento WhatsApp','Clínica Bem Viver','Teste Expirado','Teste de 14 dias encerrado','Expirou em 18/11']
 ];
 const CLINICS = ['Vitta Cardio · Moema','Vitta Cardio · Campinas','Clínica Santa Luzia','OrtoVida','Instituto Endócrino Paulista','Clínica Bem Viver'];
-const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 class Component extends DCLogic {
   rootRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, filter: 'todos', clinic: 'todas' };
   componentDidMount() {
+    document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -186,7 +187,22 @@ class Component extends DCLogic {
     this.onResize();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
+  // menu do telefone: Esc fecha, trava a rolagem do corpo, foco entra no menu e volta ao hambúrguer, aria-expanded no gatilho
+  onMenuKey = e => { if (e.key === 'Escape' && this.state.menuOpen && this.state.w < 768) this.setState({ menuOpen: false }); };
+  syncMenu() {
+    const open = !!this.state.menuOpen && this.state.w < 768;
+    const btn = document.querySelector('button[aria-label="Abrir menu"],button[aria-label="Fechar menu"]');
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-controls', 'menu-movel'); }
+    if (open !== !!this._menuWas) {
+      document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+      if (open) requestAnimationFrame(() => { const f = document.querySelector('#menu-movel a[href], #menu-movel button'); f && f.focus(); });
+      else if (btn && document.getElementById('menu-movel') == null && (!document.activeElement || document.activeElement === document.body)) btn.focus();
+    }
+    this._menuWas = open;
+  }
+  componentDidUpdate() { this.syncMenu(); }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
@@ -196,7 +212,10 @@ class Component extends DCLogic {
     const isMobile = w < 768;
     const byClinic = SLOTS.filter(s => clinic === 'todas' || s[2] === clinic);
     const list = byClinic.filter(s => filter === 'todos' || s[3] === filter);
-    const monthly = SLOTS.filter(s => ['Em Uso','Disponível','Aguardando Pagamento','Inadimplente'].includes(s[3])).reduce((a, s) => a + PRICE[s[1]], 0);
+    // resumo derivado da lista exibida (segue a policlínica escolhida)
+    const contracted = byClinic.filter(s => s[3] !== 'Cancelado' && s[3] !== 'Teste Expirado');
+    const monthly = byClinic.filter(s => ['Em Uso','Disponível','Aguardando Pagamento','Inadimplente'].includes(s[3])).reduce((a, s) => a + PRICE[s[1]], 0);
+    const overdue = byClinic.filter(s => s[3] === 'Inadimplente').length;
     const filters = [['todos','Todos']].concat(STATES.map(s => [s, s]));
     return {
       rootRef: this.rootRef,
@@ -205,7 +224,7 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      summary: [['64','slots contratados na rede'],[brl(11420),'por mês em slots'],['2','slots inadimplentes']].map(([v, k], i) => ({ v, k, delay: String(i * .06) })),
+      summary: [[String(contracted.length), clinic === 'todas' ? 'slots contratados na rede' : 'slots contratados nesta policlínica'],[brl(monthly),'por mês em slots'],[String(overdue), overdue === 1 ? 'slot inadimplente' : 'slots inadimplentes']].map(([v, k], i) => ({ v, k, delay: String(i * .06) })),
       filters: filters.map(([k, label]) => {
         const on = k === filter;
         return { label, count: String(k === 'todos' ? byClinic.length : byClinic.filter(s => s[3] === k).length), bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ filter: k }) };
@@ -218,7 +237,7 @@ class Component extends DCLogic {
         const free = state === 'Teste Grátis';
         return {
           code, type, clinic: cl, state, bg, fg, action, hasAction: !!action,
-          price: free ? 'R$ 0' : brl(PRICE[type]), priceFg: off ? 'var(--muted)' : 'var(--ink)', strike: state === 'Cancelado' ? 'line-through' : 'none',
+          price: free ? brl(0) : brl(PRICE[type]), priceFg: off ? 'var(--muted)' : 'var(--ink)', strike: state === 'Cancelado' ? 'line-through' : 'none',
           who, whoFg: state === 'Disponível' || off ? 'var(--muted)' : 'var(--ink)',
           note, noteFg: state === 'Inadimplente' ? 'var(--danger-text)' : state === 'Aguardando Pagamento' || state === 'Teste Expirado' ? 'var(--warn)' : 'var(--muted)',
           delay: String(Math.min(i, 5) * .06)

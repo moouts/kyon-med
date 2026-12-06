@@ -81,7 +81,7 @@ a:hover{color:var(--blue-h)}
               <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ n.bg }};color:{{ n.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ n.type }}</span>
             </div>
             <h2 style="margin:0;display:flex;align-items:center;gap:var(--s3);font-size:clamp(17px,1.3vw,19px);font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">
-              <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><span aria-label="Não lida" style="width:8px;height:8px;flex:none;border-radius:var(--r-pill);background:var(--blue)"></span></sc-if>{{ n.title }}
+              <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ n.open }}" aria-label="{{ n.markLabel }}" title="Marcar como lida" style="width:24px;height:24px;margin:-8px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer"><span aria-hidden="true" style="width:8px;height:8px;border-radius:var(--r-pill);background:var(--blue)"></span></button></sc-if>{{ n.title }}
             </h2>
             <p style="margin:0;font-size:16px;color:var(--text);line-height:1.55;text-wrap:pretty;max-width:680px">{{ n.text }}</p>
             <sc-if value="{{ n.hasLink }}" hint-placeholder-val="{{ false }}"><a href="{{ n.href }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);min-height:32px;font-size:15px;font-weight:500">{{ n.link }}<span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></a></sc-if>
@@ -96,7 +96,7 @@ a:hover{color:var(--blue-h)}
 const T = { Novo: ['var(--new-bg)','var(--blue-h)'], Melhoria: ['var(--ok-bg)','var(--ok-text)'], 'Correção': ['var(--ice)','var(--text)'] };
 const NEWS = [
   ['18/11/2026','Novo','Conecte o WhatsApp da clínica em dois minutos','Agora a conexão é feita pelo próprio app, lendo um código com o celular da recepção. O número continua o mesmo e o agente começa a responder na hora.','Abrir WhatsApp','WhatsApp.dc.html',true],
-  ['12/11/2026','Novo','Formulários gerados por IA','Descreva o formulário em uma frase e receba um rascunho pronto para revisar no construtor. Nada é publicado sem a sua revisão.','Abrir Formulários IA','Formulários IA.dc.html',true],
+  ['12/11/2026','Novo','Formulários gerados por IA','Descreva o formulário em uma frase e receba um rascunho pronto para revisar no construtor. Nada é publicado sem a sua revisão.','Abrir Formulários','Formulários.dc.html',true],
   ['05/11/2026','Melhoria','A agenda ficou mais fácil no celular','No telefone, a agenda mostra um médico por vez e a semana vira lista por dia. Trocar de médico é um toque nas pílulas do topo.','Abrir Agenda','Agenda.dc.html',false],
   ['28/10/2026','Melhoria','Prontuário com ditado por voz no tablet','O botão de ditado ficou maior e a linha do tempo virou gaveta, para o editor ocupar a tela inteira do tablet no consultório.','Abrir Prontuário','Prontuário.dc.html',false],
   ['21/10/2026','Correção','Lembrete de consulta no horário certo','Lembretes de consultas marcadas no sábado estavam saindo uma hora antes. Isso foi corrigido para todas as clínicas.','','',false]
@@ -109,7 +109,7 @@ class Component extends DCLogic {
     this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); }
   renderVals() {
     const { w, menuOpen, read } = this.state, isMobile = w < 768;
-    const items = NEWS.map(([date, type, title, text, link, href, unread], i) => ({ date, type, title, text, link, href, hasLink: !!link, unread: unread && !read[i], bg: T[type][0], fg: T[type][1], open: () => this.setState(s => ({ read: { ...s.read, [i]: true } })) }));
+    const items = NEWS.map(([date, type, title, text, link, href, unread], i) => ({ date, type, title, text, link, href, hasLink: !!link, unread: unread && !read[i], markLabel: 'Não lida. Marcar como lida: ' + title, bg: T[type][0], fg: T[type][1], open: () => this.setState(s => ({ read: { ...s.read, [i]: true } })) }));
     return {
       isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),

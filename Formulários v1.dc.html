@@ -59,12 +59,12 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="formularios" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
     <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }}">
-      <dc-import name="Molde Lista" illus="formularios" title="Formulários" sub="Anamnese, consentimento, triagem e pesquisa que o paciente preenche antes ou depois da consulta." state="{{ estado }}" primary="Novo formulário" on-primary="{{ goBuilder }}" secondary="Gerar com IA" on-secondary="{{ goAi }}" pills="{{ pills }}" search="Buscar formulário" columns="{{ columns }}" rows="{{ rows }}" empty="{{ empty }}" hint-size="100%,640px"></dc-import>
+      <dc-import name="Molde Lista" illus="formularios" title="Formulários" sub="Anamnese, consentimento, triagem e pesquisa que o paciente preenche antes ou depois da consulta." state="{{ estado }}" pills="{{ pills }}" search="Buscar formulário" columns="{{ columns }}" rows="{{ rows }}" empty="{{ empty }}" hint-size="100%,640px"></dc-import>
     </main>
   </div>
 </div>
@@ -81,7 +81,27 @@ const ROWS = [
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
   componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; window.removeEventListener('resize', this.onResize); }
+  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
   renderVals() {
     const { w, menuOpen } = this.state, isMobile = w < 768;
     return {
@@ -89,8 +109,7 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       estado: this.props.estado ?? 'dados',
-      goBuilder: () => { window.location.href = 'Construtor de Formulário.dc.html'; },
-      goAi: () => { window.location.href = 'Formulários IA.dc.html'; },
+      // "Novo formulário" e "Gerar com IA" saíram: o construtor e o gerador desta versão só existem em arquivo/ (davam 404)
       pills: [{ label: 'Todos', on: true }, { label: 'Anamnese', count: 3 }, { label: 'Consentimento', count: 1 }, { label: 'Triagem', count: 1 }, { label: 'Pesquisa', count: 1 }],
       columns: [
         { label: 'Formulário', w: 'minmax(0,1.6fr)', title: true, strong: true },

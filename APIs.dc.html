@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="apis" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -70,9 +70,9 @@ a:hover{color:var(--blue-h)}
           <a href="Planos.dc.html" style="height:52px;padding:0 26px;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">Ver planos</a>
         </div>
       </sc-if>
-      <div aria-hidden="{{ locked }}" style="opacity:{{ lockOp }};pointer-events:{{ lockPe }};filter:{{ lockFilter }}">
+      <div ref="{{ lockRef }}" aria-hidden="{{ locked }}" style="opacity:{{ lockOp }};pointer-events:{{ lockPe }};filter:{{ lockFilter }}">
         <sc-if value="{{ isKeys }}" hint-placeholder-val="{{ true }}">
-          <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" tabs="{{ tabs }}" primary="{{ keyPrimary }}" on-primary="{{ genKey }}" columns="{{ keyCols }}" rows="{{ keyRows }}" empty="{{ keyEmpty }}" hint-size="100%,520px"></dc-import>
+          <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" on-banner="{{ openDocs }}" tabs="{{ tabs }}" primary="{{ keyPrimary }}" on-primary="{{ genKey }}" columns="{{ keyCols }}" rows="{{ keyRows }}" empty="{{ keyEmpty }}" hint-size="100%,520px"></dc-import>
         </sc-if>
         <sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:var(--s6)">
@@ -137,10 +137,10 @@ a:hover{color:var(--blue-h)}
           <dc-import name="Molde Lista" illus="busca" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" tabs="{{ tabs }}" pills="{{ logPills }}" filters="{{ logFilters }}" columns="{{ logCols }}" rows="{{ logRows }}" pagination="Mostrando 1 a 8 de 2.418 chamadas · 25 por página" dense="{{ true }}" hint-size="100%,760px"></dc-import>
         </sc-if>
         <sc-if value="{{ isHooks }}" hint-placeholder-val="{{ false }}">
-          <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" tabs="{{ tabs }}" primary="Novo webhook" columns="{{ hookCols }}" rows="{{ hookRows }}" empty="{{ hookEmpty }}" hint-size="100%,520px"></dc-import>
+          <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" on-banner="{{ openDocs }}" tabs="{{ tabs }}" primary="Novo webhook" columns="{{ hookCols }}" rows="{{ hookRows }}" empty="{{ hookEmpty }}" hint-size="100%,520px"></dc-import>
           <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ true }}">
             <section data-rv="1" style="margin-top:var(--s5);background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2)"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Últimas entregas · laboratorio.vitta.com.br</h2><span style="font-size:14px;color:var(--muted)">20 mais recentes</span></div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2)"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Últimas entregas · laboratorio.vitta.com.br</h2><span style="font-size:14px;color:var(--muted)">{{ delCount }}</span></div>
               <sc-for list="{{ deliveries }}" as="d" hint-placeholder-count="6">
                 <div style="display:grid;grid-template-columns:{{ delCols }};gap:var(--s1) var(--s4);align-items:center;min-height:48px;border-top:1px solid var(--line);font-size:15px">
                   <span style="font-variant-numeric:tabular-nums;color:var(--muted)">{{ d.when }}</span>
@@ -157,40 +157,115 @@ a:hover{color:var(--blue-h)}
   </div>
 
   <sc-if value="{{ revoke }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
-      <div data-rv="2" role="alertdialog" aria-modal="true" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
-        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ revokeTitle }}</span>
-        <span style="font-size:15px;color:var(--text);text-wrap:pretty">{{ revokeText }}</span>
+    <div onClick="{{ closeRevoke }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div data-rv="2" data-dlg="" onClick="{{ stop }}" role="alertdialog" aria-modal="true" aria-labelledby="api-rev-t" aria-describedby="api-rev-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <span id="api-rev-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ revokeTitle }}</span>
+        <span id="api-rev-d" style="font-size:15px;color:var(--text);text-wrap:pretty">{{ revokeText }}</span>
         <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">
-          <button onClick="{{ closeRevoke }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
-          <button onClick="{{ closeRevoke }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">Revogar chave</button>
+          <button data-cancel="" onClick="{{ closeRevoke }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Voltar</button>
+          <button onClick="{{ doRevoke }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">Revogar chave</button>
         </div>
       </div>
     </div>
   </sc-if>
   <sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
-      <div role="dialog" aria-modal="true" aria-label="Chave gerada" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
-        <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Chave gerada: Site institucional</span>
-        <div style="display:flex;gap:var(--s3);padding:var(--s4) var(--s4);border-radius:var(--r-md);background:var(--warn-bg);color:var(--warn);font-size:15px;font-weight:500;line-height:1.45">Copie agora. Por segurança, esta chave não será exibida de novo.</div>
-        <div style="display:flex;gap:var(--s2);flex-wrap:wrap">
-          <span style="flex:1 1 260px;min-width:0;min-height:48px;display:flex;align-items:center;padding:var(--s2) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--ink);word-break:break-all">kyon_live_8f2Kq7xRtW0mZp4LvN6cYb3H9sDa1EjU</span>
-          <button onClick="{{ copy }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ copyLabel }}</button>
-        </div>
-        <span style="font-size:14px;color:var(--muted)">Permissões: leitura de agenda e criação de consulta. Você pode revogar a qualquer momento.</span>
-        <div style="display:flex;justify-content:flex-end"><button onClick="{{ closeModal }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Já copiei a chave</button></div>
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div data-dlg="" onClick="{{ stop }}" role="dialog" aria-modal="true" aria-labelledby="api-key-t" style="width:100%;max-width:560px;max-height:calc(100svh - 32px);overflow:auto;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <span id="api-key-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ modalTitle }}</span>
+        <sc-if value="{{ keyForm }}" hint-placeholder-val="{{ true }}">
+          <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Nome da chave</span><input data-first="" value="{{ kName }}" onChange="{{ onKName }}" onKeyDown="{{ onKNameKey }}" placeholder="Ex.: Sistema do laboratório" aria-invalid="{{ kNameBad }}" aria-describedby="api-key-err" style="height:48px;padding:0 var(--s4);border:1px solid {{ kNameBorder }};border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+          <fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:var(--s1)">
+            <legend style="padding:0;margin-bottom:var(--s2);font-size:14px;font-weight:500;color:var(--muted)">Permissões</legend>
+            <sc-for list="{{ kPerms }}" as="kp" hint-placeholder-count="6">
+              <label style="display:flex;align-items:center;gap:var(--s3);min-height:40px;font-size:15px;color:var(--text);cursor:pointer"><input type="checkbox" checked="{{ kp.on }}" onChange="{{ kp.toggle }}" style="width:20px;height:20px;accent-color:var(--blue);cursor:pointer"></input>{{ kp.label }}</label>
+            </sc-for>
+          </fieldset>
+          <span id="api-key-err" role="alert" style="font-size:13px;color:var(--danger-text)">{{ kErr }}</span>
+          <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">
+            <button onClick="{{ closeModal }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Cancelar</button>
+            <button onClick="{{ createKey }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Gerar chave</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ keyDone }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:var(--s3);padding:var(--s4) var(--s4);border-radius:var(--r-md);background:var(--warn-bg);color:var(--warn);font-size:15px;font-weight:500;line-height:1.45">Copie agora. Por segurança, esta chave não será exibida de novo.</div>
+          <div style="display:flex;gap:var(--s2);flex-wrap:wrap">
+            <span style="flex:1 1 260px;min-width:0;min-height:48px;display:flex;align-items:center;padding:var(--s2) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--ink);word-break:break-all">{{ newKey }}</span>
+            <button data-first="" onClick="{{ copy }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">{{ copyLabel }}</button>
+          </div>
+          <span style="font-size:14px;color:var(--muted)">Permissões: {{ newPerms }}. Você pode revogar a qualquer momento.</span>
+          <div style="display:flex;justify-content:flex-end"><button onClick="{{ closeModal }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Já copiei a chave</button></div>
+        </sc-if>
       </div>
     </div>
   </sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;plano&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;scale&quot;,&quot;growth&quot;],&quot;default&quot;:&quot;scale&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;},&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;vazio&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
+// chaves iniciais: [nome, prefixo, permissões, criada em, último uso, estado]
+const KEYS = [
+  ['Laboratório Vitta','kyon_live_3Qx…','Leitura de pacientes, envio de exames','02/09/2026','há 4 min','Ativa'],
+  ['ERP financeiro','kyon_live_8Lm…','Leitura de pagamentos e repasses','14/07/2026','hoje, 06:00','Ativa'],
+  ['Site institucional','kyon_live_1Zp…','Leitura de agenda, criação de consulta','18/11/2026','ontem','Ativa'],
+  ['Integração antiga do PEP','kyon_live_7Rv…','Leitura de prontuário','03/2025','há 8 meses','Revogada']
+];
+const KEY_PERMS = ['Leitura de agenda', 'Criação de consulta', 'Leitura de pacientes', 'Envio de exames', 'Leitura de pagamentos e repasses', 'Leitura de prontuário'];
+const randKey = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'; const b = new Uint32Array(32); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach((_, i) => { b[i] = Math.random() * 1e9; }); return 'kyon_live_' + Array.from(b, n => A[n % A.length]).join(''); };
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, tab: 0, modal: false, copied: false };
-  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, tab: 0, modal: null, copied: false, keys: KEYS.map(k => k.slice()), revoke: null, kName: '', kSel: {}, kErr: '', hookTest: {} };
+  lockRef = React.createRef();
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); this.syncLock(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('keydown', this.onDlgKey); clearTimeout(this.cpT); document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  // plano sem API: o conteúdo de fundo sai da ordem de Tab (inert), não só da leitura de tela
+  syncLock() { const el = this.lockRef.current; if (!el) return; const lk = (this.props.plano ?? 'scale') !== 'scale'; if (lk) el.setAttribute('inert', ''); else el.removeAttribute('inert'); }
+  // diálogos (revogar / gerar chave): Esc fecha, foco entra e volta ao botão que abriu
+  onDlgKey = e => { if (e.key === 'Escape') this.setState({ revoke: null, modal: null }); };
+  componentDidUpdate() {
+    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+    this.syncLock();
+    const open = this.state.revoke ? 'rev' : this.state.modal ? this.state.modal.step : '';
+    if (open !== (this._dlgWas || '')) {
+      const was = this._dlgWas; this._dlgWas = open;
+      if (open) {
+        if (!was) { this._dlgFrom = document.activeElement; document.addEventListener('keydown', this.onDlgKey); }
+        setTimeout(() => { const d = document.querySelector('[data-dlg]'); const f = d && (d.querySelector('[data-first]') || d.querySelector('[data-cancel]')); f && f.focus(); }, 0);
+      } else { document.removeEventListener('keydown', this.onDlgKey); this._dlgFrom && this._dlgFrom.isConnected && this._dlgFrom.focus(); }
+    }
+  }
+  createKey() {
+    const name = this.state.kName.trim();
+    const perms = KEY_PERMS.filter((_, i) => this.state.kSel[i]);
+    if (!name) { this.setState({ kErr: 'Dê um nome para saber onde a chave é usada.' }); return; }
+    if (this.state.keys.some(k => k[0].toLowerCase() === name.toLowerCase() && k[5] === 'Ativa')) { this.setState({ kErr: 'Já existe uma chave ativa com esse nome.' }); return; }
+    if (!perms.length) { this.setState({ kErr: 'Escolha ao menos uma permissão.' }); return; }
+    const key = randKey();
+    const permTxt = perms.map((x, i) => i ? x.toLowerCase() : x).join(', ');
+    // na lista fica só o prefixo; a chave inteira aparece uma única vez no diálogo
+    this.setState(s => ({ keys: s.keys.concat([[name, key.slice(0, 13) + '…', permTxt, '20/11/2026', 'nunca', 'Ativa']]), modal: { step: 'done', key, name, perms: permTxt }, kErr: '', copied: false }));
+  }
   renderVals() {
-    const { w, menuOpen, tab, modal, copied } = this.state, isMobile = w < 768;
+    const { w, menuOpen, tab, modal, copied, keys } = this.state, isMobile = w < 768;
+    const active = keys.filter(k => k[5] === 'Ativa').length;
+    // entregas do webhook: mais recente primeiro (a nova tentativa 09:31:49 vem antes da falha 09:31:19)
+    const DELIV = [['20/11 10:41:07','consulta.criada','200','312 ms'],['20/11 10:12:44','exame.solicitado','200','287 ms'],['20/11 09:58:02','consulta.criada','200','295 ms'],['20/11 09:31:49','exame.solicitado · nova tentativa','200','341 ms'],['20/11 09:31:19','exame.solicitado','500','1.204 ms'],['20/11 08:47:30','consulta.criada','200','301 ms']];
     const locked = (this.props.plano ?? 'scale') !== 'scale';
     const T = { ok: 'ok', off: 'danger' };
     return {
@@ -205,14 +280,16 @@ class Component extends DCLogic {
       docCols: w >= 1100 ? '200px minmax(0,1fr)' : 'minmax(0,1fr)', meCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
       docNav: [['doc-base','Endereço base'],['doc-auth','Autenticação'],['doc-endpoints','Endpoints'],['doc-webhooks','Webhooks'],['doc-erros','Erros e limites']].map(([id, label]) => ({ label, href: '#' + id, go: e => { e.preventDefault(); const el = document.getElementById(id); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 88, behavior: 'smooth' }); } })),
       endpoints: [['GET','/v1/appointments','Lista as consultas da clínica. Filtros: status, start e end.'],['POST','/v1/appointments','Cria uma consulta. Exige permissão de criação de consulta.'],['GET','/v1/patients','Lista pacientes com paginação por cursor.'],['POST','/v1/webhooks','Cadastra um endereço para receber eventos.']].map(([m, path, desc]) => ({ m, path, desc, bg: m === 'GET' ? 'var(--ok-bg)' : 'var(--new-bg)', fg: m === 'GET' ? 'var(--ok-text)' : 'var(--blue-h)' })),
-      apiKpis: [['Chaves de API','4'],['Chaves ativas','3'],['Chaves inativas','1'],['Usadas em 30 dias','3']].map(([l, v], i) => ({ l, v, d: String(i) })),
+      // KPIs e "uso das chaves" saem da mesma lista da aba Chaves
+      apiKpis: [['Chaves de API', String(keys.length)], ['Chaves ativas', String(active)], ['Chaves inativas', String(keys.length - active)], ['Usadas em 30 dias', String(keys.filter(k => k[5] === 'Ativa' && k[4] !== 'nunca').length)]].map(([l, v], i) => ({ l, v, d: String(i) })),
       actCols: [{ label: 'Nome', w: 'minmax(0,1.4fr)', title: true, strong: true }, { label: 'Último uso', w: 'minmax(0,1fr)' }, { label: 'Estado', w: '120px', badge: true }],
-      actRows: [['Laboratório Vitta','há 4 minutos','Ativa','ok'],['ERP financeiro','hoje, 06:00','Ativa','ok'],['Site institucional','ontem, 18:22','Ativa','ok'],['Integração antiga do PEP','há 8 meses','Revogada','danger']].map(([n, u, st, t]) => ({ cells: [n, u, { text: st, badge: true, tone: t }] })),
+      actRows: keys.map(([n, , , , u, st]) => ({ cells: [n, u, { text: st, badge: true, tone: st === 'Ativa' ? 'ok' : 'danger' }] })),
       logPills: [{ label: 'Todas', on: true }, { label: 'Com erro', count: 12 }],
       logFilters: [{ label: 'Período', value: 'Últimas 24 horas' }, { label: 'Chave', value: 'Todas' }],
       logCols: [{ label: 'Quando', w: '150px' }, { label: 'Chamada', w: 'minmax(0,1.6fr)', title: true }, { label: 'Chave', w: 'minmax(0,1fr)', hideBelow: 1000 }, { label: 'Tempo', w: '88px', align: 'right' }, { label: 'Resposta', w: '110px', badge: true }],
-      logRows: [['20/11 17:41:07','GET /v1/appointments','Site institucional','212 ms','200','ok'],['20/11 17:38:52','POST /v1/appointments','Site institucional','348 ms','201','ok'],['20/11 17:12:44','GET /v1/patients','Laboratório Vitta','187 ms','200','ok'],['20/11 16:58:02','POST /v1/exams','Laboratório Vitta','1.204 ms','422','warn'],['20/11 16:31:19','GET /v1/payments','ERP financeiro','265 ms','200','ok'],['20/11 15:02:10','GET /v1/records','Integração antiga do PEP','41 ms','401','danger'],['20/11 14:47:33','GET /v1/appointments','Site institucional','199 ms','200','ok'],['20/11 14:12:05','GET /v1/patients','Laboratório Vitta','176 ms','200','ok']].map(([q, c, k, ms, code, t]) => ({ cells: [{ text: q, size: '14px' }, { text: c, mono: true }, k, { text: ms, align: 'right' }, { text: code, badge: true, tone: t }] })), showHistory: (this.props.estado ?? 'dados') === 'dados',
-      keyPrimary: 'Gerar chave', genKey: () => this.setState({ modal: true, copied: false }),
+      logRows: [['20/11 17:41:07','GET /v1/appointments','Site institucional','212 ms','200','ok'],['20/11 17:38:52','POST /v1/appointments','Site institucional','348 ms','201','ok'],['20/11 17:12:44','GET /v1/patients','Laboratório Vitta','187 ms','200','ok'],['20/11 16:58:02','POST /v1/exams','Laboratório Vitta','1.204 ms','422','warn'],['20/11 16:31:19','GET /v1/payments','ERP financeiro','265 ms','200','ok'],['20/11 15:02:10','GET /v1/records','Integração antiga do PEP','41 ms','401','danger'],['20/11 14:47:33','GET /v1/appointments','Site institucional','199 ms','200','ok'],['20/11 14:12:05','GET /v1/patients','Laboratório Vitta','176 ms','200','ok']].map(([q, c, k, ms, code, t]) => ({ tags: +code >= 400 ? ['Com erro'] : [], cells: [{ text: q, size: '14px' }, { text: c, mono: true }, k, { text: ms, align: 'right' }, { text: code, badge: true, tone: t }] })), showHistory: (this.props.estado ?? 'dados') === 'dados',
+      keyPrimary: 'Gerar chave', genKey: () => this.setState({ modal: { step: 'form' }, kName: '', kSel: {}, kErr: '', copied: false }),
+      openDocs: () => this.setState({ tab: 2 }),
       keyCols: [
         { label: 'Nome', w: 'minmax(0,1.2fr)', title: true, strong: true },
         { label: 'Prefixo', w: '128px' },
@@ -221,15 +298,12 @@ class Component extends DCLogic {
         { label: 'Último uso', w: '120px' },
         { label: 'Estado', w: '104px', badge: true }
       ],
-      keyRows: [
-        ['Laboratório Vitta','kyon_live_3Qx…','Leitura de pacientes, envio de exames','02/09/2026','há 4 min','Ativa','ok'],
-        ['ERP financeiro','kyon_live_8Lm…','Leitura de pagamentos e repasses','14/07/2026','hoje, 06:00','Ativa','ok'],
-        ['Site institucional','kyon_live_1Zp…','Leitura de agenda, criação de consulta','18/11/2026','ontem','Ativa','ok'],
-        ['Integração antiga do PEP','kyon_live_7Rv…','Leitura de prontuário','03/2025','há 8 meses','Revogada','off']
-      ].map(([n, p, perm, c, u, s, k]) => ({ cells: [n, { text: p, mono: true }, perm, c, u, { text: s, badge: true, tone: T[k] }], action: s === 'Ativa' ? 'Revogar' : '', menu: true, onAction: () => this.setState({ revoke: { n, perm } }) })),
+      keyRows: keys.map(([n, p, perm, c, u, s], ki) => ({ cells: [n, { text: p, mono: true }, perm, c, u, { text: s, badge: true, tone: T[s === 'Ativa' ? 'ok' : 'off'] }], action: s === 'Ativa' ? 'Revogar' : '', menu: true, onAction: () => this.setState({ revoke: { n, perm, ki } }) })),
       revoke: !!this.state.revoke, revokeTitle: this.state.revoke ? `Revogar a chave ${this.state.revoke.n}?` : '',
       revokeText: this.state.revoke ? `O sistema que usa esta chave para de funcionar na hora: ${this.state.revoke.perm.toLowerCase()} deixam de responder. Não dá para desfazer; será preciso gerar uma chave nova.` : '',
-      closeRevoke: () => this.setState({ revoke: null }),
+      closeRevoke: () => this.setState({ revoke: null }), stop: e => e.stopPropagation(), lockRef: this.lockRef,
+      // confirmar revoga de fato: a chave passa a "Revogada" e sai das ativas
+      doRevoke: () => { const r = this.state.revoke; if (!r) return; this.setState(s => ({ revoke: null, keys: s.keys.map((k, i) => i === r.ki ? [k[0], k[1], k[2], k[3], k[4], 'Revogada'] : k) })); },
       keyEmpty: { title: 'Nenhuma chave criada', text: 'Gere uma chave para o sistema do laboratório, do ERP ou do site consultar e criar dados na Kyon. Cada chave tem só as permissões que você escolher.', cta: 'Gerar chave' },
       hookCols: [
         { label: 'Endereço', w: 'minmax(0,1.4fr)', title: true, strong: true },
@@ -241,12 +315,22 @@ class Component extends DCLogic {
         [{ text: 'laboratorio.vitta.com.br/kyon', mono: true }, 'consulta.criada, exame.solicitado', 'há 4 min · 200', 'Entregando', 'ok'],
         [{ text: 'erp.vittacardio.com.br/hooks', mono: true }, 'pagamento.confirmado', 'hoje 06:00 · 200', 'Entregando', 'ok'],
         [{ text: 'n8n.vittacardio.com.br/whatsapp', mono: true }, 'mensagem.recebida', 'ontem · 503', 'Falhando', 'danger']
-      ].map(([u, ev, last, s, tone]) => ({ cells: [u, ev, last, { text: s, badge: true, tone }], action: 'Testar', menu: true })),
+      ].map(([u, ev, last, s, tone], hi) => { const t = this.state.hookTest[hi]; return { cells: [u, ev, t ? t : last, { text: s, badge: true, tone }], action: 'Testar', menu: true,
+        // Testar: envia um evento de teste e mostra a resposta na coluna "Última entrega"
+        onAction: () => this.setState(st => ({ hookTest: { ...st.hookTest, [hi]: 'agora · teste ' + (tone === 'danger' ? '503' : '200') } })) }; }),
       hookEmpty: { title: 'Nenhum webhook configurado', text: 'Um webhook avisa outro sistema na hora em que algo acontece, como consulta criada ou pagamento confirmado.', cta: 'Novo webhook' },
       delCols: isMobile ? 'minmax(0,1fr) auto' : '150px minmax(0,1fr) 96px 80px',
-      deliveries: [['20/11 10:41:07','consulta.criada','200','312 ms'],['20/11 10:12:44','exame.solicitado','200','287 ms'],['20/11 09:58:02','consulta.criada','200','295 ms'],['20/11 09:31:19','exame.solicitado','500','1.204 ms'],['20/11 09:31:49','exame.solicitado · nova tentativa','200','341 ms'],['20/11 08:47:30','consulta.criada','200','301 ms']].map(([when, ev, code, ms]) => ({ when, ev, code, ms, bg: code === '200' ? 'var(--ok-bg)' : 'var(--danger-bg)', fg: code === '200' ? 'var(--ok-text)' : 'var(--danger-text)' })),
-      modal, closeModal: () => this.setState({ modal: false }),
-      copy: () => { try { navigator.clipboard.writeText('kyon_live_8f2Kq7xRtW0mZp4LvN6cYb3H9sDa1EjU'); } catch (e) {} this.setState({ copied: true }); clearTimeout(this.cpT); this.cpT = setTimeout(() => this.setState({ copied: false }), 1200); },
+      deliveries: DELIV.map(([when, ev, code, ms]) => ({ when, ev, code, ms, bg: code === '200' ? 'var(--ok-bg)' : 'var(--danger-bg)', fg: code === '200' ? 'var(--ok-text)' : 'var(--danger-text)' })),
+      delCount: DELIV.length + ' mais recentes',
+      modal: !!modal, closeModal: () => this.setState({ modal: null }),
+      keyForm: !!modal && modal.step === 'form', keyDone: !!modal && modal.step === 'done',
+      modalTitle: modal && modal.step === 'done' ? `Chave gerada: ${modal.name}` : 'Gerar chave de API',
+      kName: this.state.kName, onKName: e => this.setState({ kName: e.target.value, kErr: '' }), onKNameKey: e => { if (e.key === 'Enter') { e.preventDefault(); this.createKey(); } },
+      kNameBad: this.state.kErr && !this.state.kName.trim() ? 'true' : 'false', kNameBorder: this.state.kErr && !this.state.kName.trim() ? 'var(--danger)' : 'var(--line)', kErr: this.state.kErr,
+      kPerms: KEY_PERMS.map((label, i) => ({ label, on: !!this.state.kSel[i], toggle: () => this.setState(s => ({ kSel: { ...s.kSel, [i]: !s.kSel[i] }, kErr: '' })) })),
+      createKey: () => this.createKey(),
+      newKey: modal && modal.key || '', newPerms: modal && modal.perms ? modal.perms.toLowerCase() : '',
+      copy: () => { const k = this.state.modal && this.state.modal.key; try { k && navigator.clipboard.writeText(k); } catch (e) {} this.setState({ copied: true }); clearTimeout(this.cpT); this.cpT = setTimeout(() => this.setState({ copied: false }), 1200); },
       copyLabel: copied ? 'Copiada' : 'Copiar'
     };
   }

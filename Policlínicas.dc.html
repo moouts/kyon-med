@@ -59,31 +59,33 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Carteira · 9 clínicas" user-name="Rodrigo Saldanha" user-meta="Gestor · Saldanha Gestão em Saúde" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" profile="gestor" active="policlinicas" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
     <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }}">
+      <span role="status" aria-live="polite" style="display:block;font-size:15px;font-weight:500;color:var(--ok-text)">{{ toast }}</span>
       <dc-import name="Molde Lista" illus="pacientes" title="Policlínicas" sub="As clínicas da sua carteira. Cada slot contratado habilita a gestão de uma policlínica." state="{{ estado }}" layout="cards" primary="Nova clínica" on-primary="{{ openFlow }}" counters="{{ counters }}" pills="{{ pills }}" search="Nome ou cidade" cards="{{ cards }}" empty="{{ empty }}" hint-size="100%,760px"></dc-import>
     </main>
   </div>
 
   <sc-if value="{{ flow }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeFlow }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:{{ place }};padding:{{ fpad }}">
-      <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="Nova clínica" style="width:100%;max-width:{{ fmax }};max-height:{{ fmaxh }};overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:{{ fradius }};display:flex;flex-direction:column">
+      <div ref="{{ dlgRef }}" onClick="{{ stop }}" role="dialog" aria-modal="true" aria-labelledby="nc-titulo" style="width:100%;max-width:{{ fmax }};max-height:{{ fmaxh }};overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:{{ fradius }};display:flex;flex-direction:column">
         <div style="padding:var(--s6) var(--s6) 0;display:flex;flex-direction:column;gap:var(--s4)">
           <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><span style="width:36px;height:5px;margin:-12px auto 0;border-radius:var(--r-pill);background:var(--hair)"></span></sc-if>
           <div style="display:flex;justify-content:space-between;gap:var(--s3)">
-            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500;color:var(--muted)">Passo {{ step }} de 4</span><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ stepTitle }}</span></span>
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500;color:var(--muted)">Passo {{ step }} de 4</span><span id="nc-titulo" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Nova clínica · {{ stepTitle }}</span></span>
             <button onClick="{{ closeFlow }}" aria-label="Fechar" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;cursor:pointer"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button>
           </div>
           <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="4"><span style="height:4px;border-radius:var(--r-pill);background:{{ b }}"></span></sc-for></div>
         </div>
         <div style="padding:var(--s5) var(--s6) var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+          <span role="alert" style="font-size:14px;font-weight:500;color:var(--danger-text)">{{ flowErr }}</span>
           <sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
             <div style="display:grid;grid-template-columns:{{ twoCols }};gap:var(--s4)">
               <sc-for list="{{ f1 }}" as="f" hint-placeholder-count="4">
-                <label style="display:flex;flex-direction:column;gap:var(--s2);grid-column:{{ f.span }}"><span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span><input defaultValue="{{ f.value }}" inputmode="{{ f.im }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+                <label style="display:flex;flex-direction:column;gap:var(--s2);grid-column:{{ f.span }}"><span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span><input value="{{ f.value }}" onChange="{{ f.set }}" placeholder="{{ f.ph }}" inputmode="{{ f.im }}" aria-invalid="{{ f.bad }}" style="height:48px;padding:0 var(--s4);border:1px solid {{ f.border }};border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
               </sc-for>
             </div>
           </sc-if>
@@ -103,7 +105,7 @@ a:hover{color:var(--blue-h)}
           <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
             <div style="display:grid;grid-template-columns:{{ twoCols }};gap:var(--s4)">
               <sc-for list="{{ f3 }}" as="f" hint-placeholder-count="3">
-                <label style="display:flex;flex-direction:column;gap:var(--s2);grid-column:{{ f.span }}"><span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span><input defaultValue="{{ f.value }}" inputmode="{{ f.im }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
+                <label style="display:flex;flex-direction:column;gap:var(--s2);grid-column:{{ f.span }}"><span style="font-size:14px;font-weight:500;color:var(--muted)">{{ f.label }}</span><input value="{{ f.value }}" onChange="{{ f.set }}" placeholder="{{ f.ph }}" inputmode="{{ f.im }}" aria-invalid="{{ f.bad }}" style="height:48px;padding:0 var(--s4);border:1px solid {{ f.border }};border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
               </sc-for>
             </div>
             <span style="font-size:14px;color:var(--muted);text-wrap:pretty">O responsável recebe um convite por e-mail com nível Administração da clínica.</span>
@@ -132,12 +134,59 @@ const C = [
   ['Instituto do Coração do Vale','São José dos Campos, SP','Inadimplente','danger',8,'640','R$ 171 mil','Acesso Completo','01/2026'],
   ['Policlínica Itu Saúde','Itu, SP','Ativa','ok',9,'902','R$ 238 mil','Acesso Completo','05/2026']
 ];
+const BLANK = { nome: '', cnpj: '', cidade: '', tel: '', resp: '', email: '', cel: '' };
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, flow: false, step: 1, slot: 0 };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, flow: false, step: 1, slot: 0, form: { ...BLANK }, err: {}, added: [], toast: '' };
+  dlgRef = React.createRef();
   componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('keydown', this.onFlowKey); document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  // assistente: Esc fecha, foco entra no primeiro campo do passo e volta ao botão "Nova clínica"; fundo não rola
+  onFlowKey = e => { if (e.key === 'Escape') this.setState({ flow: false }); };
+  componentDidUpdate() {
+    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+    const open = this.state.flow ? this.state.step : 0;
+    if (open !== (this._flowWas || 0)) {
+      const was = this._flowWas || 0; this._flowWas = open;
+      if (open) {
+        if (!was) { this._flowFrom = document.activeElement; document.addEventListener('keydown', this.onFlowKey); if (!this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = 'hidden'; }
+        setTimeout(() => { const d = this.dlgRef.current; const f = d && (d.querySelector('input,[role=radio]') || d.querySelector('button')); f && f.focus(); }, 0);
+      } else { document.removeEventListener('keydown', this.onFlowKey); if (!this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; this._flowFrom && this._flowFrom.isConnected && this._flowFrom.focus(); }
+    }
+  }
+  // campos obrigatórios de cada passo
+  check(step) {
+    const f = this.state.form, err = {};
+    if (step === 1 && !f.nome.trim()) err.nome = 'Informe o nome da clínica.';
+    if (step === 1 && !f.cidade.trim()) err.cidade = 'Informe cidade e UF.';
+    if (step === 3 && !f.resp.trim()) err.resp = 'Informe quem vai responder pela clínica.';
+    if (step === 3 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) err.email = 'Informe um e-mail válido para o convite.';
+    this.setState({ err });
+    return !Object.keys(err).length;
+  }
   renderVals() {
-    const { w, menuOpen, flow, step, slot } = this.state, isMobile = w < 768;
+    const { w, menuOpen, flow, step, slot, form, err, added } = this.state, isMobile = w < 768;
+    const ALL = C.concat(added);
+    const by = b => ALL.filter(c => c[2] === b).length;
+    const field = (k, label, ph, im, full) => ({ label, value: form[k], ph, im, span: full && !isMobile ? '1 / -1' : 'auto', bad: err[k] ? 'true' : 'false', border: err[k] ? 'var(--danger)' : 'var(--line)', set: e => { const v = e.target.value; this.setState(s => ({ form: { ...s.form, [k]: v }, err: { ...s.err, [k]: '' } })); } });
     const free = this.props.slotsLivres ?? true;
     const SL = [['Acesso Completo','Agenda, prontuário, CRM WhatsApp, Kyon Pay e relatórios para a clínica inteira.'],['Automação WhatsApp','Só o agente de IA e o CRM no WhatsApp. Pode virar Acesso Completo depois.']];
     return {
@@ -145,25 +194,35 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       estado: this.props.estado ?? 'dados',
-      counters: [{ value: '6', label: 'clínicas ativas' }, { value: '44', label: 'médicos somados' }, { value: 'R$ 1,09 mi', label: 'de receita estimada no mês' }],
-      pills: [{ label: 'Todas', count: 9, on: true }, { label: 'Ativas', count: 6 }, { label: 'Em teste', count: 1 }, { label: 'Aguardando pagamento', count: 1 }, { label: 'Inadimplentes', count: 1 }, { label: 'Canceladas', count: 0 }],
-      cards: C.map(([title, city, badge, tone, med, cons, rec, sl, since]) => ({ title, meta: city, badge, tone, action: 'Abrir', href: 'Policlínica.dc.html', facts: [{ k: 'Médicos', v: String(med) }, { k: 'Consultas no mês', v: cons }, { k: 'Receita estimada', v: rec }, { k: 'Slot', v: sl }, { k: 'Na carteira desde', v: since }] })),
+      // contadores e pills saem dos próprios cards
+      counters: [{ value: String(by('Ativa')), label: by('Ativa') === 1 ? 'clínica ativa' : 'clínicas ativas' }, { value: '44', label: 'médicos somados' }, { value: 'R$ 1,09 mi', label: 'de receita estimada no mês' }],
+      pills: [{ label: 'Todas', count: ALL.length, on: true }, { label: 'Ativas', count: by('Ativa') }, { label: 'Em teste', count: by('Em teste') }, { label: 'Aguardando pagamento', count: by('Aguardando pagamento') }, { label: 'Inadimplentes', count: by('Inadimplente') }, { label: 'Canceladas', count: by('Cancelada') }],
+      toast: this.state.toast,
+      cards: ALL.map(([title, city, badge, tone, med, cons, rec, sl, since]) => ({ title, meta: city, badge, tone, action: 'Abrir', href: 'Policlínica.dc.html', facts: [{ k: 'Médicos', v: String(med) }, { k: 'Consultas no mês', v: cons }, { k: 'Receita estimada', v: rec }, { k: 'Slot', v: sl }, { k: 'Na carteira desde', v: since }] })),
       empty: { title: 'Nenhuma clínica na carteira ainda', text: 'Cada slot contratado habilita a gestão de uma policlínica. Cadastre a primeira e convide o responsável dela.', cta: 'Nova clínica' },
-      flow, openFlow: () => this.setState({ flow: true, step: 1 }), closeFlow: () => this.setState({ flow: false }), stop: e => e.stopPropagation(),
+      flow, openFlow: () => this.setState({ flow: true, step: 1, slot: 0, form: { ...BLANK }, err: {} }), closeFlow: () => this.setState({ flow: false }), stop: e => e.stopPropagation(), dlgRef: this.dlgRef,
+      flowErr: Object.values(err).filter(Boolean).join(' '),
       place: isMobile ? 'end stretch' : 'center', fpad: isMobile ? '0' : '24px', fmax: isMobile ? '100%' : '640px', fmaxh: isMobile ? '92svh' : 'calc(100svh - 48px)', fradius: isMobile ? '24px 24px 0 0' : '24px',
       footPadB: isMobile ? 'calc(14px + env(safe-area-inset-bottom))' : '14px',
       step, stepTitle: ['Dados da clínica', free ? 'Slot' : 'Slot', 'Responsável e acesso', 'Revisão'][step - 1],
       bars: [1, 2, 3, 4].map(i => i <= step ? 'var(--blue)' : 'var(--ice)'),
       twoCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
       s1: step === 1, s2slots: step === 2 && free, s2none: step === 2 && !free, s3: step === 3, s4: step === 4,
-      f1: [['Nome da clínica','Clínica Ortomed Paulista','text',true],['CNPJ','28.441.907/0001-55','numeric',false],['Cidade e UF','São Paulo, SP','text',false],['Telefone','(11) 3284-5510','tel',false]].map(([label, value, im, full]) => ({ label, value, im, span: full && !isMobile ? '1 / -1' : 'auto' })),
+      f1: [field('nome', 'Nome da clínica', 'Ex.: Clínica Ortomed Paulista', 'text', true), field('cnpj', 'CNPJ', '00.000.000/0000-00', 'numeric'), field('cidade', 'Cidade e UF', 'Ex.: São Paulo, SP', 'text'), field('tel', 'Telefone', '(11) 0000-0000', 'tel')],
       slots: SL.map(([label, desc], i) => ({ label, desc, on: i === slot, border: i === slot ? '2px solid var(--blue)' : '1px solid var(--line)', bg: i === slot ? 'var(--ice)' : 'var(--surface)', pick: () => this.setState({ slot: i }) })),
-      f3: [['Nome do responsável','Dra. Mariana Teles','text',false],['E-mail','mariana.teles@ortomed.com.br','email',false],['Celular','(11) 99812-4410','tel',false]].map(([label, value, im]) => ({ label, value, im, span: 'auto' })),
+      f3: [field('resp', 'Nome do responsável', 'Ex.: Dra. Mariana Teles', 'text'), field('email', 'E-mail', 'nome@clinica.com.br', 'email'), field('cel', 'Celular', '(11) 90000-0000', 'tel')],
       revCols: isMobile ? 'minmax(0,1fr)' : '160px minmax(0,1fr)',
-      review: [['Clínica','Clínica Ortomed Paulista · São Paulo, SP'],['CNPJ','28.441.907/0001-55'],['Slot',SL[slot][0]],['Responsável','Dra. Mariana Teles · mariana.teles@ortomed.com.br'],['Cobrança','Entra na próxima fatura do seu contrato']].map(([k, v], i) => ({ k, v, border: i ? '1px solid var(--line)' : '0' })),
-      backVis: step > 1 ? 'visible' : 'hidden', back: () => this.setState(s => ({ step: Math.max(1, s.step - 1) })),
+      // a revisão mostra o que foi digitado
+      review: [['Clínica', form.nome.trim() + (form.cidade.trim() ? ' · ' + form.cidade.trim() : '')], ['CNPJ', form.cnpj.trim() || 'Não informado'], ['Slot', SL[slot][0]], ['Responsável', form.resp.trim() + ' · ' + form.email.trim()], ['Cobrança', 'Entra na próxima fatura do seu contrato']].map(([k, v], i) => ({ k, v, border: i ? '1px solid var(--line)' : '0' })),
+      backVis: step > 1 ? 'visible' : 'hidden', back: () => this.setState(s => ({ step: Math.max(1, s.step - 1), err: {} })),
       showNext: !(step === 2 && !free), nextLabel: step === 4 ? 'Cadastrar e enviar convite' : 'Continuar',
-      next: () => step === 4 ? this.setState({ flow: false }) : this.setState({ step: step + 1 })
+      // cadastrar insere o card da clínica na carteira e avisa do convite
+      next: () => {
+        if (!this.check(step)) return;
+        if (step < 4) { this.setState({ step: step + 1 }); return; }
+        const f = this.state.form;
+        this.setState(s => ({ flow: false, added: s.added.concat([[f.nome.trim(), f.cidade.trim(), 'Convite enviado', 'info', 0, '0', 'R$ 0', SL[slot][0], '11/2026']]), toast: `${f.nome.trim()} cadastrada. Convite enviado para ${f.email.trim()}.` }));
+      }
     };
   }
 }

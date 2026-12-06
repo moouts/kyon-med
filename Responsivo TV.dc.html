@@ -256,10 +256,12 @@ class Component extends DCLogic {
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {});
     this.reduced = !!this.props.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.t20 = setInterval(() => this.setState(s => ({ tick: s.tick + 1 })), 20000);
-    this.t60 = setInterval(() => this.setState({ now: new Date() }), 60000);
+    // relógio alinhado ao minuto cheio: o 1º tique cai na virada do minuto, depois a cada 60s
+    const tique = () => this.setState({ now: new Date() });
+    this.t0 = setTimeout(() => { tique(); this.t60 = setInterval(tique, 60000); }, 60000 - Date.now() % 60000 + 50);
   }
   componentWillUnmount() {
-    this.motion && this.motion.destroy(); clearInterval(this.t20); clearInterval(this.t60); }
+    this.motion && this.motion.destroy(); clearInterval(this.t20); clearTimeout(this.t0); clearInterval(this.t60); }
   callNext = () => {
     this.setState(s => ({ idx: (s.idx + 1) % CALLS.length }), () => {
       const el = this.callRef.current;

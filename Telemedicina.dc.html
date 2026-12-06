@@ -61,7 +61,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="telemedicina" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -71,7 +71,7 @@ a:hover{color:var(--blue-h)}
           <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Telemedicina</h1>
           <p style="margin:0;font-size:17px;color:var(--muted)">Salas virtuais das teleconsultas da clínica.</p>
         </div>
-        <button onClick="{{ openNew }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova sala virtual</button>
+        <button data-nova-sala-btn="" onClick="{{ openNew }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova sala virtual</button>
       </div>
 
       <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--s5)">
@@ -134,10 +134,10 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeNew }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4)"></div>
-    <div data-pop="" role="dialog" aria-modal="true" aria-labelledby="nova-sala" style="position:fixed;z-index:61;left:{{ mLeft }};right:{{ mRight }};top:{{ mTop }};bottom:{{ mBottom }};transform:{{ mT }};width:{{ mW }};max-height:calc(100svh - 32px);overflow-y:auto;background:var(--surface);border-radius:{{ mR }};box-shadow:var(--elev-xl);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+    <div data-pop="" data-nova-sala="" role="dialog" aria-modal="true" aria-labelledby="nova-sala" tabindex="-1" style="position:fixed;z-index:61;left:{{ mLeft }};right:{{ mRight }};top:{{ mTop }};bottom:{{ mBottom }};transform:{{ mT }};width:{{ mW }};max-height:calc(100svh - 32px);overflow-y:auto;background:var(--surface);border-radius:{{ mR }};box-shadow:var(--elev-xl);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)"><span style="display:flex;flex-direction:column;gap:2px"><span id="nova-sala" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Criar sala de teleconsulta</span><span style="font-size:14px;color:var(--muted)">O link vai para o paciente pelo WhatsApp</span></span><button onClick="{{ closeNew }}" aria-label="Fechar" style="width:40px;height:40px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button></div>
       <sc-for list="{{ newFields }}" as="nf" hint-placeholder-count="4">
-        <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ nf.k }}</span><input type="{{ nf.type }}" value="{{ nf.v }}" placeholder="{{ nf.ph }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue)"></input></label>
+        <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ nf.k }}</span><input type="{{ nf.type }}" value="{{ nf.v }}" onChange="{{ nf.set }}" placeholder="{{ nf.ph }}" aria-invalid="{{ nf.bad }}" style="height:48px;padding:0 var(--s4);border:1px solid {{ nf.line }};border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue)"></input><sc-if value="{{ nf.err }}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size:14px;color:var(--danger-text)">{{ nf.err }}</span></sc-if></label>
       </sc-for>
       <button role="switch" aria-checked="{{ recOn }}" onClick="{{ flipRec }}" style="display:flex;align-items:center;gap:var(--s4);min-height:64px;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-fr);background:transparent;text-align:left;cursor:pointer"><span style="flex:1;display:flex;flex-direction:column;line-height:1.35"><span style="font-size:15px;font-weight:500;color:var(--ink)">Gravar a consulta</span><span style="font-size:13px;color:var(--muted)">O paciente é avisado ao entrar e a gravação fica na ficha</span></span><span style="width:44px;height:26px;flex:none;border-radius:var(--r-pill);background:{{ recTrack }};position:relative;transition:background var(--t-micro)"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:var(--r-pill);background:var(--surface);transform:{{ recKnob }};transition:transform var(--t-micro) var(--e-soft)"></span></span></button>
       <div style="display:flex;justify-content:flex-end;gap:var(--s2)"><button onClick="{{ closeNew }}" style="height:48px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Cancelar</button><button onClick="{{ create }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Criar sala</button></div>
@@ -152,30 +152,69 @@ const ROOMS = [
   ['sala-6fa765','Beatriz Nogueira','20/11/2026, 09:40','Dra. Camila Rocha','Em andamento',true],
   ['sala-ac49f9','Rafael Mendes','20/11/2026, 16:00','Dr. Paulo Arantes','Agendada',false],
   ['sala-d46e54','Juliana Siqueira','21/11/2026, 13:00','Dra. Helena Prado','Agendada',true],
-  ['sala-8215af','Marcos Vinícius Teixeira','22/11/2026, 10:30','Dr. Ricardo Tanaka','Agendada',true],
+  ['sala-8215af','Marcos Vinícius Teixeira','23/11/2026, 10:30','Dr. Ricardo Tanaka','Agendada',true],
   ['sala-56445f','Fernanda Moura Lima','18/11/2026, 18:00','Dra. Camila Rocha','Concluída',true],
   ['sala-1a918a','Eduardo Lacerda','17/11/2026, 11:00','Dr. Paulo Arantes','Cancelada',false]
 ];
 const DOCS = ['Todos','Dra. Camila Rocha','Dr. Paulo Arantes','Dra. Helena Prado','Dr. Ricardo Tanaka'];
 const STATUSES = ['Todos','Agendada','Em andamento','Concluída','Cancelada'];
 const PERIODS = ['Próximos 7 dias','Hoje','Últimos 30 dias','Tudo'];
+// "hoje" do cenário: sexta, 20/11/2026
+const HOJE = new Date(2026, 10, 20);
+const dia = when => { const [d, m, y] = when.slice(0, 10).split('/').map(Number); return new Date(y, m - 1, d); };
+const DIA_MS = 864e5;
+const noPeriodo = (when, per) => { const diff = Math.round((dia(when) - HOJE) / DIA_MS); return per === 'Hoje' ? diff === 0 : per === 'Próximos 7 dias' ? diff >= 0 && diff <= 7 : per === 'Últimos 30 dias' ? diff <= 0 && diff >= -30 : true; };
+// busca sem acento e sem diferença de maiúsculas
+const norm = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const NOVA = { pat: '', doc: 'Dra. Camila Rocha', date: '2026-11-21', time: '14:00' };
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, q: '', doc: 'Todos', st: 'Todos', per: 'Tudo', rooms: ROOMS.map(r => r), confirm: null, copied: null, modal: false, rec: true, kpiT: 1 };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, q: '', doc: 'Todos', st: 'Todos', per: 'Tudo', rooms: ROOMS.map(r => r), confirm: null, copied: null, modal: false, rec: true, kpiT: 1, nova: NOVA, novaErr: false };
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.onKey = e => { if (e.key === 'Escape' && this.state.modal) this.setState({ modal: false }); };
     window.addEventListener('keydown', this.onKey);
+    this.componentDidUpdate();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion, onHide: () => this.setState({ kpiT: 0 }), onCount: k => { if (k === 'print') return this.setState({ kpiT: 1 }); if (this.props.reduceMotion || m.prefersReduced()) return; this.stop = m.tween(1200, t => this.setState({ kpiT: t })); } }); }).catch(() => {});
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); this.motion && this.motion.destroy(); this.stop && this.stop(); clearTimeout(this.cpT); }
+  // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
+  componentDidUpdate() {
+    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+    // modal Nova sala: foco entra no diálogo ao abrir e volta ao botão ao fechar
+    const modal = this.state.modal || !!this.props.popupNovaSala;
+    if (modal !== !!this._modalWas) {
+      this._modalWas = modal;
+      document.documentElement.style.overflow = document.body.style.overflow = modal ? 'hidden' : '';
+      if (modal) setTimeout(() => { const i = document.querySelector('[data-nova-sala] input') || document.querySelector('[data-nova-sala]'); i && i.focus(); }, 0);
+      else { const b = document.querySelector('[data-nova-sala-btn]'); b && b.focus(); }
+    }
+  }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = ''; window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); this.motion && this.motion.destroy(); this.stop && this.stop(); clearTimeout(this.cpT); }
   renderVals() {
     const s = this.state, isMobile = s.w < 768, t = s.kpiT;
     const all = this.props.semSalas ? [] : s.rooms;
-    const q = s.q.trim().toLowerCase();
-    const list = all.filter(r => (!q || r[1].toLowerCase().includes(q) || r[0].includes(q)) && (s.doc === 'Todos' || r[3] === s.doc) && (s.st === 'Todos' || r[4] === s.st));
+    const q = norm(s.q.trim());
+    const list = all.filter(r => (!q || norm(r[1]).includes(q) || r[0].includes(q)) && (s.doc === 'Todos' || r[3] === s.doc) && (s.st === 'Todos' || r[4] === s.st) && noPeriodo(r[2], s.per));
     const cnt = st => all.filter(r => r[4] === st).length;
-    const filtered = !!q || s.doc !== 'Todos' || s.st !== 'Todos';
+    const filtered = !!q || s.doc !== 'Todos' || s.st !== 'Todos' || s.per !== 'Tudo';
     const sel = (label, value, opts, key) => ({ label, value, opts, onChange: e => this.setState({ [key]: e.target.value }) });
     return {
       isMobile, showSidebar: !isMobile, menuOpen: isMobile && s.menuOpen, collapsed: s.w < 1024,
@@ -185,7 +224,7 @@ class Component extends DCLogic {
       filterCols: s.w >= 1100 ? 'minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto' : s.w >= 640 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
       q: s.q, onQ: e => this.setState({ q: e.target.value }),
       selects: [sel('Profissional', s.doc, DOCS, 'doc'), sel('Status', s.st, STATUSES, 'st'), sel('Período', s.per, PERIODS, 'per')],
-      noFilter: !filtered, clearFg: filtered ? 'var(--blue)' : 'var(--muted)', clear: () => this.setState({ q: '', doc: 'Todos', st: 'Todos' }),
+      noFilter: !filtered, clearFg: filtered ? 'var(--blue)' : 'var(--muted)', clear: () => this.setState({ q: '', doc: 'Todos', st: 'Todos', per: 'Tudo' }),
       countLabel: 'Mostrando ' + list.length + ' de ' + all.length + (all.length === 1 ? ' sala' : ' salas'),
       hasRooms: list.length > 0, noRooms: list.length === 0,
       emptyTitle: all.length ? 'Nenhuma sala com estes filtros' : 'Nenhuma sala criada ainda',
@@ -198,12 +237,20 @@ class Component extends DCLogic {
         onAsk: () => this.setState({ confirm: id }), onCancel: () => this.setState({ confirm: null }),
         onDelete: () => this.setState(x => ({ rooms: x.rooms.filter(r => r[0] !== id), confirm: null }))
       })),
-      modal: s.modal || !!this.props.popupNovaSala, openNew: () => this.setState({ modal: true }), closeNew: () => this.setState({ modal: false }),
+      modal: s.modal || !!this.props.popupNovaSala, openNew: () => this.setState({ modal: true, nova: NOVA, novaErr: false }), closeNew: () => this.setState({ modal: false }),
       mLeft: isMobile ? '0' : '50%', mRight: isMobile ? '0' : 'auto', mTop: isMobile ? 'auto' : '50%', mBottom: isMobile ? '0' : 'auto',
       mT: isMobile ? 'none' : 'translate(-50%,-50%)', mW: isMobile ? '100%' : 'min(520px, calc(100vw - 32px))', mR: isMobile ? 'var(--r-card) var(--r-card) 0 0' : 'var(--r-card)',
-      newFields: [['Paciente', 'search', '', 'Nome ou telefone'], ['Profissional', 'text', 'Dra. Camila Rocha', ''], ['Data', 'date', '2026-11-21', ''], ['Horário', 'time', '14:00', '']].map(([k, type, v, ph]) => ({ k, type, v, ph })),
+      newFields: [['Paciente', 'search', 'pat', 'Nome ou telefone'], ['Profissional', 'text', 'doc', ''], ['Data', 'date', 'date', ''], ['Horário', 'time', 'time', '']].map(([k, type, f, ph]) => {
+        const err = f === 'pat' && s.novaErr ? 'Informe o paciente para criar a sala.' : '';
+        return { k, type, ph, v: s.nova[f], set: e => { const v = e.target.value; this.setState(x => ({ nova: { ...x.nova, [f]: v }, novaErr: f === 'pat' ? false : x.novaErr })); }, err, bad: err ? 'true' : 'false', line: err ? 'var(--danger-text)' : 'var(--line)' };
+      }),
       recOn: s.rec, recTrack: s.rec ? 'var(--blue)' : 'var(--hair)', recKnob: s.rec ? 'translateX(18px)' : 'translateX(0)', flipRec: () => this.setState(x => ({ rec: !x.rec })),
-      create: () => this.setState(x => ({ modal: false, rooms: [['sala-' + Math.random().toString(16).slice(2, 8), 'Novo paciente', '21/11/2026, 14:00', 'Dra. Camila Rocha', 'Agendada', x.rec]].concat(x.rooms) }))
+      create: () => {
+        const n = s.nova, pat = n.pat.trim();
+        if (!pat) { this.setState({ novaErr: true }); const i = document.querySelector('[data-nova-sala] input'); i && i.focus(); return; }
+        const [y, m, d] = (n.date || NOVA.date).split('-');
+        this.setState(x => ({ modal: false, rooms: [['sala-' + Math.random().toString(16).slice(2, 8), pat, d + '/' + m + '/' + y + ', ' + (n.time || NOVA.time), n.doc.trim() || NOVA.doc, 'Agendada', x.rec]].concat(x.rooms) }));
+      }
     };
   }
 }

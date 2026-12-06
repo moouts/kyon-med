@@ -45,10 +45,10 @@ a:hover{color:var(--blue-h)}
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 <script src="./image-slot.js"></script>
 </helmet>
-<header data-kyon-shell="topbar" style="height:64px;box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--line);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text)">
+<header data-kyon-shell="topbar" data-tour-nome="{{ userName }}" style="height:64px;box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--line);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text)">
   <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
     <div style="height:100%;display:flex;align-items:center;gap:var(--s1);padding:0 var(--s2) 0 0">
-      <button onClick="{{ onMenu }}" aria-label="{{ menuLabel }}" style="width:62px;height:62px;flex:none;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+      <button ref="{{ menuBtnRef }}" data-tour="menu" onClick="{{ onMenu }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="dialog" style="width:62px;height:62px;flex:none;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
         <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transform-origin:center;transition:transform .2s var(--e-soft);transform:{{ l1 }}"></span>
         <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transition:opacity .2s;opacity:{{ l2 }}"></span>
         <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transform-origin:center;transition:transform .2s var(--e-soft);transform:{{ l3 }}"></span>
@@ -85,7 +85,7 @@ a:hover{color:var(--blue-h)}
         </button>
         <div style="position:relative;min-width:0;display:flex;align-items:center;gap:var(--s1)">
         <span title="Arraste uma foto de perfil" style="position:relative;width:40px;height:40px;flex:none;border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);display:grid;place-items:center;font-size:14px;font-weight:600">{{ userInitials }}<image-slot id="{{ avatarId }}" shape="circle" placeholder="Foto" style="position:absolute;inset:0;display:block;width:40px;height:40px;color:transparent"></image-slot></span>
-        <button data-tour="ajuda" data-tour-nome="{{ userName }}" onClick="{{ toggleAcct }}" aria-haspopup="menu" aria-expanded="{{ acctOpen }}" style="height:48px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3) 0 var(--s3);border:0;border-radius:var(--r-md);background:transparent;cursor:pointer;font:inherit;text-align:left;min-width:0;transition:background .16s" style-hover="background:var(--ice)">
+        <button data-tour="ajuda" ref="{{ acctBtnRef }}" onClick="{{ toggleAcct }}" aria-label="{{ userName }}" aria-haspopup="menu" aria-expanded="{{ acctExpanded }}" style="height:48px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3) 0 var(--s3);border:0;border-radius:var(--r-md);background:transparent;cursor:pointer;font:inherit;text-align:left;min-width:0;transition:background .16s" style-hover="background:var(--ice)">
           <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}">
             <span style="display:flex;flex-direction:column;min-width:0;line-height:1.25">
               <span title="{{ userName }}" style="font-size:14.5px;font-weight:500;color:var(--ink);white-space:nowrap">{{ userShort }}</span>
@@ -95,7 +95,7 @@ a:hover{color:var(--blue-h)}
           <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
         </button>
         <sc-if value="{{ acctOpen }}" hint-placeholder-val="{{ false }}">
-          <div role="menu" data-pop="" style="position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:280px;padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-fr);box-shadow:var(--elev-lg);display:flex;flex-direction:column;gap:2px">
+          <div ref="{{ acctMenuRef }}" role="menu" aria-label="Conta" data-pop="" style="position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:280px;padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-fr);box-shadow:var(--elev-lg);display:flex;flex-direction:column;gap:2px">
             <sc-for list="{{ acctLinks }}" as="al" hint-placeholder-count="3">
               <a role="menuitem" href="{{ al.href }}" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3);border-radius:var(--r-md);color:var(--text);font-size:15px;transition:background .16s" style-hover="background:var(--ice);color:var(--ink)"><span style="width:18px;height:18px;background:var(--muted);-webkit-mask:{{ al.mask }};mask:{{ al.mask }}"></span>{{ al.label }}</a>
             </sc-for>
@@ -109,16 +109,54 @@ a:hover{color:var(--blue-h)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1168,&quot;height&quot;:64},&quot;compact&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;menuOpen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;clinic&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Clínica Vitta Cardio · Moema&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;userName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Dra. Helena Prado&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;userMeta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Cardiologia · CRM-SP 148.392&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onMenu&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
 const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+// "Refazer o tour" leva ao roteiro do perfil da tela (js/tour-roteiros.js: tela de início + ?tour=perfil); clínica é o padrão
+const TOUR_INICIO = { clinica: 'Dashboard Clínica.dc.html', gestor: 'Gestor Dashboard.dc.html', paciente: 'Paciente.dc.html', admin: 'Painel Administrativo.dc.html' };
+const tourHref = meta => { const m = meta || ''; const p = /^gestor/i.test(m) ? 'gestor' : /^paciente/i.test(m) ? 'paciente' : /^admin/i.test(m) ? 'admin' : 'clinica'; return TOUR_INICIO[p] + '?tour=' + p; };
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, acct: false };
+  menuBtnRef = React.createRef(); acctBtnRef = React.createRef(); acctMenuRef = React.createRef();
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState({ w }); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
+    // Esc fecha o menu da conta (foco volta ao botão) e o menu do telefone; clique fora fecha o menu da conta
+    this.onDocKey = e => {
+      if (e.key !== 'Escape') return;
+      if (this.state.acct) { this.closeAcct(true); return; }
+      // a tela pode fechar o menu no mesmo Esc: só alterna se ele continuar aberto depois dela
+      if (this.props.compact && this.props.menuOpen) setTimeout(() => { if (this.props.compact && this.props.menuOpen && this.props.onMenu) this.props.onMenu(); }, 0);
+    };
+    this.onDocDown = e => {
+      if (!this.state.acct) return;
+      const b = this.acctBtnRef.current, m = this.acctMenuRef.current;
+      if ((b && b.contains(e.target)) || (m && m.contains(e.target))) return;
+      this.closeAcct(false);
+    };
+    document.addEventListener('keydown', this.onDocKey);
+    document.addEventListener('pointerdown', this.onDocDown, true);
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); this.ro && this.ro.disconnect(); }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize); this.ro && this.ro.disconnect();
+    document.removeEventListener('keydown', this.onDocKey);
+    document.removeEventListener('pointerdown', this.onDocDown, true);
+    if (this._lock) document.documentElement.style.overflow = document.body.style.overflow = '';
+  }
+  // componentDidUpdate só recebe prevProps: o estado anterior fica guardado aqui
+  componentDidUpdate() {
+    if (this.state.acct && !this._acctWas) { const f = this.acctMenuRef.current && this.acctMenuRef.current.querySelector('[role="menuitem"]'); f && f.focus(); }
+    this._acctWas = this.state.acct;
+    // menu do telefone aberto: o corpo não rola; ao fechar, o foco volta ao hambúrguer se ficou perdido
+    const lock = !!(this.props.compact && this.props.menuOpen);
+    if (lock !== !!this._lock) {
+      this._lock = lock;
+      document.documentElement.style.overflow = document.body.style.overflow = lock ? 'hidden' : '';
+      const a = document.activeElement;
+      if (!lock && this.menuBtnRef.current && (!a || a === document.body || !a.isConnected)) this.menuBtnRef.current.focus();
+    }
+  }
+  closeAcct(refocus) { this.setState({ acct: false }); if (refocus && this.acctBtnRef.current) this.acctBtnRef.current.focus(); }
   renderVals() {
     const compact = !!this.props.compact;
     const open = !!this.props.menuOpen;
@@ -129,8 +167,9 @@ class Component extends DCLogic {
       clinicLabel: this.state.w >= 1000,
       searchPh: this.state.w >= 1080 ? 'Buscar paciente, consulta ou documento' : 'Buscar',
       clinic: this.props.clinic ?? 'Clínica Vitta Cardio · Moema',
-      acctOpen: this.state.acct, toggleAcct: () => this.setState(s => ({ acct: !s.acct })),
-      acctLinks: [['Meu Perfil','Administração.dc.html','user-round'],['Ajuda e documentação','Documentação.dc.html','circle-help'],['Refazer o tour','Dashboard Clínica.dc.html?tour=clinica','compass']].map(([label, href, icon]) => ({ label, href, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat' })),
+      acctOpen: this.state.acct, acctExpanded: this.state.acct ? 'true' : 'false', toggleAcct: () => this.setState(s => ({ acct: !s.acct })),
+      menuBtnRef: this.menuBtnRef, acctBtnRef: this.acctBtnRef, acctMenuRef: this.acctMenuRef, menuExpanded: open ? 'true' : 'false',
+      acctLinks: [['Meu Perfil','Administração.dc.html','user-round'],['Ajuda e documentação','Documentação.dc.html','circle-help'],['Refazer o tour',tourHref(this.props.userMeta),'compass']].map(([label, href, icon]) => ({ label, href, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat' })),
       userName: this.props.userName ?? 'Dra. Helena Prado',
       userInitials: (this.props.userName ?? 'Dra. Helena Prado').replace(/^Dra?\.\s/, '').split(/\s+/).filter(Boolean).map((p, i, a) => i === 0 || i === a.length - 1 ? p[0] : '').join('').toUpperCase(),
       avatarId: 'avatar-' + (this.props.userName ?? 'Dra. Helena Prado').normalize('NFD').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/\s+/g, '-'),

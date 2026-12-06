@@ -75,9 +75,9 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ editor }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeEditor }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:flex;justify-content:flex-end">
-      <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="Editor de vaga" style="width:min(560px,100%);height:100%;background:var(--surface);display:flex;flex-direction:column">
+      <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-labelledby="vaga-t" data-editor="" style="width:min(560px,100%);height:100%;background:var(--surface);display:flex;flex-direction:column">
         <div style="flex:none;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--s3) 0 var(--s6);border-bottom:1px solid var(--line)">
-          <span style="font-size:17px;font-weight:600;color:var(--ink)">Nova vaga</span>
+          <span id="vaga-t" style="font-size:17px;font-weight:600;color:var(--ink)">{{ editorTitle }}</span>
           <button onClick="{{ closeEditor }}" aria-label="Fechar" style="width:44px;height:44px;border:0;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;cursor:pointer"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button>
         </div>
         <div style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
@@ -105,6 +105,10 @@ const JOBS = [
   ['Enfermeira(o) para produto clínico','Produto','PJ','Remoto · Brasil',5,'Pausada','warn'],
   ['Executivo(a) de vendas para policlínicas','Comercial','CLT','São Paulo, SP',0,'Encerrada','neutral']
 ];
+// descrição e requisitos por vaga (índice de JOBS)
+const DESC = {
+  0: ['Você vai construir as telas que médicos e recepções usam o dia inteiro, do telefone à TV da sala de espera.', '5 anos com React e TypeScript. Experiência com acessibilidade e layout responsivo. Desejável: produto de saúde.']
+};
 const APPS = [
   ['Gabriela Fontes','Front-end sênior','18/11/2026','Entrevista técnica','info'],
   ['Thiago Andrade','Front-end sênior','17/11/2026','Triagem','neutral'],
@@ -114,12 +118,45 @@ const APPS = [
   ['André Moreira','Implantação clínica','10/11/2026','Entrevista com o time','info'],
   ['Bianca Lopes','Front-end sênior','08/11/2026','Triagem','neutral']
 ];
+// pílulas no formato do Molde Lista: match(row) diz quais linhas cada uma mostra; o molde filtra (pílula e busca) sozinho
+const JOB_PILLS = [['Todas', null], ['Abertas', 'Aberta'], ['Pausadas', 'Pausada'], ['Encerradas', 'Encerrada']];
+const APP_PILLS = [['Todas', null, 48], ['Triagem', 'Triagem', 21], ['Entrevista', 'Entrevista', 9], ['Proposta', 'Proposta', 2]];
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, tab: 0, editor: false };
-  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  // editor: null (fechado) | 'novo' | índice da vaga em JOBS
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, tab: 0, editor: null };
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize);
+    // Esc fecha o editor; Tab fica preso nele
+    this.onKey = e => {
+      if (this.state.editor == null) return;
+      if (e.key === 'Escape') { this.setState({ editor: null }); return; }
+      if (e.key !== 'Tab') return;
+      const dlg = document.querySelector('[data-editor]');
+      const f = dlg ? [...dlg.querySelectorAll('button,input,select,textarea,a[href]')].filter(el => !el.disabled) : [];
+      if (!f.length) return;
+      const a = f[0], z = f[f.length - 1], at = document.activeElement;
+      if (!dlg.contains(at) || (e.shiftKey && at === a)) { e.preventDefault(); (e.shiftKey ? z : a).focus(); }
+      else if (!e.shiftKey && at === z) { e.preventDefault(); a.focus(); }
+    };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentDidUpdate() {
+    // o runtime não passa prevState: o estado anterior do editor fica guardado aqui
+    const open = this.state.editor != null, was = !!this._wasOpen;
+    this._wasOpen = open;
+    if (open === was) return;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { this._trigger = document.activeElement; const dlg = document.querySelector('[data-editor]'), first = dlg && dlg.querySelector('input'); first && first.focus(); }
+    else if (this._trigger) { const t = this._trigger; this._trigger = null; t.isConnected && t.focus(); }
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); document.body.style.overflow = ''; }
   renderVals() {
     const { w, menuOpen, tab, editor } = this.state, isMobile = w < 768;
+    const job = typeof editor === 'number' ? JOBS[editor] : null;
+    const allJobRows = JOBS.map(([v, a, t, l, c, s, tone], i) => ({ estado: s, cells: [{ text: v, sub: a + ' · ' + l }, a, t, l, { text: String(c), weight: 600, color: 'ink' }, { text: s, badge: true, tone }], action: 'Editar', menu: true, onAction: () => this.setState({ editor: i }) }));
+    const allAppRows = APPS.map(([n, v, d, s, tone]) => ({ etapa: s, cells: [n, v, d, { text: 'PDF', color: 'var(--blue)', weight: 500 }, { text: s, badge: true, tone }], menu: true }));
+    const jobMatch = k => r => !k || r.estado === k;
+    const appMatch = k => r => !k || r.etapa.startsWith(k);
     return {
       isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
@@ -127,16 +164,18 @@ class Component extends DCLogic {
       estado: this.props.estado ?? 'dados',
       tabs: ['Vagas', 'Candidaturas'].map((label, i) => ({ label, on: i === tab, onClick: () => this.setState({ tab: i }) })),
       isJobs: tab === 0, isApps: tab === 1,
-      jobPills: [{ label: 'Todas', on: true }, { label: 'Abertas', count: 2 }, { label: 'Pausadas', count: 1 }, { label: 'Encerradas', count: 1 }],
+      jobPills: JOB_PILLS.map(([label, k], i) => ({ label, count: k ? allJobRows.filter(jobMatch(k)).length : undefined, on: i === 0, match: jobMatch(k) })),
       jobCols: [{ label: 'Vaga', w: 'minmax(0,1.8fr)', title: true, strong: true }, { label: 'Área', w: 'minmax(0,1fr)', hideBelow: 900 }, { label: 'Tipo', w: '64px', hideBelow: 1000 }, { label: 'Local', w: 'minmax(0,1fr)', hideBelow: 1100 }, { label: 'Candidaturas', w: '112px', align: 'right' }, { label: 'Estado', w: '112px', badge: true }],
-      jobRows: JOBS.map(([v, a, t, l, c, s, tone]) => ({ cells: [{ text: v, sub: a + ' · ' + l }, a, t, l, { text: String(c), weight: 600, color: 'ink' }, { text: s, badge: true, tone }], action: 'Editar', menu: true, onAction: () => this.setState({ editor: true }) })),
+      jobRows: allJobRows,
       jobEmpty: { title: 'Nenhuma vaga publicada', text: 'A página kyon.med/carreiras mostra uma mensagem de "sem vagas no momento" enquanto esta lista estiver vazia.', cta: 'Nova vaga' },
-      openEditor: () => this.setState({ editor: true }), closeEditor: () => this.setState({ editor: false }), stop: e => e.stopPropagation(), editor,
-      fields: [['Título','Pessoa desenvolvedora front-end sênior',0],['Área','Engenharia',0],['Tipo de contrato','CLT',0],['Local','Remoto · Brasil',0],['Descrição','Você vai construir as telas que médicos e recepções usam o dia inteiro, do telefone à TV da sala de espera.',1],['Requisitos','5 anos com React e TypeScript. Experiência com acessibilidade e layout responsivo. Desejável: produto de saúde.',1]].map(([label, value, l]) => ({ label, value, short: !l, long: !!l })),
+      openEditor: () => this.setState({ editor: 'novo' }), closeEditor: () => this.setState({ editor: null }), stop: e => e.stopPropagation(), editor: editor != null,
+      editorTitle: job ? 'Editar vaga' : 'Nova vaga',
+      // campos da vaga clicada; "Nova vaga" abre vazio
+      fields: [['Título', job ? job[0] : '', 0], ['Área', job ? job[1] : '', 0], ['Tipo de contrato', job ? job[2] : '', 0], ['Local', job ? job[3] : '', 0], ['Descrição', (job && DESC[editor] && DESC[editor][0]) || '', 1], ['Requisitos', (job && DESC[editor] && DESC[editor][1]) || '', 1]].map(([label, value, l]) => ({ label, value, short: !l, long: !!l })),
       appFilters: [{ label: 'Vaga', value: 'Todas' }],
-      appPills: [{ label: 'Todas', on: true }, { label: 'Triagem', count: 21 }, { label: 'Entrevista', count: 9 }, { label: 'Proposta', count: 2 }],
+      appPills: APP_PILLS.map(([label, k, count], i) => ({ label, count: k ? count : undefined, on: i === 0, match: appMatch(k) })),
       appCols: [{ label: 'Candidato', w: 'minmax(0,1.2fr)', title: true, strong: true }, { label: 'Vaga', w: 'minmax(0,1.2fr)' }, { label: 'Data', w: '104px', hideBelow: 900 }, { label: 'Currículo', w: '104px', hideBelow: 1000 }, { label: 'Etapa', w: '172px', badge: true }],
-      appRows: APPS.map(([n, v, d, s, tone]) => ({ cells: [n, v, d, { text: 'PDF', color: 'var(--blue)', weight: 500 }, { text: s, badge: true, tone }], menu: true }))
+      appRows: allAppRows
     };
   }
 }

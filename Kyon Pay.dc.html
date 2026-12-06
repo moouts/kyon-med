@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="pay" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -87,19 +87,19 @@ a:hover{color:var(--blue-h)}
       </div>
 
       <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s5)">
-        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+        <div data-rv="0" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)"><span style="font-size:13px;color:var(--muted)">Saldo disponível</span><button style="border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer" style-hover="color:var(--blue-h)">Sacar</button></div>
-          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k1 }}</span>
+          <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k1 }}</span>
           <span style="font-size:13px;color:var(--muted)">Saque automático na segunda, 23/11</span>
         </div>
-        <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+        <div data-rv=".06" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
           <span style="font-size:13px;color:var(--muted)">A receber</span>
-          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k2 }}</span>
+          <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k2 }}</span>
           <span style="font-size:13px;color:var(--muted)">14 cobranças em aberto · 3 vencem hoje</span>
         </div>
-        <div data-rv=".12" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+        <div data-rv=".12" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
           <span style="font-size:13px;color:var(--muted)">Recebido hoje</span>
-          <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k3 }}</span>
+          <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k3 }}</span>
           <span style="font-size:13px;color:var(--ok)">+18% em relação a sexta passada</span>
         </div>
       </div>
@@ -163,9 +163,9 @@ a:hover{color:var(--blue-h)}
         </section>
 
         <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
-          <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <div style="container-type:inline-size;display:flex;flex-direction:column;gap:var(--s1)">
             <span style="font-size:13px;color:var(--muted)">Recebido em novembro</span>
-            <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 74.310</span>
+            <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 74.310,00</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:var(--s4)">
             <sc-for list="{{ mix }}" as="mx" hint-placeholder-count="4">
@@ -206,6 +206,7 @@ class Component extends DCLogic {
   rootRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, filter: 'todas' };
   componentDidMount() {
+    document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -219,7 +220,22 @@ class Component extends DCLogic {
       });
     }).catch(() => {});
   }
+  // menu do telefone: Esc fecha, trava a rolagem do corpo, foco entra no menu e volta ao hambúrguer, aria-expanded no gatilho
+  onMenuKey = e => { if (e.key === 'Escape' && this.state.menuOpen && this.state.w < 768) this.setState({ menuOpen: false }); };
+  syncMenu() {
+    const open = !!this.state.menuOpen && this.state.w < 768;
+    const btn = document.querySelector('button[aria-label="Abrir menu"],button[aria-label="Fechar menu"]');
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-controls', 'menu-movel'); }
+    if (open !== !!this._menuWas) {
+      document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+      if (open) requestAnimationFrame(() => { const f = document.querySelector('#menu-movel a[href], #menu-movel button'); f && f.focus(); });
+      else if (btn && document.getElementById('menu-movel') == null && (!document.activeElement || document.activeElement === document.body)) btn.focus();
+    }
+    this._menuWas = open;
+  }
+  componentDidUpdate() { this.syncMenu(); }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
@@ -228,7 +244,7 @@ class Component extends DCLogic {
   renderVals() {
     const { w, menuOpen, kpiT: t, filter } = this.state;
     const isMobile = w < 768;
-    const money = v => 'R$ ' + Math.round(v * t).toLocaleString('pt-BR');
+    const money = v => brl(Math.round(v * t));
     return {
       rootRef: this.rootRef,
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
@@ -241,9 +257,10 @@ class Component extends DCLogic {
       txCols: '112px minmax(0,1.6fr) minmax(0,1fr) 108px 100px 84px 100px',
       txs: TX.filter(r => filter === 'todas' || GROUP(r[3]) === filter).map(([date, patient, desc, method, state, gross]) => {
         const [pct, fix] = FEE[method];
-        const fee = gross * pct + fix;
+        // taxa arredondada em centavos uma vez; líquido = bruto − taxa arredondada
+        const fee = Math.round((gross * pct + fix) * 100) / 100;
         const refunded = state === 'Estornado';
-        return { date, patient, desc, method, state, gross: brl(gross), fee: '− ' + brl(fee), net: brl(gross - fee), strike: refunded ? 'line-through' : 'none', bg: ST[state][0], fg: ST[state][1] };
+        return { date, patient, desc, method, state, gross: brl(gross), fee: '− ' + brl(fee), net: brl(Math.round((gross - fee) * 100) / 100), strike: refunded ? 'line-through' : 'none', bg: ST[state][0], fg: ST[state][1] };
       }),
       fees: FEES.map(([name, rate, term]) => ({ name, rate, term })),
       mix: MIX.map(([label, v], i) => ({ label, w: v + '%', op: 1 - i * .2, delay: String(i * .06) }))

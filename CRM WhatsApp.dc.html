@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ compactTop }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="crm" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -256,15 +256,44 @@ class Component extends DCLogic {
   msgRef = React.createRef();
   state = {
     w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
-    queue: 'todos', sel: 1, query: '', draft: '', pane: 'list', panelOpen: false,
+    queue: 'todos', sel: 1, query: '', pane: 'list', panelOpen: false,
     ai: Object.fromEntries(CONVS.map(c => [c.id, c.ai])),
-    extra: {}, read: {}, typing: null
+    // drafts: rascunho por conversa; touched: ordem da última mensagem (a mais recente sobe)
+    extra: {}, read: {}, typing: null, drafts: {}, touched: {}
   };
-  // telefone: lista, conversa e painel empilhados; o voltar do sistema desempilha
-  componentDidUpdate(pp, ps) {
+  // o runtime chama componentDidUpdate(prevProps) sem prevState: o pane anterior fica guardado em this
+  componentDidUpdate() {
+    // telefone: lista, conversa e painel empilhados; o voltar do sistema desempilha
     const D = { list: 0, chat: 1, panel: 2 };
-    if (this.state.w < 1180 && ps.pane !== this.state.pane && D[this.state.pane] > D[ps.pane] && !this.popping) { try { history.pushState({ crmPane: this.state.pane }, ''); } catch (e) {} }
+    const pane = this.state.pane, prev = this._prevPane || 'list';
+    if (this.state.w < 1180 && prev !== pane && D[pane] > D[prev] && !this.popping) { try { history.pushState({ crmPane: pane }, ''); } catch (e) {} }
     this.popping = false;
+    this._prevPane = pane;
+    const el = this.msgRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+    this.markSeen();
+    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+  }
+  // a conversa aberta na tela conta como lida
+  markSeen() {
+    const { w, pane, sel, read } = this.state;
+    if ((w >= 1180 || pane !== 'list') && !read[sel]) this.setState(s => ({ read: { ...s.read, [s.sel]: true } }));
+  }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      let n = 0; const go = () => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (this._menuWas && n++ < 20) setTimeout(go, 50); }; setTimeout(go, 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
   }
   componentDidMount() {
     this.onPop = () => { if (this.state.w >= 1180) return; const back = { panel: 'chat', chat: 'list', list: 'list' }; this.popping = true; this.setState(s => ({ pane: back[s.pane] || 'list', panelOpen: false })); };
@@ -274,15 +303,12 @@ class Component extends DCLogic {
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
+    this.markSeen();
     import('./motion.js?v=20261122b').then(m => {
       this.m = m;
       this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion });
       this.t = setTimeout(() => this.startTyping(1), 900);
     }).catch(() => {});
-  }
-  componentDidUpdate() {
-    const el = this.msgRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
   }
   componentWillUnmount() {
     window.removeEventListener('popstate', this.onPop);
@@ -291,12 +317,14 @@ class Component extends DCLogic {
     this.motion && this.motion.destroy();
     this.stopType && this.stopType();
     clearTimeout(this.t);
+    document.removeEventListener('keydown', this.onMenuKey);
+    document.documentElement.style.overflow = document.body.style.overflow = '';
   }
   startTyping(id) {
     const c = CONVS.find(x => x.id === id);
     if (!c || !c.pending || this.typed || this.state.ai[id] !== 'active') return;
     this.typed = true;
-    const done = () => this.setState(s => ({ typing: null, extra: { ...s.extra, [id]: (s.extra[id] || []).concat([['ai', c.pending, '09:21']]) } }));
+    const done = () => this.setState(s => ({ typing: null, extra: { ...s.extra, [id]: (s.extra[id] || []).concat([['ai', c.pending, '09:21']]) }, touched: { ...s.touched, [id]: Date.now() } }));
     if (this.props.reduceMotion || this.m.prefersReduced()) return done();
     this.setState({ typing: { id, text: '' } });
     this.stopType = this.m.typeText(c.pending, text => this.setState({ typing: { id, text } }), 60, done);
@@ -307,17 +335,23 @@ class Component extends DCLogic {
     this.setState(s => ({ ai: { ...s.ai, [id]: mode } }));
   }
   renderVals() {
-    const { w, menuOpen, queue, sel, query, draft, pane, panelOpen, ai, extra, read, typing } = this.state;
+    const { w, menuOpen, queue, sel, query, pane, panelOpen, ai, extra, read, typing, drafts, touched } = this.state;
+    const draft = drafts[sel] || '';
     const isMobile = w < 1180;
     const three = w >= 1440;
     const panelHidden = !three && !isMobile;
     const mode = ai[sel];
     const cur = CONVS.find(c => c.id === sel);
-    const qn = query.trim().toLowerCase();
-    const inQueue = c => queue === 'todos' ? !c.q.includes('finalizados') : queue === 'contatos' ? true : c.q.includes(queue);
-    const list = CONVS.filter(c => inQueue(c) && (!qn || c.name.toLowerCase().includes(qn) || c.phone.includes(qn)));
+    // busca: nome sem acento e em minúsculas; telefone só pelos dígitos
+    const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const qn = fold(query.trim());
+    const qd = query.replace(/\D/g, '');
     const unreadOf = c => read[c.id] ? 0 : c.unread;
-    const count = k => k === 'todos' ? CONVS.filter(c => !c.q.includes('finalizados')).length : k === 'contatos' ? null : k === 'naolidos' ? CONVS.filter(c => c.q.includes(k) && unreadOf(c)).length : CONVS.filter(c => c.q.includes(k)).length;
+    // "Não lidos": a lista e o contador usam o mesmo critério
+    const inQueue = c => queue === 'todos' ? !c.q.includes('finalizados') : queue === 'contatos' ? true : queue === 'naolidos' ? c.q.includes('naolidos') && unreadOf(c) > 0 : c.q.includes(queue);
+    const list = CONVS.filter(c => inQueue(c) && (!qn || fold(c.name).includes(qn) || (qd && c.phone.replace(/\D/g, '').includes(qd))))
+      .map((c, i) => [c, i]).sort((a, b) => ((touched[b[0].id] || 0) - (touched[a[0].id] || 0)) || a[1] - b[1]).map(x => x[0]);
+    const count = k => k === 'todos' ? CONVS.filter(c => !c.q.includes('finalizados')).length : k === 'contatos' ? null : k === 'naolidos' ? CONVS.filter(c => c.q.includes(k) && unreadOf(c) > 0).length : CONVS.filter(c => c.q.includes(k)).length;
     const msgs = cur.msgs.concat(extra[sel] || []).map(([from, text, time]) => ({ from, text, time, typing: false }));
     if (typing && typing.id === sel) msgs.push({ from: 'ai', text: typing.text, time: 'digitando', typing: true });
     const modeTxt = { active: ['IA ativa','var(--new-bg)','var(--blue-h)','Ativa'], paused: ['IA pausada','var(--warn-bg)','var(--warn)','Pausada'], human: ['Você assumiu','var(--ok-bg)','var(--ok-text)','Desligada'] }[mode];
@@ -345,7 +379,7 @@ class Component extends DCLogic {
       openPanel: () => this.setState({ panelOpen: true, pane: 'panel' }),
       closePanel: () => this.setState({ panelOpen: false, pane: 'chat' }),
       toList: () => this.setState({ pane: 'list' }),
-      listCount: `${list.length} conversas`,
+      listCount: `${list.length} ${list.length === 1 ? 'conversa' : 'conversas'}`,
       query, onQuery: e => this.setState({ query: e.target.value }),
       queues: QUEUES.map(([k, label]) => {
         const on = k === queue;
@@ -359,13 +393,13 @@ class Component extends DCLogic {
         const last = c.msgs.concat(extra[c.id] || []).slice(-1)[0];
         const m = ai[c.id];
         return {
-          name: c.name, time: c.time, unread: u, hasUnread: u > 0,
+          name: c.name, time: (extra[c.id] || []).length ? last[2] : c.time, unread: u, hasUnread: u > 0,
           last: (last[0] === 'p' ? '' : last[0] === 'ai' ? 'IA: ' : 'Você: ') + last[1],
           mode: m === 'active' ? 'IA respondendo' : m === 'paused' ? 'IA pausada' : 'Com a equipe',
           modeFg: m === 'paused' ? 'var(--warn)' : 'var(--muted)',
           weight: u ? 600 : 500,
           bg: on ? 'var(--ice)' : 'var(--surface)', hover: 'var(--ice)',
-          onClick: () => this.setState(s => ({ sel: c.id, pane: 'chat', draft: '', read: { ...s.read, [c.id]: true } }))
+          onClick: () => this.setState(s => ({ sel: c.id, pane: 'chat', read: { ...s.read, [c.id]: true } }))
         };
       }),
       listEmpty: list.length === 0,
@@ -389,14 +423,14 @@ class Component extends DCLogic {
       composerPh: mode === 'active' ? 'Assuma a conversa para responder' : 'Escreva uma mensagem',
       inputBg: mode === 'active' ? 'var(--ice)' : 'var(--surface)',
       sendBg: mode === 'active' ? 'var(--hair)' : 'var(--blue)',
-      draft, onDraft: e => this.setState({ draft: e.target.value }),
+      draft, onDraft: e => { const v = e.target.value; this.setState(s => ({ drafts: { ...s.drafts, [sel]: v } })); },
       onSend: e => {
         e.preventDefault();
-        const t = this.state.draft.trim();
+        const t = (this.state.drafts[sel] || '').trim();
         if (!t || mode === 'active') return;
         const now = new Date();
         const hh = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-        this.setState(s => ({ draft: '', extra: { ...s.extra, [sel]: (s.extra[sel] || []).concat([['c', t, hh]]) } }));
+        this.setState(s => ({ drafts: { ...s.drafts, [sel]: '' }, extra: { ...s.extra, [sel]: (s.extra[sel] || []).concat([['c', t, hh]]) }, touched: { ...s.touched, [sel]: Date.now() } }));
       },
       facts: cur.facts.map(([k, v]) => ({ k, v })),
       shortcuts: SHORTCUTS.map(([label, icon]) => ({ label, mask: I(icon) }))

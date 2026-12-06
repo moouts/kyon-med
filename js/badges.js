@@ -4,7 +4,7 @@
   if (window.__kyonBadges) return;
   window.__kyonBadges = 1;
   var MAP = [
-    [/cancel|recus|negad|falt|vencid|expirad|erro|falh|bloque|inativ|desconect|glosa|estorn|reprov|offline|sem conex/i, 'circle-x'],
+    [/cancel|recus|negad|falt|vencid|expirad|erro|falh|bloque|inativ|desconect|glosa|estorn|reprov|offline|sem conex|inadimpl|devolv/i, 'circle-x'],
     [/sem confirm|não confirm|aguard|pendent|atras|análise|analise|revis|vence |vence$|expira |baixo|crític|critic|atenção|parcial|incomplet/i, 'circle-alert-badge'],
     [/conclu|finaliz|confirm|pago|paga$|aprovad|ativ|conectad|enviad|em dia|válid|valid|recebid|liberad|assinad|emitid|publicad|disponív|online|ok$/i, 'circle-check-badge'],
     [/em atendimento|atendendo/i, 'stethoscope'],
@@ -13,7 +13,12 @@
     [/agendad|marcad/i, 'calendar-check'],
     [/novo|nova|beta/i, 'sparkles']
   ];
-  function pick(t) { for (var i = 0; i < MAP.length; i++) if (MAP[i][0].test(t)) return MAP[i][1]; return 'dot'; }
+  // negação de um estado de sucesso ("Não pago", "Inválido", "Indisponível", "Desativado"): é perigo, não sucesso
+  var NEG = /(^|\s)(não|nao)\s|^(in|des)(válid|valid|disponív|disponiv|ativ|abilit|conect)/i;
+  function pick(t) {
+    for (var i = 0; i < MAP.length; i++) if (MAP[i][0].test(t)) return MAP[i][1] === 'circle-check-badge' && NEG.test(t) ? 'circle-x' : MAP[i][1];
+    return 'dot';
+  }
   function apply() {
     var els = document.querySelectorAll('[data-badge]');
     for (var i = 0; i < els.length; i++) {

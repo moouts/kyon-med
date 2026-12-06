@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="pacientes" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -99,7 +99,7 @@ a:hover{color:var(--blue-h)}
                 <span>Paciente</span><span style="text-align:right">Idade</span><span>Convênio</span><span>Última consulta</span><span>Próxima</span>
               </div>
               <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
-                <button onClick="{{ r.onClick }}" style="width:100%;display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border:0;border-top:1px solid var(--line);background:{{ r.bg }};font-size:15px;color:var(--text);text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)">
+                <button data-pac-row="{{ r.idx }}" onClick="{{ r.onClick }}" style="width:100%;display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border:0;border-top:1px solid var(--line);background:{{ r.bg }};font-size:15px;color:var(--text);text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)">
                   <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ r.cpf }}</span></span>
                   <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.age }}</span>
                   <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.plan }}</span>
@@ -111,7 +111,7 @@ a:hover{color:var(--blue-h)}
           </sc-if>
           <sc-if value="{{ cardList }}" hint-placeholder-val="{{ false }}">
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
-              <button onClick="{{ r.onClick }}" style="background:var(--surface);border:0;border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s1);text-align:left;cursor:pointer;box-shadow:{{ r.ring }};transition:box-shadow .16s">
+              <button data-pac-row="{{ r.idx }}" onClick="{{ r.onClick }}" style="background:var(--surface);border:0;border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s1);text-align:left;cursor:pointer;box-shadow:{{ r.ring }};transition:box-shadow .16s">
                 <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.name }}</span>
                 <span style="font-size:15px;color:var(--muted)">{{ r.age }} anos · {{ r.plan }}</span>
                 <span style="font-size:15px;color:{{ r.nextFg }}">Próxima: {{ r.next }}</span>
@@ -127,15 +127,15 @@ a:hover{color:var(--blue-h)}
         </div>
 
         <sc-if value="{{ showPanel }}" hint-placeholder-val="{{ true }}">
-          <aside style="{{ panelStyle }}">
+          <aside data-pac-panel="" role="{{ panelRole }}" aria-modal="{{ panelModal }}" aria-labelledby="pac-painel-nome" tabindex="-1" style="{{ panelStyle }}">
             <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
                 <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
-                  <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ p.name }}</h2>
+                  <h2 id="pac-painel-nome" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ p.name }}</h2>
                   <span style="font-size:15px;color:var(--muted)">{{ p.meta }}</span>
                 </div>
                 <sc-if value="{{ panelFloating }}" hint-placeholder-val="{{ false }}">
-                  <button onClick="{{ closePanel }}" aria-label="Fechar" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--ice)">
+                  <button data-pac-fechar="" onClick="{{ closePanel }}" aria-label="Fechar" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--ice)">
                     <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span>
                   </button>
                 </sc-if>
@@ -209,8 +209,39 @@ class Component extends DCLogic {
     this.ro.observe(document.documentElement);
     this.onResize();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
+    // painel flutuante (<1320px): Esc fecha e devolve o foco à linha do paciente
+    this.onPanelKey = e => { if (e.key === 'Escape' && this.state.open && this.state.w < 1320 && !this.state.menuOpen) this.setState({ open: false }); };
+    document.addEventListener('keydown', this.onPanelKey);
   }
-  componentWillUnmount() {
+  // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
+  componentDidUpdate() {
+    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+    const floating = this.state.open && this.state.w < 1320;
+    if (floating !== !!this._panelWas) {
+      this._panelWas = floating;
+      if (floating) setTimeout(() => { const b = document.querySelector('[data-pac-fechar]') || document.querySelector('[data-pac-panel]'); b && b.focus(); }, 0);
+      else { const r = document.querySelector('[data-pac-row="' + this.state.sel + '"]'); r && r.focus(); }
+    }
+  }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); document.removeEventListener('keydown', this.onPanelKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
@@ -219,11 +250,16 @@ class Component extends DCLogic {
     const { w, menuOpen, query, filter, sel, open } = this.state;
     const isMobile = w < 768;
     const docked = w >= 1320;
-    const q = query.trim().toLowerCase().replace(/[.\-\s()+]/g, '');
-    const match = p => !q || p.name.toLowerCase().includes(query.trim().toLowerCase()) || p.cpf.replace(/\D/g, '').includes(q) || p.phone.replace(/\D/g, '').includes(q);
+    // nome sem acento e sem maiúsculas; CPF/telefone só por dígitos (a partir de 3), telefone sem o DDI +55
+    const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const qt = norm(query.trim()), qd = query.replace(/\D/g, '');
+    const fone = p => p.phone.replace(/\D/g, '').replace(/^55/, '');
+    const match = p => !qt || norm(p.name).includes(qt) || (qd.length >= 3 && (p.cpf.replace(/\D/g, '').includes(qd) || fone(p).includes(qd)));
     const inFilter = p => filter === 'todos' ? true : filter === 'marcada' ? p.f.includes('hoje') || p.f.includes('marcada') : p.f.includes(filter);
     const list = P.map((p, i) => ({ p, i })).filter(({ p }) => match(p) && inFilter(p));
-    const cur = P[sel];
+    // o painel segue a lista filtrada: se o selecionado sumiu do filtro, mostra o primeiro da lista
+    const curI = list.some(x => x.i === sel) ? sel : list.length ? list[0].i : -1;
+    const cur = P[curI] || P[0];
     const panelStyle = docked
       ? { position: 'sticky', top: 88, background: 'var(--surface)', borderRadius: 24, display: 'flex', flexDirection: 'column', minWidth: 0 }
       : { position: 'fixed', top: 76, right: 12, bottom: 12, width: 'min(400px, calc(100vw - 24px))', zIndex: 35, overflowY: 'auto', background: 'var(--surface)', borderRadius: 24, boxShadow: '0 28px 64px rgba(16,24,40,.14)', display: 'flex', flexDirection: 'column' };
@@ -239,9 +275,9 @@ class Component extends DCLogic {
       layoutCols: docked ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
       cols: 'minmax(0,1.8fr) 56px minmax(0,1.1fr) 132px minmax(0,1.2fr)',
       rows: list.map(({ p, i }) => {
-        const on = i === sel && (docked || open);
+        const on = i === curI && (docked || open);
         return {
-          name: p.name, cpf: p.cpf, age: String(p.age), plan: p.plan, last: p.last, next: p.next,
+          idx: String(i), name: p.name, cpf: p.cpf, age: String(p.age), plan: p.plan, last: p.last, next: p.next,
           lastFg: p.f.includes('sumido') ? 'var(--warn)' : 'var(--text)',
           nextFg: p.next.startsWith('Hoje') ? 'var(--blue-h)' : p.next === 'Nenhuma' ? 'var(--muted)' : 'var(--text)',
           bg: on ? 'var(--ice)' : 'var(--surface)', ring: on ? 'inset 0 0 0 2px var(--blue)' : 'none',
@@ -250,7 +286,7 @@ class Component extends DCLogic {
       }),
       noRows: list.length === 0,
       emptyText: query.trim() ? `Nenhum paciente encontrado para “${query.trim()}”. Confira a grafia ou cadastre um novo paciente.` : 'Nenhum paciente neste filtro.',
-      showPanel: docked || open, panelFloating: !docked, panelStyle,
+      showPanel: (docked || open) && curI >= 0, panelFloating: !docked, panelStyle, panelRole: docked ? 'region' : 'dialog', panelModal: docked ? undefined : 'true',
       closePanel: () => this.setState({ open: false }),
       p: {
         name: cur.name, meta: `${cur.age} anos, ${cur.sex.toLowerCase()} · ${cur.plan}`,

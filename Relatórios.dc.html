@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="relatorios" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -86,7 +86,7 @@ a:hover{color:var(--blue-h)}
           </sc-for>
         </div>
         <span style="position:relative;display:block">
-          <select onChange="{{ onDoc }}" value="{{ doc }}" style="height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+          <select onChange="{{ onDoc }}" value="{{ doc }}" aria-label="Profissional" style="height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
             <option value="all">Todos os profissionais</option>
             <option value="helena">Dra. Helena Prado</option>
             <option value="paulo">Dr. Paulo Arantes</option>
@@ -96,7 +96,7 @@ a:hover{color:var(--blue-h)}
           <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
         </span>
         <span style="position:relative;display:block">
-          <select defaultValue="all" style="height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+          <select onChange="{{ onConv }}" value="{{ conv }}" aria-label="Convênio" style="height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
             <option value="all">Todos os convênios</option>
             <option value="part">Particular</option>
             <option value="unimed">Unimed Nacional</option>
@@ -133,9 +133,9 @@ a:hover{color:var(--blue-h)}
         </section>
 
         <section data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
-          <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <div style="container-type:inline-size;display:flex;flex-direction:column;gap:var(--s1)">
             <span style="font-size:13px;color:var(--muted)">Receita no período</span>
-            <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ revenue }}</span>
+            <span style="font-size:min(44px, calc(100cqw / 8.2));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ revenue }}</span>
           </div>
           <div style="display:flex;height:16px;border-radius:var(--r-pill);overflow:hidden;gap:2px">
             <sc-for list="{{ revMix }}" as="r" hint-placeholder-count="4">
@@ -172,7 +172,7 @@ a:hover{color:var(--blue-h)}
         <section data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s3)">
             <div style="display:flex;flex-direction:column;gap:var(--s1)">
-              <span style="font-size:13px;color:var(--muted)">Taxa de faltas</span>
+              <span style="font-size:13px;color:var(--muted)">Taxa de faltas em novembro</span>
               <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ noShow }}</span>
             </div>
             <span style="font-size:13px;color:var(--ok)">−1,6 ponto desde a confirmação pelo WhatsApp</span>
@@ -190,7 +190,7 @@ a:hover{color:var(--blue-h)}
 
         <section data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
           <div style="display:flex;flex-direction:column;gap:var(--s1)">
-            <span style="font-size:13px;color:var(--muted)">Novos pacientes</span>
+            <span style="font-size:13px;color:var(--muted)">Novos pacientes em novembro</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ newPatients }}</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:var(--s4)">
@@ -217,6 +217,9 @@ const SERIES = {
   '12m': { labels: ['Dez','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov'], v: [520,488,560,590,604,571,598,640,612,655,698,684], prev: 6480, name: 'últimos 12 meses' }
 };
 const SCALE = { all: 1, helena: .31, paulo: .28, camila: .22, ricardo: .19 };
+// filtro de convênio: Particular = Pix + Cartão + Boleto do mix de receita (42%);
+// operadoras: fatia dos 58% de convênios proporcional aos lotes de novembro do Faturamento (a confirmar)
+const CONV = { all: 1, part: .42, unimed: .22, bradesco: .14, sul: .10 };
 const TICKET = 236;
 const OCC = [['Dra. Helena Prado',91],['Dr. Paulo Arantes',84],['Dra. Camila Rocha',78],['Dr. Ricardo Tanaka',72]];
 const MIX = [['Convênios',58],['Pix',22],['Cartão',16],['Boleto',4]];
@@ -225,8 +228,9 @@ const NOSHOW = [7.1,6.8,7.4,6.9,6.2,6.0,5.8,5.4,5.6,5.1,4.9,4.8];
 
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, period: '12m', doc: 'all' };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, period: '12m', doc: 'all', conv: 'all' };
   componentDidMount() {
+    document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -234,26 +238,45 @@ class Component extends DCLogic {
     this.onResize();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
+  // menu do telefone: Esc fecha, trava a rolagem do corpo, foco entra no menu e volta ao hambúrguer, aria-expanded no gatilho
+  onMenuKey = e => { if (e.key === 'Escape' && this.state.menuOpen && this.state.w < 768) this.setState({ menuOpen: false }); };
+  syncMenu() {
+    const open = !!this.state.menuOpen && this.state.w < 768;
+    const btn = document.querySelector('button[aria-label="Abrir menu"],button[aria-label="Fechar menu"]');
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-controls', 'menu-movel'); }
+    if (open !== !!this._menuWas) {
+      document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+      if (open) requestAnimationFrame(() => { const f = document.querySelector('#menu-movel a[href], #menu-movel button'); f && f.focus(); });
+      else if (btn && document.getElementById('menu-movel') == null && (!document.activeElement || document.activeElement === document.body)) btn.focus();
+    }
+    this._menuWas = open;
+  }
+  componentDidUpdate() { this.syncMenu(); }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
   }
   renderVals() {
-    const { w, menuOpen, period, doc } = this.state;
+    const { w, menuOpen, period, doc, conv } = this.state;
     const isMobile = w < 768;
     const s = SERIES[period];
-    const k = SCALE[doc];
+    const k = SCALE[doc] * CONV[conv];
     const vals = s.v.map(v => Math.round(v * k));
     const total = vals.reduce((a, b) => a + b, 0);
     const prev = Math.round(s.prev * k);
-    const pct = ((total - prev) / prev * 100);
+    const pct = prev ? ((total - prev) / prev * 100) : 0;
     const max = Math.max(...vals, 1);
     const pi = PERIODS.findIndex(p => p[0] === period);
     const nPts = NOSHOW.length;
     const linePts = NOSHOW.map((v, i) => `${(i / (nPts - 1) * 600).toFixed(1)},${(160 - (v - 3) / 5 * 160).toFixed(1)}`).join(' ');
     const occ = doc === 'all' ? 82 : (OCC.find(o => o[0].toLowerCase().includes(doc)) || [0, 82])[1];
     const dense = vals.length > 8;
+    // canais arredondados um a um; o total de novos pacientes é a soma deles
+    const chVals = CH.map(([, v]) => Math.round(v * k));
+    // mix de receita do recorte: Particular reparte Pix/Cartão/Boleto; uma operadora é 100% convênio
+    const mix = conv === 'all' ? MIX : conv === 'part' ? MIX.filter(m => m[0] !== 'Convênios').map(([l, v]) => [l, Math.round(v / 42 * 100)]) : [['Convênios', 100]];
     return {
       rootRef: this.rootRef,
       isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
@@ -265,6 +288,7 @@ class Component extends DCLogic {
       periods: PERIODS.map(([key, label], i) => ({ label, color: i === pi ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ period: key }) })),
       segX: `translateX(${pi * 92}px)`,
       doc, onDoc: e => this.setState({ doc: e.target.value }),
+      conv, onConv: e => this.setState({ conv: e.target.value }),
       gridCols: w >= 1100 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
       spanAll: '1 / -1',
       total: total.toLocaleString('pt-BR'),
@@ -272,13 +296,13 @@ class Component extends DCLogic {
       deltaFg: pct >= 0 ? 'var(--ok)' : 'var(--danger)',
       barCount: String(vals.length), barGap: isMobile && dense ? '4px' : '12px',
       bars: vals.map((v, i) => ({ v: isMobile && dense ? '' : String(v), label: isMobile && dense && i % 2 ? '' : s.labels[i], tip: `${s.labels[i]}: ${v} consultas`, h: Math.max(2, Math.round(v / max * 180)) + 'px', op: i === vals.length - 1 ? 1 : .55, delay: String(Math.min(i * .04, .5)) })),
-      revenue: 'R$ ' + Math.round(total * TICKET).toLocaleString('pt-BR'),
-      revMix: MIX.map(([label, v], i) => ({ label, w: v + '%', op: 1 - i * .22, delay: String(i * .06) })),
+      revenue: (total * TICKET).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
+      revMix: mix.map(([label, v], i) => ({ label, w: v + '%', op: 1 - i * .22, delay: String(i * .06) })),
       occ: occ + '%',
       occBars: OCC.map(([label, v], i) => ({ label, w: v + '%', op: doc === 'all' || label.toLowerCase().includes(doc) ? 1 : .3, delay: String(i * .06) })),
       noShow: '4,8%', linePts, lineFrom: 'Setembro', lineTo: 'Novembro',
-      newPatients: String(Math.round(146 * k)),
-      channels: CH.map(([label, v], i) => ({ label, v: String(Math.round(v * k)), w: Math.round(v / 52 * 100) + '%', op: 1 - i * .16, delay: String(i * .06) }))
+      newPatients: String(chVals.reduce((a, b) => a + b, 0)),
+      channels: CH.map(([label, v], i) => ({ label, v: String(chVals[i]), w: Math.round(v / 52 * 100) + '%', op: 1 - i * .16, delay: String(i * .06) }))
     };
   }
 }

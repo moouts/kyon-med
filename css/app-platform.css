@@ -37,7 +37,7 @@ html.is-locked, html.is-locked body{ overflow:hidden }      /* menu ou folha abe
 
 /* Assinatura manuscrita: o traço não rola a página */
 .signature{ touch-action:none; cursor:crosshair }
-@media (pointer:fine) and (any-pointer:coarse){ .signature{ cursor:url(/icons/pen.svg) 2 22, crosshair } }
+@media (pointer:fine) and (any-pointer:coarse){ .signature{ cursor:url(../icones/pencil.svg) 2 22, crosshair } }
 
 /* Campos nativos de data e hora: só a borda é estilizada */
 input[type="date"], input[type="time"]{ appearance:auto; -webkit-appearance:auto; min-height:48px }
@@ -45,8 +45,11 @@ input[type="date"], input[type="time"]{ appearance:auto; -webkit-appearance:auto
 /* App instalado (PWA) ---------------------------------------------------- */
 @media (display-mode:standalone){
   .browser-only{ display:none !important }
-  :root{ --topbar-h:calc(var(--topbar-h) + 4px) }
+  /* +4px sobre a altura de cada faixa de app-responsive.css (64 · 60 · 56); valor fixo, sem autorreferência */
+  :root:root{ --topbar-h:68px }
 }
+@media (display-mode:standalone) and (min-width:768px) and (max-width:1023px){ :root:root{ --topbar-h:64px } }
+@media (display-mode:standalone) and (max-width:767px){ :root:root{ --topbar-h:60px } }
 .splash{ position:fixed; inset:0; display:grid; place-items:center; background:#EEF1F8 }
 .offline{
   position:sticky; top:calc(var(--topbar-h) + env(safe-area-inset-top)); z-index:29;
@@ -55,7 +58,7 @@ input[type="date"], input[type="time"]{ appearance:auto; -webkit-appearance:auto
 }
 
 /* Smart TV · interface de três metros ----------------------------------- */
-html.tv{
+html.tv:root{                         /* :root vence o :root:root de app-responsive.css */
   --fs-title:64px; --fs-card:40px; --fs-body:32px; --fs-dense:28px; --fs-kpi:120px; --fs-cap:24px;
   --pad:96px; --gut:48px;
   --muted:var(--text);                 /* secundário em texto cheio; muted só em legenda */
@@ -95,7 +98,7 @@ html.tv{
   .rv, .tx, .tfa{ opacity:1 !important; transform:none !important }
 }
 @media (prefers-contrast:more){
-  :root{ --muted:var(--text); --line:var(--hair) }
+  :root:root{ --muted:var(--text); --line:var(--hair) }
   .card, .tbl td, .sidebar, .topbar, .tabbar{ border-width:2px }
   hr, .divider{ height:2px }
 }

@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="formularios" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -146,12 +146,13 @@ a:hover{color:var(--blue-h)}
 
             <sc-if value="{{ st1 }}" hint-placeholder-val="{{ true }}">
               <div style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5)">
-                <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Nome do formulário <span style="color:var(--danger-text)">*</span></span><span style="font-size:13px;color:var(--muted)">Só a equipe vê esse nome</span><input value="{{ fName }}" onChange="{{ onName }}" style="min-height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0;transition:border-color .16s" style-focus="border-color:var(--blue)"></input></label>
+                <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Nome do formulário <span style="color:var(--danger-text)">*</span></span><span style="font-size:13px;color:var(--muted)">Só a equipe vê esse nome</span><input value="{{ fName }}" onChange="{{ onName }}" aria-invalid="{{ nameBad }}" style="min-height:48px;padding:0 var(--s4);border:1px solid {{ nameBorder }};border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0;transition:border-color .16s" style-focus="border-color:var(--blue)"></input></label>
                 <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Nome da clínica <span style="color:var(--danger-text)">*</span></span><span style="font-size:13px;color:var(--muted)">Vem do cadastro da clínica</span><input value="Clínica Vitta Cardio" readonly="" style="min-height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--ice);font-size:16px;color:var(--text);outline:0"></input></label>
-                <label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Descrição</span><span style="font-size:13px;color:var(--muted)">O agente usa este texto para apresentar a unidade</span><textarea rows="3" style="padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);resize:vertical;outline:0">Cardiologia e check-up em Moema, com eletrocardiograma e teste ergométrico no local.</textarea></label>
+                <label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Descrição</span><span style="font-size:13px;color:var(--muted)">O agente usa este texto para apresentar a unidade</span><textarea rows="3" value="{{ desc }}" onChange="{{ onDesc }}" placeholder="Ex.: Cardiologia e check-up, com exames no local." style="padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);resize:vertical;outline:0"></textarea></label>
               </div>
               <div style="display:flex;flex-direction:column;gap:var(--s3)">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)"><span style="font-size:17px;font-weight:600;color:var(--ink)">Médicos</span><button onClick="{{ addDoc }}" style="display:inline-flex;align-items:center;gap:var(--s2);min-height:40px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;line-height:1.25"><span style="width:18px;height:18px;flex:none;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/18px 18px no-repeat;mask:url(icones/plus.svg) center/18px 18px no-repeat"></span>Adicionar médico</button></div>
+                <sc-if value="{{ noDocs }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:var(--muted)">Nenhum médico neste formulário. Use “Adicionar médico”.</span></sc-if>
                 <sc-for list="{{ docs }}" as="d" hint-placeholder-count="2">
                   <div data-pop="" style="border:1px solid var(--line);border-radius:var(--r-fr)">
                     <button onClick="{{ d.toggle }}" aria-expanded="{{ d.open }}" style="width:100%;min-height:64px;display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border:0;background:transparent;text-align:left;cursor:pointer">
@@ -161,7 +162,8 @@ a:hover{color:var(--blue-h)}
                     </button>
                     <sc-if value="{{ d.open }}" hint-placeholder-val="{{ false }}">
                       <div style="display:grid;grid-template-columns:{{ cols3 }};gap:var(--s4);padding:0 var(--s4) var(--s4)">
-                        <sc-for list="{{ d.fields }}" as="x" hint-placeholder-count="3"><label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">{{ x.k }}</span><input value="{{ x.v }}" readonly="" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label></sc-for>
+                        <sc-for list="{{ d.fields }}" as="x" hint-placeholder-count="3"><label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">{{ x.k }}</span><input value="{{ x.v }}" onChange="{{ x.set }}" placeholder="{{ x.ph }}" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label></sc-for>
+                        <button onClick="{{ d.remove }}" style="grid-column:1 / -1;justify-self:start;min-height:40px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r-pill);background:transparent;color:var(--danger-text);font-size:15px;font-weight:500;cursor:pointer;line-height:1.25" style-hover="background:var(--danger-bg)">Remover médico</button>
                       </div>
                     </sc-if>
                   </div>
@@ -179,8 +181,9 @@ a:hover{color:var(--blue-h)}
                 <div style="display:flex;flex-direction:column;gap:var(--s3)">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)"><span style="font-size:17px;font-weight:600;color:var(--ink)">Procedimentos</span><button onClick="{{ addProc }}" style="display:inline-flex;align-items:center;gap:var(--s2);min-height:40px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;line-height:1.25">Adicionar procedimento</button></div>
                   <sc-for list="{{ procs }}" as="p" hint-placeholder-count="2">
-                    <div data-pop="" style="display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--s4);align-items:center;min-height:56px;padding:var(--s2) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px">
-                      <span style="color:var(--ink);font-weight:500;min-width:0">{{ p.name }}</span><span style="color:var(--muted);font-variant-numeric:tabular-nums">{{ p.dur }}</span><span style="color:var(--ink);font-variant-numeric:tabular-nums">{{ p.price }}</span>
+                    <div data-pop="" style="display:grid;grid-template-columns:{{ procCols }};gap:var(--s2) var(--s3);align-items:center;padding:var(--s2) var(--s2) var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px">
+                      <input value="{{ p.name }}" onChange="{{ p.setName }}" aria-label="Procedimento" placeholder="Procedimento" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input><input value="{{ p.dur }}" onChange="{{ p.setDur }}" aria-label="Duração" placeholder="Duração" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input><input value="{{ p.price }}" onChange="{{ p.setPrice }}" aria-label="Valor" placeholder="R$ 0" inputmode="decimal" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input>
+                      <button onClick="{{ p.remove }}" aria-label="Remover {{ p.label }}" style="flex:none;width:44px;height:44px;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--danger-bg)"><span style="width:18px;height:18px;flex:none;background:var(--danger-text);-webkit-mask:url(icones/trash-2.svg) center/18px 18px no-repeat;mask:url(icones/trash-2.svg) center/18px 18px no-repeat"></span></button>
                     </div>
                   </sc-for>
                 </div>
@@ -190,7 +193,7 @@ a:hover{color:var(--blue-h)}
             <sc-if value="{{ st2 }}" hint-placeholder-val="{{ false }}">
               <div style="display:grid;grid-template-columns:{{ cols3 }};gap:var(--s5)">
                 <sc-for list="{{ addr }}" as="a" hint-placeholder-count="7">
-                  <label style="grid-column:{{ a.span }};display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ a.k }}<sc-if value="{{ a.req }}" hint-placeholder-val="{{ false }}"> <span style="color:var(--danger-text)">*</span></sc-if></span><span style="font-size:13px;color:var(--muted)">{{ a.hint }}</span><input value="{{ a.v }}" placeholder="{{ a.ph }}" inputmode="{{ a.im }}" style="min-height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue)"></input></label>
+                  <label style="grid-column:{{ a.span }};display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ a.k }}<sc-if value="{{ a.req }}" hint-placeholder-val="{{ false }}"> <span style="color:var(--danger-text)">*</span></sc-if></span><span style="font-size:13px;color:var(--muted)">{{ a.hint }}</span><input value="{{ a.v }}" onChange="{{ a.set }}" placeholder="{{ a.ph }}" inputmode="{{ a.im }}" style="min-height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue)"></input></label>
                 </sc-for>
               </div>
               <sc-for list="{{ toggles2 }}" as="t" hint-placeholder-count="1">
@@ -208,7 +211,8 @@ a:hover{color:var(--blue-h)}
                   <div style="display:grid;grid-template-columns:{{ dayCols }};gap:var(--s3) var(--s4);align-items:center;padding:var(--s3) 0;border-top:{{ d.border }}">
                     <button role="switch" aria-checked="{{ d.on }}" onClick="{{ d.flip }}" style="display:flex;align-items:center;gap:var(--s3);min-height:44px;border:0;background:transparent;cursor:pointer;padding:0;font-size:15px;font-weight:500;color:var(--ink);line-height:1.25"><span style="width:44px;height:26px;flex:none;border-radius:var(--r-pill);background:{{ d.track }};position:relative;transition:background var(--t-micro)"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:var(--r-pill);background:var(--surface);transform:{{ d.knob }};transition:transform var(--t-micro) var(--e-soft)"></span></span>{{ d.label }}</button>
                     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)">
-                      <sc-for list="{{ d.ranges }}" as="r" hint-placeholder-count="1"><span style="display:inline-flex;align-items:center;min-height:40px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-pill);font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums">{{ r }}</span></sc-for>
+                      <sc-for list="{{ d.ranges }}" as="r" hint-placeholder-count="1"><span style="display:inline-flex;align-items:center;gap:var(--s1);min-height:44px;padding:0 var(--s1) 0 var(--s3);border:1px solid {{ r.border }};border-radius:var(--r-pill);font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums"><input type="time" value="{{ r.from }}" onChange="{{ r.setFrom }}" aria-label="{{ r.ariaFrom }}" style="border:0;background:transparent;font-size:15px;color:var(--ink);outline:0;font-variant-numeric:tabular-nums"></input>às<input type="time" value="{{ r.to }}" onChange="{{ r.setTo }}" aria-label="{{ r.ariaTo }}" style="border:0;background:transparent;font-size:15px;color:var(--ink);outline:0;font-variant-numeric:tabular-nums"></input><button onClick="{{ r.remove }}" aria-label="{{ r.ariaRm }}" style="width:32px;height:32px;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer" style-hover="background:var(--ice)"><span style="width:14px;height:14px;background:var(--muted);-webkit-mask:url(icones/x.svg) center/14px 14px no-repeat;mask:url(icones/x.svg) center/14px 14px no-repeat"></span></button></span></sc-for>
+                      <sc-if value="{{ d.hasWarn }}" hint-placeholder-val="{{ false }}"><span role="alert" style="flex-basis:100%;font-size:13px;color:var(--danger-text)">{{ d.warn }}</span></sc-if>
                       <sc-if value="{{ d.closed }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:var(--muted)">Fechado</span></sc-if>
                       <sc-if value="{{ d.on }}" hint-placeholder-val="{{ true }}"><button onClick="{{ d.add }}" style="min-height:40px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r-pill);background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer;line-height:1.25">Adicionar faixa</button></sc-if>
                     </div>
@@ -239,8 +243,8 @@ a:hover{color:var(--blue-h)}
                 <sc-for list="{{ anchors }}" as="an" hint-placeholder-count="5"><a href="{{ an.href }}" onClick="{{ an.go }}" style="flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:14px;font-weight:500">{{ an.label }}</a></sc-for>
               </nav>
               <div id="ag-identidade" style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5);scroll-margin-top:136px">
-                <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Nome do agente <span style="color:var(--danger-text)">*</span></span><span style="font-size:13px;color:var(--muted)">É como ele se apresenta ao paciente</span><input value="Ana" style="min-height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue)"></input></label>
-                <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Tom de linguagem <span style="color:var(--danger-text)">*</span></span><span style="font-size:13px;color:var(--muted)">Preenche as mensagens-padrão abaixo</span><select style="min-height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);font-size:16px;color:var(--ink)"><option>Formal e profissional</option><option>Acolhedor e próximo</option><option>Objetivo e direto</option><option>Leve e descontraído</option></select></label>
+                <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Nome do agente <span style="color:var(--danger-text)">*</span></span><span style="font-size:13px;color:var(--muted)">É como ele se apresenta ao paciente</span><input value="{{ agent }}" onChange="{{ onAgent }}" aria-invalid="{{ agentBad }}" placeholder="Ex.: Ana" style="min-height:48px;padding:0 var(--s4);border:1px solid {{ agentBorder }};border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue)"></input></label>
+                <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Tom de linguagem <span style="color:var(--danger-text)">*</span></span><span style="font-size:13px;color:var(--muted)">Preenche as mensagens-padrão abaixo</span><select value="{{ tone }}" onChange="{{ onTone }}" style="min-height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);font-size:16px;color:var(--ink)"><option value="Formal e profissional">Formal e profissional</option><option value="Acolhedor e próximo">Acolhedor e próximo</option><option value="Objetivo e direto">Objetivo e direto</option><option value="Leve e descontraído">Leve e descontraído</option></select></label>
               </div>
               <div id="ag-dados" style="display:flex;flex-direction:column;gap:var(--s3);scroll-margin-top:136px">
                 <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:600;color:var(--ink)">Informações obrigatórias do paciente</span><span style="font-size:14px;color:var(--muted)">O agente só marca a consulta depois de coletar o que estiver marcado</span></div>
@@ -265,9 +269,10 @@ a:hover{color:var(--blue-h)}
               <div id="ag-regras" style="display:flex;flex-direction:column;gap:var(--s3);scroll-margin-top:136px">
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:600;color:var(--ink)">Regras de instrução</span><span style="font-size:14px;color:var(--muted)">O que o agente responde quando o paciente perguntar algo específico</span></span><button onClick="{{ addRule }}" style="flex:none;min-height:40px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;line-height:1.25">Adicionar regra</button></div>
                 <sc-for list="{{ rules }}" as="r" hint-placeholder-count="2">
-                  <div data-pop="" style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s3) var(--s4);padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-fr)">
-                    <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">Se o paciente perguntar sobre</span><input value="{{ r.when }}" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label>
-                    <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">O agente responde</span><input value="{{ r.then }}" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label>
+                  <div data-pop="" style="display:grid;grid-template-columns:{{ ruleCols }};gap:var(--s3) var(--s4);align-items:end;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-fr)">
+                    <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">Se o paciente perguntar sobre</span><input value="{{ r.when }}" onChange="{{ r.setWhen }}" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label>
+                    <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">O agente responde</span><input value="{{ r.then }}" onChange="{{ r.setThen }}" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label>
+                    <button onClick="{{ r.remove }}" aria-label="Remover regra {{ r.n }}" style="flex:none;width:44px;height:44px;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--danger-bg)"><span style="width:18px;height:18px;flex:none;background:var(--danger-text);-webkit-mask:url(icones/trash-2.svg) center/18px 18px no-repeat;mask:url(icones/trash-2.svg) center/18px 18px no-repeat"></span></button>
                   </div>
                 </sc-for>
               </div>
@@ -275,8 +280,8 @@ a:hover{color:var(--blue-h)}
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:600;color:var(--ink)">Mídias automáticas</span><span style="font-size:14px;color:var(--muted)">Imagem ou link enviado quando a pergunta combinar</span></span><button onClick="{{ addMedia }}" style="flex:none;min-height:40px;padding:var(--s2) var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;line-height:1.25">Adicionar mídia</button></div>
                 <sc-for list="{{ medias }}" as="m" hint-placeholder-count="1">
                   <div data-pop="" style="display:grid;grid-template-columns:{{ mediaCols }};gap:var(--s3) var(--s4);align-items:end;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-fr)">
-                    <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">Se o paciente perguntar sobre</span><input value="{{ m.when }}" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label>
-                    <span style="display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border-radius:var(--r-md);background:var(--ice);font-size:15px;color:var(--ink)"><span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/image.svg) center/18px 18px no-repeat;mask:url(icones/image.svg) center/18px 18px no-repeat"></span>{{ m.file }}</span>
+                    <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">Se o paciente perguntar sobre</span><input value="{{ m.when }}" onChange="{{ m.setWhen }}" style="min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label>
+                    <span style="display:flex;align-items:center;gap:var(--s2)"><label style="position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s4);border-radius:var(--r-md);background:var(--ice);font-size:15px;color:var(--ink);cursor:pointer" style-focus-within="box-shadow:var(--ring)"><span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/image.svg) center/18px 18px no-repeat;mask:url(icones/image.svg) center/18px 18px no-repeat"></span><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ m.file }}</span><input type="file" accept="image/*" onChange="{{ m.setFile }}" aria-label="Escolher imagem" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden"></input></label><button onClick="{{ m.remove }}" aria-label="Remover mídia {{ m.n }}" style="flex:none;width:44px;height:44px;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--danger-bg)"><span style="width:18px;height:18px;flex:none;background:var(--danger-text);-webkit-mask:url(icones/trash-2.svg) center/18px 18px no-repeat;mask:url(icones/trash-2.svg) center/18px 18px no-repeat"></span></button></span>
                   </div>
                 </sc-for>
               </div>
@@ -310,7 +315,7 @@ a:hover{color:var(--blue-h)}
             <sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ false }}">
               <button onClick="{{ prev }}" style="display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:var(--s2) var(--s4);border:0;background:transparent;color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;line-height:1.25"><span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/18px 18px no-repeat;mask:url(icones/arrow-left.svg) center/18px 18px no-repeat"></span>Voltar</button>
             </sc-if>
-            <span aria-live="polite" style="flex:1 1 120px;min-width:0;font-size:13px;color:{{ saveFg }}">{{ saveNote }}</span>
+            <span aria-live="polite" role="status" style="flex:1 1 120px;min-width:0;font-size:13px;font-weight:{{ saveW }};color:{{ saveFg }}">{{ saveNote }}</span>
             <sc-if value="{{ showSave }}" hint-placeholder-val="{{ false }}">
               <button onClick="{{ finish }}" style="min-height:48px;padding:var(--s2) var(--s6);border:0;border-radius:var(--r-pill);background:{{ saveBg }};color:{{ saveFg2 }};font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro);line-height:1.25">Concluir e salvar</button>
             </sc-if>
@@ -328,32 +333,100 @@ a:hover{color:var(--blue-h)}
 const STEPS = [['Identificação','Dados e médicos'],['Localização','Endereço'],['Horários','Funcionamento'],['Atendimento','Tipo e planos'],['Agente de IA','Configuração'],['Kyon Pay','Pagamentos pelo agente']];
 const FORMS = [['Vitta Cardio Moema','Ana','Moema, São Paulo',true],['Vitta Cardio Campinas','João','Cambuí, Campinas',true],['Check-up executivo','Clara','Moema, São Paulo',false]];
 const DOCS = [['Dra. Helena Prado','Cardiologia','CRM-SP 148.392','R$ 450','30 min'],['Dr. Paulo Arantes','Cardiologia','CRM-SP 132.774','R$ 420','30 min'],['Dra. Camila Rocha','Endocrinologia','CRM-SP 172.055','R$ 400','40 min']];
-const EXTRA = [['Dr. Ricardo Tanaka','Ortopedia','CRM-SP 159.310','R$ 380','30 min']];
 const PROCS = [['Eletrocardiograma','15 min','R$ 120'],['Teste ergométrico','45 min','R$ 380'],['Holter 24 horas','instalação 20 min','R$ 290']];
 const WEEK = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
 const PLANS = ['Unimed','Bradesco Saúde','SulAmérica','Amil','Porto Seguro','NotreDame Intermédica','Hapvida','Cassi','Golden Cross','Omint','Care Plus','Prevent Senior'];
 const REQS = [['nome','Nome completo (sempre obrigatório)'],['cpf','CPF'],['nasc','Data de nascimento'],['email','E-mail'],['conv','Convênio'],['cart','Número da carteirinha'],['motivo','Motivo da consulta']];
 const ANCH = [['ag-identidade','Identidade'],['ag-dados','Dados do paciente'],['ag-horario','Horário e agenda'],['ag-regras','Regras'],['ag-midia','Mídias']];
 const sw = on => ({ track: on ? 'var(--blue)' : 'var(--hair)', knob: on ? 'translateX(18px)' : 'translateX(0)' });
+// ── dados de cada formulário (o assistente edita uma cópia; "Concluir e salvar" grava de volta)
+const rng = t => t.split(' às ');
+const ADDR0 = { cep: '', rua: '', num: '', comp: '', bairro: '', cidade: '', uf: '' };
+const BLANK = () => ({
+  name: '', desc: '', agent: '', tone: 'Formal e profissional', place: '',
+  docs: [], tele: false, procOn: false, procs: [], park: false, addr: { ...ADDR0 },
+  days: WEEK.map(() => []), kind: 'ambos', plans: [],
+  req: { nome: true }, biz: false, aiBooks: true, remind: true, rules: [], medias: [], payDeposit: false, payLink: false
+});
+const MOEMA_ADDR = { cep: '04028-001', rua: 'Av. Ibirapuera', num: '2120', comp: 'Conjunto 84', bairro: 'Moema', cidade: 'São Paulo', uf: 'SP' };
+const SEED = {
+  // Vitta Cardio Moema: o formulário completo
+  0: { ...BLANK(), name: 'Vitta Cardio Moema', agent: 'Ana', place: 'Moema, São Paulo', desc: 'Cardiologia e check-up em Moema, com eletrocardiograma e teste ergométrico no local.',
+    docs: DOCS.map(d => d.slice()), tele: true, procOn: true, procs: PROCS.map(x => x.slice()), addr: { ...MOEMA_ADDR },
+    days: WEEK.map((d, i) => (i < 5 ? ['08:00 às 12:00', '13:30 às 18:00'] : i === 5 ? ['08:00 às 12:00'] : []).map(rng)),
+    plans: ['Unimed', 'Bradesco Saúde', 'SulAmérica', 'Amil'], req: { nome: true, cpf: true, nasc: true, motivo: true },
+    rules: [['preço da consulta', 'Explique que o valor depende do convênio e ofereça horário com a recepção'], ['resultado de exame', 'Peça para aguardar o contato da médica e não interprete o exame']],
+    medias: [['como chegar', 'mapa-moema.jpg']], payDeposit: true, payLink: true },
+  // Campinas e Check-up: só o que o card informa; o resto fica para a clínica preencher
+  1: { ...BLANK(), name: 'Vitta Cardio Campinas', agent: 'João', place: 'Cambuí, Campinas', addr: { ...ADDR0, bairro: 'Cambuí', cidade: 'Campinas', uf: 'SP' } },
+  2: { ...BLANK(), name: 'Check-up executivo', agent: 'Clara', place: 'Moema, São Paulo', addr: { ...MOEMA_ADDR } }
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+const toMin = t => { const m = /^(\d\d):(\d\d)$/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
 
 class Component extends DCLogic {
   state = {
     w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
-    view: null, step: null, forms: FORMS.map(f => f), confirm: null, name: 'Vitta Cardio Moema',
-    docs: DOCS.map(d => d), openDoc: 0, tele: true, procOn: true, procs: PROCS.map(p => p), park: false,
-    days: WEEK.map((d, i) => i < 5 ? ['08:00 às 12:00', '13:30 às 18:00'] : i === 5 ? ['08:00 às 12:00'] : []),
-    kind: 'ambos', plans: ['Unimed', 'Bradesco Saúde', 'SulAmérica', 'Amil'],
-    req: { nome: true, cpf: true, nasc: true, motivo: true }, biz: false, aiBooks: true, remind: true,
-    rules: [['preço da consulta', 'Explique que o valor depende do convênio e ofereça horário com a recepção'], ['resultado de exame', 'Peça para aguardar o contato da médica e não interprete o exame']],
-    medias: [['como chegar', 'mapa-moema.jpg']], payDeposit: true, payLink: true, saved: null
+    view: null, step: null, forms: FORMS.map((f, id) => ({ id, on: f[3] })), store: clone(SEED), nextId: FORMS.length, confirm: null,
+    // editing: id do formulário aberto (null = novo); o rascunho fica no próprio state
+    editing: 0, openDoc: 0, saved: null, err: {},
+    ...clone(SEED[0])
   };
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); this.motion && this.motion.destroy(); clearTimeout(this.svT); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); this.motion && this.motion.destroy(); clearTimeout(this.svT); document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; }
+  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
   go(step) { this.setState({ step, saved: null }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  // abre o assistente com os dados do formulário (ou em branco, para um novo)
+  open(id) {
+    const d = id == null ? BLANK() : clone(this.state.store[id]);
+    this.setState({ view: 'wiz', step: 0, editing: id, openDoc: d.docs.length ? 0 : null, saved: null, err: {}, ...d });
+    window.scrollTo({ top: 0 });
+  }
+  // altera um item de uma lista do rascunho (docs, procs, rules, medias)
+  setItem(list, i, j, v) { this.setState(x => { const a = x[list].map(r => r.slice()); a[i][j] = v; return { [list]: a }; }); }
+  dropItem(list, i) { this.setState(x => ({ [list]: x[list].filter((_, k) => k !== i) })); }
+  finish() {
+    const x = this.state;
+    const err = {};
+    if (!x.name.trim()) err.name = 'Dê um nome ao formulário (etapa 1).';
+    if (!x.agent.trim()) err.agent = 'Dê um nome ao agente (etapa 5).';
+    const bad = x.days.findIndex(r => r.some(([a, b]) => toMin(a) == null || toMin(b) == null || toMin(a) >= toMin(b)));
+    if (bad >= 0) err.days = `Confira as faixas de ${WEEK[bad]} (etapa 3): início antes do fim.`;
+    if (Object.keys(err).length) { this.setState({ err, saved: 'err', step: err.name ? 0 : err.days ? 2 : 4 }); return; }
+    const keys = Object.keys(BLANK());
+    const data = {}; keys.forEach(k => { data[k] = clone(x[k]); });
+    data.name = x.name.trim(); data.agent = x.agent.trim();
+    data.place = [x.addr.bairro, x.addr.cidade].filter(Boolean).join(', ') || x.place;
+    const id = x.editing == null ? x.nextId : x.editing;
+    this.setState(s => ({
+      store: { ...s.store, [id]: data }, saved: 'ok', err: {}, editing: id,
+      forms: s.editing == null ? s.forms.concat([{ id, on: true }]) : s.forms, nextId: s.editing == null ? s.nextId + 1 : s.nextId
+    }));
+    clearTimeout(this.svT); this.svT = setTimeout(() => this.setState({ view: 'list', saved: null }), 1600);
+  }
   renderVals() {
     const s = this.state, p = this.props;
     const isMobile = s.w < 768, narrow = s.w < 900;
@@ -370,16 +443,16 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(x => ({ menuOpen: !x.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 16px 48px' : '40px 32px 64px',
       cols2: narrow ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))', cols3: isMobile ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
-      dayCols: isMobile ? 'minmax(0,1fr)' : '180px minmax(0,1fr)', mediaCols: narrow ? 'minmax(0,1fr)' : 'minmax(0,1fr) 260px',
+      dayCols: isMobile ? 'minmax(0,1fr)' : '180px minmax(0,1fr)', mediaCols: narrow ? 'minmax(0,1fr)' : 'minmax(0,1fr) 304px',
       illusSize: isMobile ? '120px' : '160px',
       isList: view === 'list', isWizard: view === 'wiz',
       hasForms: !empty && s.forms.length > 0, noForms: empty || s.forms.length === 0,
-      newForm: () => { this.setState({ view: 'wiz', step: 0, name: '' }); window.scrollTo({ top: 0 }); },
+      newForm: () => this.open(null),
       backToList: () => this.setState({ view: 'list' }),
-      forms: s.forms.map(([name, agent, place, on], i) => ({
-        name, agent, place, delay: String(Math.min(i, 3)), status: on ? 'Ativo' : 'Rascunho', stBg: on ? 'var(--ok-bg)' : 'var(--ice)', stFg: on ? 'var(--ok-text)' : 'var(--text)',
+      forms: s.forms.map(({ id, on }, i) => ({
+        name: s.store[id].name, agent: s.store[id].agent || 'sem nome', place: s.store[id].place || 'endereço a preencher', delay: String(Math.min(i, 3)), status: on ? 'Ativo' : 'Rascunho', stBg: on ? 'var(--ok-bg)' : 'var(--ice)', stFg: on ? 'var(--ok-text)' : 'var(--text)',
         confirming: s.confirm === i, idle: s.confirm !== i,
-        onEdit: () => { this.setState({ view: 'wiz', step: 0, name }); window.scrollTo({ top: 0 }); },
+        onEdit: () => this.open(id),
         onAsk: () => this.setState({ confirm: i }), onCancel: () => this.setState({ confirm: null }),
         onDelete: () => this.setState(x => ({ forms: x.forms.filter((_, k) => k !== i), confirm: null }))
       })),
@@ -392,23 +465,38 @@ class Component extends DCLogic {
         op: i > step ? '.6' : '1', fw: i === step ? 600 : 500, go: () => this.go(i)
       })),
       st1: step === 0, st2: step === 1, st3: step === 2, st4: step === 3, st5: step === 4, st6: step === 5,
-      fName: s.name, onName: e => this.setState({ name: e.target.value }),
+      fName: s.name, onName: e => this.setState({ name: e.target.value, err: { ...s.err, name: '' } }),
+      nameBad: s.err.name ? 'true' : 'false', nameBorder: s.err.name ? 'var(--danger)' : 'var(--line)',
+      desc: s.desc, onDesc: e => this.setState({ desc: e.target.value }),
+      noDocs: s.docs.length === 0,
       docs: s.docs.map(([name, spec, crm, price, dur], i) => ({
-        name, spec, ini: name.replace(/^Dra?\. /, '').split(' ').map(x => x[0]).slice(0, 2).join(''), open: s.openDoc === i, chev: s.openDoc === i ? 'rotate(180deg)' : 'none',
+        name: name || 'Médico sem nome', spec: spec || 'Especialidade a preencher', ini: (name || '?').replace(/^Dra?\. /, '').split(' ').map(x => x[0] || '').slice(0, 2).join('') || '?', open: s.openDoc === i, chev: s.openDoc === i ? 'rotate(180deg)' : 'none',
         toggle: () => this.setState(x => ({ openDoc: x.openDoc === i ? null : i })),
-        fields: [['Registro', crm], ['Valor da consulta', price], ['Duração', dur]].map(([k, v]) => ({ k, v }))
+        fields: [['Nome', name, 'Ex.: Dra. Helena Prado'], ['Especialidade', spec, 'Ex.: Cardiologia'], ['Registro', crm, 'CRM-UF 000.000'], ['Valor da consulta', price, 'R$ 0'], ['Duração', dur, '30 min']].map(([k, v, ph], j) => ({ k, v, ph, set: e => this.setItem('docs', i, j, e.target.value) })),
+        remove: () => this.setState(x => ({ docs: x.docs.filter((_, k) => k !== i), openDoc: null }))
       })),
-      addDoc: () => this.setState(x => x.docs.length < DOCS.length + EXTRA.length ? { docs: x.docs.concat([EXTRA[x.docs.length - DOCS.length]]), openDoc: x.docs.length } : null),
+      // novo médico: item em branco, já aberto para preencher
+      addDoc: () => this.setState(x => ({ docs: x.docs.concat([['', '', '', '', '']]), openDoc: x.docs.length })),
       toggles1: [t('Teleconsulta', 'O agente oferece consulta por vídeo', s.tele, () => this.setState(x => ({ tele: !x.tele }))), t('Procedimentos', 'Exames e procedimentos marcados pelo agente', s.procOn, () => this.setState(x => ({ procOn: !x.procOn })))],
-      showProcs: s.procOn, procs: s.procs.map(([name, dur, price]) => ({ name, dur, price })),
-      addProc: () => this.setState(x => ({ procs: x.procs.concat([['Mapa 24 horas', 'instalação 20 min', 'R$ 260']]) })),
-      addr: [['CEP', '04028-001', 'Preenche o endereço sozinho', true, 'numeric', '1', ''], ['Rua', 'Av. Ibirapuera', 'Logradouro', true, 'text', isMobile ? '1' : 'span 2', ''], ['Número', '2120', '', true, 'numeric', '1', ''], ['Complemento', 'Conjunto 84', 'Sala, bloco ou andar', false, 'text', '1', 'Ex: Sala 101'], ['Bairro', 'Moema', '', true, 'text', '1', ''], ['Cidade', 'São Paulo', '', true, 'text', '1', ''], ['UF', 'SP', '', true, 'text', '1', '']].map(([k, v, hint, req, im, span, ph]) => ({ k, v, hint, req, im, span, ph })),
+      showProcs: s.procOn, procCols: isMobile ? 'minmax(0,1fr) 44px' : 'minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr) 44px',
+      procs: s.procs.map(([name, dur, price], i) => ({ name, dur, price, label: name || 'procedimento ' + (i + 1), setName: e => this.setItem('procs', i, 0, e.target.value), setDur: e => this.setItem('procs', i, 1, e.target.value), setPrice: e => this.setItem('procs', i, 2, e.target.value), remove: () => this.dropItem('procs', i) })),
+      addProc: () => this.setState(x => ({ procs: x.procs.concat([['', '', '']]) })),
+      addr: [['cep', 'CEP', 'Preenche o endereço sozinho', true, 'numeric', '1', '00000-000'], ['rua', 'Rua', 'Logradouro', true, 'text', isMobile ? '1' : 'span 2', ''], ['num', 'Número', '', true, 'numeric', '1', ''], ['comp', 'Complemento', 'Sala, bloco ou andar', false, 'text', '1', 'Ex: Sala 101'], ['bairro', 'Bairro', '', true, 'text', '1', ''], ['cidade', 'Cidade', '', true, 'text', '1', ''], ['uf', 'UF', '', true, 'text', '1', '']].map(([key, k, hint, req, im, span, ph]) => ({ k, v: s.addr[key], hint, req, im, span, ph, set: e => { const v = e.target.value; this.setState(x => ({ addr: { ...x.addr, [key]: v } })); } })),
       toggles2: [t('Estacionamento', s.park ? 'O agente informa que há estacionamento no local' : 'O agente informa que não há estacionamento', s.park, () => this.setState(x => ({ park: !x.park })))],
       days: WEEK.map((label, i) => {
         const r = s.days[i], on = r.length > 0;
-        return { label, on, closed: !on, ranges: r, border: i ? '1px solid var(--line)' : '0', ...sw(on),
-          flip: () => this.setState(x => { const d = x.days.slice(); d[i] = d[i].length ? [] : ['08:00 às 12:00']; return { days: d }; }),
-          add: () => this.setState(x => { const d = x.days.slice(); d[i] = d[i].concat(['18:00 às 20:00']); return { days: d }; }) };
+        const setR = (k, j, v) => this.setState(x => { const d = x.days.map(a => a.map(b => b.slice())); d[i][k][j] = v; return { days: d }; });
+        // faixa inválida (início depois do fim) ou sobreposta a outra do mesmo dia
+        const mins = r.map(([a, b]) => [toMin(a), toMin(b)]);
+        const badIdx = mins.map(([a, b], k) => a == null || b == null || a >= b || mins.some(([c, e2], q) => q !== k && c != null && e2 != null && a < e2 && c < b));
+        return { label, on, closed: !on, border: i ? '1px solid var(--line)' : '0', ...sw(on),
+          ranges: r.map(([from, to], k) => ({ from, to, border: badIdx[k] ? 'var(--danger)' : 'var(--line)', ariaFrom: `${label}, faixa ${k + 1}: início`, ariaTo: `${label}, faixa ${k + 1}: fim`, ariaRm: `Remover faixa ${k + 1} de ${label}`,
+            setFrom: e => setR(k, 0, e.target.value), setTo: e => setR(k, 1, e.target.value),
+            remove: () => this.setState(x => { const d = x.days.map(a => a.slice()); d[i] = d[i].filter((_, q) => q !== k); return { days: d }; }) })),
+          hasWarn: badIdx.some(Boolean), warn: 'Uma faixa tem início depois do fim ou se sobrepõe a outra.',
+          flip: () => this.setState(x => { const d = x.days.slice(); d[i] = d[i].length ? [] : [['08:00', '12:00']]; return { days: d }; }),
+          // nova faixa começa onde a última termina, com 1 hora; dá para editar
+          add: () => this.setState(x => { const d = x.days.slice(); const last = d[i][d[i].length - 1]; const st = last && toMin(last[1]) != null ? toMin(last[1]) : 480; const hh = m => String(Math.floor(Math.min(m, 1439) / 60)).padStart(2, '0') + ':' + String(Math.min(m, 1439) % 60).padStart(2, '0'); d[i] = d[i].concat([[hh(st), hh(st + 60)]]); return { days: d }; }) };
       }),
       kinds: [['particular','Particular'],['convenio','Convênio'],['ambos','Particular e convênio']].map(([k, label]) => ({ label, on: s.kind === k, bg: s.kind === k ? 'var(--blue)' : 'transparent', fg: s.kind === k ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', pick: () => this.setState({ kind: k }) })),
       showPlans: s.kind !== 'particular', plansCount: s.plans.length + (s.plans.length === 1 ? ' plano selecionado' : ' planos selecionados'),
@@ -422,17 +510,23 @@ class Component extends DCLogic {
         t('Quem marca a consulta', 'Desligado, o agente tira dúvidas e passa a marcação para a recepção', s.aiBooks, () => this.setState(x => ({ aiBooks: !x.aiBooks })), s.aiBooks ? 'O agente marca sozinho' : 'A recepção marca'),
         t('Lembretes automáticos', 'Mensagem no WhatsApp 24 horas antes, com confirmação', s.remind, () => this.setState(x => ({ remind: !x.remind })), s.remind ? 'Ligados' : 'Desligados')
       ],
-      rules: s.rules.map(([when, then]) => ({ when, then })), addRule: () => this.setState(x => ({ rules: x.rules.concat([['', '']]) })),
-      medias: s.medias.map(([when, file]) => ({ when, file })), addMedia: () => this.setState(x => ({ medias: x.medias.concat([['', 'Escolher imagem']]) })),
+      agent: s.agent, onAgent: e => this.setState({ agent: e.target.value, err: { ...s.err, agent: '' } }), agentBad: s.err.agent ? 'true' : 'false', agentBorder: s.err.agent ? 'var(--danger)' : 'var(--line)',
+      tone: s.tone, onTone: e => this.setState({ tone: e.target.value }),
+      ruleCols: narrow ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr) 44px',
+      rules: s.rules.map(([when, then], i) => ({ when, then, n: String(i + 1), setWhen: e => this.setItem('rules', i, 0, e.target.value), setThen: e => this.setItem('rules', i, 1, e.target.value), remove: () => this.dropItem('rules', i) })),
+      addRule: () => this.setState(x => ({ rules: x.rules.concat([['', '']]) })),
+      medias: s.medias.map(([when, file], i) => ({ when, file: file || 'Escolher imagem', n: String(i + 1), setWhen: e => this.setItem('medias', i, 0, e.target.value), setFile: e => { const f = e.target.files && e.target.files[0]; if (f) this.setItem('medias', i, 1, f.name); }, remove: () => this.dropItem('medias', i) })),
+      addMedia: () => this.setState(x => ({ medias: x.medias.concat([['', '']]) })),
       payOff: !payOn, payOn,
       toggles6: [t('Cobrar sinal ao marcar', 'O agente envia o link de 30% do valor e só confirma depois do pagamento', s.payDeposit, () => this.setState(x => ({ payDeposit: !x.payDeposit }))), t('Link de pagamento no lembrete', 'Pix ou cartão no lembrete de 24 horas antes', s.payLink, () => this.setState(x => ({ payLink: !x.payLink })))],
       hasPrev: step > 0, prev: () => this.go(step - 1),
       hasNext: step < 5, next: () => this.go(step + 1),
-      showSave: step >= 4 || view === 'wiz' && s.name === 'Vitta Cardio Moema',
+      // formulário existente salva em qualquer etapa; um novo, a partir da etapa 5
+      showSave: view === 'wiz' && (s.editing != null || step >= 4),
       saveBg: step === 5 ? 'var(--blue)' : 'var(--ice)', saveFg2: step === 5 ? 'var(--surface)' : 'var(--ink)',
-      saveNote: s.saved === 'ok' ? 'Formulário salvo. O agente já usa a nova configuração.' : 'Etapa ' + (step + 1) + ' de 6',
-      saveFg: s.saved === 'ok' ? 'var(--ok-text)' : 'var(--muted)',
-      finish: () => { this.setState({ saved: 'ok' }); clearTimeout(this.svT); this.svT = setTimeout(() => this.setState({ view: 'list', saved: null }), 1600); }
+      saveNote: s.saved === 'ok' ? 'Formulário salvo. O agente já usa a nova configuração.' : s.saved === 'err' ? Object.values(s.err).filter(Boolean).join(' ') : 'Etapa ' + (step + 1) + ' de 6',
+      saveFg: s.saved === 'ok' ? 'var(--ok-text)' : s.saved === 'err' ? 'var(--danger-text)' : 'var(--muted)', saveW: s.saved ? 500 : 400,
+      finish: () => this.finish()
     };
   }
 }

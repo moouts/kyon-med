@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="configuracoes" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -74,7 +74,27 @@ a:hover{color:var(--blue-h)}
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
   componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
-  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; window.removeEventListener('resize', this.onResize); }
+  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
+  // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
+  onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
+  syncMenu(open) {
+    if (open === !!this._menuWas) return;
+    this._menuWas = open;
+    const btn = document.querySelector('button[aria-label="Abrir menu"], button[aria-label="Fechar menu"]');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      document.addEventListener('keydown', this.onMenuKey);
+      // o Sidebar do menu pode montar depois: tenta de novo por até 1 s
+      const focusIn = n => { const f = document.querySelector('[data-menu-dialog] a, [data-menu-dialog] button'); if (f) f.focus(); else if (n > 0 && this._menuWas) setTimeout(() => focusIn(n - 1), 50); };
+      setTimeout(() => focusIn(20), 0);
+    } else {
+      document.removeEventListener('keydown', this.onMenuKey);
+      btn && btn.focus();
+    }
+  }
   renderVals() {
     const { w, menuOpen } = this.state, isMobile = w < 768;
     return {
@@ -84,9 +104,9 @@ class Component extends DCLogic {
       estado: this.props.estado ?? 'dados',
       groups: [
         { id: 'clinica', title: 'Clínica', fields: [
-          { kind: 'select', label: 'Fuso horário', value: 'Brasília (UTC−3)' },
-          { kind: 'select', label: 'Formato de data', value: '20/11/2026' },
-          { kind: 'select', label: 'Moeda', value: 'Real (R$)' }
+          { kind: 'select', label: 'Fuso horário', value: 'Brasília (UTC−3)', options: ['Brasília (UTC−3)', 'Fernando de Noronha (UTC−2)', 'Amazonas (UTC−4)', 'Acre (UTC−5)'] },
+          { kind: 'select', label: 'Formato de data', value: '20/11/2026', options: ['20/11/2026', '20 nov. 2026', '2026-11-20'] },
+          { kind: 'select', label: 'Moeda', value: 'Real (R$)', options: ['Real (R$)'] }
         ] },
         { id: 'notif', title: 'Notificações', desc: 'O que gera aviso para a equipe, dentro do app e por e-mail.', fields: [
           { kind: 'toggle', label: 'Paciente esperando há mais de 15 minutos', help: 'No app, para a recepção', on: true },
@@ -96,16 +116,16 @@ class Component extends DCLogic {
         ] },
         { id: 'seguranca', title: 'Segurança', fields: [
           { kind: 'toggle', label: 'Exigir verificação em duas etapas de toda a equipe', help: 'Quem ainda não ativou é pedido no próximo acesso.', on: true, full: true },
-          { kind: 'select', label: 'Encerrar sessão após inatividade', value: '30 minutos' },
-          { kind: 'select', label: 'Bloquear após tentativas erradas', value: '5 tentativas · 15 minutos' },
+          { kind: 'select', label: 'Encerrar sessão após inatividade', value: '30 minutos', options: ['15 minutos', '30 minutos', '1 hora', '4 horas'] },
+          { kind: 'select', label: 'Bloquear após tentativas erradas', value: '5 tentativas · 15 minutos', options: ['3 tentativas · 30 minutos', '5 tentativas · 15 minutos', '10 tentativas · 5 minutos'] },
           { kind: 'textarea', label: 'IPs permitidos', rows: 2, value: '189.45.12.0/24', help: 'Deixe vazio para permitir qualquer rede. Um endereço ou faixa por linha.' }
         ] },
         { id: 'lgpd', title: 'Dados e LGPD', desc: 'Quem responde pelos dados pessoais da clínica e como o paciente exerce seus direitos.', fields: [
           { kind: 'text', label: 'Encarregado de dados (DPO)', value: 'Carla Menezes' },
           { kind: 'text', label: 'Canal do titular', value: 'privacidade@vittacardio.com.br', inputmode: 'email' },
-          { kind: 'select', label: 'Prazo de resposta ao titular', value: '15 dias' },
-          { kind: 'danger', label: 'Exportar dados da clínica', help: 'Gera um arquivo com pacientes, agenda, financeiro e documentos. Fica registrado na auditoria.', cta: 'Exportar dados', confirm: { title: 'Exportar todos os dados da clínica?', text: 'O arquivo terá dados pessoais e de saúde de 2.184 pacientes. O link de download vale por 24 horas e a exportação fica registrada com seu nome na auditoria.', cta: 'Gerar exportação' } },
-          { kind: 'danger', label: 'Solicitar exclusão da conta', help: 'Encerra a clínica na Kyon. Prontuários ficam guardados pelo prazo legal.', cta: 'Solicitar exclusão', destructive: true, confirm: { title: 'Solicitar a exclusão da clínica?', text: 'A equipe perde o acesso em 30 dias e todos os dados que não têm prazo legal de guarda são apagados: agenda, conversas, financeiro e formulários. Prontuários ficam guardados por 20 anos, sem acesso pela plataforma.', cta: 'Solicitar exclusão' } }
+          { kind: 'select', label: 'Prazo de resposta ao titular', value: '15 dias', options: ['Imediato (até 48 horas)', '7 dias', '15 dias'] },
+          { kind: 'danger', label: 'Exportar dados da clínica', help: 'Gera um arquivo com pacientes, agenda, financeiro e documentos. Fica registrado na auditoria.', cta: 'Exportar dados', confirm: { title: 'Exportar todos os dados da clínica?', text: 'O arquivo terá dados pessoais e de saúde de 2.184 pacientes. O link de download vale por 24 horas e a exportação fica registrada com seu nome na auditoria.', cta: 'Gerar exportação', done: 'Exportação em preparo. O link chega no seu e-mail e vale por 24 horas.' } },
+          { kind: 'danger', label: 'Solicitar exclusão da conta', help: 'Encerra a clínica na Kyon. Prontuários ficam guardados pelo prazo legal.', cta: 'Solicitar exclusão', destructive: true, confirm: { title: 'Solicitar a exclusão da clínica?', text: 'A equipe perde o acesso em 30 dias e todos os dados que não têm prazo legal de guarda são apagados: agenda, conversas, financeiro e formulários. Prontuários ficam guardados por 20 anos, sem acesso pela plataforma.', cta: 'Solicitar exclusão', done: 'Exclusão solicitada em 20/11/2026. A equipe perde o acesso em 20/12/2026; a Kyon confirma por e-mail.' } }
         ] },
         { id: 'aparencia', title: 'Aparência', desc: 'O logo da clínica aparece na sala de espera, nas teleconsultas e nos documentos impressos.', fields: [
           { kind: 'rows', items: [{ k: 'logo-vitta-cardio.png', meta: 'PNG · 512 × 512 · enviado em 02/09/2026', v: 'Em uso', muted: true }], add: 'Trocar logo' }

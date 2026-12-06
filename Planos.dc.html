@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Clínica Bem Viver · Curitiba" user-name="Dr. Fábio Nunes" user-meta="Clínica médica · CRM-PR 42.118" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
         <dc-import name="Sidebar" active="clinica" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -108,7 +108,7 @@ a:hover{color:var(--blue-h)}
               </div>
               <span style="font-size:13px;color:var(--muted)">{{ p.billing }}</span>
             </div>
-            <button style="height:{{ p.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:{{ p.btnBg }};color:{{ p.btnFg }};font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:{{ p.btnHover }}" style-active="transform:scale(.98)">{{ p.cta }}</button>
+            <button onClick="{{ p.go }}" style="height:{{ p.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:{{ p.btnBg }};color:{{ p.btnFg }};font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:{{ p.btnHover }}" style-active="transform:scale(.98)">{{ p.cta }}</button>
             <ul style="margin:0;padding:var(--s5) 0 0;border-top:1px solid var(--line);list-style:none;display:flex;flex-direction:column;gap:var(--s3)">
               <sc-for list="{{ p.features }}" as="f" hint-placeholder-count="6">
                 <li style="display:flex;align-items:flex-start;gap:var(--s3);font-size:15px;color:var(--text);line-height:1.45">
@@ -135,7 +135,7 @@ a:hover{color:var(--blue-h)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
 const PLANS = [
   { name: 'Starter', desc: 'Para consultório com até 2 médicos que quer sair do papel e da planilha.', m: 349, features: ['Até 2 médicos e 1 recepção','Agenda, prontuário e sala de espera','Confirmação de consulta pelo WhatsApp','Receita e atestado com certificado digital','Kyon Pay com Pix e cartão'], cta: 'Contratar Starter' },
-  { name: 'Growth', desc: 'Para clínica que atende convênio e precisa de fila e telemedicina.', m: 899, rec: true, features: ['Até 8 médicos e 3 recepções','Tudo do Starter','CRM WhatsApp com IA e fila Quer marcar','Telemedicina com prontuário lateral','Faturamento TISS e repasse por médico','Rede Neural em beta'], cta: 'Contratar Growth' },
+  { name: 'Growth', desc: 'Para clínica que atende convênio e precisa de fila e telemedicina.', m: 899, rec: true, features: ['Até 8 médicos e 3 recepções','Tudo do Starter','CRM WhatsApp com IA e fila Quer marcar','Telemedicina com prontuário lateral','Faturamento TISS e repasse por médico','Rede Neural em beta'], cta: 'Contratar Growth', checkout: true },
   { name: 'Scale', desc: 'Para redes e policlínicas com várias unidades.', m: 1890, features: ['Médicos e unidades sem limite','Tudo do Growth','Central do Gestor com contexto por unidade','API e integrações com laboratório','Auditoria e armazenamento estendido','Implementação incluída'], cta: 'Falar com vendas' }
 ];
 
@@ -147,6 +147,7 @@ class Component extends DCLogic {
   slideOrder() { return PLANS.map((p, i) => i).sort((a, b) => (PLANS[b].rec ? 1 : 0) - (PLANS[a].rec ? 1 : 0)); }
   goSlide(k) { const el = this.scRef.current; if (!el) return; const kids = [...el.children].sort((a, b) => a.offsetLeft - b.offsetLeft); const c = kids[k]; if (c) el.scrollTo({ left: c.offsetLeft - 20, behavior: 'smooth' }); }
   componentDidMount() {
+    document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -154,7 +155,22 @@ class Component extends DCLogic {
     this.onResize();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
+  // menu do telefone: Esc fecha, trava a rolagem do corpo, foco entra no menu e volta ao hambúrguer, aria-expanded no gatilho
+  onMenuKey = e => { if (e.key === 'Escape' && this.state.menuOpen && this.state.w < 768) this.setState({ menuOpen: false }); };
+  syncMenu() {
+    const open = !!this.state.menuOpen && this.state.w < 768;
+    const btn = document.querySelector('button[aria-label="Abrir menu"],button[aria-label="Fechar menu"]');
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-controls', 'menu-movel'); }
+    if (open !== !!this._menuWas) {
+      document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+      if (open) requestAnimationFrame(() => { const f = document.querySelector('#menu-movel a[href], #menu-movel button'); f && f.focus(); });
+      else if (btn && document.getElementById('menu-movel') == null && (!document.activeElement || document.activeElement === document.body)) btn.focus();
+    }
+    this._menuWas = open;
+  }
+  componentDidUpdate() { this.syncMenu(); }
   componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
@@ -183,6 +199,8 @@ class Component extends DCLogic {
         const price = yearly ? Math.round(p.m * 10 / 12) : p.m;
         return {
           name: p.name, desc: p.desc, rec: !!p.rec, features: p.features, cta: p.cta,
+          // Growth contrata pelo Checkout com o ciclo escolhido; Starter e Scale ainda não têm fluxo
+          go: p.checkout ? () => { location.href = 'Checkout.dc.html?plano=growth&ciclo=' + (yearly ? 'anual' : 'mensal'); } : undefined,
           price: 'R$ ' + price.toLocaleString('pt-BR'),
           billing: yearly ? `R$ ${(p.m * 10).toLocaleString('pt-BR')} cobrados uma vez por ano` : 'Cobrança mensal, cancele quando quiser',
           ring: p.rec ? 'inset 0 0 0 2px var(--blue)' : 'none',
