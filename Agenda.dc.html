@@ -80,13 +80,13 @@ a:hover{color:var(--blue-h)}
 
       <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
         <div style="display:flex;align-items:center;gap:var(--s2)">
-          <button aria-label="Dia anterior" onClick="{{ goPrev }}" disabled="{{ prevOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ prevCur }};opacity:{{ prevOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+          <button aria-label="Dia anterior" onClick="{{ goPrev }}" disabled="{{ prevOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ prevCur }};opacity:{{ prevOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
             <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/18px 18px no-repeat;mask:url(icones/chevron-left.svg) center/18px 18px no-repeat"></span>
           </button>
-          <button aria-label="Próximo dia" onClick="{{ goNext }}" disabled="{{ nextOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ nextCur }};opacity:{{ nextOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+          <button aria-label="Próximo dia" onClick="{{ goNext }}" disabled="{{ nextOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ nextCur }};opacity:{{ nextOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
             <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-right.svg) center/18px 18px no-repeat;mask:url(icones/chevron-right.svg) center/18px 18px no-repeat"></span>
           </button>
-          <button onClick="{{ goToday }}" style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;opacity:{{ todayOp }};transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Hoje</button>
+          <button onClick="{{ goToday }}" style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;opacity:{{ todayOp }};transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Hoje</button>
           <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-left:var(--s2);white-space:nowrap">{{ rangeLabel }}</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
@@ -223,7 +223,7 @@ a:hover{color:var(--blue-h)}
                   <span style="font-size:13px;color:var(--muted)">{{ f.pref }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:var(--s3)">
-                  <button onClick="{{ f.onFit }}" style="min-height:36px;padding:var(--s1) var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Encaixar às {{ f.slot }}</button>
+                  <button onClick="{{ f.onFit }}" style="min-height:36px;padding:var(--s1) var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Encaixar às {{ f.slot }}</button>
                   <span style="font-size:13px;color:var(--muted)">{{ f.doc }}</span>
                 </div>
               </div>

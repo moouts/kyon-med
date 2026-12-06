@@ -171,7 +171,7 @@ a:hover{color:var(--blue-h)}
             </label>
             <div style="padding:var(--s4) var(--s6) var(--s6);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--s2)">
               <sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
-                <button style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+                <button style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
                   <span style="width:16px;height:16px;background:currentColor;-webkit-mask:{{ a.mask }};mask:{{ a.mask }}"></span>{{ a.label }}
                 </button>
               </sc-for>

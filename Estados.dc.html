@@ -90,7 +90,7 @@ a:hover{color:var(--blue-h)}
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Carregamento</h2>
               <p style="margin:0;font-size:15px;color:var(--muted)">Esqueleto em gelo com varredura de 1,4 s. Nunca spinner.</p>
             </div>
-            <button onClick="{{ reload }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Recarregar</button>
+            <button onClick="{{ reload }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Recarregar</button>
           </div>
           <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;min-height:292px;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
@@ -134,7 +134,7 @@ a:hover{color:var(--blue-h)}
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Erro de conexão</h2>
               <p style="margin:0;font-size:15px;color:var(--muted)">No bloco que falhou e como faixa no topo.</p>
             </div>
-            <button onClick="{{ toggleOffline }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">{{ offlineLabel }}</button>
+            <button onClick="{{ toggleOffline }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">{{ offlineLabel }}</button>
           </div>
           <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <img src="ilustracoes/conexao.svg" alt="" aria-hidden="true" width="160" height="160" style="display:block;width:120px;height:120px"></img>
@@ -142,7 +142,7 @@ a:hover{color:var(--blue-h)}
             <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Não conseguimos buscar as transações do Kyon Pay</span>
             <p style="margin:0;font-size:15px;color:var(--muted);max-width:460px;text-wrap:pretty">O restante da tela continua funcionando. Nenhum pagamento foi afetado.</p>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s2)">
-              <button onClick="{{ retry }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Tentar de novo</button>
+              <button onClick="{{ retry }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Tentar de novo</button>
               <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ retryNote }}</span>
             </div>
           </div>
@@ -155,9 +155,9 @@ a:hover{color:var(--blue-h)}
           </div>
           <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
-              <button onClick="{{ openModal }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Cancelar uma consulta</button>
-              <button onClick="{{ toastOk }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Aviso de sucesso</button>
-              <button onClick="{{ toastErr }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Aviso de erro</button>
+              <button onClick="{{ openModal }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Cancelar uma consulta</button>
+              <button onClick="{{ toastOk }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Aviso de sucesso</button>
+              <button onClick="{{ toastErr }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Aviso de erro</button>
             </div>
             <span style="font-size:13px;color:var(--muted)">Os avisos somem sozinhos depois de 5 segundos.</span>
           </div>
@@ -169,7 +169,7 @@ a:hover{color:var(--blue-h)}
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Sessão expirada</h2>
               <p style="margin:0;font-size:15px;color:var(--muted)">Cobre a tela sem perder o trabalho em andamento.</p>
             </div>
-            <button onClick="{{ openSession }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Ver na tela</button>
+            <button onClick="{{ openSession }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Ver na tela</button>
           </div>
           <div style="background:var(--night);border-radius:var(--r-card);padding:{{ sessPad }};display:grid;place-items:center">
             <div style="width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
@@ -193,7 +193,7 @@ a:hover{color:var(--blue-h)}
           <span style="position:relative;display:block"><select defaultValue="paciente" style="width:100%;height:48px;padding:0 44px 0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer"><option value="paciente">Pedido da paciente</option><option value="medico">Indisponibilidade do médico</option><option value="convenio">Problema com o convênio</option></select><span style="position:absolute;right:16px;top:16px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span></span>
         </label>
         <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--s3);margin-top:var(--s2)">
-          <button onClick="{{ closeModal }}" style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Manter consulta</button>
+          <button onClick="{{ closeModal }}" style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Manter consulta</button>
           <button onClick="{{ confirmCancel }}" style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--danger-text)" style-active="transform:scale(.98)">Cancelar consulta</button>
         </div>
       </div>

@@ -10,7 +10,7 @@
   --night:#16224A;
   /* neutros */
   --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
-  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --fio-casca:#E0E3EA; --surface:#FFFFFF;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --ink-h:color-mix(in oklab, var(--ink) 70%, var(--muted)); --fio-casca:#E0E3EA; --surface:#FFFFFF;
   /* estado */
   --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
   --warn:#C27A00; --warn-bg:#FEF3C7;

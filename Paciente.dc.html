@@ -84,7 +84,7 @@ a:hover{color:var(--blue-h)}
               <a href="Telemedicina Sala.dc.html" data-tour="entrar-teleconsulta" style="display:inline-flex;align-items:center;gap:var(--s3);height:52px;padding:0 26px;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:17px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">
                 <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/video.svg) center/18px 18px no-repeat;mask:url(icones/video.svg) center/18px 18px no-repeat"></span>Entrar na teleconsulta
               </a>
-              <button style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:17px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Remarcar</button>
+              <button style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:17px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Remarcar</button>
             </div>
             <span style="font-size:15px;color:var(--muted)">O link abre 10 minutos antes. Tenha à mão suas medições de glicemia da semana.</span>
           </section>
@@ -116,7 +116,7 @@ a:hover{color:var(--blue-h)}
               </div>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
                 <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:14px;font-weight:500;background:{{ c.bg }};color:{{ c.fg }}">{{ c.state }}</span>
-                <button style="height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">{{ c.action }}</button>
+                <button style="height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">{{ c.action }}</button>
               </div>
             </article>
           </sc-for>
@@ -144,7 +144,7 @@ a:hover{color:var(--blue-h)}
               </div>
               <span style="font-size:16px;color:var(--text);text-wrap:pretty">{{ e.note }}</span>
               <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
-                <button onClick="{{ e.onOpen }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
+                <button onClick="{{ e.onOpen }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">
                   <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/file-down.svg) center/18px 18px no-repeat;mask:url(icones/file-down.svg) center/18px 18px no-repeat"></span>Baixar resultado
                 </button>
               </div>
@@ -174,7 +174,7 @@ a:hover{color:var(--blue-h)}
               </div>
               <sc-if value="{{ r.active }}" hint-placeholder-val="{{ true }}">
                 <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
-                  <button style="display:inline-flex;align-items:center;gap:var(--s2);height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
+                  <button style="display:inline-flex;align-items:center;gap:var(--s2);height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">
                     <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/file-down.svg) center/18px 18px no-repeat;mask:url(icones/file-down.svg) center/18px 18px no-repeat"></span>Baixar receita assinada
                   </button>
                   <span style="align-self:center;font-size:15px;color:var(--muted)">Mostre o PDF na farmácia ou o código {{ r.code }}</span>

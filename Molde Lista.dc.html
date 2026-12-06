@@ -62,7 +62,7 @@ a:hover{color:var(--blue-h)}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
       <sc-if value="{{ hasSecondary }}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{ onSecondary }}" style="min-height:52px;padding:var(--s2) var(--s6) var(--s2) 27px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:16px;font-weight:500;line-height:1.25;text-align:center;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)"><span aria-hidden="true" style="width:18px;height:18px;margin-left:-3px;flex:none;background:currentColor;-webkit-mask:{{ secondaryMask }};mask:{{ secondaryMask }}"></span>{{ secondary }}</button>
+        <button onClick="{{ onSecondary }}" style="min-height:52px;padding:var(--s2) var(--s6) var(--s2) 27px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:16px;font-weight:500;line-height:1.25;text-align:center;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)"><span aria-hidden="true" style="width:18px;height:18px;margin-left:-3px;flex:none;background:currentColor;-webkit-mask:{{ secondaryMask }};mask:{{ secondaryMask }}"></span>{{ secondary }}</button>
       </sc-if>
       <sc-if value="{{ hasPrimary }}" hint-placeholder-val="{{ false }}">
         <button onClick="{{ onPrimary }}" style="min-height:52px;padding:var(--s2) 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;line-height:1.25;text-align:center;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
@@ -127,7 +127,7 @@ a:hover{color:var(--blue-h)}
         <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Sem resposta do serviço</span>
         <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">{{ errorTitle }}</span>
         <span style="font-size:17px;color:var(--muted);text-wrap:pretty">{{ errorText }}</span>
-        <button style="margin-top:var(--s3);min-height:48px;padding:var(--s2) var(--s6);line-height:1.25;border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">Tentar de novo</button>
+        <button style="margin-top:var(--s3);min-height:48px;padding:var(--s2) var(--s6);line-height:1.25;border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">Tentar de novo</button>
       </div>
     </div>
   </sc-if>
@@ -167,7 +167,7 @@ a:hover{color:var(--blue-h)}
         <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:17px;font-weight:600;color:var(--ink)">{{ noMatchTitle }}</span>
           <span style="font-size:15px;color:var(--muted)">{{ noMatchText }}</span>
-          <sc-if value="{{ canClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearFilters }}" style="align-self:flex-start;margin-top:var(--s2);min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer" style-hover="background:var(--ice-2)">Limpar filtros</button></sc-if>
+          <sc-if value="{{ canClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearFilters }}" style="align-self:flex-start;margin-top:var(--s2);min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer" style-hover="background:var(--ice-2);color:var(--ink-h)">Limpar filtros</button></sc-if>
         </div>
       </sc-if>
 
@@ -242,7 +242,7 @@ a:hover{color:var(--blue-h)}
                 </sc-for>
               </div>
               <div style="display:flex;gap:var(--s2);margin-top:auto">
-                <button onClick="{{ cd.onAction }}" style="flex:1;min-height:42px;padding:var(--s2) var(--s4);line-height:1.25;border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background .16s" style-hover="background:var(--ice-2)">{{ cd.action }}</button>
+                <button onClick="{{ cd.onAction }}" style="flex:1;min-height:42px;padding:var(--s2) var(--s4);line-height:1.25;border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background .16s" style-hover="background:var(--ice-2);color:var(--ink-h)">{{ cd.action }}</button>
                 <button aria-label="Mais ações" style="width:42px;height:42px;flex:none;border:0;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;cursor:pointer;transition:background .16s" style-hover="background:var(--ice-2)"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/ellipsis.svg) center/18px 18px no-repeat;mask:url(icones/ellipsis.svg) center/18px 18px no-repeat"></span></button>
               </div>
             </div>

@@ -127,7 +127,7 @@ a:hover{color:var(--blue-h)}
                 <span style="font-size:13px;color:{{ s.noteFg }}">{{ s.note }}</span>
               </div>
               <sc-if value="{{ s.hasAction }}" hint-placeholder-val="{{ true }}">
-                <button style="align-self:flex-start;height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">{{ s.action }}</button>
+                <button style="align-self:flex-start;height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">{{ s.action }}</button>
               </sc-if>
             </article>
           </sc-for>

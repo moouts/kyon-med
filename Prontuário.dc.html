@@ -89,7 +89,7 @@ a:hover{color:var(--blue-h)}
               <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/history.svg) center/18px 18px no-repeat;mask:url(icones/history.svg) center/18px 18px no-repeat"></span>Histórico
             </button>
           </sc-if>
-          <button style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 var(--s6);border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+          <button style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 var(--s6);border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
             <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/printer.svg) center/18px 18px no-repeat;mask:url(icones/printer.svg) center/18px 18px no-repeat"></span>Imprimir
           </button>
           <button style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
@@ -146,7 +146,7 @@ a:hover{color:var(--blue-h)}
                 <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
               </span>
               <sc-if value="{{ notDictating }}" hint-placeholder-val="{{ false }}">
-                <button onClick="{{ startDictation }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+                <button onClick="{{ startDictation }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
                   <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/mic.svg) center/18px 18px no-repeat;mask:url(icones/mic.svg) center/18px 18px no-repeat"></span>Ditar
                 </button>
               </sc-if>
@@ -165,10 +165,10 @@ a:hover{color:var(--blue-h)}
                 <span style="font-size:13px;color:var(--muted)">Campo: Exame físico · <span style="font-variant-numeric:tabular-nums">{{ elapsed }}</span></span>
               </div>
               <div style="display:flex;gap:var(--s2)">
-                <button onClick="{{ togglePause }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+                <button onClick="{{ togglePause }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
                   <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/{{ pauseIcon }}.svg) center/16px 16px no-repeat;mask:url(icones/{{ pauseIcon }}.svg) center/16px 16px no-repeat"></span>{{ pauseLabel }}
                 </button>
-                <button onClick="{{ stopDictation }}" aria-label="Encerrar ditado" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
+                <button onClick="{{ stopDictation }}" aria-label="Encerrar ditado" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">
                   <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/square.svg) center/16px 16px no-repeat;mask:url(icones/square.svg) center/16px 16px no-repeat"></span>
                 </button>
               </div>
@@ -203,11 +203,11 @@ a:hover{color:var(--blue-h)}
             <span style="font-size:13px;color:var(--muted)">Gerado por IA a partir do prontuário. Pode conter erros. Confira antes de decidir.</span>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)">
               <sc-if value="{{ sugIdle }}" hint-placeholder-val="{{ true }}">
-                <button onClick="{{ review }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Revisar</button>
+                <button onClick="{{ review }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Revisar</button>
                 <button onClick="{{ discard }}" style="height:42px;padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer" style-hover="color:var(--blue-h)">Descartar</button>
               </sc-if>
               <sc-if value="{{ sugReview }}" hint-placeholder-val="{{ false }}">
-                <button onClick="{{ create }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Criar conduta com este texto</button>
+                <button onClick="{{ create }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Criar conduta com este texto</button>
                 <button onClick="{{ cancelReview }}" style="height:42px;padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer" style-hover="color:var(--blue-h)">Cancelar</button>
               </sc-if>
             </div>

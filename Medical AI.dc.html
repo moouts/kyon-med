@@ -71,7 +71,7 @@ a:hover{color:var(--blue-h)}
         <aside style="{{ historyStyle }}">
           <div style="flex:none;padding:var(--s5) var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s3)">
             <div style="display:flex;gap:var(--s2)">
-              <button onClick="{{ newChat }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">
+              <button onClick="{{ newChat }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
                 <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/square-pen.svg) center/18px 18px no-repeat;mask:url(icones/square-pen.svg) center/18px 18px no-repeat"></span>Nova conversa
               </button>
               <sc-if value="{{ historyFloating }}" hint-placeholder-val="{{ false }}">
@@ -101,7 +101,7 @@ a:hover{color:var(--blue-h)}
         <div style="flex:none;padding:16px {{ sidePad }} 0">
           <div style="max-width:980px;margin:0 auto;display:flex;align-items:center;gap:var(--s3);min-height:44px">
             <sc-if value="{{ historyToggle }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ openHistory }}" aria-label="Histórico" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
+              <button onClick="{{ openHistory }}" aria-label="Histórico" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">
                 <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/history.svg) center/18px 18px no-repeat;mask:url(icones/history.svg) center/18px 18px no-repeat"></span>
               </button>
             </sc-if>
@@ -157,7 +157,7 @@ a:hover{color:var(--blue-h)}
                       <span style="font-size:13px;color:var(--muted)">{{ m.doc.note }}</span>
                       <sc-if value="{{ m.docOpen }}" hint-placeholder-val="{{ true }}">
                         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)">
-                          <button onClick="{{ m.onReview }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Revisar</button>
+                          <button onClick="{{ m.onReview }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Revisar</button>
                           <button onClick="{{ m.onCreate }}" style="height:42px;padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer" style-hover="color:var(--blue-h)">{{ m.doc.create }}</button>
                         </div>
                       </sc-if>
