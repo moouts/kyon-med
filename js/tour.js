@@ -22,7 +22,7 @@ async function montar() {
  const css = frag.querySelector('[data-t="estilo"]');
  if (css && !document.getElementById('kyon-tour-css')) { css.id = 'kyon-tour-css'; document.head.appendChild(css); }
  ui = {};
- 'veu balao cartao seta contador miolo b-ilu titulo frase barra pular voltar proximo c-ilu c-ilu-img check traco c-titulo c-frase c-primario c-secundario'.split(' ').forEach(n => { ui[n.replace(/-(\w)/g, (m, c) => c.toUpperCase())] = frag.querySelector(`[data-t="${n}"]`); });
+ 'veu balao cartao seta contador miolo b-ilu titulo frase barra pular voltar proximo c-ilu c-ilu-img c-glifo check aguarda traco c-titulo c-frase c-primario c-secundario'.split(' ').forEach(n => { ui[n.replace(/-(\w)/g, (m, c) => c.toUpperCase())] = frag.querySelector(`[data-t="${n}"]`); });
  ui.balao.setAttribute('data-kyon-tour', ''); ui.cartao.setAttribute('data-kyon-tour', '');
  ui.veu.addEventListener('click', e => e.stopPropagation());
  ui.pular.onclick = () => fechar('pulado');
@@ -67,12 +67,13 @@ export async function start(perfil, { forcar = false, passo = -1 } = {}) {
 }
 
 // cartão de boas-vindas e de conclusão: escala .96 → 1 em 260ms, ilustração 40ms depois subindo 8px, textos a cada 40ms
-function cartao({ nome, check, titulo, frase, primario, onPrimario, secundario, onSecundario }) {
+function cartao({ nome, glifo, check, aguardando, largura, titulo, frase, primario, onPrimario, secundario, onSecundario }) {
  const s = st;
  if (visivel(ui.balao)) { const t = st.pos ? st.pos.t : ''; const a = sai(ui.balao, [{ opacity: 1, transform: t + ' scale(1)' }, { opacity: 0, transform: t + ' scale(.96)' }], 140); fim(a).then(() => { if (st === s) { mostrar(ui.balao, false); a && a.cancel(); } }); }
  soltar(true);
- ui.cIluImg.src = ilu(nome);
- ui.check.style.display = check ? '' : 'none';
+ ui.cartao.style.width = (largura || 420) + 'px';
+ ui.cIluImg.src = ilu(nome); ui.cIluImg.style.display = glifo ? 'none' : 'block'; ui.cGlifo.style.display = glifo ? 'block' : 'none';
+ ui.check.style.display = check ? '' : 'none'; ui.aguarda.style.display = aguardando ? '' : 'none';
  ui.cTitulo.textContent = titulo; ui.cFrase.textContent = frase;
  ui.cPrimario.textContent = primario; ui.cPrimario.onclick = onPrimario;
  ui.cSecundario.textContent = secundario; ui.cSecundario.onclick = onSecundario;
@@ -91,11 +92,13 @@ function primeiroNome() { const n = document.querySelector('[data-tour-nome]'); 
 function saudacao() { const n = document.querySelector('[data-tour-nome]'), t = n ? n.getAttribute('data-tour-nome') : ''; return /^Dra\.\s/.test(t) ? 'Bem-vinda' : /^Dr\.\s/.test(t) ? 'Bem-vindo' : 'Boas-vindas'; }
 function abertura() {
  const a = st.r.abertura || {}, nome = primeiroNome();
- cartao({ nome: a.ilu || 'boas-vindas', titulo: a.titulo || `${saudacao()} à Kyon Med${nome ? ',\n' + nome : ''}.`, frase: a.frase, primario: 'Começar', onPrimario: () => ir(0, 1), secundario: 'Agora não', onSecundario: () => fechar('pulado') });
+ cartao({ nome: a.ilu || 'boas-vindas', largura: 380, titulo: a.titulo || `${saudacao()} à Kyon Med${nome ? ',\n' + nome : ''}.`, frase: a.frase, primario: 'Começar', onPrimario: () => ir(0, 1), secundario: 'Agora não', onSecundario: () => fechar('pulado') });
 }
 function conclusao() {
  const c = st.r.conclusao;
- cartao({ nome: c.ilu || 'concluido', check: true, titulo: 'Pronto.', frase: c.frase, primario: c.acao, onPrimario: () => { fechar('concluido'); location.href = c.href; }, secundario: 'Fechar', onSecundario: () => fechar('concluido') });
+ // leva a conectar o WhatsApp: glifo do WhatsApp e selo amarelo de espera no lugar do check verde
+ const wa = /WhatsApp/.test(c.href || '');
+ cartao({ nome: c.ilu || 'concluido', glifo: wa, check: !wa, aguardando: wa, titulo: 'Pronto.', frase: c.frase, primario: c.acao, onPrimario: () => { fechar('concluido'); location.href = c.href; }, secundario: 'Fechar', onSecundario: () => fechar('concluido') });
 }
 
 const aqui = tela => { if (!tela) return true; const p = decodeURIComponent(location.pathname).normalize('NFC'); tela = tela.normalize('NFC'); return p.endsWith('/' + tela) || p.endsWith(tela); };

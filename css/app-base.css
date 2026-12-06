@@ -10,7 +10,7 @@
   --night:#16224A;
   /* neutros */
   --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
-  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --fio-casca:#E0E3EA; --surface:#FFFFFF;
   /* estado */
   --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
   --warn:#C27A00; --warn-bg:#FEF3C7;
@@ -50,7 +50,7 @@
 :root[data-theme="dark"],[data-theme="dark"]{
   --blue:#3A86FF; --kyon:#3A86FF; --blue-h:#8AB6FF; --blue-2:#5A9BFF; --night:#1B2440;
   --ink:#F4F6FF; --ink-soft:#8089A3; --text:#DCE2F2; --muted:#9AA4C2;
-  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --surface:#121829;
+  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --fio-casca:#272F4A; --surface:#121829;
   --ok:#3DD17A; --ok-text:#5BD08A; --ok-bg:#10301F;
   --warn:#F2B84B; --warn-bg:#33270A;
   --danger:#FF6B6B; --danger-text:#FF8A8A; --danger-bg:#3A1518;
@@ -126,7 +126,7 @@ a:hover{color:var(--blue-h)}
 .kyon-sk i{display:block;flex:none}
 .kyon-sk__b{--sk-c:var(--ice-2);background-color:var(--sk-c);background-image:linear-gradient(115deg,transparent 22%,var(--sk-brilho) 50%,transparent 78%);background-size:70vw 100vh;background-repeat:no-repeat;background-attachment:fixed;background-position:var(--sk-x) 0;border-radius:var(--r-sm);animation:kyon-sk-respiro 1.8s ease-in-out infinite}
 /* topo */
-.kyon-sk__top{flex:none;height:64px;display:flex;align-items:center;gap:var(--s4);padding:0 var(--s6);background:var(--surface);border-bottom:1px solid var(--line)}
+.kyon-sk__top{flex:none;height:64px;display:flex;align-items:center;gap:var(--s4);padding:0 var(--s6);background:var(--surface);border-bottom:1px solid var(--fio-casca)}
 .kyon-sk__top img{display:block;flex:none}
 .kyon-sk__busca{height:44px;flex:0 1 420px;min-width:0;border-radius:var(--r-md)}
 .kyon-sk__dir{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
@@ -169,7 +169,7 @@ a:hover{color:var(--blue-h)}
 .kyon-sk--planta{display:block;overflow:hidden}
 .kyon-sk__c{position:absolute;display:block;box-sizing:border-box}
 .kyon-sk__sino{width:20px;height:20px;border-radius:6px;margin-right:12px}
-.kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;background:var(--surface);border-right:1px solid var(--line);overflow:hidden}
+.kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;background:var(--surface);border-right:1px solid var(--fio-casca);overflow:hidden}
 .kyon-sk__trilho img{position:absolute;top:19px;left:20.5px;display:block;width:31.258px;height:22px;max-width:none}
 .kyon-sk__item{position:absolute;left:12px;width:47px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}
 .kyon-sk__item.is-atual{background:var(--active)}
@@ -195,6 +195,6 @@ html.kyon-sk-entrada.motion-ok :is([data-rv],[data-tfa],[data-tx]):not(.is-on){t
 /* Marcador do runtime (support.js) para componente importado que ainda não chegou: sem a caixa cinza de borda escura,
    no visual do esqueleto. Topo e barra lateral nascem na cor deles, com o fio claro. */
 html .sc-placeholder{background:var(--ice-2);border:0;border-radius:var(--r-sm)}
-html [data-sc-name="Topbar"] .sc-placeholder{background:var(--surface);border-radius:0;border-bottom:1px solid var(--line)}
-html [data-sc-name="Sidebar"] .sc-placeholder{background:var(--surface);border-radius:0;border-right:1px solid var(--line)}
+html [data-sc-name="Topbar"] .sc-placeholder{background:var(--surface);border-radius:0;border-bottom:1px solid var(--fio-casca)}
+html [data-sc-name="Sidebar"] .sc-placeholder{background:var(--surface);border-radius:0;border-right:1px solid var(--fio-casca)}
 @media (prefers-reduced-motion:reduce){.kyon-sk{animation:kyon-sk-out .2s linear 10s forwards}.kyon-sk__b{background-image:none;animation:none}}

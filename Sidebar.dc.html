@@ -760,7 +760,7 @@ class Component extends DCLogic {
         return {
           panelBg: !glass ? 'var(--surface)' : !ok ? (esc ? 'rgba(18,24,41,.96)' : 'rgba(255,255,255,.96)') : (esc ? 'rgba(18,24,41,.72)' : 'rgba(255,255,255,.72)'),
           panelBlur: glass && ok ? 'blur(24px) saturate(1.6)' : 'none',
-          panelLine: 'var(--hair)',   // fio de 1px em --hair nos dois temas, o mesmo da borda de baixo do topo
+          panelLine: 'var(--fio-casca, #E0E3EA)',   // fio de 1px em --fio-casca, o mesmo da borda de baixo do topo
           panelWC: !full && open && !settled ? 'opacity' : 'auto',
         };
       })(),
