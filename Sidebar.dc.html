@@ -62,9 +62,6 @@ a:hover{color:var(--blue-h)}
 
     <sc-if value="{{ hasPins }}" hint-placeholder-val="{{ true }}">
       <div style="flex:none;padding:{{ fixPad }};display:flex;flex-direction:column">
-        <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}">
-          <span onContextMenu="{{ ctxArea }}" style="padding:0 14px;margin-bottom:8px;font-size:13px;line-height:20px;font-weight:500;color:var(--muted);white-space:nowrap">Fixados</span>
-        </sc-if>
         <div ref="{{ fixRef }}" style="position:relative;display:flex;flex-direction:column;gap:2px">
           <sc-for list="{{ pinRows }}" as="it" hint-placeholder-count="1">
             <div data-sb-row="{{ it.id }}" onMouseEnter="{{ it.enter }}" onMouseLeave="{{ it.leave }}" onContextMenu="{{ it.ctx }}" onPointerDown="{{ it.down }}" onPointerUp="{{ it.up }}" onPointerCancel="{{ it.up }}" style="position:relative;flex:none;border-radius:var(--r-md);transform:{{ it.tf }};transition:{{ it.tr }};z-index:{{ it.z }};box-shadow:{{ it.shadow }};background:{{ it.rowBg }}">
@@ -641,7 +638,6 @@ class Component extends DCLogic {
       const id = c.id, on = id === active, pinned = pins.includes(id);
       const showPin = pinReady && (pinned || hoverId === id || s.focusPin === id || edit);
       const dis = !pinned && limit;
-      const grip = area === 'fix' && pinReady && (edit || hoverId === id || (drag && drag.id === id));
       let tf = 'none', tr = 'transform .3s var(--e-soft)', zi = 'auto', shadow = 'none', rowBg = 'transparent';
       if (area === 'fix' && drag) {
         if (drag.id === id) { tf = `translateY(${drag.dy}px) scale(.98)`; tr = 'none'; zi = 3; shadow = 'var(--elev-lg)'; rowBg = 'var(--surface)'; }
@@ -667,8 +663,9 @@ class Component extends DCLogic {
         bg: on ? 'var(--new-bg)' : 'transparent', color: on ? 'var(--blue-h)' : 'var(--text)', icon: on ? 'var(--blue-h)' : 'var(--muted)',
         footFg: on ? 'var(--blue-h)' : 'var(--muted)',
         weight: on ? 500 : 400,
-        iconOp: grip ? 0 : 1,
-        hasGrip: area === 'fix' && expanded, gripOp: grip ? 1 : 0, gripPe: grip ? 'auto' : 'none',
+        // fixados sem rótulo e sem alça de arrastar: o item mostra o próprio ícone, como os outros
+        iconOp: 1,
+        hasGrip: false, gripOp: 0, gripPe: 'none',
         grab: e => this.startDrag(e, id),
         tf, tr, z: zi, shadow, rowBg,
         hasPin: expanded,
