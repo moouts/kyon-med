@@ -8,12 +8,12 @@
        o secundário do cartão não recua (encostaria no azul): fica 12px depois dele (8px + o espaço entre os botões) e tem a altura do azul, 52px. -->
   <style data-t="estilo">
     [data-kyon-tour] button{transition:background-color var(--t-micro),color var(--t-micro)}
+    [data-kyon-tour] [data-t="pular"]{border-radius:var(--r-pill);padding-left:var(--s5)!important;padding-right:var(--s5)!important;margin-left:calc(-1 * var(--s3))}
     [data-kyon-tour] [data-t="c-secundario"]{border-radius:var(--r-pill);padding-left:var(--s6)!important;padding-right:var(--s6)!important}
-    /* Pular: link de texto, alinhado à margem esquerda do card; hover só sublinha */
-    [data-kyon-tour] [data-t="pular"]{margin-left:0;padding-left:0!important;padding-right:var(--s3)!important;text-underline-offset:4px;text-decoration-thickness:1px}
     [data-kyon-tour] [data-t="c-secundario"]{min-height:52px!important;margin-left:var(--s1)}
     /* no boas-vindas o "Agora não" é um pouco mais estreito que o "Fechar" da conclusão */
     [data-kyon-tour][data-tipo="abertura"] [data-t="c-secundario"]{padding-left:var(--s5)!important;padding-right:var(--s5)!important}
+    html:not([data-kt-teclado]) [data-kyon-tour] button:focus-visible{box-shadow:none}
     [data-kyon-tour] .kt-gira{transform-origin:14px 14px;animation:kt-gira 1.3s linear infinite}
     @keyframes kt-gira{to{transform:rotate(360deg)}}
     @media (prefers-reduced-motion:reduce){[data-kyon-tour] .kt-gira{animation:none}}
@@ -24,8 +24,7 @@
     @media (hover:hover){
       [data-kyon-tour] [data-t="proximo"]:hover,[data-kyon-tour] [data-t="c-primario"]:hover{background:var(--blue-h)!important}
       [data-kyon-tour] [data-t="voltar"]:hover{background:var(--ice-2)!important}
-      [data-kyon-tour] [data-t="pular"]:hover{text-decoration:underline}
-      [data-kyon-tour] [data-t="c-secundario"]:hover{background:var(--ice)!important;color:var(--ink)!important}
+      [data-kyon-tour] [data-t="pular"]:hover,[data-kyon-tour] [data-t="c-secundario"]:hover{background:var(--ice)!important;color:var(--ink)!important}
     }
   </style>
   <div data-t="veu" aria-hidden="true" style="position:fixed;inset:0;z-index:1000;background:rgba(17,19,21,.62)"></div>

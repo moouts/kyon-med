@@ -28,12 +28,17 @@ async function montar() {
  ui.pular.onclick = () => fechar('pulado');
  ui.voltar.onclick = () => ir(st.i - 1, -1);
  ui.proximo.onclick = () => ir(st.i + 1, 1);
+ // anel de foco só para quem navega pelo teclado: o foco que o tour põe no Próximo depois de um clique não acende o anel
+ document.addEventListener('keydown', e => { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0) document.documentElement.setAttribute('data-kt-teclado', ''); }, true);
+ document.addEventListener('pointerdown', () => document.documentElement.removeAttribute('data-kt-teclado'), true);
  return ui;
 }
 // entra: fill backwards (segura o quadro inicial durante o atraso). sai: fill forwards; quem chama cancela depois.
 const entra = (el, frames, ms, delay = 0) => (!reduced() && el && el.animate) ? el.animate(frames, { duration: ms, delay, easing: E, fill: 'backwards' }) : null;
 const sai = (el, frames, ms, delay = 0) => (!reduced() && el && el.animate) ? el.animate(frames, { duration: ms, delay, easing: E, fill: 'forwards' }) : null;
 // finished não resolve com a aba ou o iframe estrangulados (rAF parado): o relógio garante que o fluxo segue
+// ícones do tour entram com um pulo: crescem girando de leve, passam um pouco do tamanho e assentam
+const POP = [{ opacity: 0, transform: 'scale(.6) rotate(-10deg)' }, { opacity: 1, transform: 'scale(1.08) rotate(3deg)', offset: .6 }, { opacity: 1, transform: 'none' }];
 const fim = a => {
  if (!a) return Promise.resolve();
  const ms = (a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming().endTime : 400) + 60;
@@ -80,7 +85,7 @@ function cartao({ tipo, nome, glifo, check, aguardando, largura, titulo, frase, 
  ui.cSecundario.textContent = secundario; ui.cSecundario.onclick = onSecundario;
  mostrar(ui.cartao, true);
  entra(ui.cartao, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.96)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], 260);
- entra(ui.cIlu, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 260, 40);
+ entra(ui.cIlu, POP, 460, 60);
  // na conclusão o traço do check desenha primeiro (300ms) e o texto entra depois
  const d0 = check ? 340 : 80;
  if (check) entra(ui.traco, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 300, 40);
@@ -244,7 +249,7 @@ function soltar(suave) {
 // balão: escreve o passo, mede e decide o movimento.
 function escrever(p, i) {
  const n = st.r.passos.length;
- ui.bIlu.style.display = p.ilu ? '' : 'none'; if (p.ilu) ui.bIlu.src = ilu(p.ilu);
+ ui.bIlu.style.display = p.ilu ? '' : 'none'; if (p.ilu) { ui.bIlu.src = ilu(p.ilu); entra(ui.bIlu, POP, 460, 60); }
  ui.contador.textContent = `${i + 1} de ${n}`;
  ui.titulo.textContent = p.titulo; ui.frase.textContent = p.frase;
  ui.voltar.style.display = i ? '' : 'none';
