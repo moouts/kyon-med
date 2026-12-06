@@ -10,7 +10,7 @@
     [data-kyon-tour] button{transition:background-color var(--t-micro),color var(--t-micro)}
     [data-kyon-tour] [data-t="pular"],[data-kyon-tour] [data-t="c-secundario"]{border-radius:var(--r-pill);padding-left:var(--s5)!important;padding-right:var(--s5)!important}
     [data-kyon-tour] [data-t="pular"]{margin-left:calc(-1 * var(--s3))}
-    [data-kyon-tour] [data-t="c-secundario"]{min-height:52px!important;margin-left:8px}
+    [data-kyon-tour] [data-t="c-secundario"]{min-height:52px!important;margin-left:0}
     @media (hover:hover){
       [data-kyon-tour] [data-t="proximo"]:hover,[data-kyon-tour] [data-t="c-primario"]:hover{background:var(--blue-h)!important}
       [data-kyon-tour] [data-t="voltar"]:hover{background:var(--ice-2)!important}
@@ -46,7 +46,6 @@
     </span>
     <h2 id="kt-c-titulo" data-t="c-titulo" style="margin:12px 0 0;font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance;white-space:pre-line"></h2>
     <p id="kt-c-frase" data-t="c-frase" style="margin:6px 0 6px;font-size:var(--fs-body);color:var(--text);text-wrap:pretty"></p>
-    <button type="button" data-t="c-primario" style="margin-top:var(--s3);min-height:52px;padding:var(--s2) var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;line-height:1.25;cursor:pointer"></button>
-    <button type="button" data-t="c-secundario" style="min-height:44px;padding:var(--s2) var(--s1);border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer"></button>
+    <button type="button" data-t="c-primario" style="margin-top:var(--s3);min-height:52px;padding:var(--s2) var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;line-height:1.25;cursor:pointer"></button><!-- colados: sem o espaço da quebra de linha, o cinza encosta no azul --><button type="button" data-t="c-secundario" style="min-height:44px;padding:var(--s2) var(--s1);border:0;background:transparent;color:var(--muted);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer"></button>
   </div>
 </template>

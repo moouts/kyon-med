@@ -5,7 +5,7 @@
 export const ROTEIROS = {
   clinica: {
     inicio: 'Dashboard Clínica.dc.html',
-    abertura: { frase: 'Vou te mostrar seis lugares em menos de um minuto.' },
+    abertura: { frase: 'Vou te mostrar seis lugares em menos\u00a0de\u00a0um\u00a0minuto.' },
     conclusao: { frase: 'Comece conectando o WhatsApp da clínica. Leva dois minutos e liga o agente de IA.', acao: 'Conectar o WhatsApp', href: 'WhatsApp.dc.html' },
     passos: [
       { alvo: 'clinica-seletor', ilu: 'clinica', titulo: 'Você está nesta clínica', frase: 'Tudo que você vê e faz vale para a clínica selecionada aqui.', lado: 'baixo' },
@@ -20,7 +20,7 @@ export const ROTEIROS = {
   // clínica no telefone (<768): sem topo largo; a navegação é a barra de abas e o resto mora no Menu dela (data-tour="menu")
   clinicaMovel: {
     inicio: 'Dashboard Clínica.dc.html',
-    abertura: { frase: 'Vou te mostrar dois lugares em menos de um minuto.' },
+    abertura: { frase: 'Vou te mostrar dois lugares em menos\u00a0de\u00a0um\u00a0minuto.' },
     conclusao: { frase: 'Comece conectando o WhatsApp da clínica. Leva dois minutos e liga o agente de IA.', acao: 'Conectar o WhatsApp', href: 'WhatsApp.dc.html' },
     passos: [
       { alvo: 'kpis', ilu: 'relatorios', titulo: 'O dia em quatro números', frase: 'Consultas de hoje, ocupação da agenda, pacientes sem resposta e o que está a receber.', lado: 'baixo' },
@@ -29,7 +29,7 @@ export const ROTEIROS = {
   },
   gestor: {
     inicio: 'Gestor Dashboard.dc.html',
-    abertura: { frase: 'Vou te mostrar cinco lugares em menos de um minuto.' },
+    abertura: { frase: 'Vou te mostrar cinco lugares em menos\u00a0de\u00a0um\u00a0minuto.' },
     conclusao: { frase: 'Adicione a primeira clínica da sua carteira. São quatro passos: dados, slot, responsável e revisão.', acao: 'Adicionar clínica', href: 'Policlínicas.dc.html' },
     passos: [
       { alvo: 'kpi-slots', ilu: 'slots', titulo: 'Cada slot é uma clínica', frase: 'O slot habilita a gestão de uma policlínica da sua carteira.', lado: 'baixo' },
