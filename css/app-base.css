@@ -10,7 +10,7 @@
   --night:#16224A;
   /* neutros */
   --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
-  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --vidro-bg:rgba(255,255,255,.55); --vidro-solido:rgba(255,255,255,.96); --vidro-blur:blur(36px) saturate(1.8); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.65); --vidro-borda:0 0 0 1px rgba(22,34,74,.06); --vidro-sombra:0 8px 32px rgba(22,34,74,.08); --ink-h:color-mix(in oklab, var(--ink) 70%, var(--muted)); --fio-casca:#E0E3EA; --surface:#FFFFFF;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --vidro-bg:rgba(255,255,255,.4); --vidro-solido:rgba(255,255,255,.96); --vidro-blur:blur(20px) saturate(1.8); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.65); --vidro-borda:0 0 0 1px rgba(22,34,74,.06); --vidro-sombra:0 8px 32px rgba(22,34,74,.08); --ink-h:color-mix(in oklab, var(--ink) 70%, var(--muted)); --fio-casca:#E0E3EA; --surface:#FFFFFF;
   /* estado */
   --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
   --warn:#C27A00; --warn-bg:#FEF3C7;
@@ -50,7 +50,7 @@
 :root[data-theme="dark"],[data-theme="dark"]{
   --blue:#3A86FF; --kyon:#3A86FF; --blue-h:#8AB6FF; --blue-2:#5A9BFF; --night:#1B2440;
   --ink:#F4F6FF; --ink-soft:#8089A3; --text:#DCE2F2; --muted:#9AA4C2;
-  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --vidro-bg:rgba(18,24,41,.58); --vidro-solido:rgba(18,24,41,.96); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.08); --vidro-borda:0 0 0 1px rgba(0,0,0,.35); --vidro-sombra:0 8px 32px rgba(0,0,0,.28); --fio-casca:#272F4A; --surface:#121829;
+  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --vidro-bg:rgba(18,24,41,.44); --vidro-solido:rgba(18,24,41,.96); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.08); --vidro-borda:0 0 0 1px rgba(0,0,0,.35); --vidro-sombra:0 8px 32px rgba(0,0,0,.28); --fio-casca:#272F4A; --surface:#121829;
   --ok:#3DD17A; --ok-text:#5BD08A; --ok-bg:#10301F;
   --warn:#F2B84B; --warn-bg:#33270A;
   --danger:#FF6B6B; --danger-text:#FF8A8A; --danger-bg:#3A1518;
