@@ -742,7 +742,7 @@ class Component extends DCLogic {
       veilOp: pill && open ? 1 : 0,
       faixaOn: pill && !!s.temHost,
       pIn: pill ? '8px' : '0px', pMin: pill ? '56px' : '72px',
-      panelR: pill ? '24px' : '0px',
+      panelR: !pill ? '0px' : expanded ? '24px' : '20px',
       panelBR: pill ? '0' : '1px solid var(--fio-casca, #E0E3EA)',
       // vidro fosco: fio claro por dentro, contorno quase invisível e sombra suave (tokens --vidro-* em css/app-base.css)
       panelRing: pill ? 'var(--vidro-fio),var(--vidro-borda),var(--vidro-sombra)' : 'none',
