@@ -24,7 +24,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Claro: `rgba(255,255,255,.72)` + `backdrop-filter: blur(24px) saturate(1.6)`. Escuro: `rgba(18,24,41,.72)`.
 - Sem suporte a `backdrop-filter`: sólido a 96%.
 - Onde vale: cards do site e a barra lateral do computador (`Sidebar.dc.html`).
-- Barra lateral no computador: flutua por cima da tela dentro da coluna de 72px. Fechada, coluna de 56px a 8px das bordas; aberta, 272px; raio 20 fechada e 24 aberta (retângulo arredondado, não pílula), por cima do conteúdo (não empurra), com véu `rgba(17,19,21,.06)`. Vidro fosco da barra e da barra de abas: tokens `--vidro-*` (branco 40%, `blur(20px) saturate(1.8)`, fio claro por dentro, contorno quase invisível e sombra suave). O topo branco de 64px continua por baixo da barra até a borda da página. Ícones e logo no mesmo ponto de antes (8 de margem + 4 de respiro).
+- Barra lateral no computador: flutua por cima da tela dentro da coluna de 72px. Fechada, coluna de 56px a 8px das bordas; aberta, 272px; raio 20 fechada e 24 aberta (retângulo arredondado, não pílula), por cima do conteúdo (não empurra), com véu `rgba(17,19,21,.06)`. Vidro fosco da barra e da barra de abas: tokens `--vidro-*` (branco 40%, `blur(20px) saturate(1.8)`, fio claro por dentro e sombra suave, sem contorno cinza). O topo branco de 64px continua por baixo da barra até a borda da página. Ícones e logo no mesmo ponto de antes (8 de margem + 4 de respiro).
 - Enquanto a largura anima, a barra fica sólida a 96% e o desfoque volta quando a animação termina: nunca animar largura e desfoque juntos.
 - Folha do Menu (celular/tablet) e tela cheia ficam sólidas em `--surface`.
 

@@ -744,8 +744,8 @@ class Component extends DCLogic {
       pIn: pill ? '8px' : '0px', pMin: pill ? '56px' : '72px',
       panelR: !pill ? '0px' : expanded ? '24px' : '20px',
       panelBR: pill ? '0' : '1px solid var(--fio-casca, #E0E3EA)',
-      // vidro fosco: fio claro por dentro, contorno quase invisível e sombra suave (tokens --vidro-* em css/app-base.css)
-      panelRing: pill ? 'var(--vidro-fio),var(--vidro-borda),var(--vidro-sombra)' : 'none',
+      // vidro: fio claro por dentro e sombra suave, sem contorno cinza (tokens --vidro-* em css/app-base.css)
+      panelRing: pill ? 'var(--vidro-fio),var(--vidro-sombra)' : 'none',
       logoBoxH: pill ? '56px' : '64px', logoTop: pill ? '11px' : '19px', logoLeft: pill ? '-8px' : '0px',
       footPad: pill ? '12px 4px 4px' : 'var(--s3)',
       height: full ? '100%' : (P.height || '100svh'),
