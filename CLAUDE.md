@@ -36,3 +36,8 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Retorno ao toque vem de `js/interacao.js` (carregado pelo `tema.js`): só a propriedade `scale` via WAAPI, sem mexer em layout. Afunda menos quanto maior o alvo; acima de 720px de largura não mexe.
 - Quem já afunda no `:active` (style-active das telas), abas da barra (`data-aba`, `data-on`), arrastáveis, desabilitados e campos ficam de fora. Para excluir outro elemento: `data-no-press`.
 - `prefers-reduced-motion` desliga tudo.
+
+## Cabeçalho das telas
+- Medida da Agenda em todas as telas: a partir de 768px, respiro de 24px entre o topo e o bloco do título (`mainPad` com `24px` em cima) e 32px entre o bloco e o que vem abaixo.
+- Os 32px vêm do gap da coluna. Quando o gap é menor, `data-cab` no bloco do cabeçalho completa a diferença (regra em `css/app-base.css`): gap 24 → `data-cab="8"`, 20 → `"12"`, 48 → `"-16"`. Com gap 32, não precisa.
+- No celular fica como está.
