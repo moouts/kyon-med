@@ -86,7 +86,7 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ showViews }}" hint-placeholder-val="{{ false }}">
         <div role="radiogroup" aria-label="Visão" style="align-self:flex-start;display:flex;padding:var(--s1);border-radius:var(--r-pill);background:var(--surface);margin-top:calc(-1 * var(--s4))">
           <sc-for list="{{ views }}" as="v" hint-placeholder-count="2">
-            <button role="radio" aria-checked="{{ v.on }}" onClick="{{ v.pick }}" style="height:44px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5) 0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ v.bg }};color:{{ v.fg }};font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ v.mask }};mask:{{ v.mask }}"></span>{{ v.label }}</button>
+            <button role="radio" aria-checked="{{ v.on }}" onClick="{{ v.pick }}" style="height:52px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5) 0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ v.bg }};color:{{ v.fg }};font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ v.mask }};mask:{{ v.mask }}"></span>{{ v.label }}</button>
           </sc-for>
         </div>
       </sc-if>
@@ -153,7 +153,7 @@ a:hover{color:var(--blue-h)}
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Aguardando</h2>
           <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
             <sc-for list="{{ docs }}" as="d" hint-placeholder-count="5">
-              <button onClick="{{ d.onClick }}" style="height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 var(--s4) 0 var(--s3);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ d.bg }};color:{{ d.fg }};transition:background .16s" style-hover="background:{{ d.hover }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ d.mask }};mask:{{ d.mask }}"></span>{{ d.label }}</button>
+              <button onClick="{{ d.onClick }}" style="height:42px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4) 0 {{ d.padL }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ d.bg }};color:{{ d.fg }};transition:background .16s" style-hover="background:{{ d.hover }}"><sc-if value="{{ d.temIcone }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ d.mask }};mask:{{ d.mask }}"></span></sc-if><sc-if value="{{ d.temAvatar }}" hint-placeholder-val="{{ true }}"><!-- bolinha do médico: iniciais até chegarem as fotos --><span aria-hidden="true" style="width:28px;height:28px;flex:none;border-radius:50%;background:{{ d.avBg }};color:{{ d.avFg }};display:grid;place-items:center;font-size:11px;font-weight:600;letter-spacing:.02em">{{ d.ini }}</span></sc-if>{{ d.label }}</button>
             </sc-for>
           </div>
         </div>
@@ -205,6 +205,8 @@ const QUEUE = [
   ['Pedro Lucas Ramos','Primeira consulta · Dr. Ricardo Tanaka','ricardo','virtual',2,'11:00'],
   ['Juliana Siqueira','Primeira consulta · Dra. Helena Prado','helena','presencial',1,'11:00']
 ];
+// médicos com a bolinha de perfil (iniciais e cor de cada um); "Todos" segue com o ícone
+const AVATAR = { helena: ['HP', '#E0E7FD', '#0042AD'], paulo: ['PA', '#DCFCE7', '#15803D'], camila: ['CR', '#EDE7FE', '#6D28D9'], ricardo: ['RT', '#FFEDD5', '#C2410C'] };
 const DOCS = [['todos','Todos','users'],['helena','Dra. Helena','stethoscope'],['paulo','Dr. Paulo','stethoscope'],['camila','Dra. Camila','stethoscope'],['ricardo','Dr. Ricardo','stethoscope']];
 const MODES = [['todos','Todos','users'],['presencial','Presencial','hospital'],['virtual','Teleconsulta','video']];
 const ROOM = { helena: 'Sala 1', paulo: 'Sala 2', camila: 'Sala 3', ricardo: 'Sala 4' };
@@ -266,7 +268,8 @@ class Component extends DCLogic {
     const calledList = queue.filter(x => called[x.i]);
     const all = queue.filter(x => !called[x.i]);
     const avg = all.length ? Math.round(all.reduce((s, x) => s + x.q[4] + tick, 0) / all.length) : 0;
-    const chip = (list, cur, key) => list.map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/100% 100% no-repeat', bg: k === cur ? 'var(--new-bg)' : 'var(--surface)', fg: k === cur ? 'var(--blue-h)' : 'var(--text)', hover: k === cur ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ [key]: k }) }));
+    const chip = (list, cur, key) => list.map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/100% 100% no-repeat',
+      temIcone: !AVATAR[k], temAvatar: !!AVATAR[k], ini: AVATAR[k] ? AVATAR[k][0] : '', avBg: AVATAR[k] ? AVATAR[k][1] : '', avFg: AVATAR[k] ? AVATAR[k][2] : '', padL: AVATAR[k] ? '7px' : 'var(--s3)', bg: k === cur ? 'var(--new-bg)' : 'var(--surface)', fg: k === cur ? 'var(--blue-h)' : 'var(--text)', hover: k === cur ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ [key]: k }) }));
     return {
       rootRef: this.rootRef,
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
