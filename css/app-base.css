@@ -200,7 +200,7 @@ a:hover{color:var(--blue-h)}
 :root:not([data-theme="dark"]) [data-badge]{--ok-bg:#E9F7EE;--warn-bg:#FFF2E2;--warn:#B85C00;--danger-bg:#FDEEEC;--new-bg:#E7F0FE;--blue-h:#0057E0;--ice:#F1F3F8}
 /* Barra de abas (menu shell) em vidro fosco: o conteúdo que passa por baixo aparece desfocado. Sem suporte, sólido a 96%. */
 /* topo no celular (abaixo de 768px): rola junto com a tela, não fica preso no alto (as telas o embrulham em position:sticky) */
-@media (max-width:767px){div:has(> .sc-host > [data-kyon-shell="topbar"]){position:relative!important;top:auto!important}}
+div:has(> .sc-host > [data-kyon-shell="topbar"]){position:relative!important;top:auto!important}
 /* folha do menu: vidro por cima da tela (o fundo vem do painel da Sidebar), até o rodapé, já que a barra de abas sai;
    com ela aberta o topo volta a ficar preso no alto, no mesmo vidro e sem o fio de baixo (Topbar: topoBg/topoFio), com o X que fecha */
 #menu-movel{background:transparent!important;border-right:0!important;bottom:0!important}
