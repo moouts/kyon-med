@@ -99,9 +99,9 @@ a:hover{color:var(--blue-h)}
             </span>
           </sc-if>
           <div style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill)">
-            <span style="position:absolute;top:4px;left:4px;width:88px;height:34px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft)"></span>
+            <span style="position:absolute;top:4px;left:4px;width:{{ segW }};height:38px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft),width .22s var(--e-soft)"></span>
             <sc-for list="{{ views }}" as="v" hint-placeholder-count="3">
-              <button onClick="{{ v.onClick }}" style="position:relative;width:88px;height:34px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ v.color }};transition:color var(--t-micro)">{{ v.label }}</button>
+              <button onClick="{{ v.onClick }}" style="position:relative;width:{{ v.w }};height:38px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ v.color }};transition:color var(--t-micro)">{{ v.label }}</button>
             </sc-for>
           </div>
         </div>
@@ -129,9 +129,9 @@ a:hover{color:var(--blue-h)}
                   <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.meta }}</span>
                 </div>
               </sc-for>
-              <!-- coluna das horas: uma faixa branca só, de 18px acima da linha das 08:00 (10px sobre o número) até o fim da grade, com o canto dos cartões. Gruda à esquerda
+              <!-- coluna das horas: uma faixa branca só, do topo dos cartões dos médicos até o fim da grade, com o canto dos cartões. Gruda à esquerda
                    quando a grade rola de lado (tablet). As horas ficam por cima, sem fundo próprio, a 12px da borda. -->
-              <span aria-hidden="true" style="grid-column:1;grid-row:2 / -1;margin-top:-18px;position:sticky;left:0;z-index:1;background:var(--surface);border-radius:var(--r-fr)"></span>
+              <span aria-hidden="true" style="grid-column:1;grid-row:1 / -1;position:sticky;left:0;z-index:1;background:var(--surface);border-radius:var(--r-fr)"></span>
               <sc-for list="{{ rows }}" as="r" hint-placeholder-count="20">
                 <span style="grid-column:1;grid-row:{{ r.row }};padding-left:var(--s3);font-size:13px;color:{{ r.color }};font-variant-numeric:tabular-nums;line-height:1;transform:translateY(-6px);position:sticky;left:0;z-index:2">{{ r.label }}</span>
                 <span onDragOver="{{ r.onOver }}" onDrop="{{ r.onDrop }}" style="grid-column:2 / -1;grid-row:{{ r.row }};border-top:{{ r.line }};position:relative;z-index:{{ r.z }}"></span>
@@ -412,7 +412,7 @@ class Component extends DCLogic {
     // contagens do dia saem da própria grade
     const shown = dayAppts(dia, day), nAppts = shown.filter(noShow).length, nHoles = shown.length - nAppts;
     const weekCount = di => [0, 1, 2, 3].reduce((n, d) => n + weekAppts(d, day).filter(a => a[0] === di && noShow(a)).length, 0);
-    const views = [['dia','Dia'],['semana','Semana'],['mes','Mês']];
+    const views = [['dia','Dia'],['semana','Semana'],['mes','Mês']], SEG_W = [72, 88, 72];
     const vi = views.findIndex(v => v[0] === view);
     const pend = FITS.map((f, k) => ({ ...f, k })).filter(f => !fitsDone.includes(f.k));
     // month: Nov 2026 starts Sunday
@@ -455,8 +455,10 @@ class Component extends DCLogic {
       todayOp: view === 'dia' && dia === HOJE ? '.4' : '1',
       goPrev: () => canPrev && this.setState({ dia: dia - 1, selected: null }), goNext: () => canNext && this.setState({ dia: dia + 1, selected: null }),
       goToday: () => this.setState({ view: 'dia', dia: HOJE, selected: null }),
-      views: views.map(([k, label], i) => ({ label, color: i === vi ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ view: k }) })),
-      segX: `translateX(${vi * 88}px)`,
+      // Dia e Mês mais estreitos que Semana; a pílula acesa acompanha a largura e a posição de cada um
+      views: views.map(([k, label], i) => ({ label, w: SEG_W[i] + 'px', color: i === vi ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ view: k }) })),
+      segW: SEG_W[vi] + 'px',
+      segX: `translateX(${SEG_W.slice(0, vi).reduce((a, b) => a + b, 0)}px)`,
       showDocSelect: view === 'semana' && !isMobile,
       docValue: String(doc),
       docOptions: DOCS.map((d, i) => ({ value: String(i), label: d.name })),
