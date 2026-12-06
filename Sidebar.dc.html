@@ -752,9 +752,10 @@ class Component extends DCLogic {
       sbVidro: pill ? 'true' : 'false',
       pIn: pill ? '8px' : '0px', pMin: pill ? '56px' : '72px',
       panelR: !pill ? '0px' : expanded ? '24px' : '16px',
-      panelBR: pill ? '0' : '1px solid var(--fio-casca, #E0E3EA)',
+      panelBR: pill || full ? '0' : '1px solid var(--fio-casca, #E0E3EA)',
       // vidro: fio claro por dentro e sombra suave, sem contorno cinza (tokens --vidro-* em css/app-base.css)
-      panelRing: pill ? 'var(--vidro-fio),var(--vidro-sombra)' : 'none',
+      // folha do menu (celular/tablet): vidro da barra de abas por cima da tela, com o fio branco por dentro
+      panelRing: pill ? 'var(--vidro-fio),var(--vidro-sombra)' : full ? 'var(--vidro-fio)' : 'none',
       logoBoxH: pill ? '56px' : '64px', logoTop: pill ? '11px' : '19px', logoLeft: pill ? '-8px' : '0px',
       footPad: pill ? '12px 4px 4px' : 'var(--s3)',
       height: full ? '100%' : (P.height || '100svh'),
@@ -769,8 +770,8 @@ class Component extends DCLogic {
         const blurVal = expanded || !!s.closing ? 'var(--vidro-blur)' : 'var(--vidro-blur-fechado)';
         const ok = this.blurOk ?? (this.blurOk = typeof CSS !== 'undefined' && !!CSS.supports && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
         return {
-          panelBg: !pill ? 'var(--surface)' : ok ? 'var(--vidro-bg-barra)' : 'var(--vidro-solido)',
-          panelBlur: blurOn && ok ? blurVal : 'none',
+          panelBg: full ? (ok ? 'var(--vidro-bg)' : 'var(--vidro-solido)') : !pill ? 'var(--surface)' : ok ? 'var(--vidro-bg-barra)' : 'var(--vidro-solido)',
+          panelBlur: full ? (ok ? 'var(--vidro-blur)' : 'none') : blurOn && ok ? blurVal : 'none',
           // abre com uma desaceleração longa (280ms) e recolhe mais rápido (200ms)
           panelTr: open ? 'width .28s cubic-bezier(.32,.72,0,1),border-radius .28s cubic-bezier(.32,.72,0,1)' : 'width .2s cubic-bezier(.4,0,.2,1),border-radius .2s cubic-bezier(.4,0,.2,1)',
           panelWC: !full && open && !settled ? 'opacity' : 'auto',
@@ -797,7 +798,7 @@ class Component extends DCLogic {
       dragLine, lineTop,
       navPad: full ? '8px 12px 24px' : pill ? '0 4px 16px' : '0 12px 16px', sbw: expanded ? 'thin' : 'none',
       onNavScroll: this.checkMore, navMask: s.more ? 'linear-gradient(to bottom, #000 calc(100% - 64px), transparent calc(100% - 10px))' : 'none',
-      showEditToggle: full,
+      showEditToggle: false,   // "Editar menu" saiu da folha do menu (pedido do produto)
       toggleEdit: () => this.setState(st => ({ edit: !st.edit, live: st.edit ? 'Edição do menu concluída.' : 'Editando o menu. Toque no alfinete para fixar ou desafixar.' })),
       editPressed: edit ? 'true' : 'false', editLabel: edit ? 'Concluir' : 'Editar menu',
       editMask: edit ? SOL('circle-check') : LIN('square-pen'), editFg: edit ? 'var(--blue)' : 'var(--muted)', editW: edit ? 600 : 400,

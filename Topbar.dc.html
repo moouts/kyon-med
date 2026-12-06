@@ -45,7 +45,7 @@ a:hover{color:var(--blue-h)}
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 <script src="./image-slot.js"></script>
 </helmet>
-<header data-kyon-shell="topbar" data-tour-nome="{{ userName }}" style="height:64px;box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--fio-casca, #E0E3EA);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text)">
+<header data-kyon-shell="topbar" data-tour-nome="{{ userName }}" style="height:64px;box-sizing:border-box;background:{{ topoBg }};-webkit-backdrop-filter:{{ topoBlur }};backdrop-filter:{{ topoBlur }};border-bottom:1px solid {{ topoFio }};transition:background-color .2s,border-color .2s;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text)">
   <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
     <div style="height:100%;display:flex;align-items:center;gap:var(--s1);padding:0 var(--s3) 0 var(--s5)">
       <div style="display:flex;align-items:center;gap:var(--s3);flex:1;min-width:0">
@@ -58,6 +58,11 @@ a:hover{color:var(--blue-h)}
         <span style="position:relative;width:20px;height:20px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--bf,0));transition:opacity .16s;-webkit-mask:url(icones/bell.svg) center/20px 20px no-repeat;mask:url(icones/bell.svg) center/20px 20px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--bf);transition:opacity .16s;-webkit-mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat;mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat"></span></span>
         <span style="position:absolute;top:5px;right:4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--nb,var(--blue));transition:background .16s;color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:18px;text-align:center">3</span>
       </button>
+      <sc-if value="{{ menuAberto }}" hint-placeholder-val="{{ false }}">
+        <button aria-label="Fechar menu" onClick="{{ onMenu }}" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);transition:background .16s" style-hover="background:var(--sb-hover, var(--ice))">
+          <span style="width:22px;height:22px;background:currentColor;-webkit-mask:url(icones/x.svg) center/22px 22px no-repeat;mask:url(icones/x.svg) center/22px 22px no-repeat"></span>
+        </button>
+      </sc-if>
     </div>
   </sc-if>
   <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
@@ -71,6 +76,11 @@ a:hover{color:var(--blue-h)}
         <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}"><span style="flex:none;height:26px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--surface);color:var(--muted);font-size:13px;font-weight:500;line-height:26px">⌘K</span></sc-if>
       </label>
       <div style="display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);min-width:0">
+        <sc-if value="{{ menuAberto }}" hint-placeholder-val="{{ false }}">
+          <button aria-label="Fechar menu" onClick="{{ onMenu }}" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);transition:background .16s" style-hover="background:var(--ice)">
+            <span style="width:22px;height:22px;background:currentColor;-webkit-mask:url(icones/x.svg) center/22px 22px no-repeat;mask:url(icones/x.svg) center/22px 22px no-repeat"></span>
+          </button>
+        </sc-if>
         <button aria-label="Notificações" style="position:relative;width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);--bf:0" style-hover="--bf:1;--nb:color-mix(in oklab, var(--blue), var(--blue-h) 50%)">
           <span style="position:relative;width:20px;height:20px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--bf,0));transition:opacity .16s;-webkit-mask:url(icones/bell.svg) center/20px 20px no-repeat;mask:url(icones/bell.svg) center/20px 20px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--bf);transition:opacity .16s;-webkit-mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat;mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat"></span></span>
           <span style="position:absolute;top:5px;right:4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--nb,var(--blue));transition:background .16s;color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:18px;text-align:center">3</span>
@@ -108,8 +118,8 @@ a:hover{color:var(--blue-h)}
          ícone 24px, rótulo 13px; cada item na largura do nome, mínimo 48px, vãos iguais; em tela larga os itens ficam numa faixa
          central de até 600px. Fica no bloco da Topbar (z 10): acima do conteúdo; a folha do menu (z 50) termina acima dela. -->
     <sc-if value="{{ temAbas }}" hint-placeholder-val="{{ true }}">
-    <nav ref="{{ navRef }}" aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(56px + env(safe-area-inset-bottom));padding:0 calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line)">
-      <span ref="{{ indRef }}" data-aba-ind="" aria-hidden="true" style="position:absolute;top:5px;left:0;width:56px;height:28px;border-radius:var(--r-pill);background:var(--active);opacity:0;pointer-events:none"></span>
+    <nav ref="{{ navRef }}" aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(64px + env(safe-area-inset-bottom));padding:0 calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line);transform:{{ abasY }};transition:transform .28s cubic-bezier(.32,.72,0,1)">
+      <span ref="{{ indRef }}" data-aba-ind="" aria-hidden="true" style="position:absolute;top:4px;left:0;width:64px;height:56px;border-radius:var(--r-md);background:var(--sb-atual, var(--active));opacity:0;pointer-events:none"></span>
       <sc-for list="{{ abas }}" as="t" hint-placeholder-count="5">
         <sc-if value="{{ t.link }}" hint-placeholder-val="{{ true }}">
           <a href="{{ t.href }}" onClick="{{ t.onClick }}" data-aba="{{ t.i }}" data-on="{{ t.on }}" data-tour="{{ t.tour }}" aria-current="{{ t.atual }}" style="position:relative;min-width:48px;padding:0 var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};text-decoration:none;transition:color .16s">
@@ -212,16 +222,19 @@ class Component extends DCLogic {
     if (!el || !el.animate || calmo()) return;
     el.animate([{ scale: 1 }, { scale: .8, offset: .35 }, { scale: 1.12, offset: .7 }, { scale: 1 }], { duration: 380, easing: 'ease-out' });
   }
-  // pílula atrás do ícone aceso: mede o item, desliza com mola; sem animação na primeira pintura e quando a janela muda de largura
+  // seleção: quadrado arredondado que cobre a aba inteira (ícone e rótulo), na tinta do item atual da barra lateral (--sb-atual);
+  // mede o item, desliza com mola; sem animação na primeira pintura e quando a janela muda de largura
   pilula() {
     const nav = this.navRef.current, ind = this.indRef.current;
     if (!nav || !ind) return;
     const on = nav.querySelector('[data-on="1"]');
     if (!on) { ind.style.opacity = '0'; return; }
-    const x = Math.round(on.offsetLeft + on.offsetWidth / 2 - 28), w = nav.offsetWidth;
+    const iw = Math.max(64, on.offsetWidth + 16);
+    const x = Math.round(on.offsetLeft + on.offsetWidth / 2 - iw / 2), w = nav.offsetWidth;
     if (x === this._indX && w === this._indW) return;
     const primeira = this._indX == null, mudouLargura = !primeira && w !== this._indW;
-    ind.style.transition = primeira || mudouLargura || calmo() ? 'none' : 'transform .42s ' + MOLA + ', opacity .2s';
+    ind.style.transition = primeira || mudouLargura || calmo() ? 'none' : 'transform .42s ' + MOLA + ', width .42s ' + MOLA + ', opacity .2s';
+    ind.style.width = iw + 'px';
     ind.style.transform = 'translateX(' + x + 'px)';
     ind.style.opacity = '1';
     if (primeira && !calmo() && ind.animate) {
@@ -238,7 +251,7 @@ class Component extends DCLogic {
     if (on === this._abas) return;
     this._abas = on;
     // telas que rolam o documento ganham o respiro no body; telas de altura fixa (chat, IA, sala) descontam --abas
-    const alt = 'calc(56px + env(safe-area-inset-bottom))';
+    const alt = 'calc(64px + env(safe-area-inset-bottom))';
     document.body.style.paddingBottom = on ? alt : '';
     if (on) document.documentElement.style.setProperty('--abas', alt); else document.documentElement.style.removeProperty('--abas');
   }
@@ -270,6 +283,10 @@ class Component extends DCLogic {
       acctOpen: this.state.acct, acctExpanded: this.state.acct ? 'true' : 'false', toggleAcct: () => this.setState(s => ({ acct: !s.acct })),
       navRef: this.navRef, indRef: this.indRef,
       menuBtnRef: this.menuBtnRef, acctBtnRef: this.acctBtnRef, acctMenuRef: this.acctMenuRef, menuExpanded: open ? 'true' : 'false',
+      // menu aberto: a barra de abas desce e sai; o X do topo fecha o menu
+      menuAberto: open, abasY: open ? 'translateY(100%)' : 'none',
+      // menu aberto: o topo fica no mesmo vidro da folha do menu e sem o fio de baixo (os dois viram uma peça só)
+      topoBg: open ? 'var(--vidro-bg)' : 'var(--surface)', topoBlur: open ? 'var(--vidro-blur)' : 'none', topoFio: open ? 'transparent' : 'var(--fio-casca, #E0E3EA)',
       acctLinks: [['Meu Perfil','Administração.dc.html','user-round'],['Ajuda e documentação','Documentação.dc.html','circle-help'],['Refazer o tour',tourHref(this.props.userMeta),'compass']].map(([label, href, icon]) => ({ label, href, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat' })),
       userName: this.props.userName ?? 'Dra. Helena Prado',
       userInitials: (this.props.userName ?? 'Dra. Helena Prado').replace(/^Dra?\.\s/, '').split(/\s+/).filter(Boolean).map((p, i, a) => i === 0 || i === a.length - 1 ? p[0] : '').join('').toUpperCase(),

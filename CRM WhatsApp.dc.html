@@ -78,9 +78,9 @@ a:hover{color:var(--blue-h)}
               <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
               <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Buscar nome ou telefone" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:15px;color:var(--text)"></input>
             </label>
-            <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+            <div style="{{ chipsBox }}">
               <sc-for list="{{ queues }}" as="q" hint-placeholder-count="6">
-                <button onClick="{{ q.onClick }}" style="min-height:32px;display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:13px;font-weight:500;background:{{ q.bg }};color:{{ q.fg }};box-shadow:{{ q.ring }};transition:background .16s,color .16s;line-height:1.25" style-hover="background:{{ q.hover }}">
+                <button onClick="{{ q.onClick }}" style="min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s1) {{ chipPadX }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:13px;font-weight:500;background:{{ q.bg }};color:{{ q.fg }};box-shadow:{{ q.ring }};transition:background .16s,color .16s;line-height:1.25" style-hover="background:{{ q.hover }}">
                   <span>{{ q.label }}</span>
                   <sc-if value="{{ q.hasCount }}" hint-placeholder-val="{{ true }}"><span style="font-variant-numeric:tabular-nums;color:{{ q.countFg }}">{{ q.count }}</span></sc-if>
                 </button>
@@ -89,8 +89,9 @@ a:hover{color:var(--blue-h)}
           </div>
           <div style="flex:1;min-height:0;overflow-y:auto">
             <sc-for list="{{ convs }}" as="c" hint-placeholder-count="7">
-              <button data-flip="{{ c.name }}" onClick="{{ c.onClick }}" style="width:100%;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:var(--s4) var(--s5);border:0;border-top:1px solid var(--line);background:{{ c.bg }};text-align:left;cursor:pointer;transition:background .16s" style-hover="background:{{ c.hover }}">
-                <span style="width:20px;height:20px;flex:none;margin-top:1px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/20px 20px no-repeat;mask:url(icones/whatsapp.png) center/20px 20px no-repeat"></span>
+              <button data-flip="{{ c.name }}" onClick="{{ c.onClick }}" style="width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:var(--s4) var(--s5);border:0;border-top:1px solid var(--line);background:{{ c.bg }};text-align:left;cursor:pointer;transition:background .16s" style-hover="background:{{ c.hover }}">
+                <!-- foto do paciente em bolinha (sem fotos no protótipo: iniciais) e o WhatsApp no canto inferior direito dela -->
+                <span aria-hidden="true" style="position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:{{ c.avBg }};color:{{ c.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ c.ini }}<span style="position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:{{ c.bg }};display:grid;place-items:center;transition:background .16s"><span style="width:16px;height:16px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/16px 16px no-repeat;mask:url(icones/whatsapp.png) center/16px 16px no-repeat"></span></span></span>
                 <span style="display:flex;flex-direction:column;min-width:0;line-height:1.4">
                   <span style="font-size:15px;font-weight:{{ c.weight }};color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</span>
                   <span style="font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.last }}</span>
@@ -221,6 +222,10 @@ a:hover{color:var(--blue-h)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
 const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
 const I = n => `url(${kyonIcone(n)}) center/20px 20px no-repeat`;
+// bolinha do paciente: iniciais (nome e sobrenome) e uma tinta fixa por nome
+const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
+const AV = [['#E0E7FD', '#0042AD'], ['#DCFCE7', '#15803D'], ['#EDE7FE', '#6D28D9'], ['#FFEDD5', '#C2410C'], ['#FCE7F3', '#BE185D'], ['#E0F2FE', '#0369A1']];
+const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
 const QUEUES = [['todos','Todos'],['meus','Meus'],['contatos','Contatos'],['naolidos','Não lidos'],['marcar','Quer marcar'],['finalizados','Finalizados']];
 const CONVS = [
   { id: 1, name: 'Patrícia Gomes', phone: '+55 11 98472-3310', q: ['marcar','naolidos'], unread: 2, ai: 'active', time: '09:20',
@@ -381,6 +386,9 @@ class Component extends DCLogic {
       toList: () => this.setState({ pane: 'list' }),
       listCount: `${list.length} ${list.length === 1 ? 'conversa' : 'conversas'}`,
       query, onQuery: e => this.setState({ query: e.target.value }),
+      // celular: filtros numa grade de 3 colunas, sempre em duas linhas
+      chipsBox: w < 768 ? 'display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:var(--s2)' : 'display:flex;flex-wrap:wrap;gap:var(--s2)',
+      chipPadX: w < 768 ? '10px' : 'var(--s3)',
       queues: QUEUES.map(([k, label]) => {
         const on = k === queue;
         const hi = k === 'marcar';
@@ -394,6 +402,7 @@ class Component extends DCLogic {
         const m = ai[c.id];
         return {
           name: c.name, time: (extra[c.id] || []).length ? last[2] : c.time, unread: u, hasUnread: u > 0,
+          ini: iniciais(c.name), avBg: corAvatar(c.name)[0], avFg: corAvatar(c.name)[1],
           last: (last[0] === 'p' ? '' : last[0] === 'ai' ? 'IA: ' : 'Você: ') + last[1],
           mode: m === 'active' ? 'IA respondendo' : m === 'paused' ? 'IA pausada' : 'Com a equipe',
           modeFg: m === 'paused' ? 'var(--warn)' : 'var(--muted)',

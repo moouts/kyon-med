@@ -72,7 +72,7 @@ a:hover{color:var(--blue-h)}
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Pacientes</span></span>
           </h1>
-          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">1.284 pacientes ativos · 38 com consulta hoje</p>
+          <p data-tfa="" style="margin:0;font-size:clamp(15px, 4.2vw, 17px);color:var(--muted);display:flex;align-items:center;gap:var(--s2);white-space:nowrap">1.284 pacientes ativos <span data-badge="" data-badge-ic="calendar-check" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">38 com consulta hoje</span></p>
         </div>
         <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/user-plus.svg) center/18px 18px no-repeat;mask:url(icones/user-plus.svg) center/18px 18px no-repeat"></span>Novo paciente
@@ -111,10 +111,14 @@ a:hover{color:var(--blue-h)}
           </sc-if>
           <sc-if value="{{ cardList }}" hint-placeholder-val="{{ false }}">
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
-              <button data-pac-row="{{ r.idx }}" onClick="{{ r.onClick }}" style="background:var(--surface);border:0;border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s1);text-align:left;cursor:pointer;box-shadow:{{ r.ring }};transition:box-shadow .16s">
-                <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.name }}</span>
-                <span style="font-size:15px;color:var(--muted)">{{ r.age }} anos · {{ r.plan }}</span>
-                <span style="font-size:15px;color:{{ r.nextFg }}">Próxima: {{ r.next }}</span>
+              <button data-pac-row="{{ r.idx }}" onClick="{{ r.onClick }}" style="background:var(--surface);border:0;border-radius:var(--r-fr);padding:var(--s5);display:flex;align-items:flex-start;gap:var(--s4);text-align:left;cursor:pointer;box-shadow:{{ r.ring }};transition:box-shadow .16s">
+                <!-- foto do paciente em bolinha antes do nome (sem fotos no protótipo: iniciais) -->
+                <span aria-hidden="true" style="width:48px;height:48px;flex:none;border-radius:50%;background:{{ r.avBg }};color:{{ r.avFg }};display:grid;place-items:center;font-size:16px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ r.ini }}</span>
+                <span style="display:flex;flex-direction:column;gap:var(--s1);min-width:0">
+                  <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.name }}</span>
+                  <span style="font-size:15px;color:var(--muted)">{{ r.age }} anos · {{ r.plan }}</span>
+                  <span style="font-size:15px;color:{{ r.nextFg }}">Próxima: {{ r.next }}</span>
+                </span>
               </button>
             </sc-for>
           </sc-if>
@@ -184,6 +188,10 @@ a:hover{color:var(--blue-h)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
 const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+// bolinha do paciente: iniciais (nome e sobrenome) e uma tinta fixa por nome (mesma regra do CRM WhatsApp)
+const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
+const AV = [['#E0E7FD', '#0042AD'], ['#DCFCE7', '#15803D'], ['#EDE7FE', '#6D28D9'], ['#FFEDD5', '#C2410C'], ['#FCE7F3', '#BE185D'], ['#E0F2FE', '#0369A1']];
+const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
 const P = [
   { name: 'Antônio Carlos Ribeiro', cpf: '***.482.117-**', age: 62, sex: 'Masculino', plan: 'Unimed Nacional', last: '11/11/2026', next: 'Hoje, 09:15', nextWho: 'Retorno · Dra. Helena Prado', tags: [['Alergia a dipirona','off'],['Hipertenso','warn']], phone: '+55 11 98123-4410', email: 'antonio.ribeiro@uol.com.br', birth: '03/04/1964', events: [['Ecocardiograma transtorácico','11/11/2026 · exame'],['Holter 24 horas','11/11/2026 · exame'],['Primeira consulta','14/10/2026 · Dra. Helena Prado']], f: ['hoje'] },
   { name: 'Ana Beatriz Lopes', cpf: '***.019.554-**', age: 39, sex: 'Feminino', plan: 'Particular', last: 'Hoje', next: 'Nenhuma', nextWho: 'Sem retorno marcado', tags: [], phone: '+55 11 99402-1187', email: 'anabia.lopes@gmail.com', birth: '21/11/1986', events: [['Primeira consulta','20/11/2026 · Dra. Helena Prado']], f: ['aniversario'] },
@@ -277,6 +285,7 @@ class Component extends DCLogic {
       rows: list.map(({ p, i }) => {
         const on = i === curI && (docked || open);
         return {
+          ini: iniciais(p.name), avBg: corAvatar(p.name)[0], avFg: corAvatar(p.name)[1],
           idx: String(i), name: p.name, cpf: p.cpf, age: String(p.age), plan: p.plan, last: p.last, next: p.next,
           lastFg: p.f.includes('sumido') ? 'var(--warn)' : 'var(--text)',
           nextFg: p.next.startsWith('Hoje') ? 'var(--blue-h)' : p.next === 'Nenhuma' ? 'var(--muted)' : 'var(--text)',

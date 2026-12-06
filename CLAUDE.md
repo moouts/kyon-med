@@ -31,16 +31,16 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Barra lateral com vidro próprio, mais transparente que o dos cards: `--vidro-bg-barra` (branco 26%, escuro 30%), aberta ou fechada. Fechada, desfoque mais forte (`--vidro-blur-fechado`, 36px); aberta, `--vidro-blur` (20px).
 - Área sensível do mouse: a coluna inteira, da borda da tela à borda direita do painel (inclui os 8px fora do vidro); abre 60ms depois de o ponteiro chegar, também quando ele já está parado ali ao carregar.
 - Abre em 280ms `cubic-bezier(.32,.72,0,1)` e recolhe em 200ms; os rótulos entram com fade e deslize de 6px.
-- Folha do Menu (celular/tablet) e tela cheia ficam sólidas em `--surface`.
+- Folha do Menu (celular/tablet): vidro da barra de abas (`--vidro-bg` + `--vidro-blur`, fio branco por dentro) por cima da tela. Com ela aberta a barra de abas desce e sai, a folha vai até o rodapé, e o topo fica preso no alto no mesmo vidro, sem o fio de baixo, com um X que fecha (o Menu da barra sumiu junto). Sem "Editar menu".
 
 ## Navegação
 - Uma regra só, `window.kyonAbas(w)` em `js/tema.js`: barra de abas (menu shell, no `Topbar.dc.html`) no celular, no tablet/iPad (até 1023px ou tela de toque) e no app instalado do Mac e do Windows (PWA, `display-mode: standalone`). No navegador do computador, de 1024px para cima, o trilho lateral de 72px (`Sidebar.dc.html`), sem barra de abas.
 - As telas fazem `showSidebar: !kyonAbas(w)`; o Topbar só desenha a barra (e publica `--abas`) quando `kyonAbas` diz sim. `js/esqueleto.js` repete a regra (pode rodar antes do tema.js) e desenha trilho ou barra.
 - `?shell=abas` ou `?shell=trilho` força um dos dois na aba do navegador (fica no `sessionStorage`), para conferir o app sem instalar.
-- Sem hambúrguer. O Menu da barra abre a `Sidebar` completa: folha inteira no celular, painel de 380px à esquerda a partir de 768px, sempre terminando acima da barra (`bottom: var(--abas)`).
-- Topo largo (busca, clínica, conta) a partir de 768px; abaixo disso, topo compacto. Com barra de abas (app, tablet) o topo largo abre com o símbolo da Kyon antes da busca.
+- Sem hambúrguer. O Menu da barra abre a `Sidebar` completa: folha inteira no celular, painel de 380px à esquerda a partir de 768px, indo até o rodapé (a barra de abas sai enquanto o menu está aberto).
+- Topo largo (busca, clínica, conta) a partir de 768px; abaixo disso, topo compacto, que rola junto com a tela (não fica preso; regra em `css/app-base.css`). Com barra de abas (app, tablet) o topo largo abre com o símbolo da Kyon antes da busca.
 - Paciente desenha a própria barra (Mais abre o menu), com a mesma regra.
-- Troca de aba: pílula `--active` atrás do ícone aceso (cheio), desliza com mola; o toque acende a aba na hora, o ícone dá um pulo e a tela troca em 220ms. O índice tocado vai para `sessionStorage` (`kyon-aba`) para o esqueleto e a tela nova acenderem a mesma aba.
+- Barra de abas: 64px, sem fio cinza, com o fio branco do vidro (`--vidro-fio`). Troca de aba: quadrado arredondado (`--r-md`, 56px de altura) cobrindo a aba inteira, na tinta do item atual da barra lateral (`--sb-atual`), atrás do ícone aceso (cheio), desliza com mola; o toque acende a aba na hora, o ícone dá um pulo e a tela troca em 220ms. O índice tocado vai para `sessionStorage` (`kyon-aba`) para o esqueleto e a tela nova acenderem a mesma aba.
 - Elemento fixo no rodapé ou raiz de altura fixa desconta `var(--abas, 0px)`.
 - Tour guiado: os passos apontam para as abas; com trilho, o campo `trilho` do passo (js/tour-roteiros.js) troca o alvo para o item da barra lateral. Alvo é `data-tour` na tela; passo sem alvo na tela é pulado.
 
@@ -62,3 +62,6 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 
 ## Logo da barra lateral
 - Símbolo do trilho e logo completo na mesma escala (20/221: símbolo 28,42 × 20, logo 137,28 × 23,35) e no mesmo ponto (21,92 × 20): o símbolo fica sempre aceso e o nome entra por cima ao abrir a barra. Nada se mexe. Trocar tamanho de um exige trocar o outro.
+
+## Pessoas
+- Paciente e médico aparecem com a foto em bolinha. Sem fotos no protótipo: iniciais (nome e sobrenome) numa tinta fixa por nome (`iniciais`/`corAvatar` no CRM WhatsApp e em Pacientes). No CRM, o WhatsApp vai num selo no canto inferior direito da bolinha.
