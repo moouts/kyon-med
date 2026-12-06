@@ -53,13 +53,13 @@ a:hover{color:var(--blue-h)}
   <sc-if value="{{ scrimOn }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeSheetNav }}" aria-hidden="true" style="position:fixed;inset:0;z-index:1;background:rgba(17,19,21,.32)"></div>
   </sc-if>
-  <div ref="{{ panelRef }}" onMouseEnter="{{ onEnter }}" onMouseLeave="{{ onLeave }}" onFocus="{{ onFocusIn }}" onBlur="{{ onFocusOut }}" onClickCapture="{{ onRailTap }}" style="position:absolute;top:{{ pIn }};left:{{ pIn }};bottom:{{ pIn }};z-index:2;min-width:{{ pMin }};width:{{ panelW }};background-color:{{ panelBg }};backdrop-filter:{{ panelBlur }};-webkit-backdrop-filter:{{ panelBlur }};border-right:{{ panelBR }};border-radius:{{ panelR }};box-shadow:{{ panelRing }};will-change:{{ panelWC }};display:flex;flex-direction:column;overflow:hidden;transition:width .2s var(--e-soft),border-radius .2s var(--e-soft),background-color .16s var(--e-soft)">
+  <div ref="{{ panelRef }}" onMouseEnter="{{ onEnter }}" onMouseLeave="{{ onLeave }}" onFocus="{{ onFocusIn }}" onBlur="{{ onFocusOut }}" onClickCapture="{{ onRailTap }}" style="position:absolute;top:{{ pIn }};left:{{ pIn }};bottom:{{ pIn }};z-index:2;min-width:{{ pMin }};width:{{ panelW }};background-color:{{ panelBg }};backdrop-filter:{{ panelBlur }};-webkit-backdrop-filter:{{ panelBlur }};border-right:{{ panelBR }};border-radius:{{ panelR }};box-shadow:{{ panelRing }};will-change:{{ panelWC }};display:flex;flex-direction:column;overflow:hidden;transition:{{ panelTr }}">
     <sc-if value="{{ showLogo }}" hint-placeholder-val="{{ true }}">
       <div ref="{{ logoBoxRef }}" style="position:relative;height:{{ logoBoxH }};flex:none">
         <a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="position:absolute;top:{{ logoTop }};left:{{ logoLeft }};width:{{ logoAW }};height:26px;display:block">
-          <img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="" aria-hidden="{{ hideClaro }}" width="153" height="26" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:0;left:20.5px;display:block;width:151.01px;height:25.683px;max-width:none;opacity:{{ opClaro }};transition:opacity .16s var(--e-soft);pointer-events:{{ peClaro }}"></img>
-          <img src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="" aria-hidden="{{ hideEscuro }}" width="153" height="26" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:0;left:20.5px;display:block;width:151.01px;height:25.683px;max-width:none;opacity:{{ opEscuro }};transition:opacity .16s var(--e-soft);pointer-events:{{ peEscuro }}"></img>
-          <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="{{ hideRail }}" width="31" height="22" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:0;left:20.5px;display:block;width:31.258px;height:22px;max-width:none;opacity:{{ opRail }};transition:opacity .16s var(--e-soft);pointer-events:{{ peRail }}"></img>
+          <img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="" aria-hidden="{{ hideClaro }}" width="153" height="26" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:1px;left:21.92px;display:block;width:137.28px;height:23.348px;max-width:none;opacity:{{ opClaro }};transition:opacity .16s var(--e-soft);pointer-events:{{ peClaro }}"></img>
+          <img src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="" aria-hidden="{{ hideEscuro }}" width="153" height="26" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:1px;left:21.92px;display:block;width:137.28px;height:23.348px;max-width:none;opacity:{{ opEscuro }};transition:opacity .16s var(--e-soft);pointer-events:{{ peEscuro }}"></img>
+          <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="{{ hideRail }}" width="31" height="22" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:1px;left:21.92px;display:block;width:28.416px;height:20px;max-width:none;opacity:{{ opRail }};transition:opacity .16s var(--e-soft);pointer-events:{{ peRail }}"></img>
         </a>
       </div>
     </sc-if>
@@ -77,7 +77,7 @@ a:hover{color:var(--blue-h)}
                   </span>
                   <sc-if value="{{ it.dot }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--surface)"></span></sc-if>
                 </span>
-                <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">{{ it.label }}</span></sc-if>
+                <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;animation:{{ rotuloAn }}">{{ it.label }}</span></sc-if>
                 <sc-if value="{{ it.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="flex:none;display:inline-flex;align-items:center;height:20px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--ok-bg);color:var(--ok-text);font-size:13px;font-weight:600">{{ it.badge }}</span></sc-if>
                 <sc-if value="{{ it.hasCount }}" hint-placeholder-val="{{ false }}"><span style="flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);background:var(--blue);color:#FFFFFF;font-size:12px;font-weight:600;line-height:20px;text-align:center;font-variant-numeric:tabular-nums">{{ it.count }}</span></sc-if>
               </button>
@@ -118,7 +118,7 @@ a:hover{color:var(--blue-h)}
                       <span style="position:absolute;inset:0;background:var(--ic);opacity:var(--fo,0);transition:background .16s,opacity .16s;-webkit-mask:{{ it.maskF }};mask:{{ it.maskF }}"></span>
                       <sc-if value="{{ it.dot }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--surface)"></span></sc-if>
                     </span>
-                    <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">{{ it.label }}</span></sc-if>
+                    <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;animation:{{ rotuloAn }}">{{ it.label }}</span></sc-if>
                     <sc-if value="{{ it.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="flex:none;display:inline-flex;align-items:center;height:20px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--ok-bg);color:var(--ok-text);font-size:13px;font-weight:600">{{ it.badge }}</span></sc-if>
                     <sc-if value="{{ it.hasCount }}" hint-placeholder-val="{{ false }}"><span style="flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);background:var(--blue);color:#FFFFFF;font-size:12px;font-weight:600;line-height:20px;text-align:center;font-variant-numeric:tabular-nums">{{ it.count }}</span></sc-if>
                   </button>
@@ -143,7 +143,7 @@ a:hover{color:var(--blue-h)}
               <span style="position:absolute;inset:0;background:var(--ic);opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:{{ it.mask }};mask:{{ it.mask }}"></span>
               <span style="position:absolute;inset:0;background:var(--ic);opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:{{ it.maskF }};mask:{{ it.maskF }}"></span>
             </span>
-            <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">{{ it.label }}</span></sc-if>
+            <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;animation:{{ rotuloAn }}">{{ it.label }}</span></sc-if>
           </button>
           <sc-if value="{{ it.hasPin }}" hint-placeholder-val="{{ false }}">
             <button data-sb-focus="pin:{{ it.id }}" aria-pressed="{{ it.pressed }}" aria-label="{{ it.pinLabel }}" aria-disabled="{{ it.pinDis }}" onClick="{{ it.togglePin }}" onFocus="{{ it.pinFocus }}" onBlur="{{ it.pinBlur }}" onMouseEnter="{{ it.pinEnter }}" onMouseLeave="{{ it.pinLeave }}" style="position:absolute;right:6px;top:50%;width:32px;height:32px;margin-top:-16px;border:0;border-radius:var(--r-sm);background:transparent;display:grid;place-items:center;cursor:{{ it.pinCursor }};--pf:{{ it.pinFg }};--pfh:{{ it.pinFgH }};--fo:{{ it.pinFo }};--foh:{{ it.pinFoH }};color:var(--pf);opacity:{{ it.pinOp }};pointer-events:{{ it.pinPe }};transition:opacity .16s,color .16s" style-hover="color:var(--pfh);--fo:var(--foh)">
@@ -223,7 +223,7 @@ const ICON = 'icones/';
 const LIN = n => `url(${ICON}${n}.svg) center/100% 100% no-repeat`;
 const SOL = n => `url(${ICON}preenchido/${n}.svg?v=2) center/100% 100% no-repeat`;
 const E_SOFT = 'cubic-bezier(.2,.7,.2,1)';
-const MAX = 5, OPEN_MS = 120, CLOSE_MS = 240, TIP_MS = 400, EXPAND_MS = 220, FLIP_MS = 300, LONG_MS = 500;
+const MAX = 5, OPEN_MS = 120, CLOSE_MS = 240, TIP_MS = 400, EXPAND_MS = 280, FLIP_MS = 300, LONG_MS = 500;
 // Menu real da clínica, na ordem do produto (capturas de 21/11/2026). [id, rótulo, ícone, badge, contador]
 const GROUPS = [
   { id: 'topo', label: '', items: [['inicio','Dashboard','layout-dashboard']] },
@@ -731,7 +731,6 @@ class Component extends DCLogic {
     // no computador a barra flutua por cima da tela: pílula de 56px a 8px das bordas quando fechada, retângulo arredondado
     // de 272px quando aberta, com vidro. Os ícones ficam no mesmo ponto de antes (8 de margem + 4 de respiro = os 12 do trilho).
     const pill = !full && !sheetNav;
-    const moving = pill && demo == null && (s.open ? !s.settled : !!s.closing);
     const panelW = full ? '100%' : demo === 'transicao' ? '168px' : expanded ? '272px' : pill ? '56px' : '72px';
     return {
       z, groups, pinRows, footRows, expanded,
@@ -740,9 +739,10 @@ class Component extends DCLogic {
       // empurrando a tela (trilho nas telas) nada fica coberto: sem véu
       // aberta, a barra cobre a tela: véu leve por baixo dela
       veilOp: pill && open ? 1 : 0,
+      rotuloAn: pill && demo == null ? 'kyon-sb-rotulo .24s cubic-bezier(.32,.72,0,1) .04s both' : 'none',
       faixaOn: pill && !!s.temHost,
       pIn: pill ? '8px' : '0px', pMin: pill ? '56px' : '72px',
-      panelR: !pill ? '0px' : expanded ? '24px' : '20px',
+      panelR: !pill ? '0px' : expanded ? '24px' : '16px',
       panelBR: pill ? '0' : '1px solid var(--fio-casca, #E0E3EA)',
       // vidro: fio claro por dentro e sombra suave, sem contorno cinza (tokens --vidro-* em css/app-base.css)
       panelRing: pill ? 'var(--vidro-fio),var(--vidro-sombra)' : 'none',
@@ -753,11 +753,15 @@ class Component extends DCLogic {
       ...(() => {
         const esc = P.tema === 'escuro';
         // vidro sempre que a barra flutua (fechada ou aberta); enquanto a largura anima fica sólida a 96%: nunca animar largura e desfoque juntos
-        const glass = pill && !moving && (demo == null || demo !== 'transicao');
+        // vidro desde o primeiro quadro da abertura (sem trocar de sólido para vidro no fim). Fechada, a barra fica só translúcida:
+        // atrás dela há o fundo liso e a faixa do topo, nada a desfocar, e sem desfoque a rolagem não recalcula nada a cada quadro.
+        const blurOn = pill && (expanded || !!s.closing);
         const ok = this.blurOk ?? (this.blurOk = typeof CSS !== 'undefined' && !!CSS.supports && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
         return {
-          panelBg: !glass ? (pill ? 'var(--vidro-solido)' : 'var(--surface)') : ok ? 'var(--vidro-bg)' : 'var(--vidro-solido)',
-          panelBlur: glass && ok ? 'var(--vidro-blur)' : 'none',
+          panelBg: !pill ? 'var(--surface)' : ok ? 'var(--vidro-bg)' : 'var(--vidro-solido)',
+          panelBlur: blurOn && ok ? 'var(--vidro-blur)' : 'none',
+          // abre com uma desaceleração longa (280ms) e recolhe mais rápido (200ms)
+          panelTr: open ? 'width .28s cubic-bezier(.32,.72,0,1),border-radius .28s cubic-bezier(.32,.72,0,1)' : 'width .2s cubic-bezier(.4,0,.2,1),border-radius .2s cubic-bezier(.4,0,.2,1)',
           panelWC: !full && open && !settled ? 'opacity' : 'auto',
         };
       })(),
@@ -770,7 +774,7 @@ class Component extends DCLogic {
         const v = { Claro: expanded && !esc, Escuro: expanded && esc, Rail: !expanded };
         const o = {};
         // o símbolo do logo completo fica no canto esquerdo do PNG (314 × 221 de 1517 × 258) e tem o mesmo azul do símbolo solto:
-        // os dois na mesma escala (22/221) e no mesmo ponto, o símbolo fica sempre aceso por baixo e só o nome entra por cima — nada se mexe ao abrir
+        // os dois na mesma escala (20/221) e no mesmo ponto, o símbolo fica sempre aceso por baixo e só o nome entra por cima — nada se mexe ao abrir
         for (const k in v) { o['op' + k] = v[k] || k === 'Rail' ? 1 : 0; o['pe' + k] = v[k] ? 'auto' : 'none'; o['hide' + k] = v[k] ? 'false' : 'true'; }
         this._logoKey = (expanded ? 1 : 0) + (esc ? 'e' : 'c');
         return o;

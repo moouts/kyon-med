@@ -170,9 +170,9 @@ a:hover{color:var(--blue-h)}
 .kyon-sk__c{position:absolute;display:block;box-sizing:border-box}
 .kyon-sk__sino{width:20px;height:20px;border-radius:6px;margin-right:12px}
 .kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;overflow:hidden;background:linear-gradient(var(--surface),var(--surface)) 0 0/100% 63px no-repeat,linear-gradient(var(--fio-casca),var(--fio-casca)) 0 63px/100% 1px no-repeat}
-/* a barra flutua: coluna de 56px com raio 20, a 8px das bordas; as peças de dentro seguem nas mesmas coordenadas do trilho */
-.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:56px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
-.kyon-sk__trilho img{position:absolute;top:19px;left:20.5px;display:block;width:31.258px;height:22px;max-width:none}
+/* a barra flutua: coluna de 56px com raio 16, a 8px das bordas; as peças de dentro seguem nas mesmas coordenadas do trilho */
+.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:56px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.kyon-sk__trilho img{position:absolute;top:20px;left:21.92px;display:block;width:28.416px;height:20px;max-width:none}
 .kyon-sk__item{position:absolute;left:12px;width:47px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}
 .kyon-sk__item.is-atual{background:var(--active)}
 .kyon-sk__trilho .kyon-sk__ico{width:20px;height:20px;border-radius:6px}
@@ -203,6 +203,9 @@ a:hover{color:var(--blue-h)}
   [data-kyon-shell="tabbar"]{background:var(--vidro-bg)!important;-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
 }
 :root[data-theme="dark"] [data-kyon-shell="tabbar"]{border-top-color:rgba(0,0,0,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+/* rótulos da barra lateral ao abrir: entram com fade e um deslize curto */
+@keyframes kyon-sb-rotulo{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-kyon-shell="sidebar"] *{animation:none!important}}
 html.kyon-sk-entrada.motion-ok :is([data-rv],[data-tfa],[data-tx]):not(.is-on){translate:none!important}
 /* Marcador do runtime (support.js) para componente importado que ainda não chegou: sem a caixa cinza de borda escura,
    no visual do esqueleto. Topo e barra lateral nascem na cor deles, com o fio claro. */

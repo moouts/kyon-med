@@ -24,8 +24,9 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Claro: `rgba(255,255,255,.72)` + `backdrop-filter: blur(24px) saturate(1.6)`. Escuro: `rgba(18,24,41,.72)`.
 - Sem suporte a `backdrop-filter`: sólido a 96%.
 - Onde vale: cards do site e a barra lateral do computador (`Sidebar.dc.html`).
-- Barra lateral no computador: flutua por cima da tela dentro da coluna de 72px. Fechada, coluna de 56px a 8px das bordas; aberta, 272px; raio 20 fechada e 24 aberta (retângulo arredondado, não pílula), por cima do conteúdo (não empurra), com véu `rgba(17,19,21,.06)`. Vidro fosco da barra e da barra de abas: tokens `--vidro-*` (branco 40%, `blur(20px) saturate(1.8)`, fio claro por dentro e sombra suave, sem contorno cinza). O topo branco de 64px continua por baixo da barra até a borda da página. Ícones e logo no mesmo ponto de antes (8 de margem + 4 de respiro).
-- Enquanto a largura anima, a barra fica sólida a 96% e o desfoque volta quando a animação termina: nunca animar largura e desfoque juntos.
+- Barra lateral no computador: flutua por cima da tela dentro da coluna de 72px. Fechada, coluna de 56px a 8px das bordas; aberta, 272px; raio 16 fechada e 24 aberta (retângulo arredondado, não pílula), por cima do conteúdo (não empurra), com véu `rgba(17,19,21,.06)`. Vidro fosco da barra e da barra de abas: tokens `--vidro-*` (branco 40%, `blur(20px) saturate(1.8)`, fio claro por dentro e sombra suave, sem contorno cinza). O topo branco de 64px continua por baixo da barra até a borda da página. Ícones e logo no mesmo ponto de antes (8 de margem + 4 de respiro).
+- Fechada, a barra fica só translúcida, sem desfoque (atrás dela só há o fundo liso e a faixa do topo; assim a rolagem não recalcula o desfoque). O desfoque liga no primeiro quadro da abertura e desliga depois de recolher.
+- Abre em 280ms `cubic-bezier(.32,.72,0,1)` e recolhe em 200ms; os rótulos entram com fade e deslize de 6px.
 - Folha do Menu (celular/tablet) e tela cheia ficam sólidas em `--surface`.
 
 ## Navegação
@@ -56,4 +57,4 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Fios do esqueleto só em `--line`, nunca `--hair`. Carregando: brilho diagonal que atravessa a tela e respiro dos blocos (1 a .7); `prefers-reduced-motion` desliga os dois.
 
 ## Logo da barra lateral
-- Símbolo do trilho e logo completo na mesma escala (22/221) e no mesmo ponto (20,5 × 19): o símbolo fica sempre aceso e o nome entra por cima ao abrir a barra. Nada se mexe. Trocar tamanho de um exige trocar o outro.
+- Símbolo do trilho e logo completo na mesma escala (20/221: símbolo 28,42 × 20, logo 137,28 × 23,35) e no mesmo ponto (21,92 × 20): o símbolo fica sempre aceso e o nome entra por cima ao abrir a barra. Nada se mexe. Trocar tamanho de um exige trocar o outro.

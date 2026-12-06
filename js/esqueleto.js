@@ -35,7 +35,7 @@
     if (g && Date.now() - g.t < 5000 && g.tela === tela) { tocou = g.i !== atual; atual = g.i; }
   } catch (e) {}
 
-  var CHAVE = 'kyon-sk:' + tela, VERSAO = 7;
+  var CHAVE = 'kyon-sk:' + tela, VERSAO = 8;
   var planta = null;
   try {
     var p = JSON.parse(localStorage.getItem(CHAVE) || 'null');
@@ -101,7 +101,7 @@
     '<div class="kyon-sk__acoes">' + b('kyon-sk__btn kyon-sk__btn--claro') + b('kyon-sk__btn') + '</div></div>' +
     '<div class="kyon-sk__grade">' + painel(false, 7) + painel(true, 5) + '</div></div>';
   if (querTop && !abas) {
-    // trilho igual ao da Sidebar: símbolo 31,26 × 22 em (20,5; 19); itens de 47 × 44 em x 12 com ícone de 20 no meio; fio depois do fixado
+    // trilho igual ao da Sidebar: símbolo 28,42 × 20 em (21,92; 20); itens de 47 × 44 em x 12 com ícone de 20 no meio; fio depois do fixado
     var Y = [64, 125, 194, 240, 286, 332, 378, 424, 493, 539, 585, 654, 700, 746, 815];
     var ITEM = { 'Dashboard Clínica': 1, 'Consultas': 2, 'Pacientes': 3, 'Ficha do Paciente': 3, 'Prontuário': 3, 'Agenda': 4, 'Sala de Espera': 5, 'Telemedicina': 6, 'Telemedicina Sala': 6,
       'Análise de IA': 7, 'WhatsApp': 8, 'CRM WhatsApp': 9, 'Atendimentos': 10, 'Kyon Pay': 11, 'Faturamento': 12, 'Relatórios': 13, 'Formulários': 14, 'Chat da Equipe': 0 };
