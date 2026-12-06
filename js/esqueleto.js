@@ -35,7 +35,7 @@
     if (g && Date.now() - g.t < 5000 && g.tela === tela) { tocou = g.i !== atual; atual = g.i; }
   } catch (e) {}
 
-  var CHAVE = 'kyon-sk:' + tela, VERSAO = 6;
+  var CHAVE = 'kyon-sk:' + tela, VERSAO = 7;
   var planta = null;
   try {
     var p = JSON.parse(localStorage.getItem(CHAVE) || 'null');

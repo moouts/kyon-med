@@ -22,8 +22,10 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 
 - Claro: `rgba(255,255,255,.72)` + `backdrop-filter: blur(24px) saturate(1.6)`. Escuro: `rgba(18,24,41,.72)`.
 - Sem suporte a `backdrop-filter`: sólido a 96%.
-- Onde vale: cards do site. A barra lateral (`Sidebar.dc.html`) fica sólida em `--surface` em todos os estados.
-- Exceção: as páginas de demonstração da barra (sem a coluna de 72px) ainda abrem por cima, com vidro e véu `rgba(17,19,21,.06)`. Ali o desfoque entra só quando a animação de largura termina; nunca animar largura e desfoque juntos.
+- Onde vale: cards do site e a barra lateral do computador (`Sidebar.dc.html`).
+- Barra lateral no computador: flutua por cima da tela dentro da coluna de 72px. Fechada, pílula de 56px a 8px das bordas (raio 28); aberta, retângulo de 272px com raio 24, por cima do conteúdo (não empurra), com véu `rgba(17,19,21,.06)`. Fio de 1px por dentro (`inset` em `--fio-casca`). Ícones e logo no mesmo ponto de antes (8 de margem + 4 de respiro).
+- Enquanto a largura anima, a barra fica sólida a 96% e o desfoque volta quando a animação termina: nunca animar largura e desfoque juntos.
+- Folha do Menu (celular/tablet) e tela cheia ficam sólidas em `--surface`.
 
 ## Navegação
 - Uma regra só, `window.kyonAbas(w)` em `js/tema.js`: barra de abas (menu shell, no `Topbar.dc.html`) no celular, no tablet/iPad (até 1023px ou tela de toque) e no app instalado do Mac e do Windows (PWA, `display-mode: standalone`). No navegador do computador, de 1024px para cima, o trilho lateral de 72px (`Sidebar.dc.html`), sem barra de abas.
