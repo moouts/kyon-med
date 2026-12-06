@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewports · Kyon Med</title>
+<!-- Ferramenta de trabalho, não é tela do produto. Cada quadro é um iframe na largura real do aparelho,
+     então as media queries e o isMobile das telas respondem como no aparelho; o quadro só é reduzido para caber.
+     Não emula toque, user agent nem safe area. -->
+<style>
+  :root{ color-scheme:dark; --bg:#0E1117; --painel:#161B24; --fio:#262D3A; --texto:#E6E9F0; --apagado:#8A93A6; --azul:#3B82F6 }
+  *{ box-sizing:border-box }
+  body{ margin:0; background:var(--bg); color:var(--texto); font:14px/1.4 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif }
+  header{ position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:12px 20px; background:var(--painel); border-bottom:1px solid var(--fio) }
+  header strong{ font-size:15px; font-weight:600; margin-right:8px }
+  select, button{ height:34px; padding:0 12px; border:1px solid var(--fio); border-radius:8px; background:var(--bg); color:var(--texto); font:inherit; cursor:pointer }
+  button:hover, select:hover{ border-color:#3A4354 }
+  label{ display:flex; align-items:center; gap:8px; color:var(--apagado) }
+  input[type=range]{ width:120px; accent-color:var(--azul) }
+  main{ display:flex; flex-wrap:wrap; align-items:flex-start; gap:28px; padding:24px 20px 40px }
+  figure{ margin:0; display:flex; flex-direction:column; gap:8px }
+  figcaption{ display:flex; align-items:baseline; gap:8px; white-space:nowrap }
+  figcaption b{ font-weight:600 }
+  figcaption span{ color:var(--apagado); font-variant-numeric:tabular-nums }
+  figcaption a{ margin-left:auto; color:var(--apagado); font-size:13px; text-decoration:none }
+  figcaption a:hover{ color:var(--texto) }
+  .moldura{ overflow:hidden; border-radius:12px; outline:1px solid var(--fio); background:#fff }
+  .moldura.aparelho{ border-radius:28px }
+  iframe{ display:block; border:0; transform-origin:0 0; background:#fff }
+</style>
+</head>
+<body>
+<header>
+  <strong>Viewports</strong>
+  <select id="pagina" aria-label="Tela"></select>
+  <label>Escala <input id="escala" type="range" min="25" max="100" step="5" value="45"> <output id="pct">45%</output></label>
+  <button id="recarregar" type="button">Recarregar todos</button>
+</header>
+<main id="quadros"></main>
+<script>
+  // dimensões CSS (px) de cada alvo; app desktop = área útil da janela do navegador
+  const ALVOS = [
+    { nome: 'App iPhone', w: 393, h: 852, aparelho: true },     // iPhone 15/16
+    { nome: 'App Android', w: 412, h: 915, aparelho: true },    // Pixel 8 / Galaxy S24
+    { nome: 'App Mac', w: 1440, h: 900 },
+    { nome: 'App Windows', w: 1366, h: 768 },
+  ];
+  const $ = id => document.getElementById(id);
+  const raiz = new URL('../', location.href);
+  const params = new URLSearchParams(location.hash.slice(1));
+  let pagina = params.get('p') || 'Dashboard Clínica.dc.html';
+  let escala = +(params.get('e') || 45) / 100;
+
+  function guardar() { location.replace('#' + new URLSearchParams({ p: pagina, e: Math.round(escala * 100) })); }
+
+  function montar() {
+    const main = $('quadros'); main.textContent = '';
+    for (const a of ALVOS) {
+      const fig = document.createElement('figure');
+      const cap = document.createElement('figcaption');
+      cap.innerHTML = `<b>${a.nome}</b><span>${a.w} × ${a.h}</span>`;
+      const abrir = document.createElement('a'); abrir.textContent = 'Abrir ↗'; abrir.target = '_blank';
+      cap.appendChild(abrir);
+      const mold = document.createElement('div'); mold.className = 'moldura' + (a.aparelho ? ' aparelho' : '');
+      const fr = document.createElement('iframe'); fr.title = a.nome; fr.width = a.w; fr.height = a.h;
+      fr.style.width = a.w + 'px'; fr.style.height = a.h + 'px';
+      mold.appendChild(fr); fig.append(cap, mold); main.appendChild(fig);
+      a.fr = fr; a.mold = mold; a.abrir = abrir;
+    }
+    escalar(); carregar();
+  }
+  function escalar() {
+    // os aparelhos aparecem com o dobro da escala dos desktops, para o texto continuar legível ao lado deles
+    for (const a of ALVOS) {
+      const k = a.aparelho ? Math.min(1, escala * 2) : escala;
+      a.fr.style.transform = `scale(${k})`;
+      a.mold.style.width = Math.round(a.w * k) + 'px'; a.mold.style.height = Math.round(a.h * k) + 'px';
+    }
+    $('escala').value = Math.round(escala * 100); $('pct').textContent = Math.round(escala * 100) + '%';
+  }
+  function carregar() {
+    const url = new URL(pagina, raiz).href;
+    for (const a of ALVOS) { a.fr.src = url; a.abrir.href = url; }
+  }
+
+  async function listar() {
+    const sel = $('pagina');
+    let nomes = [];
+    try {   // listagem de diretório do servidor local (python -m http.server)
+      const html = await (await fetch(raiz)).text();
+      nomes = [...html.matchAll(/href="([^"]+\.dc\.html)"/g)].map(m => decodeURIComponent(m[1])).sort((x, y) => x.localeCompare(y, 'pt-BR'));
+    } catch (e) {}
+    if (!nomes.includes(pagina)) nomes.unshift(pagina);
+    for (const n of nomes) { const o = document.createElement('option'); o.value = n; o.textContent = n.replace(/\.dc\.html$/, ''); sel.appendChild(o); }
+    sel.value = pagina;
+  }
+
+  $('pagina').onchange = e => { pagina = e.target.value; guardar(); carregar(); };
+  $('escala').oninput = e => { escala = e.target.value / 100; guardar(); escalar(); };
+  $('recarregar').onclick = carregar;
+  listar(); montar();
+</script>
+</body>
+</html>
