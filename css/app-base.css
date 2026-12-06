@@ -116,7 +116,7 @@ a:hover{color:var(--blue-h)}
 .kyon-sk i{display:block;flex:none}
 .kyon-sk__b{--sk-c:var(--ice-2);background-color:var(--sk-c);background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.32) 50%,rgba(255,255,255,0));background-size:50vw 100%;background-repeat:no-repeat;background-attachment:fixed;background-position:var(--sk-x) 0;border-radius:var(--r-sm)}
 /* topo */
-.kyon-sk__top{flex:none;height:64px;display:flex;align-items:center;gap:var(--s4);padding:0 var(--s6);background:var(--surface);border-bottom:1px solid var(--line)}
+.kyon-sk__top{flex:none;height:64px;display:flex;align-items:center;gap:var(--s4);padding:0 var(--s6);background:var(--surface);border-bottom:1px solid var(--hair)}
 .kyon-sk__top img{display:block;flex:none}
 .kyon-sk__busca{height:44px;width:min(420px,40%);border-radius:var(--r-md)}
 .kyon-sk__dir{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
@@ -155,7 +155,7 @@ a:hover{color:var(--blue-h)}
 .kyon-sk__aba.is-atual .kyon-sk__b{--sk-c:color-mix(in oklab,var(--blue) 28%,var(--surface))}
 /* navegador do computador: trilho de 72px à esquerda, de cima a baixo, no lugar da barra de abas */
 .kyon-sk--trilho{padding-left:72px}
-.kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:24px;padding:20px 0}
+.kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;background:var(--surface);border-right:1px solid var(--hair);display:flex;flex-direction:column;align-items:center;gap:24px;padding:20px 0}
 .kyon-sk__trilho img{display:block;flex:none;margin-bottom:12px}
 .kyon-sk__trilho .kyon-sk__ico{width:24px;height:24px;border-radius:7px}
 .kyon-sk__trilho .is-atual{--sk-c:color-mix(in oklab,var(--blue) 28%,var(--surface))}

@@ -45,7 +45,7 @@ a:hover{color:var(--blue-h)}
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 <script src="./image-slot.js"></script>
 </helmet>
-<header data-kyon-shell="topbar" data-tour-nome="{{ userName }}" style="height:64px;box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--line);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text)">
+<header data-kyon-shell="topbar" data-tour-nome="{{ userName }}" style="height:64px;box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--hair);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text)">
   <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
     <div style="height:100%;display:flex;align-items:center;gap:var(--s1);padding:0 var(--s3) 0 var(--s5)">
       <div style="display:flex;align-items:center;gap:var(--s3);flex:1;min-width:0">
@@ -90,7 +90,8 @@ a:hover{color:var(--blue-h)}
           <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
         </button>
         <sc-if value="{{ acctOpen }}" hint-placeholder-val="{{ false }}">
-          <div ref="{{ acctMenuRef }}" role="menu" aria-label="Conta" data-pop="" style="position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:280px;padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-fr);box-shadow:var(--elev-lg);display:flex;flex-direction:column;gap:2px">
+          <!-- menu da conta encostado na borda de baixo do topo (64px): o wrapper tem 48px centrado em 63px de conteúdo + 1px de fio; sem fio e sem canto em cima -->
+          <div ref="{{ acctMenuRef }}" role="menu" aria-label="Conta" data-pop="" style="position:absolute;right:0;top:calc(100% + (63px - 100%) / 2 + 1px);z-index:50;width:280px;padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r-fr) var(--r-fr);box-shadow:var(--elev-lg);display:flex;flex-direction:column;gap:2px">
             <sc-for list="{{ acctLinks }}" as="al" hint-placeholder-count="3">
               <a role="menuitem" href="{{ al.href }}" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3);border-radius:var(--r-md);color:var(--text);font-size:15px;transition:background .16s" style-hover="background:var(--ice);color:var(--ink)"><span style="width:18px;height:18px;background:var(--muted);-webkit-mask:{{ al.mask }};mask:{{ al.mask }}"></span>{{ al.label }}</a>
             </sc-for>
