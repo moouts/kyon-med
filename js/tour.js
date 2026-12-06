@@ -312,8 +312,8 @@ function medir(p) {
  if (!cabe[lado]) lado = cabe[oposto[lado]] ? oposto[lado] : ['baixo', 'cima', 'direita', 'esquerda'].find(k => cabe[k]) || 'baixo';
  const lim = (v, a, z) => Math.max(a, Math.min(z, v));
  let x, y, sx, sy;
- if (lado === 'baixo' || lado === 'cima') { x = lim(r.left + r.width / 2 - bw / 2, G, W - bw - G); y = lado === 'baixo' ? r.bottom + D : r.top - D - bh; sx = lim(r.left + r.width / 2 - x - 10, 20, bw - 40); sy = lado === 'baixo' ? -10 : bh - 10; if (!cabe[lado]) { y = lim(y, G, H - bh - G); sx = null; } }
- else { y = lim(r.top + r.height / 2 - bh / 2, G, H - bh - G); x = lado === 'direita' ? r.right + D : r.left - D - bw; sy = lim(r.top + r.height / 2 - y - 10, 20, bh - 40); sx = lado === 'direita' ? -10 : bw - 10; }
+ if (lado === 'baixo' || lado === 'cima') { x = lim(r.left + r.width / 2 - bw / 2, G, W - bw - G); y = lado === 'baixo' ? r.bottom + D : r.top - D - bh; sx = lim(r.left + r.width / 2 - x - 8, 20, bw - 36); sy = lado === 'baixo' ? -6 : bh - 10; if (!cabe[lado]) { y = lim(y, G, H - bh - G); sx = null; } }
+ else { y = lim(r.top + r.height / 2 - bh / 2, G, H - bh - G); x = lado === 'direita' ? r.right + D : r.left - D - bw; sy = lim(r.top + r.height / 2 - y - 8, 20, bh - 36); sx = lado === 'direita' ? -6 : bw - 10; }
  x = Math.round(x); y = Math.round(y);
  return { x, y, lado, sx, sy, t: `translate(${x}px, ${y}px)` };
 }

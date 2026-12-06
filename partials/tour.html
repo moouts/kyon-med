@@ -9,8 +9,12 @@
   <style data-t="estilo">
     [data-kyon-tour] button{transition:background-color var(--t-micro),color var(--t-micro)}
     [data-kyon-tour] [data-t="pular"],[data-kyon-tour] [data-t="c-secundario"]{border-radius:var(--r-pill);padding-left:var(--s5)!important;padding-right:var(--s5)!important}
-    [data-kyon-tour] [data-t="pular"]{margin-left:calc(-1 * var(--s3))}
+    [data-kyon-tour] [data-t="pular"]{margin-left:0;padding-left:var(--s6)!important;padding-right:var(--s6)!important}
     [data-kyon-tour] [data-t="c-secundario"]{min-height:52px!important;margin-left:0}
+    /* Voltar colado no Próximo (desfaz o gap da linha) e um pouco mais largo */
+    [data-kyon-tour] [data-t="voltar"]{padding-left:var(--s5)!important;padding-right:var(--s5)!important;margin-right:calc(-1 * var(--s2))}
+    /* mesma linha de base de caixa: o azul (16px) e o cinza (15px) ficam com topo e base iguais */
+    [data-kyon-tour] [data-t="c-primario"],[data-kyon-tour] [data-t="c-secundario"]{vertical-align:bottom}
     @media (hover:hover){
       [data-kyon-tour] [data-t="proximo"]:hover,[data-kyon-tour] [data-t="c-primario"]:hover{background:var(--blue-h)!important}
       [data-kyon-tour] [data-t="voltar"]:hover{background:var(--ice-2)!important}
@@ -21,8 +25,8 @@
 
   <div data-t="balao" role="dialog" aria-modal="true" aria-labelledby="kt-titulo" aria-describedby="kt-frase" tabindex="-1"
        style="position:fixed;left:0;top:0;z-index:1002;width:320px;max-width:calc(100vw - 32px);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s5) var(--s5) 0;display:flex;flex-direction:column;outline:0">
-    <span data-t="seta" aria-hidden="true" style="position:absolute;left:0;top:0;width:20px;height:20px;background:var(--surface);border-radius:3px;transform:rotate(45deg)"></span>
-    <span data-t="contador" style="position:absolute;top:var(--s5);right:var(--s5);font-size:var(--fs-cap);line-height:20px;color:var(--muted);font-variant-numeric:tabular-nums"></span>
+    <span data-t="seta" aria-hidden="true" style="position:absolute;left:0;top:0;width:16px;height:16px;background:var(--surface);border-radius:3px;transform:rotate(45deg)"></span>
+    <span data-t="contador" style="position:absolute;top:var(--s5);right:var(--s5);font-size:var(--fs-cap);line-height:20px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums"></span>
     <div data-t="miolo" style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)">
       <img data-t="b-ilu" src="" alt="" aria-hidden="true" width="48" height="48" style="display:block;width:48px;height:48px;margin-bottom:6px">
       <h2 id="kt-titulo" data-t="titulo" style="margin:0;font-size:var(--fs-card);line-height:1.3;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty"></h2>
