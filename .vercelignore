@@ -1,0 +1,9 @@
+# fica no GitHub, não vai para o site publicado
+uploads/
+screenshots/
+provas/
+arquivo/
+qa-bug-hunt/
+captura-de-tela-*.png
+CLAUDE.md
+.thumbnail

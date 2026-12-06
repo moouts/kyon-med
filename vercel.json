@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/", "destination": "/Dashboard%20Cl%C3%ADnica.dc.html", "permanent": false }
+  ]
+}
