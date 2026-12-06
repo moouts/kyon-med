@@ -34,11 +34,16 @@ async function montar() {
  return ui;
 }
 // entra: fill backwards (segura o quadro inicial durante o atraso). sai: fill forwards; quem chama cancela depois.
-const entra = (el, frames, ms, delay = 0) => (!reduced() && el && el.animate) ? el.animate(frames, { duration: ms, delay, easing: E, fill: 'backwards' }) : null;
-const sai = (el, frames, ms, delay = 0) => (!reduced() && el && el.animate) ? el.animate(frames, { duration: ms, delay, easing: E, fill: 'forwards' }) : null;
+// timeline: document.timeline sempre. O balão é escrito antes de entrar na página; sem isso a animação do ícone nascia presa
+// ao relógio do documento do partial, que nunca anda, e o ícone ficava no primeiro quadro (transparente)
+const T = () => ({ timeline: document.timeline });
+const entra = (el, frames, ms, delay = 0) => (!reduced() && el && el.animate) ? el.animate(frames, { duration: ms, delay, easing: E, fill: 'backwards', ...T() }) : null;
+const sai = (el, frames, ms, delay = 0) => (!reduced() && el && el.animate) ? el.animate(frames, { duration: ms, delay, easing: E, fill: 'forwards', ...T() }) : null;
 // finished não resolve com a aba ou o iframe estrangulados (rAF parado): o relógio garante que o fluxo segue
 // ícones do tour entram com um pulo: crescem girando de leve, passam um pouco do tamanho e assentam
 const POP = [{ opacity: 0, transform: 'scale(.6) rotate(-10deg)' }, { opacity: 1, transform: 'scale(1.08) rotate(3deg)', offset: .6 }, { opacity: 1, transform: 'none' }];
+// ícone: pulo com fill both; a animação anterior é cancelada antes da próxima para não acumular
+const pula = el => { if (!el) return; if (el._pop) el._pop.cancel(); el._pop = reduced() || !el.animate ? null : el.animate(POP, { duration: 460, delay: 60, easing: E, fill: 'both', ...T() }); };
 const fim = a => {
  if (!a) return Promise.resolve();
  const ms = (a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming().endTime : 400) + 60;
@@ -85,7 +90,7 @@ function cartao({ tipo, nome, glifo, check, aguardando, largura, titulo, frase, 
  ui.cSecundario.textContent = secundario; ui.cSecundario.onclick = onSecundario;
  mostrar(ui.cartao, true);
  entra(ui.cartao, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.96)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], 260);
- entra(ui.cIlu, POP, 460, 60);
+ pula(ui.cIlu);
  // na conclusão o traço do check desenha primeiro (300ms) e o texto entra depois
  const d0 = check ? 340 : 80;
  if (check) entra(ui.traco, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 300, 40);
@@ -249,7 +254,7 @@ function soltar(suave) {
 // balão: escreve o passo, mede e decide o movimento.
 function escrever(p, i) {
  const n = st.r.passos.length;
- ui.bIlu.style.display = p.ilu ? '' : 'none'; if (p.ilu) { ui.bIlu.src = ilu(p.ilu); entra(ui.bIlu, POP, 460, 60); }
+ ui.bIlu.style.display = p.ilu ? '' : 'none'; if (p.ilu) { ui.bIlu.src = ilu(p.ilu); pula(ui.bIlu); }
  ui.contador.textContent = `${i + 1} de ${n}`;
  ui.titulo.textContent = p.titulo; ui.frase.textContent = p.frase;
  ui.voltar.style.display = i ? '' : 'none';
@@ -313,7 +318,7 @@ function medir(p) {
   const bh = b.offsetHeight, yb = H - bh - G, y = r.bottom > yb ? Math.max(G, r.top - bh - 12) : yb;
   return { x: G, y, lado: 'folha', t: `translate(${G}px, calc(${Math.round(y)}px - env(safe-area-inset-bottom)))` };
  }
- b.style.width = '320px'; b.style.maxWidth = 'calc(100vw - 32px)';
+ b.style.width = '328px';  // 8px a mais à esquerda: o hover do Pular não encosta na borda b.style.maxWidth = 'calc(100vw - 32px)';
  const bw = b.offsetWidth, bh = b.offsetHeight;
  const cabe = { baixo: r.bottom + D + bh <= H - G, cima: r.top - D - bh >= G, direita: r.right + D + bw <= W - G, esquerda: r.left - D - bw >= G };
  const oposto = { baixo: 'cima', cima: 'baixo', direita: 'esquerda', esquerda: 'direita' };

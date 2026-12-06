@@ -95,7 +95,7 @@ a:hover{color:var(--blue-h)}
             <span aria-hidden="true" style="position:absolute;left:8px;right:8px;top:{{ lineTop }};height:2px;border-radius:1px;background:var(--blue);pointer-events:none"></span>
           </sc-if>
         </div>
-        <span aria-hidden="true" style="height:1px;flex:none;background:var(--line);margin:{{ sepMargin }}"></span>
+        <span aria-hidden="true" style="height:1px;flex:none;margin:{{ sepMargin }}"></span><!-- respiro entre fixados e a navegação, sem fio -->
       </div>
     </sc-if>
 
@@ -223,7 +223,7 @@ const ICON = 'icones/';
 const LIN = n => `url(${ICON}${n}.svg) center/100% 100% no-repeat`;
 const SOL = n => `url(${ICON}preenchido/${n}.svg?v=2) center/100% 100% no-repeat`;
 const E_SOFT = 'cubic-bezier(.2,.7,.2,1)';
-const MAX = 5, OPEN_MS = 120, CLOSE_MS = 240, TIP_MS = 400, EXPAND_MS = 280, FLIP_MS = 300, LONG_MS = 500;
+const MAX = 5, OPEN_MS = 60, CLOSE_MS = 240, TIP_MS = 400, EXPAND_MS = 280, FLIP_MS = 300, LONG_MS = 500;
 // Menu real da clínica, na ordem do produto (capturas de 21/11/2026). [id, rótulo, ícone, badge, contador]
 const GROUPS = [
   { id: 'topo', label: '', items: [['inicio','Dashboard','layout-dashboard']] },
@@ -316,13 +316,20 @@ class Component extends DCLogic {
     // rede de segurança: o ponteiro saiu sem mouseleave (rápido, diagonal, fora da janela, troca de aba)
     this.onDocOut = e => { if (!e.relatedTarget && this.canHover()) this.forceClose(); };
     this.onDocLeave = () => { if (this.canHover()) this.forceClose(); };
+    // área sensível: a coluna inteira, da borda da tela até a borda direita do painel (inclui os 8px de fora do vidro).
+    // Fechada, o movimento do ponteiro ali abre a barra mesmo sem mouseenter (ponteiro já parado ali ao carregar,
+    // entrada rápida pela borda da tela); aberta, sair da área fecha e voltar cancela o fechamento.
     this.onDocMove = e => {
-      if (!this.canHover() || (!this.state.open && !this.T.open) || this.state.drag) return;
+      if (!this.canHover() || this.state.drag) return;
+      const aberta = this.state.open || this.T.open;
+      if (!aberta && (e.clientX > 80 || this.pointerInside)) return;
       const p = this.panelRef.current; if (!p) return;
       const r = p.getBoundingClientRect();
-      const inside = e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom;
+      const inside = e.clientX >= 0 && e.clientX < r.right && e.clientY >= r.top - 8 && e.clientY < r.bottom + 8;
+      if (!aberta) { if (inside) this.onEnter(); return; }
       const m = this.ctxRef.current, inMenu = m && m.contains(e.target);
-      if (!inside && !inMenu && this.pointerInside) this.onLeave();
+      if (inside && !this.pointerInside) { this.pointerInside = true; this.clear('close'); }
+      else if (!inside && !inMenu && this.pointerInside) this.onLeave();
     };
     this.onHide = () => { if (document.visibilityState === 'hidden') this.forceClose(); };
     this.onWinBlur = () => this.forceClose();
@@ -757,11 +764,13 @@ class Component extends DCLogic {
         // vidro sempre que a barra flutua (fechada ou aberta); enquanto a largura anima fica sólida a 96%: nunca animar largura e desfoque juntos
         // vidro desde o primeiro quadro da abertura (sem trocar de sólido para vidro no fim). Fechada, a barra fica só translúcida:
         // atrás dela há o fundo liso e a faixa do topo, nada a desfocar, e sem desfoque a rolagem não recalcula nada a cada quadro.
-        const blurOn = pill && (expanded || !!s.closing);
+        // fechada: desfoque mais forte (--vidro-blur-fechado) para a faixa do topo e a tela sumirem por trás; aberta: --vidro-blur
+        const blurOn = pill;
+        const blurVal = expanded || !!s.closing ? 'var(--vidro-blur)' : 'var(--vidro-blur-fechado)';
         const ok = this.blurOk ?? (this.blurOk = typeof CSS !== 'undefined' && !!CSS.supports && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
         return {
-          panelBg: !pill ? 'var(--surface)' : ok ? 'var(--vidro-bg)' : 'var(--vidro-solido)',
-          panelBlur: blurOn && ok ? 'var(--vidro-blur)' : 'none',
+          panelBg: !pill ? 'var(--surface)' : ok ? 'var(--vidro-bg-barra)' : 'var(--vidro-solido)',
+          panelBlur: blurOn && ok ? blurVal : 'none',
           // abre com uma desaceleração longa (280ms) e recolhe mais rápido (200ms)
           panelTr: open ? 'width .28s cubic-bezier(.32,.72,0,1),border-radius .28s cubic-bezier(.32,.72,0,1)' : 'width .2s cubic-bezier(.4,0,.2,1),border-radius .2s cubic-bezier(.4,0,.2,1)',
           panelWC: !full && open && !settled ? 'opacity' : 'auto',
