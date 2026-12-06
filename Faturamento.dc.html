@@ -74,15 +74,16 @@ a:hover{color:var(--blue-h)}
           </h1>
           <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Lotes TISS, glosas e repasse por médico.</p>
         </div>
-        <div data-tfa=".45" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
-          <span style="position:relative;display:block">
-            <select onChange="{{ onComp }}" value="{{ comp }}" style="height:52px;padding:0 44px 0 var(--s5);background:var(--surface);border:0;border-radius:var(--r-pill);font-size:16px;font-weight:500;color:var(--ink);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
-              <option value="nov">Competência novembro 2026</option>
-              <option value="out">Competência outubro 2026</option>
+        <!-- celular: competência e Novo lote numa linha só, como os botões da home -->
+        <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;align-items:center;gap:var(--s3)">
+          <span style="position:relative;display:block;flex:{{ selFlex }};min-width:0">
+            <select onChange="{{ onComp }}" value="{{ comp }}" style="width:{{ selW }};height:52px;padding:{{ selPad }};font-size:{{ actFs }} !important;background:var(--surface);border:0;border-radius:var(--r-pill);font-size:16px;font-weight:500;color:var(--ink);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+              <option value="nov">{{ compNov }}</option>
+              <option value="out">{{ compOut }}</option>
             </select>
-            <span style="position:absolute;right:18px;top:18px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+            <span style="position:absolute;right:{{ chevR }};top:18px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
           </span>
-          <button style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)" onClick="{{ openLot }}">
+          <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:none;height:52px;padding:{{ actPadB }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)" onClick="{{ openLot }}">
             <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Novo lote
           </button>
         </div>
@@ -341,6 +342,10 @@ class Component extends DCLogic {
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      actBox: isMobile ? '1 1 100%' : '0 1 auto', actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap',
+      selFlex: isMobile ? '1 1 0' : '0 0 auto', selW: isMobile ? '100%' : 'auto', selPad: isMobile ? '0 40px 0 var(--s4)' : '0 44px 0 var(--s5)', chevR: isMobile ? '16px' : '18px',
+      compNov: isMobile ? 'Novembro 2026' : 'Competência novembro 2026', compOut: isMobile ? 'Outubro 2026' : 'Competência outubro 2026',
+      actPadB: isMobile ? '0 18px' : '0 26px', actFs: isMobile ? '15px' : '16px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       comp, onComp: e => this.setState({ comp: e.target.value }),

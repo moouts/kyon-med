@@ -69,8 +69,9 @@ a:hover{color:var(--blue-h)}
 
       <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
         <div style="display:flex;flex-direction:column;gap:var(--s2)">
-          <img src="marca/kyon-pay-curta.png?v=20261121c" alt="" aria-hidden="true" width="74" height="24" style="display:block;width:74px;height:24px;margin-bottom:var(--s3)"></img>
-          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+          <!-- celular: o logo (símbolo + Pay) maior faz as vezes do título; o h1 fica só para leitor de tela. 794 × 258, proporção exata -->
+          <img src="marca/kyon-pay-curta.png?v=20261121c" alt="" aria-hidden="true" width="794" height="258" style="display:block;width:{{ payW }};height:{{ payH }};margin-bottom:{{ payMB }}"></img>
+          <h1 style="{{ h1Oculto }}margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Kyon</span></span>
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">Pay</span></span>
           </h1>
@@ -251,6 +252,8 @@ class Component extends DCLogic {
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      payW: isMobile ? 'calc(40px * 794 / 258)' : 'calc(24px * 794 / 258)', payH: isMobile ? '40px' : '24px', payMB: isMobile ? 'var(--s1)' : 'var(--s3)',
+      h1Oculto: isMobile ? 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;' : '',
       actBox: isMobile ? '1 1 100%' : '0 1 auto',
       actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap', actFlex: isMobile && w >= 350 ? '1 1 0' : '0 0 auto',
       actPadA: isMobile ? '0 var(--s3) 0 15px' : '0 var(--s6) 0 29px', actPadB: isMobile ? '0 var(--s3)' : '0 26px',

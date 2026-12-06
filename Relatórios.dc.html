@@ -66,44 +66,46 @@ a:hover{color:var(--blue-h)}
 
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
 
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
-        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+      <!-- celular: Exportar PDF na mesma linha do título (como Agenda e Pacientes), o subtítulo embaixo -->
+      <div style="{{ cabBox }}">
+        <div style="{{ cabTit }}">
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Relatórios</span></span>
           </h1>
-          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">{{ subtitle }}</p>
+          <p data-tfa="" style="{{ cabSub }}margin:0;font-size:17px;color:var(--muted)">{{ subtitle }}</p>
         </div>
-        <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 var(--s6);border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+        <button data-tfa=".45" style="{{ cabBtn }}display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:{{ btnPad }};border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>Exportar PDF
         </button>
       </div>
 
-      <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
-        <div style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill);overflow-x:auto;max-width:100%">
-          <span style="position:absolute;top:4px;left:4px;width:92px;height:34px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft)"></span>
+      <!-- celular: período na largura toda (quatro partes iguais, sem corte) e os dois filtros lado a lado embaixo -->
+      <div data-rv="" style="{{ filtBox }}">
+        <div style="{{ segBox }}position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill);overflow-x:auto;max-width:100%">
+          <span style="position:absolute;top:4px;left:4px;width:{{ segIndW }};height:34px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft)"></span>
           <sc-for list="{{ periods }}" as="p" hint-placeholder-count="4">
-            <button onClick="{{ p.onClick }}" style="position:relative;width:92px;flex:none;height:34px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ p.color }};transition:color var(--t-micro)">{{ p.label }}</button>
+            <button onClick="{{ p.onClick }}" style="position:relative;width:{{ segBtnW }};flex:{{ segBtnFlex }};height:34px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ p.color }};transition:color var(--t-micro)">{{ p.label }}</button>
           </sc-for>
         </div>
-        <span style="position:relative;display:block">
-          <select onChange="{{ onDoc }}" value="{{ doc }}" aria-label="Profissional" style="height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
-            <option value="all">Todos os profissionais</option>
+        <span style="position:relative;display:block;min-width:0">
+          <select onChange="{{ onDoc }}" value="{{ doc }}" aria-label="Profissional" style="width:{{ selW }};text-overflow:ellipsis;height:42px;padding:{{ selPad }};background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+            <option value="all">{{ todosProf }}</option>
             <option value="helena">Dra. Helena Prado</option>
             <option value="paulo">Dr. Paulo Arantes</option>
             <option value="camila">Dra. Camila Rocha</option>
             <option value="ricardo">Dr. Ricardo Tanaka</option>
           </select>
-          <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+          <span style="position:absolute;right:{{ chevR }};top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
         </span>
-        <span style="position:relative;display:block">
-          <select onChange="{{ onConv }}" value="{{ conv }}" aria-label="Convênio" style="height:42px;padding:0 var(--s10) 0 var(--s4);background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
-            <option value="all">Todos os convênios</option>
+        <span style="position:relative;display:block;min-width:0">
+          <select onChange="{{ onConv }}" value="{{ conv }}" aria-label="Convênio" style="width:{{ selW }};text-overflow:ellipsis;height:42px;padding:{{ selPad }};background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+            <option value="all">{{ todosConv }}</option>
             <option value="part">Particular</option>
             <option value="unimed">Unimed Nacional</option>
             <option value="bradesco">Bradesco Saúde</option>
             <option value="sul">SulAmérica</option>
           </select>
-          <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+          <span style="position:absolute;right:{{ chevR }};top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
         </span>
       </div>
 
@@ -282,11 +284,19 @@ class Component extends DCLogic {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      cabBox: isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s3);row-gap:var(--s2)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)',
+      cabTit: isMobile ? 'display:contents' : 'display:flex;flex-direction:column;gap:var(--s2)',
+      cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;' : '', btnPad: isMobile ? '0 18px' : '0 var(--s6)',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       subtitle: `Clínica Vitta Cardio · ${s.name}`,
       periods: PERIODS.map(([key, label], i) => ({ label, color: i === pi ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ period: key }) })),
-      segX: `translateX(${pi * 92}px)`,
+      segX: isMobile ? `translateX(${pi * 100}%)` : `translateX(${pi * 92}px)`,
+      filtBox: isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)' : 'display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)',
+      segBox: isMobile ? 'grid-column:1 / -1;' : '', segIndW: isMobile ? 'calc((100% - 8px) / 4)' : '92px',
+      segBtnW: isMobile ? 'auto' : '92px', segBtnFlex: isMobile ? '1 1 0' : 'none',
+      selW: isMobile ? '100%' : 'auto', chevR: isMobile ? '12px' : '14px', selPad: isMobile ? '0 34px 0 var(--s3)' : '0 var(--s10) 0 var(--s4)',
+      todosProf: isMobile ? 'Profissionais' : 'Todos os profissionais', todosConv: isMobile ? 'Convênios' : 'Todos os convênios',
       doc, onDoc: e => this.setState({ doc: e.target.value }),
       conv, onConv: e => this.setState({ conv: e.target.value }),
       gridCols: w >= 1100 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',

@@ -73,5 +73,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Todos: os quatro médicos na grade do dia, com rolagem lateral; na Semana, a lista junta todos com o nome do médico em cada consulta.
 - Dia/Semana/Mês ficam ao lado do Hoje; a data desce para a linha de baixo.
 - Rede Neural (Medical AI) no celular: sem o topo (`data-sem-topo` no invólucro do Topbar, regra em `css/app-base.css`); a barra de abas fica, e o topo volta com o menu aberto.
-- Cabeçalho no celular (Agenda, Pacientes e Telemedicina): o botão principal fica na linha do título, à direita; o subtítulo vai embaixo, numa linha só.
+- Kyon Pay no celular: o logo `kyon-pay-curta.png` (794 × 258) com 40px de altura faz as vezes do título; o h1 fica só para leitor de tela.
+- Ações do cabeçalho no celular numa linha só, como na home (Kyon Pay, Faturamento).
+- Cabeçalho no celular (Agenda, Pacientes, Telemedicina e Relatórios): o botão principal fica na linha do título, à direita; o subtítulo vai embaixo, numa linha só.
 - Badge com ícone fixo pode levar `--bi`/`--bd`/`--bpl` direto no style, sem depender do `badges.js`.
