@@ -76,7 +76,7 @@ a:hover{color:var(--blue-h)}
         </sc-if>
         <sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:var(--s6)">
-            <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
+            <div data-cab="8" style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
               <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">API e Integrações</h1>
               <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação.</p>
             </div>
@@ -271,7 +271,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado: this.props.estado ?? 'dados',
       locked, lockOp: locked ? .5 : 1, lockPe: locked ? 'none' : 'auto', lockFilter: locked ? 'grayscale(1)' : 'none',
       docs: { text: 'Endereço base: https://api.kyon.med/v1', tone: 'plain', cta: 'Abrir documentação' },

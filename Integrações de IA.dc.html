@@ -102,7 +102,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado, showNote: estado !== 'desconectado',
       items: [
         { title: 'Anthropic', meta: 'Usado em /conduta e /laudo', badge: 'Conectado', tone: 'ok', errorBadge: 'Chave recusada', errorTone: 'danger',

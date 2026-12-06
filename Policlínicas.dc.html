@@ -192,7 +192,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado: this.props.estado ?? 'dados',
       // contadores e pills saem dos próprios cards
       counters: [{ value: String(by('Ativa')), label: by('Ativa') === 1 ? 'clínica ativa' : 'clínicas ativas' }, { value: '44', label: 'médicos somados' }, { value: 'R$ 1,09 mi', label: 'de receita estimada no mês' }],

@@ -64,7 +64,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </sc-if>
     <main style="width:100%;max-width:820px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
-      <div style="display:flex;flex-direction:column;gap:var(--s2)">
+      <div data-cab="8" style="display:flex;flex-direction:column;gap:var(--s2)">
         <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Ativar o Kyon Pay</h1>
         <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">O cadastro que a clínica preenche uma vez para receber Pix, cartão e boleto direto na conta da empresa.</p>
       </div>
@@ -189,7 +189,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(x => ({ menuOpen: !x.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       isSteps: st === 'cadastro', isReview: st === 'analise', isPending: st === 'pendencia',
       steps: STEPS.map((x, i) => ({ label: x.label, bar: i <= step ? 'var(--blue)' : 'var(--hair)', color: i === step ? 'var(--ink)' : 'var(--muted)', weight: i === step ? 600 : 400 })),
       twoCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',

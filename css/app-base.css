@@ -102,6 +102,9 @@ a:hover{color:var(--blue-h)}
 ::selection{background:color-mix(in oklab,var(--blue) 22%,transparent)}
 :where(input,textarea,[contenteditable]){caret-color:var(--blue)}
 :where(button,a,[role="button"],[role="tab"]){-webkit-tap-highlight-color:transparent}
+/* Cabeçalho das telas (título, subtítulo, ações): a partir de 768px fica no meio do vão, 24px de respiro em cima (padding da tela)
+   e 32px até o bloco seguinte. data-cab é o que falta sobre o gap da coluna de cada tela (24 → 8, 20 → 12, 48 → -16). */
+@media (min-width:768px){[data-cab="8"]{margin-bottom:8px}[data-cab="12"]{margin-bottom:12px}[data-cab="16"]{margin-bottom:16px}[data-cab="-16"]{margin-bottom:-16px}}
 
 /* Esqueleto de carregamento. Único no produto: js/esqueleto.js monta o HTML, a forma é esta.
    Geometria do shell atual: topo de 64px (compacto abaixo de 768, largo a partir daí), barra de abas de 56px + área segura

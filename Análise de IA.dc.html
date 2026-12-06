@@ -64,7 +64,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </sc-if>
     <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s5)">
+      <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s5)">
         <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
           <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Análise de IA</h1>
           <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">Como a inteligência está trabalhando na clínica: o que o agente resolve, o que passa para a equipe e quanto os médicos ajustam as sugestões.</p>
@@ -214,7 +214,7 @@ class Component extends DCLogic {
       rootRef: this.rootRef,
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       isEmpty: st === 'vazio', isLoading: st === 'carregando', isData: st === 'dados', sk: [1, 2, 3, 4],
       twoCols: w >= 1100 ? 'minmax(0,1.6fr) minmax(0,1fr)' : 'minmax(0,1fr)',
       kpis: [['Conversas atendidas pelo agente',conv.toLocaleString('pt-BR'),'+12% nas duas semanas anteriores','var(--ok-text)'],['Taxa de agendamento','38%','Das conversas que pediram horário','var(--muted)'],['Passagens para a equipe',pass.toLocaleString('pt-BR'),`${Math.round(pass / conv * 100)}% das conversas`,'var(--muted)'],['Sugestões clínicas aceitas',`${accPct}%`,`De ${uses} saídas do Rede Neural`,'var(--muted)']].map(([label, value, note, noteColor]) => ({ label, value, note, noteColor })),

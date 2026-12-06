@@ -64,7 +64,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </sc-if>
     <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
-      <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
+      <div data-cab="8" style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
         <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Armazenamento</h1>
         <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">O espaço que os exames, documentos e gravações de teleconsulta ocupam, e por quanto tempo cada um fica guardado.</p>
       </div>
@@ -193,7 +193,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       isAlert: alert, used: fmt(total), pct: Math.round(total / 200 * 100) + '%', pctColor: alert ? 'var(--warn)' : 'var(--muted)',
       segs: TYPES.map(t => ({ w: (t[2] / 200 * 100).toFixed(2) + '%', c: t[3] })),
       types: TYPES.map(([label, count, size, c], i) => ({ label, count, c, size: fmt(size), pct: Math.round(size / total * 100) + '%', border: i ? '1px solid var(--line)' : '1px solid var(--line)' })),

@@ -68,7 +68,7 @@ a:hover{color:var(--blue-h)}
     <main style="width:100%;max-width:1120px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
 
       <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
           <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:640px">
             <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Meus Formulários</h1>
             <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Cada formulário cadastra uma unidade de atendimento e configura o agente de IA que responde por ela no WhatsApp.</p>
@@ -441,7 +441,7 @@ class Component extends DCLogic {
       stepCols: s.w >= 1100 ? 'repeat(6,minmax(0,1fr))' : s.w >= 560 ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(s.w) : s.w < 1024), menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(s.w) : s.w < 1024), collapsed: s.w < 1024,
       toggleMenu: () => this.setState(x => ({ menuOpen: !x.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 16px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 16px 48px' : '24px 32px 64px',
       cols2: narrow ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))', cols3: isMobile ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
       dayCols: isMobile ? 'minmax(0,1fr)' : '180px minmax(0,1fr)', mediaCols: narrow ? 'minmax(0,1fr)' : 'minmax(0,1fr) 304px',
       illusSize: isMobile ? '120px' : '160px',

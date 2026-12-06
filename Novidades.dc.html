@@ -65,7 +65,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </sc-if>
     <main style="width:100%;max-width:880px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3) var(--s5)">
+      <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s3) var(--s5)">
         <div style="display:flex;flex-direction:column;gap:var(--s2)">
           <img src="ilustracoes/novidades.svg" alt="" aria-hidden="true" width="160" height="160" style="display:block;width:clamp(120px,12vw,160px);height:clamp(120px,12vw,160px)"></img>
           <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Novidades</h1>
@@ -113,7 +113,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       items, hasUnread: items.some(i => i.unread),
       readAll: () => this.setState({ read: { 0: true, 1: true, 2: true, 3: true, 4: true } })
     };

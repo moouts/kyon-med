@@ -73,7 +73,7 @@ a:hover{color:var(--blue-h)}
 
     <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s12)">
 
-      <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:720px">
+      <div data-cab="-16" style="display:flex;flex-direction:column;gap:var(--s2);max-width:720px">
         <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
           <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Estados</span></span>
           <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">do</span></span>
@@ -322,7 +322,7 @@ class Component extends DCLogic {
       rootRef: this.rootRef,
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
-      mainPad: isMobile ? '24px 20px 96px' : '40px 32px 96px',
+      mainPad: isMobile ? '24px 20px 96px' : '24px 32px 96px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       loading, loaded: !loading,

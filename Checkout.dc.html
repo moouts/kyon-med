@@ -66,7 +66,7 @@ a:hover{color:var(--blue-h)}
     </sc-if>
     <main style="width:100%;max-width:1160px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
       <a href="Planos.dc.html" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:32px;font-size:15px;font-weight:500"><span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/16px 16px no-repeat;mask:url(icones/chevron-left.svg) center/16px 16px no-repeat"></span>Planos</a>
-      <div style="display:flex;flex-direction:column;gap:var(--s2)">
+      <div data-cab="8" style="display:flex;flex-direction:column;gap:var(--s2)">
         <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ heading }}</h1>
         <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted)">Revise o que muda e como vai pagar. Nada é cobrado antes de você confirmar.</p>
       </div>
@@ -203,7 +203,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '32px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       heading: first ? 'Contratar o Growth' : 'Trocar para o Growth',
       cols: w >= 1000 ? 'minmax(0,1fr) minmax(0,1fr)' : 'minmax(0,1fr)',
       currentName: first ? 'Teste' : 'Starter',

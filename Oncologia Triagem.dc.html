@@ -108,7 +108,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '20px 20px 48px' : '32px 32px 64px',
+      mainPad: isMobile ? '20px 20px 48px' : '24px 32px 64px',
       estado: this.props.estado ?? 'dados',
       counters: [{ value: '214', label: 'com prazo vencido', color: 'danger' }, { value: '168', label: 'com menos de 15 dias', color: 'warn' }, { value: '702', label: 'em triagem' }],
       pills: [{ label: 'Todos', count: 702, on: true }, { label: 'Vencidos', count: 214 }, { label: 'Menos de 15 dias', count: 168 }, { label: '15 a 60 dias', count: 320 }],

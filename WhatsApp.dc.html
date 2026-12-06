@@ -310,7 +310,7 @@ class Component extends DCLogic {
       ...this.waTabs(),
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado,
       items: [
         { title: '+55 11 3051-7720', meta: 'Clínica Vitta Cardio · recepção', badge: 'Conectado', tone: 'ok', errorBadge: 'Desconectado', errorTone: 'danger',

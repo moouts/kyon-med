@@ -101,7 +101,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado: this.props.estado ?? 'dados',
       empty: { title: 'Primeiro, quando a clínica abre', text: 'Defina os dias e horários de funcionamento. Depois disso, cada médico ganha sua grade e a agenda começa a aceitar consultas.', cta: 'Definir horário de funcionamento' },
       groups: [

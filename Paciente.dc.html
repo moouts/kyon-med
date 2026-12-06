@@ -307,7 +307,7 @@ class Component extends DCLogic {
       rootRef: this.rootRef, navRef: this.navRef, indRef: this.indRef,
       isMobile, abas, showSidebar: !abas, menuOpen: abas && menuOpen,
       collapsed: !!this.props.collapsed,
-      mainPad: isMobile ? '28px 20px calc(56px + 56px + env(safe-area-inset-bottom))' : abas ? '48px 32px calc(72px + 56px + env(safe-area-inset-bottom))' : '48px 32px 72px',
+      mainPad: isMobile ? '28px 20px calc(56px + 56px + env(safe-area-inset-bottom))' : abas ? '24px 32px calc(72px + 56px + env(safe-area-inset-bottom))' : '24px 32px 72px',
       // barra de abas fixa no rodapé no celular, tablet/iPad e app instalado (no navegador do computador, o trilho); Mais abre o menu
       tabs: [['inicio','Início','house'],['consultas','Consultas','calendar-check'],['exames','Exames','flask-conical'],['prescricoes','Receitas','pill'],['mais','Mais','menu']].map(([k, label, icon]) => { const ac = menuOpen ? k === 'mais' : k === section; return { label, tour: TOUR_ABA[k] || '', on: k === section, aceso: ac ? '1' : '0', color: ac ? 'var(--blue)' : 'var(--muted)', mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', maskF: 'url(' + kyonCheio(icon) + ') center/24px 24px no-repeat', fo: ac ? 1 : 0, go: e => { this.pular(e && e.currentTarget); if (k === 'mais') this.setState(s => ({ menuOpen: !s.menuOpen })); else go(k); } }; }),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),

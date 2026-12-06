@@ -64,7 +64,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </sc-if>
     <main style="width:100%;max-width:1312px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s5)">
+      <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s5)">
         <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
           <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Usuários e Permissões</h1>
           <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">Quem da sua equipe acessa quais clínicas da carteira, e com qual nível. A equipe de cada clínica é gerida dentro dela.</p>
@@ -214,7 +214,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       legend: [['Leitura','vê tudo, não altera'],['Operação','agenda, pacientes e conversas'],['Administração','tudo, inclusive equipe e financeiro']].map(([k, v]) => ({ k, v })),
       isEmpty: empty, showMatrix: !empty && !isMobile, showList: !empty && isMobile,
       clinics: CLINICS, gridCols: `minmax(200px,1.3fr) repeat(${CLINICS.length},minmax(140px,1fr))`, minW: (200 + CLINICS.length * 152 + 48) + 'px',

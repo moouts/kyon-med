@@ -107,7 +107,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado: this.props.estado ?? 'dados',
       // "Novo formulário" e "Gerar com IA" saíram: o construtor e o gerador desta versão só existem em arquivo/ (davam 404)
       pills: [{ label: 'Todos', on: true }, { label: 'Anamnese', count: 3 }, { label: 'Consentimento', count: 1 }, { label: 'Triagem', count: 1 }, { label: 'Pesquisa', count: 1 }],

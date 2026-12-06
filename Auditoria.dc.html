@@ -111,7 +111,7 @@ class Component extends DCLogic {
     return {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      mainPad: isMobile ? 'var(--s6) var(--s5) var(--s12)' : 'var(--s10) var(--s8) var(--s16)',
+      mainPad: isMobile ? 'var(--s6) var(--s5) var(--s12)' : 'var(--s6) var(--s8) var(--s16)',
       estado: this.props.estado ?? 'dados',
       counters: [{ value: '3.412', label: 'registros em novembro' }, { value: '27', label: 'ações sensíveis', color: 'warn' }],
       pills: [{ label: 'Tudo', on: true }, { label: 'Sensíveis', count: 27 }, { label: 'Prontuário', count: 1204 }, { label: 'Permissões', count: 6 }, { label: 'Exportações', count: 4 }],
