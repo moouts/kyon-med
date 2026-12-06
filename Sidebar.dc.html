@@ -53,9 +53,9 @@ a:hover{color:var(--blue-h)}
     <sc-if value="{{ showLogo }}" hint-placeholder-val="{{ true }}">
       <div ref="{{ logoBoxRef }}" style="position:relative;height:64px;flex:none">
         <a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="position:absolute;top:19px;left:0;width:{{ logoAW }};height:26px;display:block">
-          <img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="" aria-hidden="{{ hideClaro }}" width="153" height="26" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:0;left:24px;display:block;width:153px;height:26px;max-width:none;opacity:{{ opClaro }};transition:opacity .16s var(--e-soft);pointer-events:{{ peClaro }}"></img>
-          <img src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="" aria-hidden="{{ hideEscuro }}" width="153" height="26" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:0;left:24px;display:block;width:153px;height:26px;max-width:none;opacity:{{ opEscuro }};transition:opacity .16s var(--e-soft);pointer-events:{{ peEscuro }}"></img>
-          <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="{{ hideRail }}" width="31" height="22" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:0;left:20.5px;display:block;width:31px;height:22px;max-width:none;opacity:{{ opRail }};transition:opacity .16s var(--e-soft);pointer-events:{{ peRail }}"></img>
+          <img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="" aria-hidden="{{ hideClaro }}" width="153" height="26" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:0;left:20.5px;display:block;width:151.01px;height:25.683px;max-width:none;opacity:{{ opClaro }};transition:opacity .16s var(--e-soft);pointer-events:{{ peClaro }}"></img>
+          <img src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="" aria-hidden="{{ hideEscuro }}" width="153" height="26" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:0;left:20.5px;display:block;width:151.01px;height:25.683px;max-width:none;opacity:{{ opEscuro }};transition:opacity .16s var(--e-soft);pointer-events:{{ peEscuro }}"></img>
+          <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="{{ hideRail }}" width="31" height="22" loading="eager" decoding="sync" fetchpriority="high" style="position:absolute;top:0;left:20.5px;display:block;width:31.258px;height:22px;max-width:none;opacity:{{ opRail }};transition:opacity .16s var(--e-soft);pointer-events:{{ peRail }}"></img>
         </a>
       </div>
     </sc-if>
@@ -770,12 +770,14 @@ class Component extends DCLogic {
       scrimOn: sheetNav && !full,
       closeSheetNav: () => this.setState({ sheetNav: false }),
       onEnter: this.onEnter, onLeave: this.onLeave, onFocusIn: this.onFocusIn, onFocusOut: this.onFocusOut, onRailTap: this.onRailTap,
-      showLogo: !full, logoBoxRef: this.logoBoxRef, logoAW: expanded ? '177px' : '72px',
+      showLogo: !full, logoBoxRef: this.logoBoxRef, logoAW: expanded ? '172px' : '72px',
       ...(() => {
         const esc = P.tema === 'escuro';
         const v = { Claro: expanded && !esc, Escuro: expanded && esc, Rail: !expanded };
         const o = {};
-        for (const k in v) { o['op' + k] = v[k] ? 1 : 0; o['pe' + k] = v[k] ? 'auto' : 'none'; o['hide' + k] = v[k] ? 'false' : 'true'; }
+        // o símbolo do logo completo fica no canto esquerdo do PNG (314 × 221 de 1517 × 258) e tem o mesmo azul do símbolo solto:
+        // os dois na mesma escala (22/221) e no mesmo ponto, o símbolo fica sempre aceso por baixo e só o nome entra por cima — nada se mexe ao abrir
+        for (const k in v) { o['op' + k] = v[k] || k === 'Rail' ? 1 : 0; o['pe' + k] = v[k] ? 'auto' : 'none'; o['hide' + k] = v[k] ? 'false' : 'true'; }
         this._logoKey = (expanded ? 1 : 0) + (esc ? 'e' : 'c');
         return o;
       })(),

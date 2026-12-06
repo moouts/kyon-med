@@ -1,12 +1,16 @@
 // Esqueleto de carregamento. A forma vive em css/app-base.css (.kyon-sk); aqui só o HTML e o tempo.
-// Geometria igual ao shell atual: topo de 64px (compacto abaixo de 768: logo, busca e sino; largo: busca, sino, clínica e conta),
-// barra de abas no rodapé no celular, tablet/iPad e app instalado; trilho de 72px à esquerda no navegador do computador. A aba acesa é a que a pessoa acabou de tocar (sessionStorage, gravado pelo Topbar)
-// ou, sem isso, a da própria tela; assim a troca de aba continua do toque até a tela pronta.
+// Duas formas:
+// - Planta da tela (a partir da segunda visita): ao sair, o esqueleto mede a tela pronta (caixas com fundo ou borda, ícones,
+//   imagens, linhas de texto) e guarda no localStorage (kyon-sk:<tela>). Na próxima carga desenha exatamente essa planta, no
+//   mesmo lugar e tamanho, e a troca para a tela pronta não tem degrau. Só vale com a mesma largura, altura e casca (trilho/abas).
+// - Genérica (primeira visita ou janela de outro tamanho): topo de 64px, trilho de 72px no navegador do computador ou barra de
+//   abas no celular, tablet/iPad e app instalado; cabeçalho a 24px do topo e coluna de 1312px, como as telas.
+// A aba acesa é a que a pessoa acabou de tocar (sessionStorage, gravado pelo Topbar) ou, sem isso, a da própria tela.
 // Mín. 250ms, máx. 3000ms; sai com a casca montada e o layout parado (sai também por CSS se os timers morrerem). Saída: opacity .2s, sem deslocamento.
 (function () {
   if (window.kyonEsqueleto !== undefined) return;
   var d = document, t0 = performance.now(), gone = false, el = null, lk = null;
-  var W = window.innerWidth, mobile = W < 768;
+  var W = window.innerWidth, H = window.innerHeight, mobile = W < 768;
   // mesma regra de js/tema.js (kyonAbas), que pode ainda não ter carregado: barra de abas no celular, tablet/iPad e app instalado; trilho no navegador do computador
   var abas = (function () {
     if (window.kyonAbas) return window.kyonAbas(W);
@@ -19,25 +23,61 @@
   var cas = ' ' + ((me && me.getAttribute('data-casca')) || '') + ' ';
   var querTop = cas.indexOf(' topbar ') > -1;
   var b = function (cls, style) { return '<i class="kyon-sk__b ' + cls + '"' + (style ? ' style="' + style + '"' : '') + '></i>'; };
+  var LOGO = 'marca/kyon-simbolo-azul.png?v=20261121c';
 
   // aba acesa: mesma ordem do Topbar (ABAS); o Topbar grava o índice ao tocar numa aba
   var tela = decodeURIComponent(location.pathname.split('/').pop() || '').normalize('NFC').replace(/\.dc\.html$/, '');
   var ABA = { 'Dashboard Clínica': 0, 'Gestor Dashboard': 0, 'Painel Administrativo': 0, 'Paciente': 0, 'Agenda': 1, 'Policlínicas': 1, 'Policlínica': 1, 'Oncologia': 1,
     'CRM WhatsApp': 2, 'WhatsApp': 2, 'Atendimentos': 2, 'Planos e Slots': 2, 'Oncologia Triagem': 2, 'Pacientes': 3, 'Ficha do Paciente': 3, 'Prontuário': 3, 'Agente da Plataforma': 3 };
-  var atual = tela in ABA ? ABA[tela] : 4;
+  var atual = tela in ABA ? ABA[tela] : 4, tocou = false;
   try {
     var g = JSON.parse(sessionStorage.getItem('kyon-aba') || 'null');
-    if (g && Date.now() - g.t < 5000 && g.tela === tela) atual = g.i;
+    if (g && Date.now() - g.t < 5000 && g.tela === tela) { tocou = g.i !== atual; atual = g.i; }
   } catch (e) {}
 
+  var CHAVE = 'kyon-sk:' + tela, VERSAO = 3;
+  var planta = null;
+  try {
+    var p = JSON.parse(localStorage.getItem(CHAVE) || 'null');
+    if (p && p.v === VERSAO && p.W === W && p.H === H && p.abas === abas && p.top === querTop) planta = p;
+  } catch (e) {}
+  // tocou numa aba diferente da que a tela acende: a planta traria a aba antiga acesa; a genérica acende a tocada
+  if (tocou && abas) planta = null;
+
+  // ---------- planta medida ----------
+  var px = function (n) { return n + 'px'; };
+  var desenharPlanta = function (p) {
+    var h = '';
+    // caixas: 0 superfície, 1 tinta (botão, chip, item aceso), 2 só borda, 3 fio. Todo fio do esqueleto sai em --line, o tom mais claro: nada de traço escuro
+    p.c.forEach(function (c) {
+      var pos = 'left:' + px(c[0]) + ';top:' + px(c[1]) + ';width:' + px(c[2]) + ';height:' + px(c[3]) + ';border-radius:' + px(c[4]);
+      var bd = c[6] ? ['top', 'right', 'bottom', 'left'].map(function (s, i) { return c[6] & (1 << i) ? 'border-' + s + ':1px solid var(--line);' : ''; }).join('') : '';
+      if (c[5] === 0) h += '<i class="kyon-sk__c" style="' + pos + ';background:var(--surface);' + bd + '"></i>';
+      else if (c[5] === 1) h += '<i class="kyon-sk__b kyon-sk__c" style="' + pos + ';--sk-c:var(--' + (c[7] ? 'ice' : 'ice-2') + ');' + bd + '"></i>';
+      else if (c[5] === 2) h += '<i class="kyon-sk__c" style="' + pos + ';' + (bd || 'border:1px solid var(--line);') + '"></i>';
+      else h += '<i class="kyon-sk__c" style="' + pos + ';background:var(--line)"></i>';
+    });
+    // imagens: as da marca são o próprio arquivo, no mesmo tamanho; as outras (foto, avatar) viram bloco
+    p.m.forEach(function (m) {
+      if (m[5]) h += '<img class="kyon-sk__c" src="' + m[5] + '" alt="" width="' + m[6] + '" height="' + m[7] + '" style="left:' + px(m[0]) + ';top:' + px(m[1]) + ';width:' + px(m[2]) + ';height:' + px(m[3]) + ';max-width:none">';
+      else h += '<i class="kyon-sk__b kyon-sk__c" style="left:' + px(m[0]) + ';top:' + px(m[1]) + ';width:' + px(m[2]) + ';height:' + px(m[3]) + ';border-radius:' + px(m[4]) + ';--sk-c:var(--' + (m[8] ? 'ice' : 'ice-2') + ')"></i>';
+    });
+    // ícones e linhas de texto: barra arredondada no lugar exato
+    p.i.concat(p.t).forEach(function (t) {
+      h += '<i class="kyon-sk__b kyon-sk__c" style="left:' + px(t[0]) + ';top:' + px(t[1]) + ';width:' + px(t[2]) + ';height:' + px(t[3]) + ';border-radius:' + px(t[4]) + ';--sk-c:var(--' + (t[5] ? 'ice' : 'ice-2') + ')"></i>';
+    });
+    return h;
+  };
+
+  // ---------- genérica ----------
   var topo, corpo, barra = '', trilho = '';
   if (mobile) {
-    topo = '<div class="kyon-sk__top"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" width="34" height="24">' +
+    topo = '<div class="kyon-sk__top"><img src="' + LOGO + '" alt="" width="34" height="24">' +
       '<span class="kyon-sk__dir">' + b('kyon-sk__bola', 'width:22px;height:22px') + '<span style="width:22px"></span>' + b('kyon-sk__bola', 'width:22px;height:22px') + '<span style="width:10px"></span></span></div>';
   } else {
-    topo = '<div class="kyon-sk__top">' + b('kyon-sk__busca') + '<span class="kyon-sk__dir">' + b('kyon-sk__bola') + '<i class="kyon-sk__fio"></i>' +
-      b('kyon-sk__pilula', W >= 1000 ? '' : 'width:72px') + '<span class="kyon-sk__conta">' + b('kyon-sk__avatar') +
-      (W >= 1180 ? '<span class="kyon-sk__nome">' + b('kyon-sk__l', 'width:84px') + b('kyon-sk__l', 'width:150px;height:8px') + '</span>' : '') + '</span></span></div>';
+    topo = '<div class="kyon-sk__top">' + b('kyon-sk__busca') + '<span class="kyon-sk__dir">' + b('kyon-sk__sino') + '<i class="kyon-sk__fio"></i>' +
+      (W >= 1000 ? b('kyon-sk__pilula') : b('kyon-sk__pilula', 'width:44px')) + '<span class="kyon-sk__conta">' + b('kyon-sk__avatar') +
+      (W >= 1180 ? '<span class="kyon-sk__nome">' + b('kyon-sk__l', 'width:81px;height:10px') + b('kyon-sk__l', 'width:186px;height:9px') + '</span>' + b('kyon-sk__seta') : '') + '</span></span></div>';
   }
   // linhas de lista com larguras variadas, para não parecer carimbo
   var linhas = function (k, larg) {
@@ -58,19 +98,137 @@
     '<div class="kyon-sk__acoes">' + b('kyon-sk__btn kyon-sk__btn--claro') + b('kyon-sk__btn') + '</div></div>' +
     '<div class="kyon-sk__grade">' + painel(false, 7) + painel(true, 5) + '</div></div>';
   if (querTop && !abas) {
-    trilho = '<div class="kyon-sk__trilho"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" width="34" height="24">';
-    for (var r = 0; r < 8; r++) trilho += b('kyon-sk__ico' + (r === Math.min(atual, 4) ? ' is-atual' : ''));
+    // trilho igual ao da Sidebar: símbolo 31,26 × 22 em (20,5; 19); itens de 47 × 44 em x 12 com ícone de 20 no meio; fio depois do fixado
+    var Y = [64, 125, 194, 240, 286, 332, 378, 424, 493, 539, 585, 654, 700, 746, 815];
+    var ITEM = { 'Dashboard Clínica': 1, 'Consultas': 2, 'Pacientes': 3, 'Ficha do Paciente': 3, 'Prontuário': 3, 'Agenda': 4, 'Sala de Espera': 5, 'Telemedicina': 6, 'Telemedicina Sala': 6,
+      'Análise de IA': 7, 'WhatsApp': 8, 'CRM WhatsApp': 9, 'Atendimentos': 10, 'Kyon Pay': 11, 'Faturamento': 12, 'Relatórios': 13, 'Formulários': 14, 'Chat da Equipe': 0 };
+    var on = tela in ITEM ? ITEM[tela] : -1, limite = H - 120;
+    trilho = '<div class="kyon-sk__trilho"><img src="' + LOGO + '" alt="" width="31" height="22">';
+    Y.forEach(function (y, k) { if (y + 44 <= limite) trilho += '<span class="kyon-sk__item' + (k === on ? ' is-atual' : '') + '" style="top:' + y + 'px">' + b('kyon-sk__ico') + '</span>'; });
+    trilho += '<i class="kyon-sk__sep" style="top:116px"></i>';
+    [102, 56].forEach(function (y) { trilho += '<span class="kyon-sk__item" style="top:' + (H - y) + 'px">' + b('kyon-sk__ico') + '</span>'; });
     trilho += '</div>';
   } else if (querTop) {
     barra = '<div class="kyon-sk__abas">';
     for (var t = 0; t < 5; t++) barra += '<span class="kyon-sk__aba' + (t === atual ? ' is-atual' : '') + '">' + b('kyon-sk__ico') + b('kyon-sk__l') + '</span>';
     barra += '</div>';
   }
-  var html = trilho + topo + corpo + barra;
+  var html = planta ? desenharPlanta(planta) + desenharPlanta(planta.s) + desenharPlanta(planta.f) : trilho + topo + corpo + barra;
+
+  // ---------- medir a tela pronta ----------
+  var cor = function (v) { var s = d.createElement('i'); s.style.color = v; s.style.display = 'none'; d.body.appendChild(s); var c = getComputedStyle(s).color; s.remove(); return c; };
+  var transparente = function (c) { return !c || c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c); };
+  var MOTION = '[data-rv],[data-tfa],[data-tx]';
+  var medir = function () {
+    try {
+      if (!d.body || window.innerWidth !== W || window.innerHeight !== H) return;
+      var se = d.scrollingElement || d.documentElement;
+      if (se.scrollTop > 0) return;
+      // barra lateral aberta (empurra ou cobre a tela): mede outra hora
+      var tb = d.querySelector('[data-kyon-shell="topbar"]');
+      if (querTop && !tb) return;
+      if (!abas && tb && Math.round(tb.getBoundingClientRect().left) !== 72) return;
+      var hit = d.elementFromPoint(100, Math.round(H / 2));
+      if (hit && hit.closest('[data-kyon-shell="sidebar"]')) return;
+      var SF = cor('var(--surface)'), ICE = cor('var(--ice)'), HAIR = cor('var(--hair)');
+      // três camadas, na ordem em que a tela empilha: o fluxo, o que gruda (sticky: topo, coluna de horas) e o que é fixo (barra de abas), que cobre o que passa por baixo
+      var nova = function () { return { c: [], m: [], i: [], t: [] }; };
+      var B = nova(), S = nova(), F = nova(), n = 0;
+      var clipa = function (a, c) { var x = Math.max(a[0], c[0]), y = Math.max(a[1], c[1]), r = Math.min(a[0] + a[2], c[0] + c[2]), bt = Math.min(a[1] + a[3], c[1] + c[3]); return r - x > 0.5 && bt - y > 0.5 ? [x, y, r - x, bt - y] : null; };
+      var raio = function (cs, w, h) { return Math.round(Math.min(parseFloat(cs.borderTopLeftRadius) || 0, w / 2, h / 2)); };
+      var R = Math.round;
+      var andar = function (e, clip, dx, dy, emSf, emTinta, A) {
+        if (++n > 4000) return;
+        if (e.classList && e.classList.contains('kyon-sk')) return;
+        if (e.hasAttribute('data-kyon-tour') || e.getAttribute('role') === 'tooltip' || e.id === 'kyon-tour') return;
+        var cs = getComputedStyle(e);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return;
+        if (cs.opacity === '0' && !e.matches(MOTION)) return;
+        // entrada do motion.js (translate) ainda andando: mede onde vai assentar
+        var tr = cs.translate;
+        if (tr && tr !== 'none') {
+          var q = tr.split(' ');
+          var tx = q[0] || '0', ty = q[1] || '0';
+          dx += /%$/.test(tx) ? parseFloat(tx) * e.offsetWidth / 100 : parseFloat(tx) || 0;
+          dy += /%$/.test(ty) ? parseFloat(ty) * e.offsetHeight / 100 : parseFloat(ty) || 0;
+        }
+        if (cs.position === 'fixed') clip = [0, 0, W, H];
+        if (cs.position === 'sticky' && A === B) A = S;
+        else if (cs.position === 'fixed') A = F;
+        var r = e.getBoundingClientRect(), box = [r.left - dx, r.top - dy, r.width, r.height];
+        var vis = clipa(box, clip), tag = e.tagName;
+        if (vis && r.width >= 1 && r.height >= 1) {
+          var bg = cs.backgroundColor, temBg = !transparente(bg);
+          var bw = [cs.borderTopWidth, cs.borderRightWidth, cs.borderBottomWidth, cs.borderLeftWidth].map(parseFloat);
+          var bc = [cs.borderTopColor, cs.borderRightColor, cs.borderBottomColor, cs.borderLeftColor];
+          var mask = 0, hair = 0;
+          for (var k = 0; k < 4; k++) if (bw[k] >= 1 && cs['border' + ['Top', 'Right', 'Bottom', 'Left'][k] + 'Style'] !== 'none' && !transparente(bc[k])) { mask |= 1 << k; if (bc[k] === HAIR) hair = 1; }
+          if (tag === 'IMG' || tag === 'IMAGE-SLOT' || tag === 'VIDEO' || tag === 'CANVAS' || tag === 'PICTURE') {
+            if (!emTinta && A.m.length < 80) {
+              var src = tag === 'IMG' && /marca\//.test(e.getAttribute('src') || '') ? e.getAttribute('src') : '';
+              A.m.push([+box[0].toFixed(2), +box[1].toFixed(2), +box[2].toFixed(3), +box[3].toFixed(3), raio(cs, r.width, r.height), src, e.getAttribute('width') || '', e.getAttribute('height') || '', emSf ? 1 : 0]);
+            }
+            return;
+          }
+          if (tag === 'svg' || tag === 'SVG') {
+            if (!emTinta && r.width <= 48 && r.height <= 48 && A.i.length < 200) A.i.push([R(vis[0]), R(vis[1]), R(vis[2]), R(vis[3]), Math.min(6, R(vis[2] / 2)), emSf ? 1 : 0]);
+            return;
+          }
+          var fino = r.width <= 2 || r.height <= 2;
+          if (temBg && emTinta) { /* dentro de botão ou chip pintado: o bloco já representa tudo */ }
+          else if (temBg && A.c.length < 400) {
+            if (fino) A.c.push([R(vis[0]), R(vis[1]), Math.max(1, R(vis[2])), Math.max(1, R(vis[3])), 0, 3, 0, 0, bg === HAIR ? 1 : 0]);
+            else if (bg === SF) { A.c.push([R(vis[0]), R(vis[1]), R(vis[2]), R(vis[3]), raio(cs, r.width, r.height), 0, mask, 0, hair]); emSf = true; emTinta = false; }
+            else if (bg !== ICE || emSf) {
+              // ícone desenhado por máscara (quadrado pintado de até 28px): canto de ícone, não quadrado seco
+              var rr = raio(cs, r.width, r.height); if (r.width <= 28 && r.height <= 28) rr = Math.max(rr, Math.min(6, R(r.width / 2)));
+              A.c.push([R(vis[0]), R(vis[1]), R(vis[2]), R(vis[3]), rr, 1, mask, emSf ? 1 : 0, hair]); emTinta = true;
+            }
+          } else if (mask && !fino && r.width >= 20 && r.height >= 20 && A.c.length < 400 && !emTinta) {
+            A.c.push([R(vis[0]), R(vis[1]), R(vis[2]), R(vis[3]), raio(cs, r.width, r.height), 2, mask, 0, hair]);
+          } else if (mask && A.c.length < 400 && !emTinta) {
+            // fio feito de borda (topo, trilho, divisórias): uma linha de 1px no lado certo
+            for (var s = 0; s < 4; s++) if (mask & (1 << s)) {
+              var L = s === 3 ? box[0] : s === 1 ? box[0] + box[2] - 1 : box[0], Tt = s === 0 ? box[1] : s === 2 ? box[1] + box[3] - 1 : box[1];
+              var lw = s % 2 ? 1 : box[2], lh = s % 2 ? box[3] : 1, f = clipa([L, Tt, lw, lh], clip);
+              if (f) A.c.push([R(f[0]), R(f[1]), Math.max(1, R(f[2])), Math.max(1, R(f[3])), 0, 3, 0, 0, bc[s] === HAIR ? 1 : 0]);
+            }
+          }
+        } else if (cs.overflow !== 'visible' && !vis) return;
+        if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') { clip = clipa(box, clip); if (!clip) return; }
+        // texto direto deste elemento: uma barra por linha, da altura do miolo da letra
+        var fs = parseFloat(cs.fontSize) || 16, alt = Math.max(6, R(fs * .72));
+        for (var c = e.firstChild; c; c = c.nextSibling) {
+          if (c.nodeType === 1) { andar(c, clip, dx, dy, emSf, emTinta, A); continue; }
+          if (c.nodeType !== 3 || emTinta || !c.nodeValue.trim() || A.t.length >= 400 || cs.color === 'rgba(0, 0, 0, 0)') continue;
+          var rg = d.createRange(); rg.selectNodeContents(c);
+          var rs = rg.getClientRects();
+          for (var j = 0; j < rs.length; j++) {
+            var lr = rs[j]; if (lr.width < 3) continue;
+            var y = lr.top - dy + (lr.height - alt) / 2, f2 = clipa([lr.left - dx, y, lr.width, alt], clip);
+            if (!f2) continue;
+            var ult = A.t[A.t.length - 1];
+            // mesma linha, emendado (negrito no meio da frase): estica a barra anterior
+            if (ult && Math.abs(ult[1] - R(f2[1])) <= 2 && ult[3] === R(f2[3]) && f2[0] - (ult[0] + ult[2]) < fs * .6 && f2[0] >= ult[0]) { ult[2] = R(f2[0] + f2[2] - ult[0]); continue; }
+            A.t.push([R(f2[0]), R(f2[1]), R(f2[2]), R(f2[3]), R(alt / 2), emSf ? 1 : 0]);
+          }
+        }
+      };
+      andar(d.body, [0, 0, W, H], 0, 0, false, false, B);
+      if (!B.c.length && !B.t.length) return;
+      localStorage.setItem(CHAVE, JSON.stringify({ v: VERSAO, W: W, H: H, abas: abas, top: querTop, c: B.c, m: B.m, i: B.i, t: B.t, s: S, f: F }));
+    } catch (e) {}
+  };
 
   window.kyonEsqueleto = true;
-  var out = function () {
+  // a tela nasce onde o esqueleto desenhou: a entrada do motion.js só acende (opacidade), sem subir; regra em css/app-base.css
+  d.documentElement.classList.add('kyon-sk-entrada');
+  var out = function (pronto) {
     if (gone) return; gone = true; window.kyonEsqueleto = false;
+    setTimeout(function () { d.documentElement.classList.remove('kyon-sk-entrada'); }, 1800);
+    // planta para a próxima carga: com a tela já de pé, antes do tour (1,6s) e sem pressa
+    // saída pelo tempo-limite: só mede com a página carregada
+    if (pronto === true || d.readyState === 'complete') setTimeout(function () { (window.requestIdleCallback || function (f) { setTimeout(f, 0); })(medir, { timeout: 1000 }); }, 350);
     if (!el) { if (lk) lk.remove(); return; }
     el.classList.add('is-saindo');
     setTimeout(function () { el.remove(); if (lk) lk.remove(); }, 260);
@@ -93,7 +251,7 @@
     var tick = function () {
       if (gone) return;
       var s = sig(); still = s === last ? still + 1 : 0; last = s;
-      if (fontsOk && casca() && still >= 8 && performance.now() - t0 >= 250) return out();
+      if (fontsOk && casca() && still >= 8 && performance.now() - t0 >= 250) return out(true);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -102,7 +260,7 @@
   var mount = function () {
     if (gone || el) return;
     el = d.createElement('div');
-    el.className = 'kyon-sk' + (trilho ? ' kyon-sk--trilho' : ''); el.setAttribute('aria-hidden', 'true'); el.innerHTML = html;
+    el.className = 'kyon-sk' + (planta ? ' kyon-sk--planta' : trilho ? ' kyon-sk--trilho' : ''); el.setAttribute('aria-hidden', 'true'); el.innerHTML = html;
     (d.body || d.documentElement).appendChild(el);
   };
   // O helmet ainda não montou o <link> da tela: carrega o app-base.css antes e só monta com a forma pronta.
