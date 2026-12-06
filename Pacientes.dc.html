@@ -116,7 +116,8 @@ a:hover{color:var(--blue-h)}
                 <span aria-hidden="true" style="width:48px;height:48px;flex:none;border-radius:50%;background:{{ r.avBg }};color:{{ r.avFg }};display:grid;place-items:center;font-size:16px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ r.ini }}</span>
                 <span style="display:flex;flex-direction:column;gap:var(--s1);min-width:0">
                   <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.name }}</span>
-                  <span style="font-size:15px;color:var(--muted)">{{ r.age }} anos · {{ r.plan }}</span>
+                  <!-- convênio e particular em badge (azul com escudo / cinza com carteira), sem o ponto separador -->
+                  <span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);font-size:15px;color:var(--muted)"><span>{{ r.age }} anos</span><span data-badge="" data-badge-ic="{{ r.planIc }}" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.planBg }};color:{{ r.planFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.plan }}</span></span>
                   <span style="font-size:15px;color:{{ r.nextFg }}">Próxima: {{ r.next }}</span>
                 </span>
               </button>
@@ -286,6 +287,7 @@ class Component extends DCLogic {
         const on = i === curI && (docked || open);
         return {
           ini: iniciais(p.name), avBg: corAvatar(p.name)[0], avFg: corAvatar(p.name)[1],
+          planIc: p.plan === 'Particular' ? 'wallet' : 'shield-check', planBg: p.plan === 'Particular' ? 'var(--ice)' : 'var(--new-bg)', planFg: p.plan === 'Particular' ? 'var(--text)' : 'var(--blue-h)',
           idx: String(i), name: p.name, cpf: p.cpf, age: String(p.age), plan: p.plan, last: p.last, next: p.next,
           lastFg: p.f.includes('sumido') ? 'var(--warn)' : 'var(--text)',
           nextFg: p.next.startsWith('Hoje') ? 'var(--blue-h)' : p.next === 'Nenhuma' ? 'var(--muted)' : 'var(--text)',
