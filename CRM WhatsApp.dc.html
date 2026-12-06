@@ -81,11 +81,12 @@ a:hover{color:var(--blue-h)}
             <!-- celular: duas linhas de três, cada filtro na largura do próprio texto -->
             <div style="{{ chipsBox }}">
               <sc-for list="{{ chipRows }}" as="row" hint-placeholder-count="1">
-                <div style="{{ rowBox }}">
+                <div data-carrossel="{{ row.car }}" style="{{ rowBox }}">
                   <sc-for list="{{ row.items }}" as="q" hint-placeholder-count="6">
-                    <button onClick="{{ q.onClick }}" style="min-height:32px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s1) {{ chipPadX }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:13px;font-weight:500;background:{{ q.bg }};color:{{ q.fg }};box-shadow:{{ q.ring }};transition:background .16s,color .16s;line-height:1.25" style-hover="background:{{ q.hover }}">
+                    <button onClick="{{ q.onClick }}" aria-hidden="{{ q.dup }}" tabindex="{{ q.tab }}" style="flex:none;height:{{ chipH }};display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:{{ q.pad }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:{{ chipFs }};font-weight:500;white-space:nowrap;background:{{ q.bg }};color:{{ q.fg }};box-shadow:{{ q.ring }};transition:background .16s,color .16s;line-height:1.25" style-hover="background:{{ q.hover }}">
+                      <!-- contador em círculo, antes do nome -->
+                      <sc-if value="{{ q.hasCount }}" hint-placeholder-val="{{ true }}"><span style="width:{{ cntSz }};height:{{ cntSz }};flex:none;border-radius:50%;display:grid;place-items:center;font-size:{{ cntFs }};font-weight:600;font-variant-numeric:tabular-nums;background:{{ q.cntBg }};color:{{ q.cntFg }}">{{ q.count }}</span></sc-if>
                       <span>{{ q.label }}</span>
-                      <sc-if value="{{ q.hasCount }}" hint-placeholder-val="{{ true }}"><span style="font-variant-numeric:tabular-nums;color:{{ q.countFg }}">{{ q.count }}</span></sc-if>
                     </button>
                   </sc-for>
                 </div>
@@ -100,7 +101,7 @@ a:hover{color:var(--blue-h)}
                 <span style="display:flex;flex-direction:column;min-width:0;line-height:1.4">
                   <span style="font-size:15px;font-weight:{{ c.weight }};color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</span>
                   <span style="font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.last }}</span>
-                  <span style="font-size:13px;color:{{ c.modeFg }};margin-top:2px">{{ c.mode }}</span>
+                  <span data-badge="" data-badge-ic="{{ c.modeIc }}" style="--bi:url(icones/preenchido/{{ c.modeIc }}.svg?v=2);--bd:block;--bpl:8px;align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 var(--s2) 0 var(--bpl,var(--s2));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;line-height:1;background:{{ c.modeBg }};color:{{ c.modeFg }}" style-before="content:'';display:var(--bd,none);width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/14px 14px no-repeat;mask:var(--bi) center/14px 14px no-repeat">{{ c.mode }}</span>
                 </span>
                 <span style="display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2)">
                   <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:21px">{{ c.time }}</span>
@@ -272,7 +273,18 @@ class Component extends DCLogic {
     extra: {}, read: {}, typing: null, drafts: {}, touched: {}
   };
   // o runtime chama componentDidUpdate(prevProps) sem prevState: o pane anterior fica guardado em this
+  // carrossel dos filtros (celular): três cópias; perto de uma ponta volta uma cópia inteira, sem salto visível
+  periodo(el) { const n = el.children.length / 3; return n >= 1 ? el.children[n].offsetLeft - el.children[0].offsetLeft : 0; }
+  initCarrossel() {
+    const el = document.querySelector('[data-carrossel="1"]');
+    if (!el || el.__pronto) return;
+    const p = this.periodo(el);
+    if (!p) return;
+    el.__pronto = true;
+    el.scrollLeft = p - 20;
+  }
   componentDidUpdate() {
+    this.initCarrossel();
     // telefone: lista, conversa e painel empilhados; o voltar do sistema desempilha
     const D = { list: 0, chat: 1, panel: 2 };
     const pane = this.state.pane, prev = this._prevPane || 'list';
@@ -306,6 +318,9 @@ class Component extends DCLogic {
     }
   }
   componentDidMount() {
+    this.onCarrossel = e => { const el = e.target; if (!el || !el.matches || !el.matches('[data-carrossel="1"]')) return; const p = this.periodo(el); if (!p) return; if (el.scrollLeft < p * .5) el.scrollLeft += p; else if (el.scrollLeft > p * 1.5) el.scrollLeft -= p; };
+    document.addEventListener('scroll', this.onCarrossel, true);
+    this.initCarrossel();
     this.onPop = () => { if (this.state.w >= 1180) return; const back = { panel: 'chat', chat: 'list', list: 'list' }; this.popping = true; this.setState(s => ({ pane: back[s.pane] || 'list', panelOpen: false })); };
     window.addEventListener('popstate', this.onPop);
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
@@ -321,6 +336,7 @@ class Component extends DCLogic {
     }).catch(() => {});
   }
   componentWillUnmount() {
+    document.removeEventListener('scroll', this.onCarrossel, true);
     window.removeEventListener('popstate', this.onPop);
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
@@ -392,14 +408,22 @@ class Component extends DCLogic {
       listCount: `${list.length} ${list.length === 1 ? 'conversa' : 'conversas'}`,
       query, onQuery: e => this.setState({ query: e.target.value }),
       // celular: filtros numa grade de 3 colunas, sempre em duas linhas
-      chipsBox: 'display:flex;flex-direction:column;gap:var(--s2)', rowBox: 'display:flex;flex-wrap:wrap;gap:var(--s2)',
-      chipPadX: w < 768 ? '10px' : 'var(--s3)',
-      get chipRows() { return w < 768 ? [{ items: this.queues.slice(0, 3) }, { items: this.queues.slice(3) }] : [{ items: this.queues }]; },
+      // celular: filtros numa linha só, em carrossel sem fim (três cópias) cortado pelas bordas, na altura dos botões azuis (52px)
+      chipsBox: 'display:flex;flex-direction:column;gap:var(--s2)',
+      rowBox: w < 768 ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'display:flex;flex-wrap:wrap;gap:var(--s2)',
+      chipH: w < 768 ? '52px' : '36px', chipFs: w < 768 ? '16px' : '13px', cntSz: w < 768 ? '28px' : '22px', cntFs: w < 768 ? '13px' : '12px',
+      get chipRows() {
+        const q = this.queues;
+        return w < 768 ? [{ car: '1', items: [0, 1, 2].flatMap(c => q.map(x => ({ ...x, dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1' }))) }] : [{ car: '0', items: q.map(x => ({ ...x, dup: 'false', tab: '0' })) }];
+      },
       queues: QUEUES.map(([k, label]) => {
         const on = k === queue;
         const hi = k === 'marcar';
         const n = count(k);
-        return { label, count: n, hasCount: n != null, bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on || hi ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on || hi ? 'var(--blue-h)' : 'var(--muted)', ring: hi && !on ? 'inset 0 0 0 1px var(--blue)' : 'none', onClick: () => this.setState({ queue: k }) };
+        const big = w < 768;
+        return { label, count: n, hasCount: n != null, pad: n != null ? (big ? '0 20px 0 12px' : '0 12px 0 7px') : (big ? '0 20px' : '0 12px'),
+          cntBg: hi ? 'var(--rh,#DC2626)' : on ? 'var(--blue)' : 'var(--surface)', cntFg: hi || on ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)',
+          bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on || hi ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on || hi ? 'var(--blue-h)' : 'var(--muted)', ring: hi && !on ? 'inset 0 0 0 1px var(--blue)' : 'none', onClick: () => this.setState({ queue: k }) };
       }),
       convs: list.map(c => {
         const on = c.id === sel;
@@ -411,7 +435,9 @@ class Component extends DCLogic {
           ini: iniciais(c.name), avBg: corAvatar(c.name)[0], avFg: corAvatar(c.name)[1],
           last: (last[0] === 'p' ? '' : last[0] === 'ai' ? 'IA: ' : 'Você: ') + last[1],
           mode: m === 'active' ? 'IA respondendo' : m === 'paused' ? 'IA pausada' : 'Com a equipe',
-          modeFg: m === 'paused' ? 'var(--warn)' : 'var(--muted)',
+          modeIc: m === 'active' ? 'bot' : m === 'paused' ? 'pause' : 'headset',
+          modeBg: m === 'active' ? 'var(--new-bg)' : m === 'paused' ? 'var(--warn-bg)' : 'var(--ice)',
+          modeFg: m === 'active' ? 'var(--blue-h)' : m === 'paused' ? 'var(--warn)' : 'var(--text)',
           weight: u ? 600 : 500,
           bg: on ? 'var(--ice)' : 'var(--surface)', hover: 'var(--ice)',
           onClick: () => this.setState(s => ({ sel: c.id, pane: 'chat', read: { ...s.read, [c.id]: true } }))

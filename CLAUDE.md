@@ -65,6 +65,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Símbolo do trilho e logo completo na mesma escala (20/221: símbolo 28,42 × 20, logo 137,28 × 23,35) e no mesmo ponto (21,92 × 20): o símbolo fica sempre aceso e o nome entra por cima ao abrir a barra. Nada se mexe. Trocar tamanho de um exige trocar o outro.
 
 ## Pessoas
+- CRM: filtros com o contador num círculo antes do nome; no celular numa linha só, em carrossel sem fim de 52px cortado pelas bordas. Estado da IA de cada conversa em badge com ícone (IA respondendo, IA pausada, Com a equipe).
 - Paciente e médico aparecem com a foto em bolinha. Sem fotos no protótipo: iniciais (nome e sobrenome) numa tinta fixa por nome (`iniciais`/`corAvatar` no CRM WhatsApp e em Pacientes). No CRM, o WhatsApp vai num selo no canto inferior direito da bolinha.
 
 ## Agenda no celular

@@ -87,7 +87,7 @@ a:hover{color:var(--blue-h)}
         </label>
         <div style="flex:1 1 auto;display:flex;flex-wrap:wrap;gap:var(--s2)">
           <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
-            <button onClick="{{ f.onClick }}" style="flex:1 1 auto;min-width:max-content;height:48px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s5);white-space:nowrap;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
+            <button onClick="{{ f.onClick }}" style="flex:1 1 auto;min-width:max-content;height:48px;display:inline-flex;align-items:center;justify-content:{{ fJust }};gap:var(--s2);padding:0 var(--s5);white-space:nowrap;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
           </sc-for>
         </div>
       </div>
@@ -278,9 +278,11 @@ class Component extends DCLogic {
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      // celular: filtros empilhados com o ícone na esquerda do botão e o texto na direita
+      fJust: isMobile ? 'space-between' : 'center',
       cabBox: isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s3);row-gap:var(--s2)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)',
       cabTit: isMobile ? 'display:contents' : 'display:flex;flex-direction:column;gap:var(--s2)',
-      cabSub: isMobile ? 'grid-column:1 / -1;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;' : '', btnPad: isMobile ? '0 18px' : '0 26px',
+      cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;' : '', btnPad: isMobile ? '0 18px' : '0 26px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       query, onQuery: e => this.setState({ query: e.target.value }),
