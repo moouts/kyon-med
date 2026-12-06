@@ -204,7 +204,7 @@ class Component extends DCLogic {
     }
   }
   componentDidMount() {
-    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() {
     this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize);
     document.removeEventListener('keydown', this.onInvKey); document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; }
@@ -212,7 +212,7 @@ class Component extends DCLogic {
     const { w, menuOpen, lv, invite } = this.state, isMobile = w < 768;
     const empty = (this.props.estado ?? 'dados') === 'vazio';
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       legend: [['Leitura','vê tudo, não altera'],['Operação','agenda, pacientes e conversas'],['Administração','tudo, inclusive equipe e financeiro']].map(([k, v]) => ({ k, v })),

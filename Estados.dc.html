@@ -238,7 +238,7 @@ class Component extends DCLogic {
   rootRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, loading: true, offline: false, retryIn: 12, modal: false, session: false, toasts: [] };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
@@ -320,7 +320,7 @@ class Component extends DCLogic {
     const isMobile = w < 768;
     return {
       rootRef: this.rootRef,
-      isMobile, showSidebar: false, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 96px' : '40px 32px 96px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),

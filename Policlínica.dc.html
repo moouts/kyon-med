@@ -58,7 +58,7 @@ a:hover{color:var(--blue-h)}
   <div style="flex:1;min-width:0;display:flex;flex-direction:column">
     <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Clínica Vitta Cardio · Moema" user-name="Rodrigo Saldanha" user-meta="Gestor · Saldanha Gestão em Saúde" hint-size="100%,64px"></dc-import>
-      <div role="status" style="min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s1) var(--s2) var(--s1) var(--s5);background:var(--ice);border-bottom:1px solid var(--hair)">
+      <div role="status" data-tour="faixa-contexto" style="min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s1) var(--s2) var(--s1) var(--s5);background:var(--ice);border-bottom:1px solid var(--hair)">
         <span style="display:flex;align-items:center;gap:var(--s3);min-width:0;font-size:15px;color:var(--ink)"><span style="width:18px;height:18px;flex:none;background:var(--blue-h);-webkit-mask:url(icones/building-2.svg) center/18px 18px no-repeat;mask:url(icones/building-2.svg) center/18px 18px no-repeat"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Operando em <strong style="font-weight:600">Clínica Vitta Cardio · Moema</strong></span></span>
         <a href="Policlínicas.dc.html" style="flex:none;height:40px;padding:0 var(--s4);display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500">Sair do contexto</a>
       </div>
@@ -135,7 +135,7 @@ const PAY = [
 ];
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: null };
-  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
@@ -161,7 +161,7 @@ class Component extends DCLogic {
     const { w, menuOpen } = this.state, isMobile = w < 768;
     const view = this.state.view ?? (this.props.vista ?? 'resumo');
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '32px 32px 64px',
       isResumo: view === 'resumo', isPay: view === 'pay', toResumo: () => this.setState({ view: 'resumo' }),

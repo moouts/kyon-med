@@ -148,7 +148,7 @@ class Component extends DCLogic {
   goSlide(k) { const el = this.scRef.current; if (!el) return; const kids = [...el.children].sort((a, b) => a.offsetLeft - b.offsetLeft); const c = kids[k]; if (c) el.scrollTo({ left: c.offsetLeft - 20, behavior: 'smooth' }); }
   componentDidMount() {
     document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
@@ -180,7 +180,7 @@ class Component extends DCLogic {
     const isMobile = w < 768;
     return {
       rootRef: this.rootRef,
-      isMobile, showSidebar: false, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),

@@ -373,7 +373,7 @@ class Component extends DCLogic {
     ...clone(SEED[0])
   };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
@@ -439,7 +439,7 @@ class Component extends DCLogic {
     const t = (label, hint, on, flip, state, stateFg) => ({ label, hint, on, flip, state: state || '', stateFg: stateFg || 'var(--muted)', ...sw(on) });
     return {
       stepCols: s.w >= 1100 ? 'repeat(6,minmax(0,1fr))' : s.w >= 560 ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))',
-      isMobile, showSidebar: false, menuOpen: s.menuOpen, collapsed: s.w < 1024,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(s.w) : s.w < 1024), menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(s.w) : s.w < 1024), collapsed: s.w < 1024,
       toggleMenu: () => this.setState(x => ({ menuOpen: !x.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 16px 48px' : '40px 32px 64px',
       cols2: narrow ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))', cols3: isMobile ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',

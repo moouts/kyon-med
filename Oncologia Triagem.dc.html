@@ -83,7 +83,7 @@ const ROWS = [
 ];
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
-  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
@@ -106,7 +106,7 @@ class Component extends DCLogic {
   renderVals() {
     const { w, menuOpen } = this.state, isMobile = w < 768;
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '20px 20px 48px' : '32px 32px 64px',
       estado: this.props.estado ?? 'dados',

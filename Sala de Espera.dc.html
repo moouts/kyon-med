@@ -220,7 +220,7 @@ class Component extends DCLogic {
   cardRef = React.createRef();
   state = { view: null, w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, doc: 'todos', mode: 'todos', called: {}, tick: 0 };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
@@ -269,7 +269,7 @@ class Component extends DCLogic {
     const chip = (list, cur, key) => list.map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/100% 100% no-repeat', bg: k === cur ? 'var(--new-bg)' : 'var(--surface)', fg: k === cur ? 'var(--blue-h)' : 'var(--text)', hover: k === cur ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ [key]: k }) }));
     return {
       rootRef: this.rootRef,
-      isMobile, showSidebar: false, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),

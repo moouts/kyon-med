@@ -73,7 +73,7 @@ a:hover{color:var(--blue-h)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;carregando&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
-  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; window.removeEventListener('resize', this.onResize); }
   componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
@@ -98,7 +98,7 @@ class Component extends DCLogic {
   renderVals() {
     const { w, menuOpen } = this.state, isMobile = w < 768;
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       estado: this.props.estado ?? 'dados',

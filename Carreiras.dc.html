@@ -125,7 +125,7 @@ class Component extends DCLogic {
   // editor: null (fechado) | 'novo' | índice da vaga em JOBS
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, tab: 0, editor: null };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize);
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize);
     // Esc fecha o editor; Tab fica preso nele
     this.onKey = e => {
       if (this.state.editor == null) return;
@@ -158,7 +158,7 @@ class Component extends DCLogic {
     const jobMatch = k => r => !k || r.estado === k;
     const appMatch = k => r => !k || r.etapa.startsWith(k);
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '32px 32px 64px',
       estado: this.props.estado ?? 'dados',

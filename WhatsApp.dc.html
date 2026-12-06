@@ -258,7 +258,7 @@ class Component extends DCLogic {
   qrRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, flow: false, step: 1, type: 0, flowAgent: 0, exp: 60, seed: 1, days: {}, connected: false };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     this.onKey = e => { if (e.key === 'Escape' && this.state.flow) this.setState({ flow: false }); };
     window.addEventListener('keydown', this.onKey);
@@ -308,7 +308,7 @@ class Component extends DCLogic {
     const desc = { title: 'Desconectar este número?', text: 'O agente para de responder e as mensagens novas deixam de entrar no CRM. O histórico de conversas continua guardado.', cta: 'Desconectar' };
     return {
       ...this.waTabs(),
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       estado,

@@ -74,7 +74,7 @@ a:hover{color:var(--blue-h)}
         <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Painel administrativo</h1>
         <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">A operação da Kyon de uma vez: contas, uso e quem precisa de atenção agora.</p>
       </div>
-      <div style="display:grid;grid-template-columns:{{ kpiCols }};gap:var(--s3)">
+      <div data-tour="painel-kpis" style="display:grid;grid-template-columns:{{ kpiCols }};gap:var(--s3)">
         <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="5">
           <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5) var(--s5);display:flex;flex-direction:column;gap:2px;min-width:0">
             <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
@@ -83,7 +83,9 @@ a:hover{color:var(--blue-h)}
           </div>
         </sc-for>
       </div>
+      <div data-tour="contas-atencao">
       <dc-import name="Molde Lista" illus="usuarios" state="{{ estado }}" counters="{{ counters }}" pills="{{ pills }}" search="Conta, CNPJ ou cidade" columns="{{ columns }}" rows="{{ rows }}" dense="{{ true }}" pagination="{{ pagination }}" hint-size="100%,640px"></dc-import>
+      </div>
     </main>
   </div>
 </div>
@@ -106,7 +108,7 @@ const TODAS = CONTAS.ativas + CONTAS.teste + CONTAS.canceladas;
 const n = v => v.toLocaleString('pt-BR');
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, ctx: null };
-  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; window.removeEventListener('resize', this.onResize); }
   componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
@@ -131,7 +133,7 @@ class Component extends DCLogic {
   renderVals() {
     const { w, menuOpen, ctx } = this.state, isMobile = w < 768;
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '20px 16px 48px' : '24px 24px 48px',
       estado: this.props.estado ?? 'dados',
@@ -150,7 +152,7 @@ class Component extends DCLogic {
         { label: 'Motivo', w: 'minmax(0,1.1fr)' },
         { label: 'Estado', w: '148px', badge: true }
       ],
-      rows: ACC.map(([n, c, p, m, v, why, tone, st]) => ({ tags: [tone !== 'ok' && 'Precisam de atenção', /teste/.test(p) && 'Em teste', st === 'Cancelada' && 'Canceladas'].filter(Boolean), cells: [{ text: n, sub: c }, p, String(m), v, { text: why, color: tone === 'ok' ? 'muted' : tone, weight: tone === 'ok' ? 400 : 500 }, { text: st, badge: true, tone }], action: 'Entrar para suporte', menu: true, onAction: () => { const d = new Date(); this.setState({ ctx: { name: n, time: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') } }); } }))
+      rows: ACC.map(([n, c, p, m, v, why, tone, st], i) => ({ tags: [tone !== 'ok' && 'Precisam de atenção', /teste/.test(p) && 'Em teste', st === 'Cancelada' && 'Canceladas'].filter(Boolean), cells: [{ text: n, sub: c }, p, String(m), v, { text: why, color: tone === 'ok' ? 'muted' : tone, weight: tone === 'ok' ? 400 : 500 }, { text: st, badge: true, tone }], action: 'Entrar para suporte', tour: i === 0 ? 'entrar-contexto' : '', menu: true, onAction: () => { const d = new Date(); this.setState({ ctx: { name: n, time: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') } }); } }))
     };
   }
 }

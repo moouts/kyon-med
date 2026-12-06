@@ -1,12 +1,19 @@
 // Esqueleto de carregamento. A forma vive em css/app-base.css (.kyon-sk); aqui só o HTML e o tempo.
 // Geometria igual ao shell atual: topo de 64px (compacto abaixo de 768: logo, busca e sino; largo: busca, sino, clínica e conta),
-// barra de abas no rodapé, sem trilho. A aba acesa é a que a pessoa acabou de tocar (sessionStorage, gravado pelo Topbar)
+// barra de abas no rodapé no celular, tablet/iPad e app instalado; trilho de 72px à esquerda no navegador do computador. A aba acesa é a que a pessoa acabou de tocar (sessionStorage, gravado pelo Topbar)
 // ou, sem isso, a da própria tela; assim a troca de aba continua do toque até a tela pronta.
 // Mín. 250ms, máx. 3000ms; sai com a casca montada e o layout parado (sai também por CSS se os timers morrerem). Saída: opacity .2s, sem deslocamento.
 (function () {
   if (window.kyonEsqueleto !== undefined) return;
   var d = document, t0 = performance.now(), gone = false, el = null, lk = null;
   var W = window.innerWidth, mobile = W < 768;
+  // mesma regra de js/tema.js (kyonAbas), que pode ainda não ter carregado: barra de abas no celular, tablet/iPad e app instalado; trilho no navegador do computador
+  var abas = (function () {
+    if (window.kyonAbas) return window.kyonAbas(W);
+    try { var q = new URLSearchParams(location.search).get('shell'); if (q === 'abas' || q === 'trilho') return q === 'abas'; var f = sessionStorage.getItem('kyon-shell'); if (f) return f === 'abas'; } catch (e) {}
+    var mm = function (m) { return !!(window.matchMedia && window.matchMedia(m).matches); };
+    return W < 1024 || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')) || mm('(pointer: coarse)') || mm('(display-mode: standalone)') || mm('(display-mode: window-controls-overlay)');
+  })();
   var me = d.currentScript || d.querySelector('script[src*="esqueleto.js"]');
   // Casca declarada na tag: <script src="js/esqueleto.js" data-casca="sidebar topbar">. "sidebar" ficou da época do trilho e é ignorado.
   var cas = ' ' + ((me && me.getAttribute('data-casca')) || '') + ' ';
@@ -23,7 +30,7 @@
     if (g && Date.now() - g.t < 5000 && g.tela === tela) atual = g.i;
   } catch (e) {}
 
-  var topo, corpo, abas = '';
+  var topo, corpo, barra = '', trilho = '';
   if (mobile) {
     topo = '<div class="kyon-sk__top"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" width="34" height="24">' +
       '<span class="kyon-sk__dir">' + b('kyon-sk__bola', 'width:22px;height:22px') + '<span style="width:22px"></span>' + b('kyon-sk__bola', 'width:22px;height:22px') + '<span style="width:10px"></span></span></div>';
@@ -50,12 +57,16 @@
   corpo = '<div class="kyon-sk__body"><div class="kyon-sk__head"><div class="kyon-sk__txt">' + b('kyon-sk__title') + b('kyon-sk__sub') + '</div>' +
     '<div class="kyon-sk__acoes">' + b('kyon-sk__btn kyon-sk__btn--claro') + b('kyon-sk__btn') + '</div></div>' +
     '<div class="kyon-sk__grade">' + painel(false, 7) + painel(true, 5) + '</div></div>';
-  if (querTop) {
-    abas = '<div class="kyon-sk__abas">';
-    for (var t = 0; t < 5; t++) abas += '<span class="kyon-sk__aba' + (t === atual ? ' is-atual' : '') + '">' + b('kyon-sk__ico') + b('kyon-sk__l') + '</span>';
-    abas += '</div>';
+  if (querTop && !abas) {
+    trilho = '<div class="kyon-sk__trilho"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" width="34" height="24">';
+    for (var r = 0; r < 8; r++) trilho += b('kyon-sk__ico' + (r === Math.min(atual, 4) ? ' is-atual' : ''));
+    trilho += '</div>';
+  } else if (querTop) {
+    barra = '<div class="kyon-sk__abas">';
+    for (var t = 0; t < 5; t++) barra += '<span class="kyon-sk__aba' + (t === atual ? ' is-atual' : '') + '">' + b('kyon-sk__ico') + b('kyon-sk__l') + '</span>';
+    barra += '</div>';
   }
-  var html = topo + corpo + abas;
+  var html = trilho + topo + corpo + barra;
 
   window.kyonEsqueleto = true;
   var out = function () {
@@ -91,7 +102,7 @@
   var mount = function () {
     if (gone || el) return;
     el = d.createElement('div');
-    el.className = 'kyon-sk'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = html;
+    el.className = 'kyon-sk' + (trilho ? ' kyon-sk--trilho' : ''); el.setAttribute('aria-hidden', 'true'); el.innerHTML = html;
     (d.body || d.documentElement).appendChild(el);
   };
   // O helmet ainda não montou o <link> da tela: carrega o app-base.css antes e só monta com a forma pronta.

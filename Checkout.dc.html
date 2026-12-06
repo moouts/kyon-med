@@ -171,7 +171,7 @@ class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, yearly: typeof location !== 'undefined' && new URLSearchParams(location.search).get('ciclo') === 'anual', method: 0, phase: null };
   componentDidMount() {
     document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
-    import('./motion.js?v=20261122b').then(m => { this.m = m; this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+    import('./motion.js?v=20261122b').then(m => { this.m = m; this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   // menu do telefone: Esc fecha, trava a rolagem do corpo, foco entra no menu e volta ao hambúrguer, aria-expanded no gatilho
   onMenuKey = e => { if (e.key === 'Escape' && this.state.menuOpen) this.setState({ menuOpen: false }); };
   syncMenu() {
@@ -201,7 +201,7 @@ class Component extends DCLogic {
     if (first) lines.push({ k: 'Taxa de implementação', note: 'Cobrada uma vez, na primeira contratação', v: brl(impl) });
     lines.push({ k: 'Total hoje', v: total, total: true });
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '32px 32px 64px',
       heading: first ? 'Contratar o Growth' : 'Trocar para o Growth',

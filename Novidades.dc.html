@@ -104,14 +104,14 @@ const NEWS = [
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, read: {} };
   componentDidMount() {
-    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() {
     this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); }
   renderVals() {
     const { w, menuOpen, read } = this.state, isMobile = w < 768;
     const items = NEWS.map(([date, type, title, text, link, href, unread], i) => ({ date, type, title, text, link, href, hasLink: !!link, unread: unread && !read[i], markLabel: 'Não lida. Marcar como lida: ' + title, bg: T[type][0], fg: T[type][1], open: () => this.setState(s => ({ read: { ...s.read, [i]: true } })) }));
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       items, hasUnread: items.some(i => i.unread),

@@ -170,7 +170,7 @@ const NOVA = { pat: '', doc: 'Dra. Camila Rocha', date: '2026-11-21', time: '14:
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, q: '', doc: 'Todos', st: 'Todos', per: 'Tudo', rooms: ROOMS.map(r => r), confirm: null, copied: null, modal: false, rec: true, kpiT: 1, nova: NOVA, novaErr: false };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     this.onKey = e => { if (e.key === 'Escape' && this.state.modal) this.setState({ modal: false }); };
     window.addEventListener('keydown', this.onKey);
@@ -217,7 +217,7 @@ class Component extends DCLogic {
     const filtered = !!q || s.doc !== 'Todos' || s.st !== 'Todos' || s.per !== 'Tudo';
     const sel = (label, value, opts, key) => ({ label, value, opts, onChange: e => this.setState({ [key]: e.target.value }) });
     return {
-      isMobile, showSidebar: false, menuOpen: s.menuOpen, collapsed: s.w < 1024,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(s.w) : s.w < 1024), menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(s.w) : s.w < 1024), collapsed: s.w < 1024,
       toggleMenu: () => this.setState(x => ({ menuOpen: !x.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 16px 48px' : '40px 32px 64px', illusSize: isMobile ? '120px' : '160px',
       kpis: [['Consultas ativas', cnt('Em andamento'), 'Acontecendo agora'], ['Agendadas', cnt('Agendada'), 'Próximos 7 dias'], ['Concluídas', cnt('Concluída') + 41, 'Em novembro'], ['Minutos totais', 1286, 'Em novembro']].map(([l, v, sub], i) => ({ l, v: Math.round(v * t).toLocaleString('pt-BR'), s: sub, d: String(i), mask: 'url(' + kyonIcone(['video', 'fino/calendar-days', 'circle-check-badge', 'history'][i]) + ') center/15px 15px no-repeat' })),

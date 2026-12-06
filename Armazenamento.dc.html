@@ -173,7 +173,7 @@ class Component extends DCLogic {
     }
   }
   componentDidMount() {
-    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() {
     this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize); document.removeEventListener('keydown', this.onDlgKey); document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; }
   renderVals() {
@@ -191,7 +191,7 @@ class Component extends DCLogic {
     const total = TYPES.reduce((a, t) => a + t[2], 0);
     const fmt = v => v.toFixed(1).replace('.', ',') + ' GB';
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       isAlert: alert, used: fmt(total), pct: Math.round(total / 200 * 100) + '%', pctColor: alert ? 'var(--warn)' : 'var(--muted)',

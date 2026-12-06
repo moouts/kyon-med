@@ -170,7 +170,7 @@ const PUBS = [
 const DRAFT = 'Olá, {primeiro_nome}! Aqui é da Clínica Vitta Cardio. Faz um tempo desde sua última consulta com {medico}, e o acompanhamento da pressão é importante. Quer que a gente reserve um horário? Responda esta mensagem e a recepção marca para você.';
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, tab: 0, builder: false, step: 1, aud: 0, msg: '', draft: false, ok: false };
-  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
@@ -196,7 +196,7 @@ class Component extends DCLogic {
     const sel = (on) => ({ border: on ? '2px solid var(--blue)' : '1px solid var(--line)', bg: on ? 'var(--ice)' : 'var(--surface)' });
     const canNext = step === 2 ? msg.trim().length > 0 : step === 4 ? ok : true;
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       estado: this.props.estado ?? 'dados',

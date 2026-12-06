@@ -141,6 +141,8 @@ const ABAS = {
 };
 // alvos do tour guiado que moravam na barra lateral
 const TOUR_ABA = { Agenda: 'nav-agenda', Conversas: 'nav-whatsapp', Slots: 'nav-slots', Agente: 'nav-agente' };
+// barra de abas só onde a navegação é ela (celular, tablet/iPad, app instalado do Mac e do Windows: js/tema.js); no navegador do computador o trilho lateral da tela navega
+const usaAbas = w => typeof window !== 'undefined' && (window.kyonAbas ? window.kyonAbas(w) : w < 1024);
 const TELAS_PERFIL = { gestor: ['Gestor Dashboard','Policlínicas','Policlínica','Planos e Slots','Portfólio','Usuários e Permissões'], admin: ['Painel Administrativo','Agente da Plataforma','Carreiras','Oncologia','Oncologia Triagem'], paciente: ['Paciente'] };
 const telaAtual = () => typeof window === 'undefined' ? '' : decodeURIComponent(window.location.pathname.split('/').pop() || '').normalize('NFC').replace(/\.dc\.html$/, '');
 const perfilDe = (tela, meta) => Object.keys(TELAS_PERFIL).find(k => TELAS_PERFIL[k].includes(tela)) || (/^gestor/i.test(meta || '') ? 'gestor' : /^admin/i.test(meta || '') ? 'admin' : /^paciente/i.test(meta || '') ? 'paciente' : 'clinica');
@@ -228,7 +230,7 @@ class Component extends DCLogic {
   }
   // componentDidUpdate só recebe prevProps: o estado anterior fica guardado aqui
   syncAbas() {
-    const on = !!ABAS[perfilDe(telaAtual(), this.props.userMeta)];
+    const on = usaAbas(this.state.w) && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)];
     if (on === this._abas) return;
     this._abas = on;
     // telas que rolam o documento ganham o respiro no body; telas de altura fixa (chat, IA, sala) descontam --abas
@@ -272,7 +274,7 @@ class Component extends DCLogic {
       userShort: (this.props.userName ?? 'Dra. Helena Prado').replace(/^((?:Dra?\.\s)?\S+).*$/, '$1'),
       userMeta: this.props.userMeta ?? 'Cardiologia · CRM-SP 148.392',
       onMenu: () => this.props.onMenu && this.props.onMenu(),
-      temAbas: !!ABAS[perfilDe(telaAtual(), this.props.userMeta)],
+      temAbas: usaAbas(this.state.w) && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)],
       abas: (() => {
         const tela = telaAtual(), lista = ABAS[perfilDe(tela, this.props.userMeta)] || [];
         const aqui = ([, , destino, , outras]) => !!destino && (destino === tela || (outras || []).includes(tela));

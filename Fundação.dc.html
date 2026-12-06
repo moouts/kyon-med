@@ -459,7 +459,7 @@ class Component extends DCLogic {
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion, onHide: () => this.setState({ kpiT: 0 }), onCount: k => k === 'print' ? this.setState({ kpiT: 1 }) : this.count() }); }).catch(() => {});
     this.onResize = () => {
       const w = window.innerWidth;
-      if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen }));
+      if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) }));
     };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -514,7 +514,7 @@ class Component extends DCLogic {
     const tabLabels = ['Dia', 'Semana', 'Mês'];
     return {
       rootRef: this.rootRef,
-      isMobile, tableWide: !isMobile, showSidebar: false, menuOpen: menuOpen,
+      isMobile, tableWide: !isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       typeCols: w < 640 ? 'minmax(0,1fr)' : '200px minmax(0,1fr)',

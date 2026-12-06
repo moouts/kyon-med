@@ -194,7 +194,7 @@ a:hover{color:var(--blue-h)}
               </sc-for>
               <sc-if value="{{ hasActionCol }}" hint-placeholder-val="{{ false }}">
                 <span style="display:flex;justify-content:flex-end;gap:var(--s2)">
-                  <sc-if value="{{ r.hasAction }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.onAction }}" style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:{{ r.actBg }};color:{{ r.actFg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s" style-hover="background:{{ r.actHover }}">{{ r.action }}</button></sc-if>
+                  <sc-if value="{{ r.hasAction }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.onAction }}" data-tour="{{ r.tour }}" style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:{{ r.actBg }};color:{{ r.actFg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s" style-hover="background:{{ r.actHover }}">{{ r.action }}</button></sc-if>
                   <sc-if value="{{ r.hasMenu }}" hint-placeholder-val="{{ false }}"><button aria-label="Mais ações" style="width:42px;height:42px;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text);--fo:0;transition:background .16s" style-hover="background:var(--ice);--fo:1"><span style="position:relative;width:18px;height:18px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:url(icones/ellipsis.svg) center/18px 18px no-repeat;mask:url(icones/ellipsis.svg) center/18px 18px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:url(icones/preenchido/ellipsis.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/ellipsis.svg?v=2) center/18px 18px no-repeat"></span></span></button></sc-if>
                 </span>
               </sc-if>
@@ -219,7 +219,7 @@ a:hover{color:var(--blue-h)}
               </sc-for>
               <sc-if value="{{ r.hasAction }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;gap:var(--s2);margin-top:var(--s1)">
-                  <button onClick="{{ r.onAction }}" style="flex:1;min-height:48px;padding:var(--s2) var(--s4);line-height:1.25;border:0;border-radius:var(--r-pill);background:{{ r.actBg }};color:{{ r.actFg }};font-size:16px;font-weight:500;cursor:pointer">{{ r.action }}</button>
+                  <button onClick="{{ r.onAction }}" data-tour="{{ r.tour }}" style="flex:1;min-height:48px;padding:var(--s2) var(--s4);line-height:1.25;border:0;border-radius:var(--r-pill);background:{{ r.actBg }};color:{{ r.actFg }};font-size:16px;font-weight:500;cursor:pointer">{{ r.action }}</button>
                   <sc-if value="{{ r.hasMenu }}" hint-placeholder-val="{{ false }}"><button aria-label="Mais ações" style="width:48px;height:48px;flex:none;border:0;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;cursor:pointer"><span style="width:20px;height:20px;background:var(--ink);-webkit-mask:url(icones/ellipsis.svg) center/20px 20px no-repeat;mask:url(icones/ellipsis.svg) center/20px 20px no-repeat"></span></button></sc-if>
                 </div>
               </sc-if>
@@ -455,7 +455,7 @@ class Component extends DCLogic {
           // clique na linha: pisca --new-bg por 200ms antes de abrir o detalhe
           cursor: r.onOpen || r.href ? 'pointer' : 'default',
           onRow: e => { if (!(r.onOpen || r.href) || (e.target.closest && e.target.closest('button,a,input'))) return; const el = e.currentTarget; this.m && this.m.flash(el); setTimeout(() => { if (r.href) window.location.href = r.href; else r.onOpen(); }, 200); },
-          action: r.action || '', hasAction: !!r.action, hasMenu: !!r.menu, onAction: () => r.onAction && r.onAction(), actBg: act[0], actFg: act[1], actHover: act[2],
+          action: r.action || '', tour: r.tour || '', hasAction: !!r.action, hasMenu: !!r.menu, onAction: () => r.onAction && r.onAction(), actBg: act[0], actFg: act[1], actHover: act[2],
           title: tObj.text, titleSub: tObj.sub || '', hasTitleSub: !!tObj.sub,
           hasBadge: !!bc, badge: bc ? bc.text : '', badgeBg: btone ? btone[0] : '', badgeFg: btone ? btone[1] : '',
           pairs: cells.map((c, j) => ({ c, j })).filter(({ j }) => j !== tIdx && j !== badgeIdx && cols[j] && !cols[j].hideMobile).slice(0, 4).map(({ c, j }) => {

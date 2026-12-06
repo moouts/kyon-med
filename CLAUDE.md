@@ -22,10 +22,12 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Exceção: as páginas de demonstração da barra (sem a coluna de 72px) ainda abrem por cima, com vidro e véu `rgba(17,19,21,.06)`. Ali o desfoque entra só quando a animação de largura termina; nunca animar largura e desfoque juntos.
 
 ## Navegação
-- Nas telas do app a navegação é a barra de abas (menu shell, no `Topbar.dc.html`) em todas as larguras: celular, tablet/iPad, Mac e Windows. O trilho de 72px saiu das telas (`showSidebar: false`); sem hambúrguer.
-- O Menu da barra abre a `Sidebar` completa: folha inteira no celular, painel de 380px à esquerda a partir de 768px, sempre terminando acima da barra (`bottom: var(--abas)`).
+- Uma regra só, `window.kyonAbas(w)` em `js/tema.js`: barra de abas (menu shell, no `Topbar.dc.html`) no celular, no tablet/iPad (até 1023px ou tela de toque) e no app instalado do Mac e do Windows (PWA, `display-mode: standalone`). No navegador do computador, de 1024px para cima, o trilho lateral de 72px (`Sidebar.dc.html`), sem barra de abas.
+- As telas fazem `showSidebar: !kyonAbas(w)`; o Topbar só desenha a barra (e publica `--abas`) quando `kyonAbas` diz sim. `js/esqueleto.js` repete a regra (pode rodar antes do tema.js) e desenha trilho ou barra.
+- `?shell=abas` ou `?shell=trilho` força um dos dois na aba do navegador (fica no `sessionStorage`), para conferir o app sem instalar.
+- Sem hambúrguer. O Menu da barra abre a `Sidebar` completa: folha inteira no celular, painel de 380px à esquerda a partir de 768px, sempre terminando acima da barra (`bottom: var(--abas)`).
 - Topo largo (busca, clínica, conta) a partir de 768px; abaixo disso, topo compacto.
-- Paciente desenha a própria barra (Mais abre o menu).
+- Paciente desenha a própria barra (Mais abre o menu), com a mesma regra.
 - Troca de aba: pílula `--active` atrás do ícone aceso (cheio), desliza com mola; o toque acende a aba na hora, o ícone dá um pulo e a tela troca em 220ms. O índice tocado vai para `sessionStorage` (`kyon-aba`) para o esqueleto e a tela nova acenderem a mesma aba.
 - Elemento fixo no rodapé ou raiz de altura fixa desconta `var(--abas, 0px)`.
-- O código de empurrar a tela (barra expandida desliza a coluna 200px) continua na Sidebar para quando houver trilho.
+- Tour guiado: os passos apontam para as abas; com trilho, o campo `trilho` do passo (js/tour-roteiros.js) troca o alvo para o item da barra lateral. Alvo é `data-tour` na tela; passo sem alvo na tela é pulado.

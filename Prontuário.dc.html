@@ -252,7 +252,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this.onKey = e => { if (e.key === 'Escape' && this.state.tlOpen) this.setState({ tlOpen: false }); };
     window.addEventListener('keydown', this.onKey);
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
@@ -308,7 +308,7 @@ class Component extends DCLogic {
     const FIELDS = [['queixa','Queixa principal',2],['hda','História da doença atual',4],['exame','Exame físico',4],['hip','Hipóteses diagnósticas',3],['conduta','Conduta',3]];
     return {
       rootRef: this.rootRef,
-      isMobile, showSidebar: false, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '32px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),

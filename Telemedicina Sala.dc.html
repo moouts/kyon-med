@@ -192,7 +192,7 @@ class Component extends DCLogic {
   rootRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, secs: 742, mic: true, cam: true, share: false, panel: null, ended: false, notes: 'Glicemias de jejum entre 150 e 180 mg/dL. Nega hipoglicemias. Aderente à metformina.', saved: true };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth, h = window.innerHeight; if (w !== this.state.w || h !== this.state.h) this.setState(s => ({ w, h, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth, h = window.innerHeight; if (w !== this.state.w || h !== this.state.h) this.setState(s => ({ w, h, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     this.armIdle();
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -256,7 +256,7 @@ class Component extends DCLogic {
     const plain = (c) => ({ ...c, bg: 'var(--ice)', fg: 'var(--ink)', hover: 'var(--ice-2)' });
     return {
       rootRef: this.rootRef,
-      isMobile, showSidebar: false, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: this.props.collapsed ?? true,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),

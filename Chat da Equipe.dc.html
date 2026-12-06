@@ -223,7 +223,7 @@ class Component extends DCLogic {
     }
   }
   componentDidMount() {
-    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+    import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(document.querySelector('[data-motion-root]'), { reduced: !!this.props.reduceMotion }); }).catch(() => {}); this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() {
     this.motion && this.motion.destroy(); window.removeEventListener('resize', this.onResize);
     document.removeEventListener('keydown', this.onMenuKey);
@@ -237,7 +237,7 @@ class Component extends DCLogic {
     const c = all.find(x => x[0] === cur);
     const item = ([id, label, unread]) => { const on = id === cur; return { label, unread: unread && !read[id] && !on, bg: on ? 'var(--new-bg)' : 'transparent', hover: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--text)', weight: on || (unread && !read[id]) ? 600 : 400, open: () => this.setState(s => ({ cur: id, read: { ...s.read, [id]: true }, view: 'chat' })) }; };
     return {
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       isEmpty: estado === 'vazio', isData: estado !== 'vazio',

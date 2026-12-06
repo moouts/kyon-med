@@ -44,7 +44,13 @@ function mostrar(el, on) { el.style.display = on ? '' : 'none'; if (on && !el.is
 const vivo = s => st === s && !s.saindo;
 
 // abaixo de 768 o shell é outro (sem barra lateral nem topo largo): usa o roteiro <perfil>Movel quando existir
-const roteiro = perfil => (innerWidth < 768 && ROTEIROS[perfil + 'Movel']) || ROTEIROS[perfil];
+// no navegador do computador a navegação é o trilho lateral (js/tema.js): cada passo pode trazer a versão dele em `trilho`
+const usaAbas = () => window.kyonAbas ? window.kyonAbas() : innerWidth < 1024;
+const roteiro = perfil => {
+ const r = (innerWidth < 768 && ROTEIROS[perfil + 'Movel']) || ROTEIROS[perfil];
+ if (!r || usaAbas()) return r;
+ return { ...r, folha: false, passos: r.passos.map(p => p.trilho ? { ...p, ...p.trilho } : p) };   // com trilho o balão aponta para o item; folha é coisa da barra de abas
+};
 export async function start(perfil, { forcar = false, passo = -1 } = {}) {
  const r = roteiro(perfil);
  if (!r || (!forcar && passo < 0 && visto(perfil))) return;
@@ -56,7 +62,7 @@ export async function start(perfil, { forcar = false, passo = -1 } = {}) {
  mostrar(ui.veu, true); entra(ui.veu, [{ opacity: 0 }, { opacity: 1 }], 240);
  document.addEventListener('keydown', teclas, true);
  addEventListener('resize', reposicionar);
- addEventListener('scroll', furo, { passive: true });
+ addEventListener('scroll', furoNaRolagem, { passive: true });
  if (passo < 0) abertura(); else ir(passo, 1);
 }
 
@@ -123,16 +129,21 @@ async function ir(i, dir) {
  }
  pintar(p, i, dir);
 }
-const fora = el => { const r = el.getBoundingClientRect(); return !(r.top >= 80 && r.bottom <= innerHeight - 80); };
+// alvo preso na tela (barra de abas, topo fixo ou grudado) não muda de lugar com a rolagem: rolar só escondia o balão e esperava à toa.
+// Idem quando a página já está no limite e não há para onde rolar.
+const preso = el => { for (let n = el; n && n !== document.body; n = n.parentElement) { const p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true; } return false; };
+const destinoY = el => { const r = el.getBoundingClientRect(), max = document.documentElement.scrollHeight - innerHeight; return Math.max(0, Math.min(max, r.top + scrollY - innerHeight / 2 + r.height / 2)); };
+const fora = el => { const r = el.getBoundingClientRect(); if (r.top >= 80 && r.bottom <= innerHeight - 80) return false; return !preso(el) && Math.abs(destinoY(el) - scrollY) > 4; };
 function rolarAte(el) {
- const r = el.getBoundingClientRect(), y = r.top + scrollY - innerHeight / 2 + r.height / 2;
+ const y = destinoY(el);
  if (!fora(el)) return Promise.resolve();
  if (reduced()) { scrollTo({ top: Math.max(0, y), behavior: 'auto' }); return Promise.resolve(); }
  return new Promise(res => {
-  let ok = false; const pronto = () => { if (ok) return; ok = true; removeEventListener('scrollend', pronto); clearTimeout(st && st.t); res(); };
+  // relógio próprio: o st.t é do passo e o Próximo o cancela; sem ele a rolagem sem scrollend (Safari antigo) prendia o passo
+  let ok = false, tm = 0; const pronto = () => { if (ok) return; ok = true; removeEventListener('scrollend', pronto); clearTimeout(tm); res(); };
   addEventListener('scrollend', pronto, { once: true });
-  st.t = setTimeout(pronto, 700);
-  scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  tm = setTimeout(pronto, 'onscrollend' in window ? 700 : 450);
+  scrollTo({ top: y, behavior: 'smooth' });
  });
 }
 
@@ -144,10 +155,16 @@ const curva = (() => {   // cubic-bezier(.2,.7,.2,1), a mesma do E
  const c = (a, b, t) => 3 * a * t * (1 - t) * (1 - t) + 3 * b * t * t * (1 - t) + t * t * t;
  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let k = 0; k < 18; k++) { t = (lo + hi) / 2; if (c(.2, .2, t) < x) lo = t; else hi = t; } return c(.7, 1, t); };
 })();
+// o raio do alvo é lido uma vez por alvo; a cada quadro só a caixa (getBoundingClientRect)
+let raioDe = null, raio = 16;
 function geo(el) {
- const r = el.getBoundingClientRect(), cs = getComputedStyle(el), base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--r-card')) || 16;
- return { x: r.left, y: r.top, w: r.width, h: r.height, k: Math.min(parseFloat(cs.borderTopLeftRadius) || base, r.width / 2, r.height / 2) };
+ const r = el.getBoundingClientRect();
+ if (raioDe !== el) { raioDe = el; const base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--r-card')) || 16; raio = parseFloat(getComputedStyle(el).borderTopLeftRadius) || base; }
+ return { x: r.left, y: r.top, w: r.width, h: r.height, k: Math.min(raio, r.width / 2, r.height / 2) };
 }
+// rolagem: no máximo um redesenho do vão por quadro
+let furoPedido = 0;
+const furoNaRolagem = () => { if (!furoPedido) furoPedido = requestAnimationFrame(() => { furoPedido = 0; furo(); }); };
 function furo() {
  if (!ui) return;
  const el = st && st.alvo;
@@ -334,7 +351,7 @@ export function fechar(como) {
  clearTimeout(s.t);
  document.removeEventListener('keydown', teclas, true);
  removeEventListener('resize', reposicionar);
- removeEventListener('scroll', furo);
+ removeEventListener('scroll', furoNaRolagem);
  const caixa = [ui.balao, ui.cartao].find(visivel);
  const base = caixa === ui.cartao ? 'translate(-50%,-50%)' : (s.pos ? s.pos.t : '');
  if (caixa) sai(caixa, [{ opacity: 1, transform: base + ' scale(1)' }, { opacity: 0, transform: base + ' scale(.96)' }], 180);

@@ -242,7 +242,7 @@ class Component extends DCLogic {
     document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
     this.onKey = e => { if (e.key && e.key.toLowerCase() === 'n' && !e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat && !/input|textarea|select/i.test(e.target.tagName) && !e.target.isContentEditable && !this.state.menuOpen) { this.dismissTip(); this.goNewAppt(); } };
     window.addEventListener('keydown', this.onKey);
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
@@ -294,7 +294,7 @@ class Component extends DCLogic {
     const empty = !!this.props.emptyQueue;
     return {
       rootRef: this.rootRef,
-      isMobile, showSidebar: false, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       // celular: subtítulo sem text-wrap pretty (deixa só "hoje." na 2ª linha); botões lado a lado, meio a meio
       subWrap: isMobile ? 'wrap' : 'pretty',

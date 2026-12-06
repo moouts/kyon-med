@@ -1,6 +1,19 @@
 // Kyon Med usa sempre o tema claro. O tema escuro existe só no Kyon Agents (data-theme="dark" na raiz dele).
 document.documentElement.setAttribute('data-theme', 'light');
 window.kyonTema = function () {};
+
+// Navegação do app: barra de abas (menu shell) no celular, no tablet/iPad (até 1023px ou tela de toque) e no app instalado
+// do Mac e do Windows (PWA, display-mode standalone); no navegador do computador, de 1024px para cima, o trilho lateral.
+// ?shell=abas ou ?shell=trilho força um dos dois nesta aba (para conferir o app sem instalar).
+window.kyonAbas = function (w) {
+  if (w == null) w = window.innerWidth;
+  var f = null;
+  try { var q = new URLSearchParams(location.search).get('shell'); if (q === 'abas' || q === 'trilho') sessionStorage.setItem('kyon-shell', q); f = sessionStorage.getItem('kyon-shell'); } catch (e) {}
+  if (f) return f === 'abas';
+  var mm = function (m) { return !!(window.matchMedia && window.matchMedia(m).matches); };
+  var ipad = navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '');
+  return w < 1024 || ipad || mm('(pointer: coarse)') || mm('(display-mode: standalone)') || mm('(display-mode: window-controls-overlay)');
+};
 // Ícones: contorno é o padrão em toda a interface (icones/).
 // O preenchido (icones/preenchido/) é sinal de estado: ponteiro sobre o item, item ativo ou selecionado.
 // Só existe troca onde há hover ou seleção de verdade (barra lateral, abas, pílulas de filtro, ações de linha,
@@ -12,3 +25,15 @@ window.kyonIconeCheio = function (n) {
   var b = String(n).replace(/^fino\//, '');
   return window.KYON_SOLIDOS.indexOf(b) >= 0 ? 'icones/preenchido/' + b + '.svg?v=2' : 'icones/' + n + '.svg';
 };
+
+// Tour guiado fora do Dashboard Clínica (que chama o tour.js por conta própria): "Refazer o tour" (?tour=perfil) nas telas de início
+// de gestor, paciente e admin, e a continuação de um tour que trocou de tela (sessionStorage kyon-tour-andamento).
+// Espera 1,6s, como o Dashboard, para o esqueleto sair e a entrada assentar; o tour.js retoma sozinho o que estiver em andamento.
+(function () {
+  var q = null, run = null;
+  try { q = new URLSearchParams(location.search).get('tour'); run = sessionStorage.getItem('kyon-tour-andamento'); } catch (e) {}
+  if (!q && !run) return;
+  if (/Dashboard Cl[ií]nica/.test(decodeURIComponent(location.pathname).normalize('NFC'))) return;
+  var me = document.currentScript, src = new URL('tour.js', me && me.src ? me.src : location.href.replace(/[^/]*$/, '') + 'js/').href;
+  setTimeout(function () { import(src).then(function (t) { if (q && !t.pendente()) t.start(q, { forcar: true }); }).catch(function () {}); }, 1600);
+})();

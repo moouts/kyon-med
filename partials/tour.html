@@ -4,10 +4,13 @@
 <template id="kyon-tour">
   <!-- hover dos botões: o JS leva este <style> para o <head>. O fundo de repouso fica inline (vale mesmo com o JS antigo em cache);
        o :hover vence com !important. Azul escurece para --blue-h, como nos botões azuis das telas; Voltar vai a --ice-2;
-       os sem fundo ganham pílula cinza --ice, com 16px de respiro lateral e -12px de margem: o texto fica onde estava e a pílula cabe em volta. -->
+       os sem fundo ganham pílula cinza --ice, com 16px de respiro lateral. Pular (canto esquerdo do balão) recua 12px para o texto ficar onde estava;
+       o secundário do cartão não recua (encostaria no azul): fica 12px depois dele (8px + o espaço entre os botões) e tem a altura do azul, 52px. -->
   <style data-t="estilo">
     [data-kyon-tour] button{transition:background-color var(--t-micro),color var(--t-micro)}
-    [data-kyon-tour] [data-t="pular"],[data-kyon-tour] [data-t="c-secundario"]{border-radius:var(--r-pill);padding-left:var(--s4)!important;padding-right:var(--s4)!important;margin-left:calc(-1 * var(--s3))}
+    [data-kyon-tour] [data-t="pular"],[data-kyon-tour] [data-t="c-secundario"]{border-radius:var(--r-pill);padding-left:var(--s4)!important;padding-right:var(--s4)!important}
+    [data-kyon-tour] [data-t="pular"]{margin-left:calc(-1 * var(--s3))}
+    [data-kyon-tour] [data-t="c-secundario"]{min-height:52px!important;margin-left:8px}
     @media (hover:hover){
       [data-kyon-tour] [data-t="proximo"]:hover,[data-kyon-tour] [data-t="c-primario"]:hover{background:var(--blue-h)!important}
       [data-kyon-tour] [data-t="voltar"]:hover{background:var(--ice-2)!important}

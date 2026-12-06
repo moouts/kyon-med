@@ -298,7 +298,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this.onPop = () => { if (this.state.w >= 1180) return; const back = { panel: 'chat', chat: 'list', list: 'list' }; this.popping = true; this.setState(s => ({ pane: back[s.pane] || 'list', panelOpen: false })); };
     window.addEventListener('popstate', this.onPop);
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
@@ -361,7 +361,7 @@ class Component extends DCLogic {
       : base;
     return {
       rootRef: this.rootRef, msgRef: this.msgRef,
-      isMobile, showSidebar: false, compactTop: w < 768, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), compactTop: w < 768, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),

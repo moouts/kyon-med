@@ -169,7 +169,7 @@ class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false };
   componentDidMount() {
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     const el = this.rootRef.current, red = window.matchMedia('(prefers-reduced-motion: reduce)').matches || this.props.reduceMotion;
     if (el && !red) requestAnimationFrame(() => {
@@ -212,7 +212,7 @@ class Component extends DCLogic {
     const accPct = Math.round(CMDS.reduce((t, c) => t + c[2] * parseInt(c[3], 10), 0) / uses);
     return {
       rootRef: this.rootRef,
-      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), collapsed: w < 1024, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       isEmpty: st === 'vazio', isLoading: st === 'carregando', isData: st === 'dados', sk: [1, 2, 3, 4],

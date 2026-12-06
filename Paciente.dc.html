@@ -81,7 +81,7 @@ a:hover{color:var(--blue-h)}
               <span style="font-size:18px;color:var(--text)">Teleconsulta com Dra. Camila Rocha · Endocrinologia</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
-              <a href="Telemedicina Sala.dc.html" style="display:inline-flex;align-items:center;gap:var(--s3);height:52px;padding:0 26px;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:17px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">
+              <a href="Telemedicina Sala.dc.html" data-tour="entrar-teleconsulta" style="display:inline-flex;align-items:center;gap:var(--s3);height:52px;padding:0 26px;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:17px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">
                 <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/video.svg) center/18px 18px no-repeat;mask:url(icones/video.svg) center/18px 18px no-repeat"></span>Entrar na teleconsulta
               </a>
               <button style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:17px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Remarcar</button>
@@ -185,11 +185,11 @@ a:hover{color:var(--blue-h)}
         </div>
       </sc-if>
     </main>
-    <sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{ abas }}" hint-placeholder-val="{{ true }}">
       <nav ref="{{ navRef }}" aria-label="Seções" style="position:fixed;left:0;right:0;bottom:0;z-index:35;box-sizing:border-box;height:calc(56px + env(safe-area-inset-bottom));padding:0 max(0px, (100% - 600px) / 2) env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
         <span ref="{{ indRef }}" aria-hidden="true" style="position:absolute;top:5px;left:0;width:56px;height:28px;border-radius:var(--r-pill);background:var(--active);opacity:0;pointer-events:none"></span>
         <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
-          <button onClick="{{ t.go }}" aria-current="{{ t.on }}" data-on="{{ t.aceso }}" style="position:relative;min-height:48px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:{{ t.color }};font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation;--fo:{{ t.fo }}"><span data-aba-ico="" style="position:relative;width:24px;height:24px;flex:none"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span></span>{{ t.label }}</button>
+          <button onClick="{{ t.go }}" aria-current="{{ t.on }}" data-on="{{ t.aceso }}" data-tour="{{ t.tour }}" style="position:relative;min-height:48px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:{{ t.color }};font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation;--fo:{{ t.fo }}"><span data-aba-ico="" style="position:relative;width:24px;height:24px;flex:none"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span></span>{{ t.label }}</button>
         </sc-for>
       </nav>
     </sc-if>
@@ -228,18 +228,21 @@ const RX = [
 ];
 const B = { ok: ['var(--ok-bg)','var(--ok-text)'], warn: ['var(--warn-bg)','var(--warn)'], off: ['var(--ice)','var(--muted)'] };
 
+// barra de abas onde ela é a navegação (js/tema.js): celular, tablet/iPad, app instalado; no navegador do computador, o trilho
+// alvos do tour guiado (js/tour-roteiros.js) nas abas desta tela
+const TOUR_ABA = { consultas: 'aba-consultas', exames: 'aba-exames', prescricoes: 'aba-receitas' };
+const abasDe = w => typeof window !== 'undefined' && (window.kyonAbas ? window.kyonAbas(w) : w < 1024);
 class Component extends DCLogic {
   rootRef = React.createRef(); navRef = React.createRef(); indRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, section: this.props.section ?? 'inicio', seen: {} };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && abasDe(w) })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
-    // a barra desta tela também é fixa no rodapé: o menu termina acima dela, como no Topbar
-    document.documentElement.style.setProperty('--abas', 'calc(56px + env(safe-area-inset-bottom))');
+    this.syncAbas();
     this.pilula();
   }
   // mesma troca de aba do Topbar: pílula atrás do ícone aceso, deslizando com mola; o ícone tocado dá um pulo
@@ -260,7 +263,15 @@ class Component extends DCLogic {
     ind.style.transform = 'translateX(' + x + 'px)'; ind.style.opacity = '1';
     this._indX = x; this._indW = w;
   }
+  // a barra desta tela é fixa no rodapé: publica --abas para o menu terminar acima dela, como no Topbar
+  syncAbas() {
+    const on = abasDe(this.state.w);
+    if (on === this._abas) return;
+    this._abas = on;
+    if (on) document.documentElement.style.setProperty('--abas', 'calc(56px + env(safe-area-inset-bottom))'); else document.documentElement.style.removeProperty('--abas');
+  }
   componentDidUpdate(prev) {
+    this.syncAbas();
     this.pilula();
     if (prev.section !== this.props.section && this.props.section) this.setState({ section: this.props.section });
     this.syncMenu(this.state.menuOpen);
@@ -283,22 +294,22 @@ class Component extends DCLogic {
       btn && btn.focus();
     }
   }
-  componentWillUnmount() { document.documentElement.style.removeProperty('--abas'); document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
+  componentWillUnmount() { if (this._abas) document.documentElement.style.removeProperty('--abas'); document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
   }
   renderVals() {
     const { w, menuOpen, section, seen } = this.state;
-    const isMobile = w < 768;
+    const isMobile = w < 768, abas = abasDe(w);
     const go = k => SECTIONS[k] && this.setState({ section: k, menuOpen: false });
     return {
       rootRef: this.rootRef, navRef: this.navRef, indRef: this.indRef,
-      isMobile, showSidebar: false, menuOpen: menuOpen,
+      isMobile, abas, showSidebar: !abas, menuOpen: abas && menuOpen,
       collapsed: !!this.props.collapsed,
-      mainPad: isMobile ? '28px 20px calc(56px + 56px + env(safe-area-inset-bottom))' : '48px 32px calc(72px + 56px + env(safe-area-inset-bottom))',
-      // barra de abas fixa no rodapé em todas as larguras (no lugar da barra lateral); Mais abre o menu
-      tabs: [['inicio','Início','house'],['consultas','Consultas','calendar-check'],['exames','Exames','flask-conical'],['prescricoes','Receitas','pill'],['mais','Mais','menu']].map(([k, label, icon]) => { const ac = menuOpen ? k === 'mais' : k === section; return { label, on: k === section, aceso: ac ? '1' : '0', color: ac ? 'var(--blue)' : 'var(--muted)', mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', maskF: 'url(' + kyonCheio(icon) + ') center/24px 24px no-repeat', fo: ac ? 1 : 0, go: e => { this.pular(e && e.currentTarget); if (k === 'mais') this.setState(s => ({ menuOpen: !s.menuOpen })); else go(k); } }; }),
+      mainPad: isMobile ? '28px 20px calc(56px + 56px + env(safe-area-inset-bottom))' : abas ? '48px 32px calc(72px + 56px + env(safe-area-inset-bottom))' : '48px 32px 72px',
+      // barra de abas fixa no rodapé no celular, tablet/iPad e app instalado (no navegador do computador, o trilho); Mais abre o menu
+      tabs: [['inicio','Início','house'],['consultas','Consultas','calendar-check'],['exames','Exames','flask-conical'],['prescricoes','Receitas','pill'],['mais','Mais','menu']].map(([k, label, icon]) => { const ac = menuOpen ? k === 'mais' : k === section; return { label, tour: TOUR_ABA[k] || '', on: k === section, aceso: ac ? '1' : '0', color: ac ? 'var(--blue)' : 'var(--muted)', mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', maskF: 'url(' + kyonCheio(icon) + ') center/24px 24px no-repeat', fo: ac ? 1 : 0, go: e => { this.pular(e && e.currentTarget); if (k === 'mais') this.setState(s => ({ menuOpen: !s.menuOpen })); else go(k); } }; }),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       onNav: go, section,
       title: SECTIONS[section][0], subtitle: SECTIONS[section][1],
