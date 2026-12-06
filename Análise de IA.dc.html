@@ -74,7 +74,7 @@ a:hover{color:var(--blue-h)}
 
       <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;justify-content:center;padding:var(--s6) 0">
-          <div data-rv="0" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)">
+          <div data-rv="0" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ainda não há conversas para analisar</span>
             <span style="font-size:17px;color:var(--muted);text-wrap:pretty">Os números aparecem depois que o agente atender as primeiras conversas no WhatsApp ou que um médico usar o Rede Neural.</span>
             <a href="WhatsApp.dc.html" style="margin-top:var(--s3);height:52px;padding:0 26px;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Configurar agente</a>
@@ -85,7 +85,7 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
         <div aria-busy="true" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(20% + 1px,(1160px + 3 * var(--s5) - 100%) * 999,clamp(33.34%,(460px + var(--s5) - 100%) * 999,100%)),1fr));gap:var(--s5)">
           <sc-for list="{{ sk }}" as="s" hint-placeholder-count="4">
-            <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
+            <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="height:13px;width:50%;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
               <div style="height:40px;width:60%;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
             </div>
@@ -96,7 +96,7 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ isData }}" hint-placeholder-val="{{ true }}">
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(20% + 1px,(1160px + 3 * var(--s5) - 100%) * 999,clamp(33.34%,(460px + var(--s5) - 100%) * 999,100%)),1fr));gap:var(--s5)">
           <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
-            <div data-rv="2" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);min-width:0">
+            <div data-rv="2" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);min-width:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
               <span style="font-size:clamp(32px,3.4vw,44px);line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
               <span style="font-size:13px;color:{{ k.noteColor }}">{{ k.note }}</span>
@@ -105,7 +105,7 @@ a:hover{color:var(--blue-h)}
         </div>
 
         <div style="display:grid;grid-template-columns:{{ twoCols }};gap:var(--s5);align-items:start">
-          <section data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);min-width:0">
+          <section data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);min-width:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4)">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Conversas por dia</h2>
               <span style="display:flex;gap:var(--s4);font-size:13px;color:var(--muted)"><span style="display:flex;align-items:center;gap:var(--s2)"><span style="width:10px;height:10px;border-radius:3px;background:var(--blue)"></span>Agente</span><span style="display:flex;align-items:center;gap:var(--s2)"><span style="width:10px;height:10px;border-radius:3px;background:var(--night)"></span>Equipe</span></span>
@@ -120,7 +120,7 @@ a:hover{color:var(--blue-h)}
               </sc-for>
             </div>
           </section>
-          <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+          <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;flex-direction:column;gap:2px">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Por que passou para a equipe</h2>
               <span style="font-size:14px;color:var(--muted)">{{ passLabel }}</span>
@@ -134,7 +134,7 @@ a:hover{color:var(--blue-h)}
           </section>
         </div>
 
-        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-direction:column;gap:var(--s1);max-width:760px">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Kyon Algoritmo Clínico por comando</h2>
             <span style="font-size:15px;color:var(--muted);text-wrap:pretty">Quantas saídas o médico ajustou antes de aceitar. Ajustar faz parte do uso: a sugestão é rascunho e a decisão é do médico.</span>

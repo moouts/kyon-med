@@ -13,8 +13,12 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 - Pendente: vetor original (.ai, .eps ou .svg de quem desenhou a marca). Até chegar, seguir com os PNG.
 - Ao trocar arquivo de marca, mudar o `?v=` em todas as referências (atual: `?v=20261121c`).
 
+## Cards
+- Card branco (`--surface` + `--r-card`): fio de 1px por dentro e sombra projetada suave, `box-shadow: var(--sombra-card)` (`inset 0 0 0 1px #E7EBF3, 0 8px 32px rgba(22,34,74,.08)`; token em `css/app-base.css`). Modal e card com anel próprio (alerta, seleção) mantêm a sombra deles.
+- Badges de status (texto de 13px, 24 a 28px de altura): retângulo de canto `--r-sm` (8px), não pílula. Pílula fica para botões, chips de filtro, contadores e pontos.
+
 ## Vidro
-Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra projetada.
+Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra projetada (o vidro; os cards brancos seguem a regra acima).
 
 - Claro: `rgba(255,255,255,.72)` + `backdrop-filter: blur(24px) saturate(1.6)`. Escuro: `rgba(18,24,41,.72)`.
 - Sem suporte a `backdrop-filter`: sólido a 96%.
@@ -26,7 +30,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - As telas fazem `showSidebar: !kyonAbas(w)`; o Topbar só desenha a barra (e publica `--abas`) quando `kyonAbas` diz sim. `js/esqueleto.js` repete a regra (pode rodar antes do tema.js) e desenha trilho ou barra.
 - `?shell=abas` ou `?shell=trilho` força um dos dois na aba do navegador (fica no `sessionStorage`), para conferir o app sem instalar.
 - Sem hambúrguer. O Menu da barra abre a `Sidebar` completa: folha inteira no celular, painel de 380px à esquerda a partir de 768px, sempre terminando acima da barra (`bottom: var(--abas)`).
-- Topo largo (busca, clínica, conta) a partir de 768px; abaixo disso, topo compacto.
+- Topo largo (busca, clínica, conta) a partir de 768px; abaixo disso, topo compacto. Com barra de abas (app, tablet) o topo largo abre com o símbolo da Kyon antes da busca.
 - Paciente desenha a própria barra (Mais abre o menu), com a mesma regra.
 - Troca de aba: pílula `--active` atrás do ícone aceso (cheio), desliza com mola; o toque acende a aba na hora, o ícone dá um pulo e a tela troca em 220ms. O índice tocado vai para `sessionStorage` (`kyon-aba`) para o esqueleto e a tela nova acenderem a mesma aba.
 - Elemento fixo no rodapé ou raiz de altura fixa desconta `var(--abas, 0px)`.

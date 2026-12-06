@@ -68,7 +68,7 @@ a:hover{color:var(--blue-h)}
   <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
     <div aria-busy="true" style="display:grid;grid-template-columns:{{ cardCols }};gap:var(--s5)">
       <sc-for list="{{ skeletons }}" as="sk" hint-placeholder-count="2">
-        <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="height:18px;width:50%;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
           <div style="height:14px;width:70%;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
           <div style="height:42px;width:100%;border-radius:var(--r-md);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
@@ -79,7 +79,7 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;justify-content:center;padding:var(--s6) 0">
-      <div style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)">
+      <div style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">{{ emptyTitle }}</span>
         <span style="font-size:17px;color:var(--muted);text-wrap:pretty">{{ emptyText }}</span>
         <sc-if value="{{ hasEmptyNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:var(--text);text-wrap:pretty;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--ice)">{{ emptyNote }}</span></sc-if>
@@ -91,10 +91,10 @@ a:hover{color:var(--blue-h)}
   <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
     <div style="display:grid;grid-template-columns:{{ cardCols }};gap:var(--s5)">
       <sc-for list="{{ itemsV }}" as="it" hint-placeholder-count="2">
-        <article style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);min-width:0">
+        <article style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);min-width:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
             <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums">{{ it.title }}</span><span style="font-size:14px;color:var(--muted)">{{ it.meta }}</span></span>
-            <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ it.badgeBg }};color:{{ it.badgeFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ it.badge }}</span>
+            <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ it.badgeBg }};color:{{ it.badgeFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ it.badge }}</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4)">
             <sc-for list="{{ it.facts }}" as="f" hint-placeholder-count="4">
@@ -126,7 +126,7 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ hasConfirm }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeConfirm }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
-      <div ref="{{ dlgRef }}" onClick="{{ stop }}" role="alertdialog" aria-modal="true" aria-labelledby="cx-confirm-t" aria-describedby="cx-confirm-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+      <div ref="{{ dlgRef }}" onClick="{{ stop }}" role="alertdialog" aria-modal="true" aria-labelledby="cx-confirm-t" aria-describedby="cx-confirm-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <span id="cx-confirm-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ confirmTitle }}</span>
         <span id="cx-confirm-d" style="font-size:15px;color:var(--text);text-wrap:pretty">{{ confirmText }}</span>
         <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">

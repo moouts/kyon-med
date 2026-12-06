@@ -35,36 +35,38 @@
     if (g && Date.now() - g.t < 5000 && g.tela === tela) { tocou = g.i !== atual; atual = g.i; }
   } catch (e) {}
 
-  var CHAVE = 'kyon-sk:' + tela, VERSAO = 4;
+  var CHAVE = 'kyon-sk:' + tela, VERSAO = 6;
   var planta = null;
   try {
     var p = JSON.parse(localStorage.getItem(CHAVE) || 'null');
-    if (p && p.v === VERSAO && p.W === W && p.H === H && p.abas === abas && p.top === querTop) planta = p;
+    if (p && p.v === VERSAO && p.W === W && (p.H === H || abas) && p.abas === abas && p.top === querTop) planta = p;
   } catch (e) {}
   // tocou numa aba diferente da que a tela acende: a planta traria a aba antiga acesa; a genérica acende a tocada
   if (tocou && abas) planta = null;
 
   // ---------- planta medida ----------
   var px = function (n) { return n + 'px'; };
-  var desenharPlanta = function (p) {
-    var h = '';
+  // dy: deslocamento vertical da camada (a presa ao rodapé guarda a distância até a base e volta com a altura de agora)
+  var desenharPlanta = function (p, dy) {
+    var h = ''; dy = dy || 0; if (!p) return h;
     // caixas: 0 superfície, 1 tinta (botão, chip, item aceso), 2 só borda, 3 fio. Todo fio do esqueleto sai em --line, o tom mais claro: nada de traço escuro
     p.c.forEach(function (c) {
-      var pos = 'left:' + px(c[0]) + ';top:' + px(c[1]) + ';width:' + px(c[2]) + ';height:' + px(c[3]) + ';border-radius:' + px(c[4]);
+      var pos = 'left:' + px(c[0]) + ';top:' + px(c[1] + dy) + ';width:' + px(c[2]) + ';height:' + px(c[3]) + ';border-radius:' + px(c[4]);
       var bd = c[6] ? ['top', 'right', 'bottom', 'left'].map(function (s, i) { return c[6] & (1 << i) ? 'border-' + s + ':1px solid var(--line);' : ''; }).join('') : '';
-      if (c[5] === 0) h += '<i class="kyon-sk__c" style="' + pos + ';background:var(--surface);' + bd + '"></i>';
+      // card branco com fio e sombra (--sombra-card) nasce igual
+      if (c[5] === 0) h += '<i class="kyon-sk__c" style="' + pos + ';background:var(--surface);' + bd + (c[9] ? 'box-shadow:var(--sombra-card);' : '') + '"></i>';
       else if (c[5] === 1) h += '<i class="kyon-sk__b kyon-sk__c" style="' + pos + ';--sk-c:var(--' + (c[7] ? 'ice' : 'ice-2') + ');' + bd + '"></i>';
       else if (c[5] === 2) h += '<i class="kyon-sk__c" style="' + pos + ';' + (bd || 'border:1px solid var(--line);') + '"></i>';
       else h += '<i class="kyon-sk__c" style="' + pos + ';background:var(--line)"></i>';
     });
     // imagens: as da marca são o próprio arquivo, no mesmo tamanho; as outras (foto, avatar) viram bloco
     p.m.forEach(function (m) {
-      if (m[5]) h += '<img class="kyon-sk__c" src="' + m[5] + '" alt="" width="' + m[6] + '" height="' + m[7] + '" style="left:' + px(m[0]) + ';top:' + px(m[1]) + ';width:' + px(m[2]) + ';height:' + px(m[3]) + ';max-width:none">';
-      else h += '<i class="kyon-sk__b kyon-sk__c" style="left:' + px(m[0]) + ';top:' + px(m[1]) + ';width:' + px(m[2]) + ';height:' + px(m[3]) + ';border-radius:' + px(m[4]) + ';--sk-c:var(--' + (m[8] ? 'ice' : 'ice-2') + ')"></i>';
+      if (m[5]) h += '<img class="kyon-sk__c" src="' + m[5] + '" alt="" width="' + m[6] + '" height="' + m[7] + '" style="left:' + px(m[0]) + ';top:' + px(m[1] + dy) + ';width:' + px(m[2]) + ';height:' + px(m[3]) + ';max-width:none">';
+      else h += '<i class="kyon-sk__b kyon-sk__c" style="left:' + px(m[0]) + ';top:' + px(m[1] + dy) + ';width:' + px(m[2]) + ';height:' + px(m[3]) + ';border-radius:' + px(m[4]) + ';--sk-c:var(--' + (m[8] ? 'ice' : 'ice-2') + ')"></i>';
     });
     // ícones e linhas de texto: barra arredondada no lugar exato
     p.i.concat(p.t).forEach(function (t) {
-      h += '<i class="kyon-sk__b kyon-sk__c" style="left:' + px(t[0]) + ';top:' + px(t[1]) + ';width:' + px(t[2]) + ';height:' + px(t[3]) + ';border-radius:' + px(t[4]) + ';--sk-c:var(--' + (t[5] ? 'ice' : 'ice-2') + ')"></i>';
+      h += '<i class="kyon-sk__b kyon-sk__c" style="left:' + px(t[0]) + ';top:' + px(t[1] + dy) + ';width:' + px(t[2]) + ';height:' + px(t[3]) + ';border-radius:' + px(t[4]) + ';--sk-c:var(--' + (t[5] ? 'ice' : 'ice-2') + ')"></i>';
     });
     return h;
   };
@@ -73,11 +75,12 @@
   var topo, corpo, barra = '', trilho = '';
   if (mobile) {
     topo = '<div class="kyon-sk__top"><img src="' + LOGO + '" alt="" width="34" height="24">' +
-      '<span class="kyon-sk__dir">' + b('kyon-sk__bola', 'width:22px;height:22px') + '<span style="width:22px"></span>' + b('kyon-sk__bola', 'width:22px;height:22px') + '<span style="width:10px"></span></span></div>';
+      '<span class="kyon-sk__dir" style="gap:4px"><span class="kyon-sk__icone">' + b('') + '</span><span class="kyon-sk__icone">' + b('') + '</span></span></div>';
   } else {
-    topo = '<div class="kyon-sk__top">' + b('kyon-sk__busca') + '<span class="kyon-sk__dir">' + b('kyon-sk__sino') + '<i class="kyon-sk__fio"></i>' +
-      (W >= 1000 ? b('kyon-sk__pilula') : b('kyon-sk__pilula', 'width:44px')) + '<span class="kyon-sk__conta">' + b('kyon-sk__avatar') +
-      (W >= 1180 ? '<span class="kyon-sk__nome">' + b('kyon-sk__l', 'width:81px;height:10px') + b('kyon-sk__l', 'width:186px;height:9px') + '</span>' + b('kyon-sk__seta') : '') + '</span></span></div>';
+    // app (barra de abas) com topo largo: o símbolo abre o topo, antes da busca, como no Topbar
+    topo = '<div class="kyon-sk__top">' + (abas && querTop ? '<img src="' + LOGO + '" alt="" width="34" height="24" style="margin-right:4px">' : '') + b('kyon-sk__busca') + '<span class="kyon-sk__dir">' + b('kyon-sk__sino') + '<i class="kyon-sk__fio"></i>' +
+      (W >= 1000 ? b('kyon-sk__pilula') : b('kyon-sk__pilula', 'width:78px')) + '<span class="kyon-sk__conta">' + b('kyon-sk__avatar') +
+      (W >= 1180 ? '<span class="kyon-sk__nome">' + b('kyon-sk__l', 'width:81px;height:10px') + b('kyon-sk__l', 'width:186px;height:9px') + '</span>' : '') + b('kyon-sk__seta') + '</span></span></div>';
   }
   // linhas de lista com larguras variadas, para não parecer carimbo
   var linhas = function (k, larg) {
@@ -110,10 +113,12 @@
     trilho += '</div>';
   } else if (querTop) {
     barra = '<div class="kyon-sk__abas">';
-    for (var t = 0; t < 5; t++) barra += '<span class="kyon-sk__aba' + (t === atual ? ' is-atual' : '') + '">' + b('kyon-sk__ico') + b('kyon-sk__l') + '</span>';
+    // largura de cada aba e do rótulo como na barra real (Início, Agenda, Conversas, Pacientes, Menu)
+    var LA = [[48, 33], [56, 48], [74, 66], [69, 61], [48, 35]];
+    for (var t = 0; t < 5; t++) barra += '<span class="kyon-sk__aba' + (t === atual ? ' is-atual' : '') + '" style="width:' + LA[t][0] + 'px">' + b('kyon-sk__ico') + b('kyon-sk__l', 'width:' + LA[t][1] + 'px') + '</span>';
     barra += '</div>';
   }
-  var html = planta ? desenharPlanta(planta) + desenharPlanta(planta.s) + desenharPlanta(planta.f) : trilho + topo + corpo + barra;
+  var html = planta ? desenharPlanta(planta) + desenharPlanta(planta.s) + desenharPlanta(planta.f) + desenharPlanta(planta.b, H) : trilho + topo + corpo + barra;
 
   // ---------- medir a tela pronta ----------
   var cor = function (v) { var s = d.createElement('i'); s.style.color = v; s.style.display = 'none'; d.body.appendChild(s); var c = getComputedStyle(s).color; s.remove(); return c; };
@@ -133,7 +138,7 @@
       var SF = cor('var(--surface)'), ICE = cor('var(--ice)'), HAIR = cor('var(--hair)');
       // três camadas, na ordem em que a tela empilha: o fluxo, o que gruda (sticky: topo, coluna de horas) e o que é fixo (barra de abas), que cobre o que passa por baixo
       var nova = function () { return { c: [], m: [], i: [], t: [] }; };
-      var B = nova(), S = nova(), F = nova(), n = 0;
+      var B = nova(), S = nova(), F = nova(), FB = nova(), n = 0;
       var clipa = function (a, c) { var x = Math.max(a[0], c[0]), y = Math.max(a[1], c[1]), r = Math.min(a[0] + a[2], c[0] + c[2]), bt = Math.min(a[1] + a[3], c[1] + c[3]); return r - x > 0.5 && bt - y > 0.5 ? [x, y, r - x, bt - y] : null; };
       var raio = function (cs, w, h) { return Math.round(Math.min(parseFloat(cs.borderTopLeftRadius) || 0, w / 2, h / 2)); };
       var R = Math.round;
@@ -155,6 +160,8 @@
         if (cs.position === 'fixed') clip = [0, 0, W, H];
         if (cs.position === 'sticky' && A === B) A = S;
         else if (cs.position === 'fixed') A = F;
+        // fixo no rodapé (barra de abas): guarda em relação à base, para valer com outra altura de janela (barra do navegador do celular)
+        if (cs.position === 'fixed') { var rb = e.getBoundingClientRect(); if (rb.bottom >= H - 1 && rb.top >= H / 2) { A = FB; dy += H; clip = [0, -H, W, H]; } }
         var r = e.getBoundingClientRect(), box = [r.left - dx, r.top - dy, r.width, r.height];
         var vis = clipa(box, clip), tag = e.tagName;
         if (vis && r.width >= 1 && r.height >= 1) {
@@ -178,7 +185,7 @@
           if (temBg && emTinta) { /* dentro de botão ou chip pintado: o bloco já representa tudo */ }
           else if (temBg && A.c.length < 400) {
             if (fino) A.c.push([R(vis[0]), R(vis[1]), Math.max(1, R(vis[2])), Math.max(1, R(vis[3])), 0, 3, 0, 0, bg === HAIR ? 1 : 0]);
-            else if (bg === SF) { A.c.push([R(vis[0]), R(vis[1]), R(vis[2]), R(vis[3]), raio(cs, r.width, r.height), 0, mask, 0, hair]); emSf = true; emTinta = false; }
+            else if (bg === SF) { A.c.push([R(vis[0]), R(vis[1]), R(vis[2]), R(vis[3]), raio(cs, r.width, r.height), 0, mask, 0, hair, /inset/.test(cs.boxShadow) && r.width > 120 ? 1 : 0]); emSf = true; emTinta = false; }
             else if (bg !== ICE || emSf) {
               // ícone desenhado por máscara (quadrado pintado de até 28px): canto de ícone, não quadrado seco
               var rr = raio(cs, r.width, r.height); if (r.width <= 28 && r.height <= 28) rr = Math.max(rr, Math.min(6, R(r.width / 2)));
@@ -216,7 +223,7 @@
       };
       andar(d.body, [0, 0, W, H], 0, 0, false, false, B);
       if (!B.c.length && !B.t.length) return;
-      localStorage.setItem(CHAVE, JSON.stringify({ v: VERSAO, W: W, H: H, abas: abas, top: querTop, c: B.c, m: B.m, i: B.i, t: B.t, s: S, f: F }));
+      localStorage.setItem(CHAVE, JSON.stringify({ v: VERSAO, W: W, H: H, abas: abas, top: querTop, c: B.c, m: B.m, i: B.i, t: B.t, s: S, f: F, b: FB }));
     } catch (e) {}
   };
 

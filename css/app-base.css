@@ -16,6 +16,8 @@
   --warn:#C27A00; --warn-bg:#FEF3C7;
   --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
   --info:#3B82F6; --new-bg:#E0E7FD;
+  /* card branco: fio de 1px por dentro e sombra projetada suave */
+  --sombra-card:inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08);
   --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
   /* raio */
   --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
@@ -53,6 +55,7 @@
   --warn:#F2B84B; --warn-bg:#33270A;
   --danger:#FF6B6B; --danger-text:#FF8A8A; --danger-bg:#3A1518;
   --info:#6FA6FF; --new-bg:#17254A;
+  --sombra-card:inset 0 0 0 1px var(--line),0 8px 32px rgba(0,0,0,.28);
   --whats-dark:#1E9E52; --whats-bg:#0F2A1B;
   --inverse:#DCE2F2; --on-inverse:#111315;
   --ring:0 0 0 3px rgba(58,134,255,.40);
@@ -125,7 +128,7 @@ a:hover{color:var(--blue-h)}
 /* topo */
 .kyon-sk__top{flex:none;height:64px;display:flex;align-items:center;gap:var(--s4);padding:0 var(--s6);background:var(--surface);border-bottom:1px solid var(--line)}
 .kyon-sk__top img{display:block;flex:none}
-.kyon-sk__busca{height:44px;width:min(420px,40%);border-radius:var(--r-md)}
+.kyon-sk__busca{height:44px;flex:0 1 420px;min-width:0;border-radius:var(--r-md)}
 .kyon-sk__dir{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
 .kyon-sk__bola{width:28px;height:28px;border-radius:var(--r-pill)}
 .kyon-sk__fio{width:1px;height:28px;background:var(--line)}
@@ -145,7 +148,7 @@ a:hover{color:var(--blue-h)}
 .kyon-sk__btn{width:185px;height:52px;border-radius:var(--r-pill)}
 .kyon-sk__btn--claro{--sk-c:var(--surface);width:170px}
 .kyon-sk__grade{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s6)}
-.kyon-sk__painel{min-height:0;border-radius:var(--r-card);background:var(--surface);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);overflow:hidden}
+.kyon-sk__painel{min-height:0;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sombra-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);overflow:hidden}
 .kyon-sk__painel .kyon-sk__b{--sk-c:var(--ice)}
 .kyon-sk__ptop{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
 .kyon-sk__ptit{display:flex;flex-direction:column;gap:8px}
@@ -157,9 +160,9 @@ a:hover{color:var(--blue-h)}
 .kyon-sk__selo{width:84px;height:26px;border-radius:var(--r-pill)}
 /* barra de abas */
 .kyon-sk__abas{flex:none;height:calc(56px + env(safe-area-inset-bottom));padding:0 max(var(--s3),(100% - 600px) / 2) env(safe-area-inset-bottom);display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line)}
-.kyon-sk__aba{min-width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.kyon-sk__aba{min-width:48px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:7px;box-sizing:border-box;gap:6px}
 .kyon-sk__aba .kyon-sk__ico{width:24px;height:24px;border-radius:7px}
-.kyon-sk__aba .kyon-sk__l{height:8px;width:38px;border-radius:4px}
+.kyon-sk__aba .kyon-sk__l{height:9px;width:38px;border-radius:5px}
 .kyon-sk__aba.is-atual .kyon-sk__b{--sk-c:color-mix(in oklab,var(--blue) 28%,var(--surface))}
 /* navegador do computador: trilho de 72px à esquerda, de cima a baixo, no lugar da barra de abas */
 .kyon-sk--trilho{padding-left:72px}
@@ -176,9 +179,13 @@ a:hover{color:var(--blue-h)}
 @media (max-width:1179px){.kyon-sk__grade{grid-template-columns:minmax(0,1fr)}.kyon-sk__painel--lado{display:none}}
 @media (max-width:767px){
   .kyon-sk__top{padding:0 var(--s3) 0 var(--s5)}
-  .kyon-sk__body{padding:24px 20px 20px;gap:var(--s6)}
-  .kyon-sk__acoes .kyon-sk__btn{flex:1;width:auto;height:48px}
-  .kyon-sk__head{flex-direction:column;align-items:stretch}
+  .kyon-sk__body{padding:24px 20px 20px;gap:var(--s8)}
+  .kyon-sk__acoes .kyon-sk__btn{flex:1;width:auto;height:52px}
+  .kyon-sk__head{flex-direction:column;align-items:stretch;gap:46px}
+  .kyon-sk__title{margin-top:9px}
+  .kyon-sk__sub{margin-top:20px}
+  .kyon-sk__icone{width:44px;height:44px;display:grid;place-items:center}
+  .kyon-sk__icone .kyon-sk__b{width:20px;height:20px;border-radius:6px}
   .kyon-sk__acoes{width:100%}
   .kyon-sk__painel{padding:var(--s5)}
   .kyon-sk__chips,.kyon-sk .kyon-sk__selo{display:none}

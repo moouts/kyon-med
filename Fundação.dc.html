@@ -87,7 +87,7 @@ a:hover{color:var(--blue-h)}
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Cores</h2>
           <p style="margin:0;font-size:15px;color:var(--muted)">Cor só onde há ação ou estado. O resto é branco, gelo e tinta.</p>
         </div>
-        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s8)">
+        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s8);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <sc-for list="{{ swatchGroups }}" as="sg" hint-placeholder-count="3">
             <div style="display:flex;flex-direction:column;gap:var(--s3)">
               <span style="font-size:14px;font-weight:500;color:var(--muted)">{{ sg.label }}</span>
@@ -113,7 +113,7 @@ a:hover{color:var(--blue-h)}
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Tipografia</h2>
           <p style="margin:0;font-size:15px;color:var(--muted)">Inter variável, peso máximo 600. Hierarquia por tamanho e peso, não por cor.</p>
         </div>
-        <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) var(--s6)">
+        <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) var(--s6);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <sc-for list="{{ typeRows }}" as="t" hint-placeholder-count="8">
             <div style="display:grid;grid-template-columns:{{ typeCols }};gap:var(--s2) var(--s6);align-items:baseline;padding:var(--s4) 0;border-top:{{ t.border }}">
               <div style="display:flex;flex-direction:column;line-height:1.35">
@@ -132,7 +132,7 @@ a:hover{color:var(--blue-h)}
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Raios</h2>
             <p style="margin:0;font-size:15px;color:var(--muted)">Exatamente quatro valores e a pílula.</p>
           </div>
-          <div data-rv="2" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s3);flex:1">
+          <div data-rv="2" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s3);flex:1;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;flex-direction:column;gap:10px"><div style="min-height:72px;background:var(--ice);border-radius:var(--r-card)"></div><span style="font-size:13px;color:var(--muted);line-height:1.35"><span style="color:var(--ink);font-weight:500">24</span><br></br>Card</span></div>
             <div style="display:flex;flex-direction:column;gap:10px"><div style="min-height:72px;background:var(--ice);border-radius:var(--r-fr)"></div><span style="font-size:13px;color:var(--muted);line-height:1.35"><span style="color:var(--ink);font-weight:500">20</span><br></br>Fragmento</span></div>
             <div style="display:flex;flex-direction:column;gap:10px"><div style="min-height:72px;background:var(--ice);border-radius:var(--r-md)"></div><span style="font-size:13px;color:var(--muted);line-height:1.35"><span style="color:var(--ink);font-weight:500">14</span><br></br>Campo</span></div>
@@ -145,12 +145,12 @@ a:hover{color:var(--blue-h)}
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Badges e tags</h2>
             <p style="margin:0;font-size:15px;color:var(--muted)">O badge já é o estado. Sem bolinha antes do texto.</p>
           </div>
-          <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);flex:1">
+          <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);flex:1;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
-              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Confirmada</span>
-              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Aguardando</span>
-              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Cancelada</span>
-              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--new-bg);color:var(--blue-h)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Em atendimento</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Confirmada</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Aguardando</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Cancelada</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:var(--new-bg);color:var(--blue-h)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Em atendimento</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:var(--s2);padding-top:var(--s5);border-top:1px solid var(--line)">
               <span style="display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;line-height:1.3;border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ice);color:var(--text)">Cardiologia</span>
@@ -167,7 +167,7 @@ a:hover{color:var(--blue-h)}
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Botões</h2>
           <p style="margin:0;font-size:15px;color:var(--muted)">Botão cheio só na ação principal da tela. Na barra de ferramentas, o pequeno.</p>
         </div>
-        <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s6)">
+        <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s6);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
             <button style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:var(--s2) 26px;line-height:1.25;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Confirmar consulta</button>
             <button style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:var(--s2) 26px;line-height:1.25;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;background:var(--ice);color:var(--ink);transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Remarcar</button>
@@ -194,7 +194,7 @@ a:hover{color:var(--blue-h)}
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ícones</h2>
           <p style="margin:0;font-size:15px;color:var(--muted);text-wrap:pretty">Contorno por padrão, em icones/. O preenchido, em icones/preenchido/, é sinal de estado: só aparece no ponteiro sobre o item e no item ativo, na barra lateral, em abas, pílulas de filtro, ações de linha e na barra de abas do telefone. A troca é por opacidade entre duas camadas do mesmo tamanho, em .16s. A cor vem do contexto: --muted no menu, --blue-h no ativo, branco no botão azul, a cor do texto no badge.</p>
         </div>
-        <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) var(--s6)">
+        <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) var(--s6);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:var(--s2) var(--s6);padding:var(--s4) 0;align-items:baseline">
             <span style="font-size:15px;font-weight:500;color:var(--ink)">Linha por natureza</span>
             <span style="font-size:15px;color:var(--text);text-wrap:pretty">Chevrons, setas (inclusive download, upload, encaminhar, histórico, refazer, tendência), mais, fechar, check, sair, clipe, wi-fi, mover, menu, lista, texto, código e atividade. Não têm área para preencher: ficam de contorno.</span>
@@ -223,7 +223,7 @@ a:hover{color:var(--blue-h)}
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Campos</h2>
           <p style="margin:0;font-size:15px;color:var(--muted)">Rótulo sempre acima, ajuda abaixo. Nunca rótulo flutuante.</p>
         </div>
-        <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s6) var(--s5)">
+        <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s6) var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <label style="display:flex;flex-direction:column;gap:var(--s2)">
             <span style="font-size:14px;font-weight:500;color:var(--muted)">Nome completo</span>
             <input defaultValue="Mariana Albuquerque Costa" style="width:100%;min-height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>
@@ -261,22 +261,22 @@ a:hover{color:var(--blue-h)}
           <p style="margin:0;font-size:15px;color:var(--muted)">Um dado principal por card. Sem tint de fundo, sem ícone em quadro colorido, sem sombra.</p>
         </div>
         <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(20% + 1px,(1160px + 3 * var(--s5) - 100%) * 999,clamp(33.34%,(460px + var(--s5) - 100%) * 999,100%)),1fr));gap:var(--s5)">
-          <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px">
+          <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">Consultas hoje</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k1 }}</span>
             <span style="font-size:13px;color:var(--ok)">+6 em relação a ontem</span>
           </div>
-          <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px">
+          <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">Taxa de ocupação</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k2 }}</span>
             <span style="font-size:13px;color:var(--muted)">Meta da semana: 80%</span>
           </div>
-          <div data-rv=".12" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px">
+          <div data-rv=".12" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">Pacientes sem resposta</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k3 }}</span>
             <span style="font-size:13px;color:var(--danger)">+3 desde as 9h</span>
           </div>
-          <div data-rv=".18" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px">
+          <div data-rv=".18" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:6px;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">A receber</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k4 }}</span>
             <span style="font-size:13px;color:var(--muted)">14 cobranças em aberto</span>
@@ -287,7 +287,7 @@ a:hover{color:var(--blue-h)}
             <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">14:30</span>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)">
               <span style="min-width:0;font-size:15px;color:var(--text)">Rafael Mendes, retorno</span>
-              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Confirmada</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Confirmada</span>
             </div>
           </div>
           <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)">
@@ -310,7 +310,7 @@ a:hover{color:var(--blue-h)}
           <p style="margin:0;font-size:15px;color:var(--muted)">Cabeçalho claro, números à direita, ações em ícone. Abaixo de 768px vira lista de cards.</p>
         </div>
         <sc-if value="{{ tableWide }}" hint-placeholder-val="{{ true }}">
-          <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0">
+          <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,1.4fr) minmax(96px,1fr) 156px 112px 52px;gap:var(--s4);align-items:center;min-height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
               <span>Horário</span><span>Paciente</span><span>Profissional</span><span>Convênio</span><span>Estado</span><span style="text-align:right">Valor</span><span></span>
             </div>
@@ -320,7 +320,7 @@ a:hover{color:var(--blue-h)}
                 <span style="min-width:0;overflow-wrap:break-word">{{ r.patient }}</span>
                 <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="overflow-wrap:break-word">{{ r.doctor }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap">{{ r.crm }}</span></span>
                 <span style="min-width:0;overflow-wrap:break-word">{{ r.plan }}</span>
-                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></span>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.value }}</span>
                 <span style="display:flex;justify-content:flex-end"><button aria-label="Abrir prontuário" style="width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--surface);color:var(--blue)"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/file-text.svg) center/18px 18px no-repeat;mask:url(icones/file-text.svg) center/18px 18px no-repeat"></span></button></span>
               </div>
@@ -333,7 +333,7 @@ a:hover{color:var(--blue-h)}
               <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)">
                   <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.time }}</span>
-                  <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span>
+                  <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span>
                 </div>
                 <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.patient }}</span>
                 <div style="display:flex;justify-content:space-between;gap:var(--s3);font-size:15px;color:var(--muted)"><span style="min-width:0">{{ r.doctor }} · {{ r.plan }}</span><span style="color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.value }}</span></div>
@@ -349,7 +349,7 @@ a:hover{color:var(--blue-h)}
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Estado vazio</h2>
             <p style="margin:0;font-size:15px;color:var(--muted)">Uma frase e uma ação. Sem ilustração.</p>
           </div>
-          <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5);flex:1;justify-content:center">
+          <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5);flex:1;justify-content:center;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <p style="margin:0;font-size:17px;color:var(--muted);max-width:380px;text-wrap:pretty">Nenhuma consulta marcada para amanhã. Abra a agenda para liberar os primeiros horários.</p>
             <button style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:var(--s2) 26px;line-height:1.25;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Abrir agenda</button>
           </div>
@@ -359,7 +359,7 @@ a:hover{color:var(--blue-h)}
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Carregamento</h2>
             <p style="margin:0;font-size:15px;color:var(--muted)">Esqueleto em gelo com varredura de 1,4s. Nunca spinner.</p>
           </div>
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);flex:1">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);flex:1;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <sc-for list="{{ skeletons }}" as="sk" hint-placeholder-count="3">
               <div style="display:grid;grid-template-columns:64px minmax(0,1fr) 96px;gap:var(--s4);align-items:center">
                 <div style="height:20px;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
@@ -380,7 +380,7 @@ a:hover{color:var(--blue-h)}
           <p style="margin:0;font-size:15px;color:var(--muted)">Entradas por rolagem, barras que crescem da esquerda, abas com sublinhado que desliza.</p>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--s5)">
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s6)">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s6);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="position:relative;display:flex;border-bottom:1px solid var(--line);width:max-content;max-width:100%">
               <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="3">
                 <button onClick="{{ tb.onClick }}" style="width:112px;height:44px;border:0;background:transparent;cursor:pointer;font-size:15px;font-weight:500;color:{{ tb.color }};transition:color var(--t-micro)">{{ tb.label }}</button>
@@ -398,7 +398,7 @@ a:hover{color:var(--blue-h)}
               </sc-for>
             </div>
           </div>
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) var(--s6)">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) var(--s6);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <sc-for list="{{ curves }}" as="c" hint-placeholder-count="6">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1) var(--s4);padding:14px 0;border-top:{{ c.border }};font-size:15px">
                 <span style="color:var(--ink)">{{ c.name }}</span>

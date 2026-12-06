@@ -92,7 +92,7 @@ a:hover{color:var(--blue-h)}
             </div>
             <button onClick="{{ reload }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Recarregar</button>
           </div>
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;min-height:292px">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;min-height:292px;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
               <sc-for list="{{ skel }}" as="s" hint-placeholder-count="4">
                 <div style="display:grid;grid-template-columns:56px minmax(0,1fr) 96px;gap:var(--s4);align-items:center;min-height:68px;padding:0 var(--s6);border-top:{{ s.border }}">
@@ -110,7 +110,7 @@ a:hover{color:var(--blue-h)}
                 <div data-rv="{{ r.delay }}" style="display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:var(--s4);align-items:center;min-height:68px;padding:0 var(--s6);border-top:{{ r.border }}">
                   <span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ r.time }}</span>
                   <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted)">{{ r.detail }}</span></span>
-                  <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.state }}</span>
+                  <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.state }}</span>
                 </div>
               </sc-for>
             </sc-if>
@@ -122,7 +122,7 @@ a:hover{color:var(--blue-h)}
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Estado vazio</h2>
             <p style="margin:0;font-size:15px;color:var(--muted)">Uma frase dizendo o que fazer e uma ação. Sem ilustração.</p>
           </div>
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);min-height:292px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s5)">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);min-height:292px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <p style="margin:0;font-size:17px;color:var(--muted);max-width:420px;text-wrap:pretty">Nenhum formulário criado ainda. Crie uma anamnese para o paciente preencher pelo WhatsApp antes da consulta.</p>
             <button style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Criar formulário</button>
           </div>
@@ -136,9 +136,9 @@ a:hover{color:var(--blue-h)}
             </div>
             <button onClick="{{ toggleOffline }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">{{ offlineLabel }}</button>
           </div>
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s3)">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);min-height:240px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <img src="ilustracoes/conexao.svg" alt="" aria-hidden="true" width="160" height="160" style="display:block;width:120px;height:120px"></img>
-            <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Falha ao carregar</span>
+            <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Falha ao carregar</span>
             <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Não conseguimos buscar as transações do Kyon Pay</span>
             <p style="margin:0;font-size:15px;color:var(--muted);max-width:460px;text-wrap:pretty">O restante da tela continua funcionando. Nenhum pagamento foi afetado.</p>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s2)">
@@ -153,7 +153,7 @@ a:hover{color:var(--blue-h)}
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Confirmação e avisos</h2>
             <p style="margin:0;font-size:15px;color:var(--muted)">Modal entra em 0,24 s. Avisos sobem 12 px e saem em 0,18 s.</p>
           </div>
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:var(--s4)">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
               <button onClick="{{ openModal }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Cancelar uma consulta</button>
               <button onClick="{{ toastOk }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Aviso de sucesso</button>
@@ -172,7 +172,7 @@ a:hover{color:var(--blue-h)}
             <button onClick="{{ openSession }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2)" style-active="transform:scale(.98)">Ver na tela</button>
           </div>
           <div style="background:var(--night);border-radius:var(--r-card);padding:{{ sessPad }};display:grid;place-items:center">
-            <div style="width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4)">
+            <div style="width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Sua sessão expirou</span>
               <p style="margin:0;font-size:15px;color:var(--muted);text-wrap:pretty">Por segurança, saímos depois de 30 minutos sem uso. O rascunho do prontuário de Antônio Carlos Ribeiro foi salvo.</p>
               <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Senha de Dra. Helena Prado</span><input type="password" tabindex="-1" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;outline:0"></input></label>
@@ -202,7 +202,7 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ sessionOpen }}" hint-placeholder-val="{{ false }}">
     <div data-fade="" style="position:fixed;inset:0;z-index:var(--z-modal,60);background:var(--night);display:grid;place-items:center;padding:var(--s5)">
-      <form onSubmit="{{ relogin }}" role="dialog" aria-modal="true" aria-labelledby="sess-t" data-pop="" style="width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4)">
+      <form onSubmit="{{ relogin }}" role="dialog" aria-modal="true" aria-labelledby="sess-t" data-pop="" style="width:100%;max-width:440px;background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <span id="sess-t" style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Sua sessão expirou</span>
         <p style="margin:0;font-size:15px;color:var(--muted);text-wrap:pretty">Por segurança, saímos depois de 30 minutos sem uso. O rascunho do prontuário de Antônio Carlos Ribeiro foi salvo.</p>
         <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Senha de Dra. Helena Prado</span><input type="password" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>

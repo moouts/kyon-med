@@ -87,17 +87,17 @@ a:hover{color:var(--blue-h)}
       </div>
 
       <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s5)">
-        <div data-rv="0" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+        <div data-rv="0" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)"><span style="font-size:13px;color:var(--muted)">Saldo disponível</span><button style="border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer" style-hover="color:var(--blue-h)">Sacar</button></div>
           <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k1 }}</span>
           <span style="font-size:13px;color:var(--muted)">Saque automático na segunda, 23/11</span>
         </div>
-        <div data-rv=".06" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+        <div data-rv=".06" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13px;color:var(--muted)">A receber</span>
           <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k2 }}</span>
           <span style="font-size:13px;color:var(--muted)">14 cobranças em aberto · 3 vencem hoje</span>
         </div>
-        <div data-rv=".12" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+        <div data-rv=".12" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13px;color:var(--muted)">Recebido hoje</span>
           <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k3 }}</span>
           <span style="font-size:13px;color:var(--ok)">+18% em relação a sexta passada</span>
@@ -114,7 +114,7 @@ a:hover{color:var(--blue-h)}
           </div>
         </div>
         <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:grid;grid-template-columns:{{ txCols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
               <span>Data</span><span>Paciente</span><span>Forma</span><span>Estado</span><span style="text-align:right">Bruto</span><span style="text-align:right">Taxa</span><span style="text-align:right">Líquido</span>
             </div>
@@ -123,7 +123,7 @@ a:hover{color:var(--blue-h)}
                 <span style="font-variant-numeric:tabular-nums;color:var(--muted)">{{ t.date }}</span>
                 <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.patient }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.desc }}</span></span>
                 <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.method }}</span>
-                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ t.state }}</span></span>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ t.state }}</span></span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap">{{ t.gross }}</span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)">{{ t.fee }}</span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);font-weight:500;text-decoration:{{ t.strike }}">{{ t.net }}</span>
@@ -137,7 +137,7 @@ a:hover{color:var(--blue-h)}
               <div data-pop="" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ t.patient }}</span><span style="font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap">{{ t.net }}</span></div>
                 <span style="font-size:15px;color:var(--muted)">{{ t.method }} · {{ t.date }}</span>
-                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ t.state }}</span></span>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ t.state }}</span></span>
               </div>
             </sc-for>
           </div>
@@ -145,7 +145,7 @@ a:hover{color:var(--blue-h)}
       </section>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--s5);align-items:start">
-        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden">
+        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-direction:column;gap:2px;padding:0 var(--s6) var(--s3)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Taxas por forma de recebimento</h2>
             <span style="font-size:15px;color:var(--muted)">Plano Growth · valores por transação</span>
@@ -162,7 +162,7 @@ a:hover{color:var(--blue-h)}
           </sc-for>
         </section>
 
-        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="container-type:inline-size;display:flex;flex-direction:column;gap:var(--s1)">
             <span style="font-size:13px;color:var(--muted)">Recebido em novembro</span>
             <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 74.310,00</span>

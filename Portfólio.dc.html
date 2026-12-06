@@ -82,7 +82,7 @@ a:hover{color:var(--blue-h)}
 
       <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(20% + 1px,(1160px + 3 * var(--s5) - 100%) * 999,clamp(33.34%,(460px + var(--s5) - 100%) * 999,100%)),1fr));gap:var(--s5)">
         <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
-          <div data-rv="{{ k.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+          <div data-rv="{{ k.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
             <span style="font-size:13px;color:{{ k.noteFg }}">{{ k.note }}</span>
@@ -91,7 +91,7 @@ a:hover{color:var(--blue-h)}
       </div>
 
       <div style="display:grid;grid-template-columns:{{ chartCols }};gap:var(--s5);align-items:stretch">
-        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-direction:column;gap:2px">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Receita estimada por mês</h2>
             <span style="font-size:15px;color:var(--muted)">Soma das mensalidades das policlínicas</span>
@@ -108,7 +108,7 @@ a:hover{color:var(--blue-h)}
             <sc-for list="{{ months }}" as="m" hint-placeholder-count="6"><span style="font-size:13px;color:var(--muted);text-align:center">{{ m.label }}</span></sc-for>
           </div>
         </section>
-        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-direction:column;gap:2px">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Receita por plano</h2>
             <span style="font-size:15px;color:var(--muted)">6 policlínicas</span>
@@ -134,7 +134,7 @@ a:hover{color:var(--blue-h)}
           </div>
         </div>
         <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
               <span>Policlínica</span><span>Plano</span><span style="text-align:right">Slots</span><span style="text-align:right">Consultas</span><span>Ocupação</span><span style="text-align:right">Receita</span><span>Situação</span>
             </div>
@@ -146,7 +146,7 @@ a:hover{color:var(--blue-h)}
                 <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.consultas }}</span>
                 <span style="display:flex;align-items:center;gap:var(--s3)"><span style="flex:1;height:6px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><span data-bar="" style="display:block;height:100%;width:{{ r.occ }};border-radius:var(--r-pill);background:var(--blue);transform-origin:left center"></span></span><span style="width:36px;text-align:right;font-variant-numeric:tabular-nums">{{ r.occ }}</span></span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ r.rev }}</span>
-                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></span>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></span>
               </div>
             </sc-for>
           </div>
@@ -155,7 +155,7 @@ a:hover{color:var(--blue-h)}
           <div style="display:flex;flex-direction:column;gap:var(--s3)">
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
               <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.name }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ r.name }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span></div>
                 <span style="font-size:15px;color:var(--muted)">{{ r.plan }} · {{ r.slots }} slots, ocupação de {{ r.occ }}</span>
                 <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ r.rev }}</span>
               </div>

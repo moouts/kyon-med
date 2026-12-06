@@ -79,8 +79,8 @@ a:hover{color:var(--blue-h)}
           </h1>
           <div data-tfa="" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)">
             <span style="font-size:17px;color:var(--muted)">62 anos, Unimed Nacional · Prontuário 004821</span>
-            <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Alergia a dipirona</span>
-            <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Hipertenso</span>
+            <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Alergia a dipirona</span>
+            <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Hipertenso</span>
           </div>
         </div>
         <div data-tfa=".45" style="display:flex;flex-wrap:wrap;gap:var(--s3)">
@@ -121,7 +121,7 @@ a:hover{color:var(--blue-h)}
                 <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted)">
                   <span style="width:16px;height:16px;background:var(--muted);-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.kind }} · {{ t.date }}
                 </span>
-                <sc-if value="{{ t.live }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">Em andamento</span></sc-if>
+                <sc-if value="{{ t.live }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">Em andamento</span></sc-if>
               </div>
               <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ t.title }}</span>
               <span style="font-size:15px;color:var(--text);text-wrap:pretty">{{ t.text }}</span>
@@ -129,7 +129,7 @@ a:hover{color:var(--blue-h)}
           </sc-for>
         </aside>
 
-        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;min-width:0;order:1">
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;min-width:0;order:1;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s5) var(--s6);border-bottom:1px solid var(--line)">
             <div style="display:flex;flex-direction:column;line-height:1.35">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Consulta de hoje</h2>
@@ -189,7 +189,7 @@ a:hover{color:var(--blue-h)}
               <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:500;color:var(--ink)">
                 <span style="width:18px;height:18px;background:var(--muted);-webkit-mask:url(icones/sparkles.svg) center/18px 18px no-repeat;mask:url(icones/sparkles.svg) center/18px 18px no-repeat"></span>Sugestão da rede neural
               </span>
-              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--surface);color:var(--muted)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ sugBadge }}</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--surface);color:var(--muted)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ sugBadge }}</span>
             </div>
             <sc-if value="{{ sugIdle }}" hint-placeholder-val="{{ true }}">
               <p style="margin:0;font-size:15px;color:var(--text);text-wrap:pretty">{{ sugText }}</p>

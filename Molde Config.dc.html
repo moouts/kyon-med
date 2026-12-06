@@ -63,7 +63,7 @@ a:hover{color:var(--blue-h)}
   <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
     <div aria-busy="true" style="display:flex;flex-direction:column;gap:var(--s5)">
       <sc-for list="{{ skeletons }}" as="sk" hint-placeholder-count="2">
-        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="height:18px;width:30%;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)">
             <div style="height:48px;border-radius:var(--r-md);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--ice)"></span></div>
@@ -76,7 +76,7 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;justify-content:center;padding:var(--s6) 0">
-      <div data-rv="1" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)">
+      <div data-rv="1" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">{{ emptyTitle }}</span>
         <span style="font-size:17px;color:var(--muted);text-wrap:pretty">{{ emptyText }}</span>
         <button style="margin-top:var(--s3);height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">{{ emptyCta }}</button>
@@ -95,9 +95,9 @@ a:hover{color:var(--blue-h)}
       </sc-if>
       <div style="display:flex;flex-direction:column;gap:var(--s5);min-width:0">
         <sc-for list="{{ groupsV }}" as="g" hint-placeholder-count="3">
-          <section data-rv="2" id="{{ g.anchor }}" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;scroll-margin-top:88px">
+          <section data-rv="2" id="{{ g.anchor }}" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;scroll-margin-top:88px;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="padding:var(--s6) var(--s6) 0;display:flex;flex-direction:column;gap:var(--s1)">
-              <span style="display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ g.title }}</h2><sc-if value="{{ g.hasTag }}" hint-placeholder-val="{{ false }}"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ g.tagBg }};color:{{ g.tagFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ g.tag }}</span></sc-if></span>
+              <span style="display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ g.title }}</h2><sc-if value="{{ g.hasTag }}" hint-placeholder-val="{{ false }}"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ g.tagBg }};color:{{ g.tagFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ g.tag }}</span></sc-if></span>
               <sc-if value="{{ g.hasDesc }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;color:var(--muted);text-wrap:pretty">{{ g.desc }}</span></sc-if>
             </div>
             <div style="padding:var(--s5) var(--s6) var(--s6);display:grid;grid-template-columns:{{ fieldCols }};gap:var(--s5)">
@@ -208,7 +208,7 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ hasConfirm }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeConfirm }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
-      <div data-rv="3" ref="{{ dlgRef }}" onClick="{{ stop }}" onKeyDown="{{ dlgKey }}" role="alertdialog" aria-modal="true" aria-labelledby="cfg-confirm-t" aria-describedby="cfg-confirm-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+      <div data-rv="3" ref="{{ dlgRef }}" onClick="{{ stop }}" onKeyDown="{{ dlgKey }}" role="alertdialog" aria-modal="true" aria-labelledby="cfg-confirm-t" aria-describedby="cfg-confirm-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <span id="cfg-confirm-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ confirmTitle }}</span>
         <span id="cfg-confirm-d" style="font-size:15px;color:var(--text);text-wrap:pretty">{{ confirmText }}</span>
         <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">

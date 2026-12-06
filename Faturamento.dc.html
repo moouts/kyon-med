@@ -90,7 +90,7 @@ a:hover{color:var(--blue-h)}
 
       <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(20% + 1px,(1160px + 3 * var(--s5) - 100%) * 999,clamp(33.34%,(460px + var(--s5) - 100%) * 999,100%)),1fr));gap:var(--s5)">
         <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
-          <div data-rv="{{ k.delay }}" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+          <div data-rv="{{ k.delay }}" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
             <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
             <span style="font-size:13px;color:{{ k.noteFg }}">{{ k.note }}</span>
@@ -124,7 +124,7 @@ a:hover{color:var(--blue-h)}
           </div>
         </div>
         <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:grid;grid-template-columns:{{ lotCols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
               <span>Lote</span><span>Operadora</span><span style="text-align:right">Guias</span><span style="text-align:right">Valor</span><span>Envio</span><span>Estado</span><span></span>
             </div>
@@ -135,7 +135,7 @@ a:hover{color:var(--blue-h)}
                 <span style="text-align:right;font-variant-numeric:tabular-nums">{{ l.guides }}</span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)">{{ l.value }}</span>
                 <span style="color:var(--muted);font-variant-numeric:tabular-nums">{{ l.sent }}</span>
-                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ l.bg }};color:{{ l.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ l.state }}</span></span>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ l.bg }};color:{{ l.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ l.state }}</span></span>
                 <span style="display:flex;justify-content:flex-end"><button aria-label="Baixar XML do lote" style="width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--surface);color:var(--blue)"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/file-down.svg) center/18px 18px no-repeat;mask:url(icones/file-down.svg) center/18px 18px no-repeat"></span></button></span>
               </div>
             </sc-for>
@@ -145,7 +145,7 @@ a:hover{color:var(--blue-h)}
           <div style="display:flex;flex-direction:column;gap:var(--s3)">
             <sc-for list="{{ lots }}" as="l" hint-placeholder-count="5">
               <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ l.op }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ l.bg }};color:{{ l.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ l.state }}</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ l.op }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ l.bg }};color:{{ l.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ l.state }}</span></div>
                 <span style="font-size:15px;color:var(--muted)">{{ l.id }} · {{ l.guides }} guias, envio {{ l.sent }}</span>
                 <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ l.value }}</span>
               </div>
@@ -153,14 +153,14 @@ a:hover{color:var(--blue-h)}
           </div>
         </sc-if>
         <sc-if value="{{ lotsEmpty }}" hint-placeholder-val="{{ false }}">
-          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)">
+          <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <p style="margin:0;font-size:17px;color:var(--muted)">Nenhum lote nesta situação. Os lotes aparecem aqui assim que forem gerados.</p>
           </div>
         </sc-if>
       </section>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--s5);align-items:start">
-        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden">
+        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Glosas por motivo</h2>
             <span style="font-size:13px;color:var(--muted)">{{ glosaTotal }}</span>
@@ -179,7 +179,7 @@ a:hover{color:var(--blue-h)}
           </sc-for>
         </section>
 
-        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden">
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Repasse por médico</h2>
             <span style="font-size:13px;color:var(--muted)">{{ repDate }}</span>

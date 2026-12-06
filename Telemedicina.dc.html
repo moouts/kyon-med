@@ -76,7 +76,7 @@ a:hover{color:var(--blue-h)}
 
       <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--s5)">
         <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
-          <div data-rv="{{ k.d }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+          <div data-rv="{{ k.d }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">{{ k.l }}</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k.v }}</span>
             <span style="display:inline-flex;align-items:center;gap:4.5px;font-size:13.5px;color:var(--muted)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:{{ k.mask }};mask:{{ k.mask }}"></span>{{ k.s }}</span>
@@ -84,7 +84,7 @@ a:hover{color:var(--blue-h)}
         </sc-for>
       </div>
 
-      <section style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5) var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
+      <section style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5) var(--s6);display:flex;flex-direction:column;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <div style="display:grid;grid-template-columns:{{ filterCols }};gap:var(--s3);align-items:end">
           <label style="height:44px;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border-radius:var(--r-md);background:var(--ice)"><span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span><input value="{{ q }}" onChange="{{ onQ }}" placeholder="Buscar por paciente ou sala" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:16px;color:var(--ink)"></input></label>
           <sc-for list="{{ selects }}" as="sl" hint-placeholder-count="3">
@@ -98,16 +98,16 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ hasRooms }}" hint-placeholder-val="{{ true }}">
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--s5)">
           <sc-for list="{{ rooms }}" as="r" hint-placeholder-count="6">
-            <article data-rv="{{ r.d }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+            <article data-rv="{{ r.d }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
                 <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ r.patient }}</span><span style="font-size:13px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{ r.id }}</span></span>
-                <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span>
+                <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4)">
                 <span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:13px;color:var(--muted)">Agendada para</span><span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ r.when }}</span></span>
                 <span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:13px;color:var(--muted)">Profissional</span><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ r.doc }}</span></span>
               </div>
-              <sc-if value="{{ r.rec }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:26px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--danger-bg);color:var(--danger-text);font-size:13px;font-weight:500"><span style="width:8px;height:8px;border-radius:var(--r-pill);background:currentColor"></span>Gravação ativada</span></sc-if>
+              <sc-if value="{{ r.rec }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:26px;padding:0 var(--s3);border-radius:var(--r-sm);background:var(--danger-bg);color:var(--danger-text);font-size:13px;font-weight:500"><span style="width:8px;height:8px;border-radius:var(--r-pill);background:currentColor"></span>Gravação ativada</span></sc-if>
               <sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-top:auto"><span style="flex:1 1 100%;font-size:14px;color:var(--danger-text)">O link enviado ao paciente deixa de funcionar.</span><button onClick="{{ r.onDelete }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger-text);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer">Excluir sala</button><button onClick="{{ r.onCancel }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer">Cancelar</button></div>
               </sc-if>
@@ -123,7 +123,7 @@ a:hover{color:var(--blue-h)}
         </div>
       </sc-if>
       <sc-if value="{{ noRooms }}" hint-placeholder-val="{{ false }}">
-        <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);max-width:560px">
+        <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);max-width:560px;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <img src="ilustracoes/consultas.svg" alt="" aria-hidden="true" width="160" height="160" style="display:block;width:{{ illusSize }};height:{{ illusSize }}"></img>
           <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ emptyTitle }}</span>
           <span style="font-size:17px;color:var(--muted);text-wrap:pretty">{{ emptyText }}</span>

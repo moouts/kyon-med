@@ -117,7 +117,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ ended }}" hint-placeholder-val="{{ false }}">
-        <section data-rv="" style="min-height:0;background:var(--surface);border-radius:var(--r-card);padding:var(--s12) var(--s8);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s4)">
+        <section data-rv="" style="min-height:0;background:var(--surface);border-radius:var(--r-card);padding:var(--s12) var(--s8);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Teleconsulta encerrada</h1>
           <p style="margin:0;font-size:17px;color:var(--muted)">Beatriz Nogueira · duração de {{ elapsed }}. As anotações foram salvas como rascunho no prontuário.</p>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s2)">
@@ -142,8 +142,8 @@ a:hover{color:var(--blue-h)}
           <div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column">
             <div style="padding:var(--s5) var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
               <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
-                <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Diabetes tipo 2</span>
-                <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Alergia a sulfa</span>
+                <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Diabetes tipo 2</span>
+                <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Alergia a sulfa</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:var(--s1)">
                 <span style="font-size:14px;font-weight:500;color:var(--muted)">Motivo</span>

@@ -149,7 +149,7 @@ a:hover{color:var(--blue-h)}
                     <span style="font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-decoration:{{ b.strike }}">{{ b.patient }}</span>
                     <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ b.time }} · {{ b.type }}</span>
                     <sc-if value="{{ b.tall }}" hint-placeholder-val="{{ false }}">
-                      <span style="margin-top:var(--s2);display:inline-flex;align-self:flex-start;align-items:center;min-height:24px;padding:2px var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ b.bdgBg }};color:{{ b.bdgFg }};white-space:nowrap;line-height:1.3">{{ b.status }}</span>
+                      <span style="margin-top:var(--s2);display:inline-flex;align-self:flex-start;align-items:center;min-height:24px;padding:2px var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ b.bdgBg }};color:{{ b.bdgFg }};white-space:nowrap;line-height:1.3">{{ b.status }}</span>
                     </sc-if>
                   </button>
                 </sc-if>
@@ -165,7 +165,7 @@ a:hover{color:var(--blue-h)}
           <sc-if value="{{ isWeekList }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;flex-direction:column;gap:var(--s4)">
               <sc-for list="{{ weekList }}" as="wd" hint-placeholder-count="6">
-                <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5) 0 0">
+                <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5) 0 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
                   <div style="display:flex;justify-content:space-between;gap:var(--s3);padding:0 var(--s5) var(--s2)"><span style="font-size:17px;font-weight:600;color:{{ wd.color }}">{{ wd.title }}</span><span style="font-size:13px;color:var(--muted)">{{ wd.count }}</span></div>
                   <sc-for list="{{ wd.items }}" as="it">
                     <div style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:var(--s3);padding:var(--s3) var(--s5);border-top:1px solid var(--line);font-size:15px">
@@ -179,7 +179,7 @@ a:hover{color:var(--blue-h)}
           </sc-if>
 
           <sc-if value="{{ isMonth }}" hint-placeholder-val="{{ false }}">
-            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:{{ monthPad }};display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:{{ monthGap }}">
+            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:{{ monthPad }};display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:{{ monthGap }};box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <sc-for list="{{ weekdays }}" as="wk" hint-placeholder-count="7">
                 <span style="font-size:13px;font-weight:500;color:var(--muted);padding:0 var(--s1) var(--s2)">{{ wk }}</span>
               </sc-for>
@@ -210,7 +210,7 @@ a:hover{color:var(--blue-h)}
             <span style="font-size:15px;color:var(--text)">{{ freeLabel }}</span>
           </div>
 
-          <section data-rv=".14" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0">
+          <section data-rv=".14" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Encaixes</h2>
               <span style="font-size:13px;color:var(--muted)">{{ fitCount }}</span>
@@ -233,7 +233,7 @@ a:hover{color:var(--blue-h)}
             </sc-if>
           </section>
 
-          <section data-rv=".18" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0">
+          <section data-rv=".18" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Lista de espera</h2>
               <span style="font-size:13px;color:var(--muted)">4 pacientes</span>

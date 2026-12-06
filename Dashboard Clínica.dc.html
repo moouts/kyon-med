@@ -86,22 +86,22 @@ a:hover{color:var(--blue-h)}
       </div>
 
       <div data-tour="kpis" data-count="" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(20% + 1px,(1160px + 3 * var(--s5) - 100%) * 999,clamp(33.34%,(460px + var(--s5) - 100%) * 999,100%)),1fr));gap:var(--s5)">
-        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);container-type:inline-size">
+        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);container-type:inline-size;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">Consultas hoje</span>
           <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k1 }}</span>
           <span style="display:inline-flex;align-items:center;gap:var(--s1);font-size:min(13.5px, calc((100cqw - 22px) / 15));white-space:nowrap;color:var(--ok-text)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/trending-up.svg) center/18px 18px no-repeat;mask:url(icones/trending-up.svg) center/18px 18px no-repeat"></span>+6 em relação a sexta passada</span>
         </div>
-        <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2)">
+        <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">Taxa de ocupação</span>
           <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k2 }}</span>
           <span style="display:inline-flex;align-items:center;gap:4.5px;font-size:13.5px;color:#6B7189"><span aria-hidden="true" style="width:15px;height:15px;flex:none;transform:translateY(-1px);background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/15px 15px no-repeat;mask:url(icones/calendar-days.svg) center/15px 15px no-repeat"></span>4 horários livres à tarde</span>
         </div>
-        <div data-rv=".12" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2)">
+        <div data-rv=".12" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">Pacientes sem resposta</span>
           <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k3 }}</span>
           <span style="display:inline-flex;align-items:center;gap:var(--s1);font-size:13.5px;color:var(--danger-text)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;transform:scaleY(-1);background:currentColor;-webkit-mask:url(icones/trending-up.svg) center/18px 18px no-repeat;mask:url(icones/trending-up.svg) center/18px 18px no-repeat"></span>+3 desde as 9h</span>
         </div>
-        <div data-rv=".18" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2)">
+        <div data-rv=".18" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">A receber</span>
           <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k4 }}</span>
           <span style="display:inline-flex;align-items:center;gap:4.5px;font-size:13.5px;color:#6B7189"><span aria-hidden="true" style="width:14px;height:14px;flex:none;transform:translateY(-1px);background:currentColor;-webkit-mask:url(icones/receipt-text.svg) center/14px 14px no-repeat;mask:url(icones/receipt-text.svg) center/14px 14px no-repeat"></span>14 cobranças em aberto</span>
@@ -110,7 +110,7 @@ a:hover{color:var(--blue-h)}
 
       <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s5);align-items:start">
 
-        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:20px 0 0;overflow:hidden;display:flex;flex-direction:column;min-width:0">
+        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:20px 0 0;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4);padding:0 var(--s6) var(--s4)">
             <div style="display:flex;flex-direction:column;gap:2px">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Agenda de hoje</h2>
@@ -139,13 +139,13 @@ a:hover{color:var(--blue-h)}
                   <span style="font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.patient }}</span>
                   <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.detail }}</span>
                 </div>
-                <span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--s3) 0 {{ a.padL }};border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:var(--bh);transition:background .16s;color:{{ a.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.mask }};mask:{{ a.mask }}"></span>{{ a.status }}</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--s3) 0 {{ a.padL }};border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--bh);transition:background .16s;color:{{ a.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.mask }};mask:{{ a.mask }}"></span>{{ a.status }}</span>
               </div>
             </sc-if>
           </sc-for>
         </section>
 
-        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:20px 0 0;overflow:hidden;display:flex;flex-direction:column;min-width:0">
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:20px 0 0;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-direction:column;gap:var(--s4);padding:0 var(--s6) var(--s4)">
             <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4)">
               <div style="display:flex;flex-direction:column;gap:2px">

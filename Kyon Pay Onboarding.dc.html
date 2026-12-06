@@ -75,7 +75,7 @@ a:hover{color:var(--blue-h)}
             <li style="display:flex;flex-direction:column;gap:var(--s2)"><span style="height:4px;border-radius:var(--r-pill);background:{{ s.bar }}"></span><span style="font-size:14px;font-weight:{{ s.weight }};color:{{ s.color }}">{{ s.label }}</span></li>
           </sc-for>
         </ol>
-        <section data-rv="0" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column">
+        <section data-rv="0" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="padding:var(--s6) var(--s6) 0;display:flex;flex-direction:column;gap:var(--s1)"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ cur.title }}</h2><span style="font-size:15px;color:var(--muted);text-wrap:pretty">{{ cur.desc }}</span></div>
           <div style="padding:var(--s5) var(--s6) var(--s6);display:grid;grid-template-columns:{{ twoCols }};gap:var(--s5) var(--s4)">
             <sc-for list="{{ cur.fields }}" as="f" hint-placeholder-count="4">
@@ -101,9 +101,9 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
-        <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;gap:var(--s4)">
+        <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <svg width="120" height="120" viewBox="0 0 160 160" fill="none" aria-hidden="true"><rect x="8" y="8" width="144" height="144" rx="40" fill="var(--ice-2)"></rect><circle cx="80" cy="80" r="44" fill="var(--surface)"></circle><path data-draw=".3" data-draw-dur="300" pathLength="1" stroke-dasharray="1" d="M62 81l12 12 24-26" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          <span style="display:inline-flex;align-self:flex-start;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">Em análise</span>
+          <span style="display:inline-flex;align-self:flex-start;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">Em análise</span>
           <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Recebemos o cadastro. A análise leva até 2 dias úteis.</span>
           <span style="font-size:17px;color:var(--muted);text-wrap:pretty">Avisamos por e-mail e aqui no app quando terminar. Enquanto isso, você já pode:</span>
           <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
@@ -115,8 +115,8 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ isPending }}" hint-placeholder-val="{{ false }}">
-        <div data-rv="2" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4)">
-          <span style="display:inline-flex;align-self:flex-start;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--warn-bg);color:var(--warn)">2 pendências</span>
+        <div data-rv="2" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+          <span style="display:inline-flex;align-self:flex-start;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--warn-bg);color:var(--warn)">2 pendências</span>
           <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Falta corrigir dois itens para liberar o recebimento</span>
           <div style="display:flex;flex-direction:column">
             <sc-for list="{{ pend }}" as="p" hint-placeholder-count="2">

@@ -55,7 +55,7 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ hasCounters }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
           <sc-for list="{{ counters }}" as="c" hint-placeholder-count="3">
-            <span style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px {{ c.padL }};border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:{{ c.bg }};color:{{ c.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ c.mask }};mask:{{ c.mask }}"></span><span style="font-variant-numeric:tabular-nums">{{ c.value }}</span>{{ c.label }}</span>
+            <span style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px {{ c.padL }};border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:{{ c.bg }};color:{{ c.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ c.mask }};mask:{{ c.mask }}"></span><span style="font-variant-numeric:tabular-nums">{{ c.value }}</span>{{ c.label }}</span>
           </sc-for>
         </div>
       </sc-if>
@@ -88,7 +88,7 @@ a:hover{color:var(--blue-h)}
   </sc-if>
 
   <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
-    <div data-rv="0" aria-busy="true" aria-label="Carregando" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+    <div data-rv="0" aria-busy="true" aria-label="Carregando" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
       <sc-for list="{{ skeletons }}" as="sk" hint-placeholder-count="5">
         <div style="display:grid;grid-template-columns:64px minmax(0,1fr) 96px;gap:var(--s4);align-items:center">
           <div style="height:20px;border-radius:var(--r-sm);background:var(--ice);overflow:hidden;position:relative"><span data-sweep="" style="position:absolute;inset:0;width:40%;background:var(--surface)"></span></div>
@@ -104,7 +104,7 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;justify-content:center;padding:var(--s6) 0">
-      <div data-rv="1" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)">
+      <div data-rv="1" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <sc-if value="{{ hasIllus }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display:block;width:{{ illusSize }};height:{{ illusSize }};margin-bottom:var(--s2);background:url({{ illusSrc }}) center/contain no-repeat"></span></sc-if>
         <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">{{ emptyTitle }}</span>
         <span style="font-size:17px;color:var(--muted);text-wrap:pretty">{{ emptyText }}</span>
@@ -122,9 +122,9 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
     <div style="display:flex;justify-content:center;padding:var(--s6) 0">
-      <div data-rv="2" role="alert" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)">
+      <div data-rv="2" role="alert" style="width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <img src="ilustracoes/conexao.svg" alt="" aria-hidden="true" width="160" height="160" style="display:block;width:{{ illusSize }};height:{{ illusSize }};margin-bottom:var(--s2)"></img>
-        <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Sem resposta do serviço</span>
+        <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Sem resposta do serviço</span>
         <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">{{ errorTitle }}</span>
         <span style="font-size:17px;color:var(--muted);text-wrap:pretty">{{ errorText }}</span>
         <button style="margin-top:var(--s3);min-height:48px;padding:var(--s2) var(--s6);line-height:1.25;border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">Tentar de novo</button>
@@ -164,7 +164,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ noMatch }}" hint-placeholder-val="{{ false }}">
-        <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s2)">
+        <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:17px;font-weight:600;color:var(--ink)">{{ noMatchTitle }}</span>
           <span style="font-size:15px;color:var(--muted)">{{ noMatchText }}</span>
           <sc-if value="{{ canClear }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearFilters }}" style="align-self:flex-start;margin-top:var(--s2);min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer" style-hover="background:var(--ice-2)">Limpar filtros</button></sc-if>
@@ -172,7 +172,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ showTable }}" hint-placeholder-val="{{ true }}">
-        <div data-rv="" role="table" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0 var(--s3)">
+        <div data-rv="" role="table" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0 var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div role="row" style="display:grid;grid-template-columns:{{ gridCols }};gap:var(--s4);align-items:center;min-height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
             <sc-if value="{{ selectable }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
             <sc-for list="{{ heads }}" as="h" hint-placeholder-count="5"><span role="columnheader" style="text-align:{{ h.align }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.label }}</span></sc-for>
@@ -185,7 +185,7 @@ a:hover{color:var(--blue-h)}
               </sc-if>
               <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="5">
                 <span role="cell" style="min-width:0;display:flex;flex-direction:column;align-items:{{ c.items }};line-height:1.3;text-align:{{ c.align }}">
-                  <sc-if value="{{ c.isBadge }}" hint-placeholder-val="{{ false }}"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:{{ c.bg }};color:{{ c.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ c.text }}</span></sc-if>
+                  <sc-if value="{{ c.isBadge }}" hint-placeholder-val="{{ false }}"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:{{ c.bg }};color:{{ c.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ c.text }}</span></sc-if>
                   <sc-if value="{{ c.isText }}" hint-placeholder-val="{{ true }}">
                     <span style="max-width:100%;color:{{ c.color }};font-weight:{{ c.weight }};font-family:{{ c.font }};font-size:{{ c.size }};font-variant-numeric:tabular-nums;white-space:{{ c.ws }};overflow:{{ c.ov }};text-overflow:ellipsis;overflow-wrap:break-word">{{ c.text }}</span>
                     <sc-if value="{{ c.hasSub }}" hint-placeholder-val="{{ false }}"><span style="max-width:100%;font-size:13px;color:var(--muted);white-space:{{ c.ws }};overflow:{{ c.ov }};text-overflow:ellipsis;overflow-wrap:break-word">{{ c.sub }}</span></sc-if>
@@ -212,7 +212,7 @@ a:hover{color:var(--blue-h)}
                   <span style="font-size:17px;font-weight:600;color:var(--ink);text-wrap:pretty">{{ r.title }}</span>
                   <sc-if value="{{ r.hasTitleSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--muted)">{{ r.titleSub }}</span></sc-if>
                 </span>
-                <sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}"><span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:{{ r.badgeBg }};color:{{ r.badgeFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.badge }}</span></sc-if>
+                <sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}"><span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:{{ r.badgeBg }};color:{{ r.badgeFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.badge }}</span></sc-if>
               </div>
               <sc-for list="{{ r.pairs }}" as="pr" hint-placeholder-count="3">
                 <div style="display:flex;justify-content:space-between;gap:var(--s3);font-size:14px"><span style="color:var(--muted);flex:none">{{ pr.k }}</span><span style="color:{{ pr.color }};text-align:right;min-width:0;overflow-wrap:break-word">{{ pr.v }}</span></div>
@@ -231,10 +231,10 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ showCards }}" hint-placeholder-val="{{ false }}">
         <div style="display:grid;grid-template-columns:{{ cardCols }};gap:var(--s5)">
           <sc-for list="{{ cardsV }}" as="cd" hint-placeholder-count="6">
-            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);min-width:0">
+            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);min-width:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
                 <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">{{ cd.title }}</span><span style="font-size:14px;color:var(--muted)">{{ cd.meta }}</span></span>
-                <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;line-height:1.3;background:{{ cd.badgeBg }};color:{{ cd.badgeFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ cd.badge }}</span>
+                <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:{{ cd.badgeBg }};color:{{ cd.badgeFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ cd.badge }}</span>
               </div>
               <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4)">
                 <sc-for list="{{ cd.facts }}" as="fc" hint-placeholder-count="4">

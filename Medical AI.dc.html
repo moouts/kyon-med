@@ -107,7 +107,7 @@ a:hover{color:var(--blue-h)}
             </sc-if>
             <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="24" height="17" style="display:block;width:24px;height:17px;flex:none;margin-right:-8px"></img>
             <h1 data-tfa="0" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Kyon Algoritmo Clínico</h1>
-            <span data-tfa=".1" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
+            <span data-tfa=".1" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
             <span style="flex:1"></span>
             <sc-if value="{{ hasPatient }}" hint-placeholder-val="{{ true }}">
               <span data-tfa=".2" style="display:inline-flex;align-items:center;gap:var(--s2);height:36px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--surface);font-size:14px;color:var(--text);min-width:0">
@@ -133,7 +133,7 @@ a:hover{color:var(--blue-h)}
                 </div>
               </sc-if>
               <sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ false }}">
-                <article data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+                <article data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
                   <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;font-weight:500;color:var(--muted)">
                     <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/sparkles.svg) center/16px 16px no-repeat;mask:url(icones/sparkles.svg) center/16px 16px no-repeat"></span>{{ m.label }}
                   </span>
@@ -144,7 +144,7 @@ a:hover{color:var(--blue-h)}
                         <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:500;color:var(--ink)">
                           <span style="width:18px;height:18px;background:var(--muted);-webkit-mask:url(icones/file-text.svg) center/18px 18px no-repeat;mask:url(icones/file-text.svg) center/18px 18px no-repeat"></span>{{ m.doc.title }}
                         </span>
-                        <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ m.docBdgBg }};color:{{ m.docBdgFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ m.docBadge }}</span>
+                        <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ m.docBdgBg }};color:{{ m.docBdgFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ m.docBadge }}</span>
                       </div>
                       <div style="background:var(--surface);border-radius:var(--r-md);padding:var(--s1) var(--s4)">
                         <sc-for list="{{ m.doc.lines }}" as="ln">

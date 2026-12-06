@@ -105,7 +105,7 @@ a:hover{color:var(--blue-h)}
             </div>
           </div>
           <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden">
+            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:grid;grid-template-columns:{{ pCols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
                 <span>Produto</span><span>Local</span><span style="text-align:right">Quantidade</span><span>Validade</span><span>Situação</span>
               </div>
@@ -115,7 +115,7 @@ a:hover{color:var(--blue-h)}
                   <span style="color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.loc }}</span>
                   <span style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.35"><span style="color:var(--ink);font-variant-numeric:tabular-nums">{{ p.qty }}</span><span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">mín. {{ p.min }}</span></span>
                   <span style="color:{{ p.expFg }};font-variant-numeric:tabular-nums">{{ p.exp }}</span>
-                  <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ p.bg }};color:{{ p.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ p.state }}</span></span>
+                  <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ p.bg }};color:{{ p.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ p.state }}</span></span>
                 </div>
               </sc-for>
             </div>
@@ -124,7 +124,7 @@ a:hover{color:var(--blue-h)}
             <div style="display:flex;flex-direction:column;gap:var(--s3)">
               <sc-for list="{{ products }}" as="p" hint-placeholder-count="6">
                 <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
-                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ p.name }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;white-space:nowrap;background:{{ p.bg }};color:{{ p.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ p.state }}</span></div>
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ p.name }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ p.bg }};color:{{ p.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ p.state }}</span></div>
                   <span style="font-size:15px;color:var(--muted)">{{ p.loc }} · validade {{ p.exp }}</span>
                   <span style="font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ p.qty }} <span style="font-size:13px;font-weight:400;color:var(--muted)">mín. {{ p.min }}</span></span>
                 </div>
@@ -132,7 +132,7 @@ a:hover{color:var(--blue-h)}
             </div>
           </sc-if>
           <sc-if value="{{ noProducts }}" hint-placeholder-val="{{ false }}">
-            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)">
+            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <p style="margin:0;font-size:17px;color:var(--muted)">Nenhum produto encontrado. Confira o nome ou cadastre uma nova entrada.</p>
               <button style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Entrada de produto</button>
             </div>
@@ -141,7 +141,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ isHistorico }}" hint-placeholder-val="{{ false }}">
-        <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0">
+        <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <sc-for list="{{ history }}" as="h" hint-placeholder-count="8">
             <div style="display:grid;grid-template-columns:{{ hCols }};gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) var(--s6);border-top:{{ h.border }};font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
               <sc-if value="{{ h.showDate }}" hint-placeholder-val="{{ true }}"><span style="color:var(--muted);font-variant-numeric:tabular-nums">{{ h.date }}</span></sc-if>
@@ -166,7 +166,7 @@ a:hover{color:var(--blue-h)}
 
       <sc-if value="{{ isRelatorios }}" hint-placeholder-val="{{ false }}">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--s5);align-items:start">
-          <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+          <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;flex-direction:column;gap:var(--s1)">
               <span style="font-size:13px;color:var(--muted)">Consumo em novembro</span>
               <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 6.180</span>
@@ -194,7 +194,7 @@ a:hover{color:var(--blue-h)}
           <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="5">
             <div data-rv="{{ a.delay }}" data-pulse-once="" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5)">
               <div style="display:flex;flex-direction:column;gap:var(--s2);min-width:0;flex:1 1 320px">
-                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ a.bg }};color:{{ a.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ a.badge }}</span></span>
+                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ a.bg }};color:{{ a.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ a.badge }}</span></span>
                 <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ a.title }}</span>
                 <span style="font-size:15px;color:var(--muted)">{{ a.text }}</span>
               </div>
@@ -205,7 +205,7 @@ a:hover{color:var(--blue-h)}
             </div>
           </sc-for>
           <sc-if value="{{ noAlerts }}" hint-placeholder-val="{{ false }}">
-            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)">
+            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <p style="margin:0;font-size:17px;color:var(--muted)">Nenhum alerta. Avisaremos quando um item ficar abaixo do mínimo ou perto de vencer.</p>
               <button onClick="{{ restoreAlerts }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Ajustar regras de alerta</button>
             </div>

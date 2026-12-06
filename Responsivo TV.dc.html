@@ -76,7 +76,7 @@ a:hover{color:var(--blue-h)}
             <span style="font-size:64px;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ clock }}</span>
           </div>
           <div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--s12)">
-            <div data-rv="0" ref="{{ callRef }}" style="background:var(--surface);border-radius:var(--r-card);padding:72px;display:flex;flex-direction:column;justify-content:center;gap:28px">
+            <div data-rv="0" ref="{{ callRef }}" style="background:var(--surface);border-radius:var(--r-card);padding:72px;display:flex;flex-direction:column;justify-content:center;gap:28px;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <span style="font-size:32px;font-weight:600;color:var(--blue)">Chamando agora</span>
               <span style="font-size:168px;line-height:1;font-weight:600;color:var(--ink);letter-spacing:-.035em">{{ cur.name }}</span>
               <div style="display:flex;align-items:center;gap:var(--s6);flex-wrap:wrap">
@@ -84,7 +84,7 @@ a:hover{color:var(--blue-h)}
                 <span style="font-size:40px;color:var(--text)">{{ cur.doc }}</span>
               </div>
             </div>
-            <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s12);display:flex;flex-direction:column;gap:var(--s2)">
+            <div data-rv="1" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s12);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em;padding-bottom:var(--s4)">Próximos</span>
               <sc-for list="{{ nextList }}" as="n" hint-placeholder-count="3">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s6);padding:28px 0;border-top:2px solid var(--line)">
@@ -94,7 +94,7 @@ a:hover{color:var(--blue-h)}
               </sc-for>
             </div>
           </div>
-          <div data-rv="2" style="flex:none;height:96px;border-radius:var(--r-card);background:var(--surface);display:flex;align-items:center;gap:var(--s5);padding:0 var(--s10)">
+          <div data-rv="2" style="flex:none;height:96px;border-radius:var(--r-card);background:var(--surface);display:flex;align-items:center;gap:var(--s5);padding:0 var(--s10);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="width:32px;height:32px;flex:none;background:var(--blue);-webkit-mask:url(icones/info.svg) center/32px 32px no-repeat;mask:url(icones/info.svg) center/32px 32px no-repeat"></span>
             <span style="font-size:32px;color:var(--text)">{{ tip }}</span>
           </div>
@@ -126,7 +126,7 @@ a:hover{color:var(--blue-h)}
           </div>
           <div style="flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s12)">
             <sc-for list="{{ tvKpis }}" as="k" hint-placeholder-count="4">
-              <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s2)">
+              <div data-rv="3" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
                 <span style="font-size:28px;color:var(--text)">{{ k.label }}</span>
                 <span style="font-size:120px;line-height:1;font-weight:600;color:{{ k.color }};letter-spacing:-.035em;font-variant-numeric:tabular-nums">{{ k.num }}</span>
                 <span style="font-size:24px;color:var(--muted)">{{ k.note }}</span>
@@ -134,7 +134,7 @@ a:hover{color:var(--blue-h)}
             </sc-for>
           </div>
           <div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s12)">
-            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10);display:flex;flex-direction:column;gap:var(--s6)">
+            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10);display:flex;flex-direction:column;gap:var(--s6);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;align-items:baseline;justify-content:space-between">
                 <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ocupação por hora</span>
                 <span style="font-size:24px;color:var(--muted)">Meta 80%</span>
@@ -149,7 +149,7 @@ a:hover{color:var(--blue-h)}
                 </sc-for>
               </div>
             </div>
-            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10);display:flex;flex-direction:column;gap:var(--s1)">
+            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10);display:flex;flex-direction:column;gap:var(--s1);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:var(--s1)">
                 <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Fila do WhatsApp</span>
                 <span style="font-size:24px;color:var(--muted)">espera</span>
@@ -189,7 +189,7 @@ a:hover{color:var(--blue-h)}
           </div>
           <div style="flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s12)">
             <sc-for list="{{ oncoKpis }}" as="k" hint-placeholder-count="4">
-              <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s2)">
+              <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
                 <span style="font-size:28px;color:var(--text)">{{ k.label }}</span>
                 <span style="display:flex;align-items:baseline;gap:var(--s3)"><span style="font-size:120px;line-height:1;font-weight:600;color:{{ k.color }};letter-spacing:-.035em;font-variant-numeric:tabular-nums">{{ k.num }}</span><span style="font-size:40px;font-weight:600;color:{{ k.color }}">{{ k.unit }}</span></span>
                 <span style="font-size:24px;color:{{ k.noteColor }}">{{ k.note }}</span>
@@ -197,7 +197,7 @@ a:hover{color:var(--blue-h)}
             </sc-for>
           </div>
           <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s12)">
-            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4);min-height:0">
+            <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4);min-height:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;flex-direction:column;gap:var(--s1)">
                 <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Sem tratamento, por prazo</span>
                 <span style="font-size:24px;color:var(--muted)">702 pacientes diagnosticados</span>
@@ -210,7 +210,7 @@ a:hover{color:var(--blue-h)}
                 </div>
               </sc-for>
             </div>
-            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10);display:flex;flex-direction:column;gap:var(--s1)">
+            <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10);display:flex;flex-direction:column;gap:var(--s1);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em;padding-bottom:var(--s1)">Início em até 60 dias, por unidade</span>
               <sc-for list="{{ units }}" as="u" hint-placeholder-count="5">
                 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--s6);padding:var(--s2) 0;border-top:2px solid var(--line)">

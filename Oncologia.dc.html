@@ -93,7 +93,7 @@ a:hover{color:var(--blue-h)}
 
       <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--s5)">
         <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="5">
-          <div data-rv="{{ k.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+          <div data-rv="{{ k.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
             <span style="font-size:13px;color:{{ k.noteFg }}">{{ k.note }}</span>
@@ -101,7 +101,7 @@ a:hover{color:var(--blue-h)}
         </sc-for>
       </div>
 
-      <section ref="{{ funnelRef }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s6)">
+      <section ref="{{ funnelRef }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s6);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <div style="display:flex;flex-direction:column;gap:2px">
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Funil clínico</h2>
           <span style="font-size:15px;color:var(--muted)">Pacientes diagnosticados nos últimos 12 meses</span>
@@ -127,7 +127,7 @@ a:hover{color:var(--blue-h)}
       </section>
 
       <div style="display:grid;grid-template-columns:{{ twoCols }};gap:var(--s5);align-items:start">
-        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
+        <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-direction:column;gap:2px">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Urgência por dias restantes</h2>
             <span style="font-size:15px;color:var(--muted)">702 pacientes diagnosticados ainda sem tratamento</span>
@@ -145,7 +145,7 @@ a:hover{color:var(--blue-h)}
           </div>
         </section>
 
-        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden">
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-direction:column;gap:2px;padding:0 var(--s6) var(--s3)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Cumprimento por unidade</h2>
             <span style="font-size:15px;color:var(--muted)">Tratamentos iniciados em até 60 dias</span>
@@ -159,7 +159,7 @@ a:hover{color:var(--blue-h)}
         </section>
       </div>
 
-      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden">
+      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
           <div style="display:flex;flex-direction:column;gap:2px">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Prazo vencido, maior atraso primeiro</h2>

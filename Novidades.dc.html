@@ -75,10 +75,10 @@ a:hover{color:var(--blue-h)}
       </div>
       <div style="display:flex;flex-direction:column;gap:var(--s3)">
         <sc-for list="{{ items }}" as="n" hint-placeholder-count="6">
-          <article data-rv="0" onClick="{{ n.open }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);cursor:pointer">
+          <article data-rv="0" onClick="{{ n.open }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);cursor:pointer;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)">
               <span style="font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums">{{ n.date }}</span>
-              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-pill);font-size:13px;font-weight:500;background:{{ n.bg }};color:{{ n.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ n.type }}</span>
+              <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ n.bg }};color:{{ n.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ n.type }}</span>
             </div>
             <h2 style="margin:0;display:flex;align-items:center;gap:var(--s3);font-size:clamp(17px,1.3vw,19px);font-weight:600;color:var(--ink);letter-spacing:-.02em;text-wrap:pretty">
               <sc-if value="{{ n.unread }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ n.open }}" aria-label="{{ n.markLabel }}" title="Marcar como lida" style="width:24px;height:24px;margin:-8px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer"><span aria-hidden="true" style="width:8px;height:8px;border-radius:var(--r-pill);background:var(--blue)"></span></button></sc-if>{{ n.title }}

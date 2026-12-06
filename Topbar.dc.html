@@ -61,7 +61,10 @@ a:hover{color:var(--blue-h)}
     </div>
   </sc-if>
   <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-    <div style="height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s4);padding:0 var(--s6)">
+    <div style="height:100%;display:grid;grid-template-columns:{{ wideCols }};align-items:center;gap:var(--s4);padding:0 var(--s6)">
+      <sc-if value="{{ wideLogo }}" hint-placeholder-val="{{ false }}">
+        <a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="display:flex;align-items:center;margin-right:var(--s1)"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="34" height="24" loading="eager" fetchpriority="high" style="display:block;width:34px;height:24px"></img></a>
+      </sc-if>
       <label style="height:44px;max-width:420px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s2) 0 var(--s4);background:var(--ice);border:1px solid transparent;border-radius:var(--r-md);cursor:text;transition:border-color .16s,background .16s" style-hover="background:var(--ice-2)">
         <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
         <input placeholder="{{ searchPh }}" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--text)"></input>
@@ -276,6 +279,8 @@ class Component extends DCLogic {
       userMeta: this.props.userMeta ?? 'Cardiologia · CRM-SP 148.392',
       onMenu: () => this.props.onMenu && this.props.onMenu(),
       temAbas: usaAbas(this.state.w) && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)],
+      // app (barra de abas) com o topo largo: sem trilho, o símbolo da Kyon abre o topo, antes da busca
+      wideLogo: !compact && usaAbas(this.state.w), wideCols: !compact && usaAbas(this.state.w) ? 'auto minmax(0,1fr) auto' : 'minmax(0,1fr) auto',
       abas: (() => {
         const tela = telaAtual(), lista = ABAS[perfilDe(tela, this.props.userMeta)] || [];
         const aqui = ([, , destino, , outras]) => !!destino && (destino === tela || (outras || []).includes(tela));

@@ -74,7 +74,7 @@ a:hover{color:var(--blue-h)}
 
       <sc-if value="{{ isInicio }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;flex-direction:column;gap:var(--s5)">
-          <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:var(--s5)">
+          <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;flex-direction:column;gap:var(--s2)">
               <span style="font-size:14px;color:var(--muted)">Sua próxima consulta</span>
               <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em">Hoje, 09:40</span>
@@ -108,21 +108,21 @@ a:hover{color:var(--blue-h)}
         <div style="display:flex;flex-direction:column;gap:var(--s4)">
           <h2 style="margin:0;font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Próximas</h2>
           <sc-for list="{{ upcoming }}" as="c" hint-placeholder-count="2">
-            <article data-rv="{{ c.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6)">
+            <article data-rv="{{ c.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;flex-direction:column;gap:var(--s1);min-width:0">
                 <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ c.when }}</span>
                 <span style="font-size:17px;color:var(--text)">{{ c.who }}</span>
                 <span style="font-size:15px;color:var(--muted)">{{ c.where }}</span>
               </div>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
-                <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:14px;font-weight:500;background:{{ c.bg }};color:{{ c.fg }}">{{ c.state }}</span>
+                <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:14px;font-weight:500;background:{{ c.bg }};color:{{ c.fg }}">{{ c.state }}</span>
                 <button style="height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">{{ c.action }}</button>
               </div>
             </article>
           </sc-for>
           <h2 style="margin:var(--s4) 0 0;font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Anteriores</h2>
           <sc-for list="{{ past }}" as="c" hint-placeholder-count="3">
-            <article data-rv="{{ c.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)">
+            <article data-rv="{{ c.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <span style="font-size:15px;color:var(--muted)">{{ c.when }}</span>
               <span style="font-size:18px;font-weight:500;color:var(--ink)">{{ c.who }}</span>
               <span style="font-size:16px;color:var(--text);text-wrap:pretty">{{ c.summary }}</span>
@@ -134,13 +134,13 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ isExames }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:var(--s4)">
           <sc-for list="{{ exams }}" as="e" hint-placeholder-count="4">
-            <article data-rv="{{ e.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+            <article data-rv="{{ e.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
                 <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
                   <span style="font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ e.name }}</span>
                   <span style="font-size:15px;color:var(--muted)">{{ e.meta }}</span>
                 </div>
-                <sc-if value="{{ e.isNew }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:14px;font-weight:500;background:var(--new-bg);color:var(--blue-h);flex:none">Novo</span></sc-if>
+                <sc-if value="{{ e.isNew }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:14px;font-weight:500;background:var(--new-bg);color:var(--blue-h);flex:none">Novo</span></sc-if>
               </div>
               <span style="font-size:16px;color:var(--text);text-wrap:pretty">{{ e.note }}</span>
               <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
@@ -156,13 +156,13 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ isPresc }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:var(--s4)">
           <sc-for list="{{ rx }}" as="r" hint-placeholder-count="2">
-            <article data-rv="{{ r.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+            <article data-rv="{{ r.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
                 <div style="display:flex;flex-direction:column;gap:2px">
                   <span style="font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ r.title }}</span>
                   <span style="font-size:15px;color:var(--muted)">{{ r.meta }}</span>
                 </div>
-                <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:14px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}">{{ r.state }}</span>
+                <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:14px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}">{{ r.state }}</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)">
                 <sc-for list="{{ r.items }}" as="it" hint-placeholder-count="3">

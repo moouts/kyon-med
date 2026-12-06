@@ -82,7 +82,7 @@ a:hover{color:var(--blue-h)}
         </div>
       </div>
 
-      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:{{ feeCols }};gap:var(--s5);align-items:center">
+      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:{{ feeCols }};gap:var(--s5);align-items:center;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <div style="display:flex;flex-direction:column;gap:var(--s1)">
           <span style="font-size:13px;color:var(--muted)">Taxa de implementação</span>
           <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 1.200</span>
@@ -97,7 +97,7 @@ a:hover{color:var(--blue-h)}
             <div style="display:flex;flex-direction:column;gap:var(--s2)">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:26px">
                 <h2 style="margin:0;font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ p.name }}</h2>
-                <sc-if value="{{ p.rec }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">Recomendado</span></sc-if>
+                <sc-if value="{{ p.rec }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">Recomendado</span></sc-if>
               </div>
               <span style="font-size:15px;color:var(--muted);text-wrap:pretty">{{ p.desc }}</span>
             </div>

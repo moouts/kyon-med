@@ -17,8 +17,8 @@
 <div data-motion-root="" style="min-height:100svh;background:var(--ice);position:relative">
   <div aria-hidden="true" style="max-width:1100px;margin:0 auto;padding:40px 32px;display:flex;flex-direction:column;gap:20px;opacity:.6">
     <span style="font-size:32px;font-weight:600;color:var(--ink);letter-spacing:-.025em">Antônio Carlos Ribeiro</span>
-    <div style="height:180px;border-radius:var(--r-card);background:var(--surface)"></div>
-    <div style="height:320px;border-radius:var(--r-card);background:var(--surface)"></div>
+    <div style="height:180px;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))"></div>
+    <div style="height:320px;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))"></div>
   </div>
   <div style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.5)"></div>
 
@@ -30,7 +30,7 @@
         <span id="pr-titulo" style="font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Consulta de retorno · Antônio Carlos Ribeiro</span>
         <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">Prontuário 004821, 20/11/2026</span>
       </span>
-      <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:var(--s2);height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--ice);color:var(--text);font-size:13px;font-weight:500"><span style="width:14px;height:14px;background:currentColor;-webkit-mask:url(icones/lock.svg) center/14px 14px no-repeat;mask:url(icones/lock.svg) center/14px 14px no-repeat"></span>Somente leitura</span></sc-if>
+      <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:var(--s2);height:28px;padding:0 var(--s3);border-radius:var(--r-sm);background:var(--ice);color:var(--text);font-size:13px;font-weight:500"><span style="width:14px;height:14px;background:currentColor;-webkit-mask:url(icones/lock.svg) center/14px 14px no-repeat;mask:url(icones/lock.svg) center/14px 14px no-repeat"></span>Somente leitura</span></sc-if>
       <span aria-label="Tempo da consulta" style="display:inline-flex;align-items:center;gap:var(--s2);height:36px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--ice);font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums"><span style="width:8px;height:8px;border-radius:var(--r-pill);background:{{ clockDot }}"></span>{{ clock }}</span>
       <button onClick="{{ toggleAi }}" aria-pressed="{{ aiOpen }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ aiBg }};color:{{ aiFg }};font-size:14px;font-weight:500;cursor:pointer"><span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/sparkles.svg) center/16px 16px no-repeat;mask:url(icones/sparkles.svg) center/16px 16px no-repeat"></span>Assistente IA</button>
       <a href="Ficha do Paciente.dc.html" aria-label="Fechar prontuário" style="width:40px;height:40px;border-radius:var(--r-pill);display:grid;place-items:center"><span style="width:20px;height:20px;background:var(--ink);-webkit-mask:url(icones/x.svg) center/20px 20px no-repeat;mask:url(icones/x.svg) center/20px 20px no-repeat"></span></a>
@@ -74,8 +74,8 @@
 
         <sc-if value="{{ isSeguranca }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
-            <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--danger-bg);color:var(--danger-text);font-size:13px;font-weight:500">Alergia a dipirona</span>
-            <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:500">Hipertenso</span>
+            <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-sm);background:var(--danger-bg);color:var(--danger-text);font-size:13px;font-weight:500">Alergia a dipirona</span>
+            <span style="display:inline-flex;align-items:center;height:28px;padding:0 var(--s3);border-radius:var(--r-sm);background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:500">Hipertenso</span>
           </div>
         </sc-if>
 
@@ -86,7 +86,7 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:var(--s2)">
             <span style="font-size:14px;font-weight:500;color:var(--muted)">Procedimentos da guia</span>
-            <sc-for list="{{ guide }}" as="g" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3);align-items:center;min-height:52px;padding:var(--s2) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px"><span style="font-family:ui-monospace,Menlo,monospace;color:var(--muted)">{{ g.code }}</span><span style="color:var(--ink);min-width:0">{{ g.name }}</span><span style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s2);border-radius:var(--r-pill);background:{{ g.bg }};color:{{ g.fg }};font-size:13px;font-weight:500">{{ g.role }}</span></div></sc-for>
+            <sc-for list="{{ guide }}" as="g" hint-placeholder-count="2"><div style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--s3);align-items:center;min-height:52px;padding:var(--s2) var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px"><span style="font-family:ui-monospace,Menlo,monospace;color:var(--muted)">{{ g.code }}</span><span style="color:var(--ink);min-width:0">{{ g.name }}</span><span style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s2);border-radius:var(--r-sm);background:{{ g.bg }};color:{{ g.fg }};font-size:13px;font-weight:500">{{ g.role }}</span></div></sc-for>
           </div>
         </sc-if>
 
@@ -102,7 +102,7 @@
           <sc-for list="{{ listItems }}" as="li" hint-placeholder-count="3">
             <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:center;min-height:64px;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r-md)">
               <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ li.t }}</span><span style="font-size:13px;color:var(--muted)">{{ li.s }}</span></span>
-              <span style="display:inline-flex;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-pill);background:{{ li.bg }};color:{{ li.fg }};font-size:13px;font-weight:500">{{ li.b }}</span>
+              <span style="display:inline-flex;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-sm);background:{{ li.bg }};color:{{ li.fg }};font-size:13px;font-weight:500">{{ li.b }}</span>
             </div>
           </sc-for>
         </sc-if>

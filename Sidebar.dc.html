@@ -74,7 +74,7 @@ a:hover{color:var(--blue-h)}
                   <sc-if value="{{ it.dot }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--surface)"></span></sc-if>
                 </span>
                 <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">{{ it.label }}</span></sc-if>
-                <sc-if value="{{ it.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="flex:none;display:inline-flex;align-items:center;height:20px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--ok-bg);color:var(--ok-text);font-size:13px;font-weight:600">{{ it.badge }}</span></sc-if>
+                <sc-if value="{{ it.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="flex:none;display:inline-flex;align-items:center;height:20px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--ok-bg);color:var(--ok-text);font-size:13px;font-weight:600">{{ it.badge }}</span></sc-if>
                 <sc-if value="{{ it.hasCount }}" hint-placeholder-val="{{ false }}"><span style="flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);background:var(--blue);color:#FFFFFF;font-size:12px;font-weight:600;line-height:20px;text-align:center;font-variant-numeric:tabular-nums">{{ it.count }}</span></sc-if>
               </button>
               <sc-if value="{{ it.hasGrip }}" hint-placeholder-val="{{ false }}">
@@ -115,7 +115,7 @@ a:hover{color:var(--blue-h)}
                       <sc-if value="{{ it.dot }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--surface)"></span></sc-if>
                     </span>
                     <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">{{ it.label }}</span></sc-if>
-                    <sc-if value="{{ it.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="flex:none;display:inline-flex;align-items:center;height:20px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--ok-bg);color:var(--ok-text);font-size:13px;font-weight:600">{{ it.badge }}</span></sc-if>
+                    <sc-if value="{{ it.hasBadge }}" hint-placeholder-val="{{ false }}"><span style="flex:none;display:inline-flex;align-items:center;height:20px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--ok-bg);color:var(--ok-text);font-size:13px;font-weight:600">{{ it.badge }}</span></sc-if>
                     <sc-if value="{{ it.hasCount }}" hint-placeholder-val="{{ false }}"><span style="flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);background:var(--blue);color:#FFFFFF;font-size:12px;font-weight:600;line-height:20px;text-align:center;font-variant-numeric:tabular-nums">{{ it.count }}</span></sc-if>
                   </button>
                   <sc-if value="{{ it.hasPin }}" hint-placeholder-val="{{ false }}">
@@ -198,7 +198,7 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ sheetOn }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ sheetClose }}" style="position:fixed;inset:0;z-index:5;background:rgba(17,19,21,.32);display:flex;align-items:flex-end;justify-content:center">
-      <div ref="{{ sheetRef }}" role="dialog" aria-modal="true" aria-label="{{ sheetTitle }}" onClick="{{ stop }}" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card) var(--r-card) 0 0;padding:var(--s2) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px">
+      <div ref="{{ sheetRef }}" role="dialog" aria-modal="true" aria-label="{{ sheetTitle }}" onClick="{{ stop }}" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card) var(--r-card) 0 0;padding:var(--s2) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <span style="padding:var(--s3) 14px var(--s2);font-size:15px;color:var(--muted)">{{ sheetTitle }}</span>
         <button onClick="{{ sheetToggle }}" aria-disabled="{{ sheetDis }}" style="height:52px;border:0;border-radius:var(--r-md);background:transparent;display:flex;align-items:center;gap:var(--s3);padding:0 14px;font:inherit;font-size:17px;color:{{ sheetFg }};cursor:pointer;text-align:left" style-hover="background:var(--ice)">
           <span style="width:22px;height:22px;flex:none;background:currentColor;-webkit-mask:{{ sheetMask }};mask:{{ sheetMask }}"></span>
