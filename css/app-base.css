@@ -223,3 +223,7 @@ html .sc-placeholder{background:var(--ice-2);border:0;border-radius:var(--r-sm)}
 html [data-sc-name="Topbar"] .sc-placeholder{background:var(--surface);border-radius:0;border-bottom:1px solid var(--fio-casca)}
 html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 @media (prefers-reduced-motion:reduce){.kyon-sk{animation:kyon-sk-out .2s linear 10s forwards}.kyon-sk__b{background-image:none;animation:none}}
+/* tela com cabeçalho próprio no celular (Rede Neural): o topo some, a barra de abas (dentro do Topbar) fica */
+[data-sem-topo="true"]{height:0}
+[data-sem-topo="true"] [data-kyon-shell="topbar"]{height:0!important;border:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-sem-topo="true"] [data-kyon-shell="topbar"] > :not(nav):not(:has(nav)){display:none!important}
