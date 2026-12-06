@@ -100,26 +100,63 @@ a:hover{color:var(--blue-h)}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
 
 /* Esqueleto de carregamento. Único no produto: js/esqueleto.js monta o HTML, a forma é esta.
-   Geometria idêntica ao shell: trilho 72px com border-right --line, topbar 64px com border-bottom --line.
-   Blocos em --ice-2 sobre --ice; varredura branca a 28%, 1,4s, uma animação só (no contêiner, herdada pelos blocos). */
+   Geometria do shell atual: topo de 64px (compacto abaixo de 768, largo a partir daí), barra de abas de 56px + área segura
+   no rodapé com os itens numa faixa central de até 600px, sem trilho. Conteúdo: cabeçalho da tela e painéis com linhas de lista
+   (avatar, duas linhas, selo), em 1,6 : 1 a partir de 1180px. Blocos em --ice-2; dentro de painel branco, --ice.
+   Uma varredura só (no contêiner, herdada pelos blocos). Nada nasce invisível: se a animação parar, o esqueleto continua legível. */
 @property --sk-x{syntax:"<length-percentage>";inherits:true;initial-value:-50vw}
 @keyframes kyon-sk-sweep{from{--sk-x:-50vw}to{--sk-x:150vw}}
 @keyframes kyon-sk-out{to{opacity:0;visibility:hidden}}
-.kyon-sk{position:fixed;inset:0;z-index:2147483000;display:flex;background:var(--ice);pointer-events:none;transition:opacity .2s;animation:kyon-sk-sweep 1.4s linear infinite,kyon-sk-out .2s linear 3s forwards}
+.kyon-sk{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:var(--ice);pointer-events:none;transition:opacity .2s;animation:kyon-sk-sweep 1.4s linear infinite,kyon-sk-out .2s linear 3s forwards}
 .kyon-sk.is-saindo{opacity:0}
 .kyon-sk i{display:block;flex:none}
-.kyon-sk__b{background-color:var(--ice-2);background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.28) 50%,rgba(255,255,255,0));background-size:50vw 100%;background-repeat:no-repeat;background-attachment:fixed;background-position:var(--sk-x) 0}
-.kyon-sk__rail{position:relative;flex:none;width:72px;height:100%;background:var(--surface);border-right:1px solid var(--line)}
-.kyon-sk__rail .kyon-sk__ico{position:absolute;left:26px;width:20px;height:20px;border-radius:6px}
-.kyon-sk__main{flex:1;min-width:0;display:flex;flex-direction:column}
-.kyon-sk .kyon-sk__top{height:64px;background:var(--surface);border-bottom:1px solid var(--line)}
-/* Cabeçalho igual ao das telas: h1 32/1.15 (37px) + 8 + subtítulo 17/1.5 (26px), botão pílula 52px à direita alinhado ao pé; 24px; painel. */
-.kyon-sk__body{flex:1;min-height:0;width:100%;max-width:1440px;margin:0 auto;padding:40px 32px 64px;display:flex;flex-direction:column;gap:24px}
-.kyon-sk__head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-.kyon-sk__txt{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
-.kyon-sk .kyon-sk__title{height:37px;width:280px;max-width:70%;border-radius:var(--r-sm);box-sizing:border-box;border-block:3px solid var(--ice);background-clip:padding-box}
-.kyon-sk .kyon-sk__sub{height:26px;width:360px;max-width:90%;border-radius:var(--r-sm);box-sizing:border-box;border-block:5px solid var(--ice);background-clip:padding-box}
-.kyon-sk .kyon-sk__btn{width:180px;height:52px;border-radius:var(--r-pill)}
-.kyon-sk .kyon-sk__panel{flex:1;min-height:240px;border-radius:var(--r-card);background:var(--surface)}
-@media (max-width:767px){.kyon-sk__body{padding:24px 20px 48px}.kyon-sk .kyon-sk__btn{display:none}}
+.kyon-sk__b{--sk-c:var(--ice-2);background-color:var(--sk-c);background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.32) 50%,rgba(255,255,255,0));background-size:50vw 100%;background-repeat:no-repeat;background-attachment:fixed;background-position:var(--sk-x) 0;border-radius:var(--r-sm)}
+/* topo */
+.kyon-sk__top{flex:none;height:64px;display:flex;align-items:center;gap:var(--s4);padding:0 var(--s6);background:var(--surface);border-bottom:1px solid var(--line)}
+.kyon-sk__top img{display:block;flex:none}
+.kyon-sk__busca{height:44px;width:min(420px,40%);border-radius:var(--r-md)}
+.kyon-sk__dir{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
+.kyon-sk__bola{width:28px;height:28px;border-radius:var(--r-pill)}
+.kyon-sk__fio{width:1px;height:28px;background:var(--line)}
+.kyon-sk__pilula{height:44px;width:200px;border-radius:var(--r-pill)}
+.kyon-sk__conta{display:flex;align-items:center;gap:var(--s3)}
+.kyon-sk__avatar{width:40px;height:40px;border-radius:var(--r-pill)}
+.kyon-sk__nome{display:flex;flex-direction:column;gap:6px}
+.kyon-sk__l{height:10px;border-radius:5px}
+/* corpo */
+.kyon-sk__body{flex:1;min-height:0;width:100%;max-width:1376px;margin:0 auto;padding:40px 32px 32px;display:flex;flex-direction:column;gap:var(--s8);overflow:hidden}
+.kyon-sk__head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5)}
+.kyon-sk__txt{display:flex;flex-direction:column;gap:12px;min-width:0;flex:1}
+.kyon-sk__title{height:30px;width:300px;max-width:70%;border-radius:10px}
+.kyon-sk__sub{height:14px;width:380px;max-width:90%;border-radius:7px}
+.kyon-sk__acoes{display:flex;gap:var(--s3)}
+.kyon-sk__btn{width:168px;height:52px;border-radius:var(--r-pill)}
+.kyon-sk__btn--claro{--sk-c:var(--surface);width:148px}
+.kyon-sk__grade{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s6)}
+.kyon-sk__painel{min-height:0;border-radius:var(--r-card);background:var(--surface);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);overflow:hidden}
+.kyon-sk__painel .kyon-sk__b{--sk-c:var(--ice)}
+.kyon-sk__ptop{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
+.kyon-sk__ptit{display:flex;flex-direction:column;gap:8px}
+.kyon-sk__chips{display:flex;gap:var(--s2)}
+.kyon-sk__chip{height:30px;width:84px;border-radius:var(--r-pill)}
+.kyon-sk__linha{display:flex;align-items:center;gap:var(--s4);min-height:44px}
+.kyon-sk__linha + .kyon-sk__linha{border-top:1px solid var(--line);padding-top:var(--s4)}
+.kyon-sk__txt2{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.kyon-sk__selo{width:84px;height:26px;border-radius:var(--r-pill)}
+/* barra de abas */
+.kyon-sk__abas{flex:none;height:calc(56px + env(safe-area-inset-bottom));padding:0 max(var(--s3),(100% - 600px) / 2) env(safe-area-inset-bottom);display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line)}
+.kyon-sk__aba{min-width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.kyon-sk__aba .kyon-sk__ico{width:24px;height:24px;border-radius:7px}
+.kyon-sk__aba .kyon-sk__l{height:8px;width:38px;border-radius:4px}
+.kyon-sk__aba.is-atual .kyon-sk__b{--sk-c:color-mix(in oklab,var(--blue) 28%,var(--surface))}
+@media (max-width:1179px){.kyon-sk__grade{grid-template-columns:minmax(0,1fr)}.kyon-sk__painel--lado{display:none}}
+@media (max-width:767px){
+  .kyon-sk__top{padding:0 var(--s3) 0 var(--s5)}
+  .kyon-sk__body{padding:24px 20px 20px;gap:var(--s6)}
+  .kyon-sk__acoes .kyon-sk__btn{flex:1;width:auto;height:48px}
+  .kyon-sk__head{flex-direction:column;align-items:stretch}
+  .kyon-sk__acoes{width:100%}
+  .kyon-sk__painel{padding:var(--s5)}
+  .kyon-sk__chips,.kyon-sk .kyon-sk__selo{display:none}
+}
 @media (prefers-reduced-motion:reduce){.kyon-sk{animation:kyon-sk-out .2s linear 3s forwards}.kyon-sk__b{background-image:none}}
