@@ -446,7 +446,7 @@ class Component extends DCLogic {
         const tc = cells[tIdx]; const tObj = typeof tc === 'object' && tc ? tc : { text: tc };
         const bc = badgeIdx >= 0 ? cells[badgeIdx] : null;
         const btone = bc && TONE[bc.tone || 'neutral'];
-        const act = r.actionTone === 'primary' ? ['var(--blue)', 'var(--surface)', 'var(--blue-h)'] : ['var(--ice)', 'var(--ink)', 'var(--ice-2)'];
+        const act = r.actionTone === 'primary' ? ['var(--blue)', 'var(--on-accent,#FFFFFF)', 'var(--blue-h)'] : ['var(--ice)', 'var(--ink)', 'var(--ice-2)'];
         return {
           cells: vis.map(j => this.cell(cells[j], cols[j] || {})),
           bg: on ? 'var(--ice)' : 'transparent', hover: 'var(--ice)', cardBg: 'var(--surface)',

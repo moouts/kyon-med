@@ -122,7 +122,7 @@ class Component extends DCLogic {
       ],
       rows: ROWS.map(([name, phone, ch, msg, min, who, st, tone]) => ({
         cells: [{ text: name, sub: phone }, ch, msg, { text: min + ' min', color: min > 15 ? 'warn' : 'ink', weight: min > 15 ? 600 : 400 }, { text: who, color: who === 'Sem responsável' ? 'muted' : 'ink' }, { text: st, badge: true, tone }],
-        action: st === 'Aguardando' ? 'Assumir' : 'Abrir'
+        action: st === 'Aguardando' ? 'Assumir' : 'Abrir', actionTone: st === 'Aguardando' ? 'primary' : ''
       })),
       empty: { title: 'Ninguém esperando por uma pessoa agora', text: 'Quando o agente passar uma conversa para a equipe, ela aparece aqui com o tempo de espera. Para isso, o WhatsApp precisa estar conectado.', cta: 'Ver o WhatsApp' },
       error: { title: 'Não conseguimos falar com o WhatsApp', text: 'A fila volta a aparecer assim que a conexão responder. As mensagens não se perdem: ficam no celular da clínica.' }

@@ -74,13 +74,14 @@ a:hover{color:var(--blue-h)}
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Kyon</span></span>
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">Pay</span></span>
           </h1>
-          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Recebimentos da clínica por Pix, cartão e boleto.</p>
+          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Recebimentos da clínica por Pix, cartão <span style="white-space:nowrap">e boleto.</span></p>
         </div>
-        <div data-tfa=".45" style="display:flex;flex-wrap:wrap;gap:var(--s3)">
-          <button style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 var(--s6);border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
-            <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>Exportar extrato
+        <!-- celular: os dois botões numa linha, meio a meio, como na home -->
+        <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;gap:var(--s3)">
+          <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadA }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
+            <span style="width:18px;height:18px;flex:none;margin-left:-5px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>Exportar extrato
           </button>
-          <button style="display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:0 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+          <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadB }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
             <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova cobrança
           </button>
         </div>
@@ -250,6 +251,10 @@ class Component extends DCLogic {
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      actBox: isMobile ? '1 1 100%' : '0 1 auto',
+      actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap', actFlex: isMobile && w >= 350 ? '1 1 0' : '0 0 auto',
+      actPadA: isMobile ? '0 var(--s3) 0 15px' : '0 var(--s6) 0 29px', actPadB: isMobile ? '0 var(--s3)' : '0 26px',
+      actFs: isMobile ? '15px' : '16px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       k1: money(48920), k2: money(12480), k3: money(3870),
