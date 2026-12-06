@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Carteira · 9 clínicas" user-name="Rodrigo Saldanha" user-meta="Gestor · Saldanha Gestão em Saúde" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
         <dc-import name="Sidebar" profile="gestor" active="policlinicas" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -138,7 +138,7 @@ const BLANK = { nome: '', cnpj: '', cidade: '', tel: '', resp: '', email: '', ce
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, flow: false, step: 1, slot: 0, form: { ...BLANK }, err: {}, added: [], toast: '' };
   dlgRef = React.createRef();
-  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
   componentWillUnmount() { window.removeEventListener('resize', this.onResize); document.removeEventListener('keydown', this.onFlowKey); document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
@@ -162,7 +162,7 @@ class Component extends DCLogic {
   // assistente: Esc fecha, foco entra no primeiro campo do passo e volta ao botão "Nova clínica"; fundo não rola
   onFlowKey = e => { if (e.key === 'Escape') this.setState({ flow: false }); };
   componentDidUpdate() {
-    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+    this.syncMenu(this.state.menuOpen);
     const open = this.state.flow ? this.state.step : 0;
     if (open !== (this._flowWas || 0)) {
       const was = this._flowWas || 0; this._flowWas = open;
@@ -190,7 +190,7 @@ class Component extends DCLogic {
     const free = this.props.slotsLivres ?? true;
     const SL = [['Acesso Completo','Agenda, prontuário, CRM WhatsApp, Kyon Pay e relatórios para a clínica inteira.'],['Automação WhatsApp','Só o agente de IA e o CRM no WhatsApp. Pode virar Acesso Completo depois.']];
     return {
-      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       estado: this.props.estado ?? 'dados',

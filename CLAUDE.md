@@ -18,6 +18,13 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 
 - Claro: `rgba(255,255,255,.72)` + `backdrop-filter: blur(24px) saturate(1.6)`. Escuro: `rgba(18,24,41,.72)`.
 - Sem suporte a `backdrop-filter`: sólido a 96%.
-- Onde vale: cards do site. A barra lateral (`Sidebar.dc.html`) fica sólida em `--surface` em todos os estados: trilho de 72px, expandida, folha e tela cheia.
-- Barra expandida empurra a tela: a coluna de conteúdo desliza 200px para a direita (`transform`, mesma curva e duração da largura) e o excesso é cortado com `overflow-x: clip`. Sem véu, sem cobrir conteúdo. A separação vem do fio de 1px em `--line` na borda direita.
+- Onde vale: cards do site. A barra lateral (`Sidebar.dc.html`) fica sólida em `--surface` em todos os estados.
 - Exceção: as páginas de demonstração da barra (sem a coluna de 72px) ainda abrem por cima, com vidro e véu `rgba(17,19,21,.06)`. Ali o desfoque entra só quando a animação de largura termina; nunca animar largura e desfoque juntos.
+
+## Navegação
+- Nas telas do app a navegação é a barra de abas (menu shell, no `Topbar.dc.html`) em todas as larguras: celular, tablet/iPad, Mac e Windows. O trilho de 72px saiu das telas (`showSidebar: false`); sem hambúrguer.
+- O Menu da barra abre a `Sidebar` completa: folha inteira no celular, painel de 380px à esquerda a partir de 768px, sempre terminando acima da barra (`bottom: var(--abas)`).
+- Topo largo (busca, clínica, conta) a partir de 768px; abaixo disso, topo compacto.
+- Paciente desenha a própria barra (Mais abre o menu).
+- Elemento fixo no rodapé ou raiz de altura fixa desconta `var(--abas, 0px)`.
+- O código de empurrar a tela (barra expandida desliza a coluna 200px) continua na Sidebar para quando houver trilho.

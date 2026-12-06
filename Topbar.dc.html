@@ -47,7 +47,7 @@ a:hover{color:var(--blue-h)}
 </helmet>
 <header data-kyon-shell="topbar" data-tour-nome="{{ userName }}" style="height:64px;box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--line);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text)">
   <sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}">
-    <div style="height:100%;display:flex;align-items:center;gap:var(--s1);padding:0 0 0 var(--s5)">
+    <div style="height:100%;display:flex;align-items:center;gap:var(--s1);padding:0 var(--s3) 0 var(--s5)">
       <div style="display:flex;align-items:center;gap:var(--s3);flex:1;min-width:0">
         <a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="display:flex;align-items:center"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="34" height="24" loading="eager" fetchpriority="high" style="display:block;width:34px;height:24px"></img></a>
       </div>
@@ -58,31 +58,7 @@ a:hover{color:var(--blue-h)}
         <span style="position:relative;width:20px;height:20px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--bf,0));transition:opacity .16s;-webkit-mask:url(icones/bell.svg) center/20px 20px no-repeat;mask:url(icones/bell.svg) center/20px 20px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--bf);transition:opacity .16s;-webkit-mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat;mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat"></span></span>
         <span style="position:absolute;top:5px;right:4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--nb,var(--blue));transition:background .16s;color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:18px;text-align:center">3</span>
       </button>
-      <button ref="{{ menuBtnRef }}" data-tour="menu" onClick="{{ onMenu }}" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="dialog" style="width:62px;height:62px;flex:none;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
-        <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transform-origin:center;transition:transform .2s var(--e-soft);transform:{{ l1 }}"></span>
-        <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transition:opacity .2s;opacity:{{ l2 }}"></span>
-        <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transform-origin:center;transition:transform .2s var(--e-soft);transform:{{ l3 }}"></span>
-      </button>
     </div>
-    <!-- barra de abas do telefone (Responsivo Shell): 56px + área segura, ícone 24px, rótulo 13px; cada item na largura do nome, mínimo 48px, vãos iguais.
-         Fica no bloco da Topbar (z 10): acima do conteúdo, abaixo da folha do menu (z 50). -->
-    <sc-if value="{{ temAbas }}" hint-placeholder-val="{{ true }}">
-    <nav aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(56px + env(safe-area-inset-bottom));padding:0 calc(var(--s3) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(var(--s3) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line)">
-      <sc-for list="{{ abas }}" as="t" hint-placeholder-count="5">
-        <sc-if value="{{ t.link }}" hint-placeholder-val="{{ true }}">
-          <a href="{{ t.href }}" aria-current="{{ t.atual }}" style="position:relative;min-width:48px;padding:0 var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};text-decoration:none;transition:color .16s">
-            <span aria-hidden="true" style="width:24px;height:24px;background:currentColor;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.label }}
-            <sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:13px;line-height:18px;text-align:center">{{ t.badge }}</span></sc-if>
-          </a>
-        </sc-if>
-        <sc-if value="{{ t.botao }}" hint-placeholder-val="{{ false }}">
-          <button type="button" onClick="{{ t.onClick }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="dialog" style="position:relative;min-width:48px;padding:0 var(--s1);border:0;background:transparent;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};transition:color .16s">
-            <span aria-hidden="true" style="width:24px;height:24px;background:currentColor;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.label }}
-          </button>
-        </sc-if>
-      </sc-for>
-    </nav>
-    </sc-if>
   </sc-if>
   <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
     <div style="height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s4);padding:0 var(--s6)">
@@ -124,6 +100,26 @@ a:hover{color:var(--blue-h)}
       </div>
     </div>
   </sc-if>
+    <!-- barra de abas (Responsivo Shell): a navegação do app em todas as larguras, no lugar da barra lateral. 56px + área segura,
+         ícone 24px, rótulo 13px; cada item na largura do nome, mínimo 48px, vãos iguais; em tela larga os itens ficam numa faixa
+         central de até 600px. Fica no bloco da Topbar (z 10): acima do conteúdo; a folha do menu (z 50) termina acima dela. -->
+    <sc-if value="{{ temAbas }}" hint-placeholder-val="{{ true }}">
+    <nav aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(56px + env(safe-area-inset-bottom));padding:0 calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line)">
+      <sc-for list="{{ abas }}" as="t" hint-placeholder-count="5">
+        <sc-if value="{{ t.link }}" hint-placeholder-val="{{ true }}">
+          <a href="{{ t.href }}" data-tour="{{ t.tour }}" aria-current="{{ t.atual }}" style="position:relative;min-width:48px;padding:0 var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};text-decoration:none;transition:color .16s">
+            <span aria-hidden="true" style="width:24px;height:24px;background:currentColor;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.label }}
+            <sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:13px;line-height:18px;text-align:center">{{ t.badge }}</span></sc-if>
+          </a>
+        </sc-if>
+        <sc-if value="{{ t.botao }}" hint-placeholder-val="{{ false }}">
+          <button type="button" data-tour="menu" ref="{{ menuBtnRef }}" onClick="{{ t.onClick }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="dialog" style="position:relative;min-width:48px;padding:0 var(--s1);border:0;background:transparent;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};transition:color .16s">
+            <span aria-hidden="true" style="width:24px;height:24px;background:currentColor;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.label }}
+          </button>
+        </sc-if>
+      </sc-for>
+    </nav>
+    </sc-if>
 </header>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1168,&quot;height&quot;:64},&quot;compact&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;menuOpen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;clinic&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Clínica Vitta Cardio · Moema&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;userName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Dra. Helena Prado&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;userMeta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Cardiologia · CRM-SP 148.392&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onMenu&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
@@ -131,7 +127,7 @@ const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n +
 // "Refazer o tour" leva ao roteiro do perfil da tela (js/tour-roteiros.js: tela de início + ?tour=perfil); clínica é o padrão
 const TOUR_INICIO = { clinica: 'Dashboard Clínica.dc.html', gestor: 'Gestor Dashboard.dc.html', paciente: 'Paciente.dc.html', admin: 'Painel Administrativo.dc.html' };
 const tourHref = meta => { const m = meta || ''; const p = /^gestor/i.test(m) ? 'gestor' : /^paciente/i.test(m) ? 'paciente' : /^admin/i.test(m) ? 'admin' : 'clinica'; return TOUR_INICIO[p] + '?tour=' + p; };
-// barra de abas do telefone: cinco destinos por perfil (Responsivo Shell). [rótulo, ícone, tela, contador, outras telas que acendem a aba]
+// barra de abas (a navegação do app em todas as larguras): cinco destinos por perfil (Responsivo Shell). [rótulo, ícone, tela, contador, outras telas que acendem a aba]
 // Sem tela é o Menu: abre a folha. Tela fora das abas acende o Menu, que é por onde ela se alcança.
 const ABAS = {
   clinica: [['Início','house','Dashboard Clínica'],['Agenda','calendar-days','Agenda'],['Conversas','messages-square','CRM WhatsApp',7,['WhatsApp','Atendimentos']],['Pacientes','users','Pacientes',0,['Ficha do Paciente','Prontuário','Prontuario Modal']],['Menu','menu']],
@@ -139,6 +135,8 @@ const ABAS = {
   admin: [['Início','house','Painel Administrativo'],['Oncologia','heart-pulse','Oncologia'],['Triagem','list-checks','Oncologia Triagem'],['Agente','bot','Agente da Plataforma'],['Menu','menu']]
   // paciente: a própria tela (Paciente.dc.html) desenha a barra dela, que troca de seção sem recarregar
 };
+// alvos do tour guiado que moravam na barra lateral
+const TOUR_ABA = { Agenda: 'nav-agenda', Conversas: 'nav-whatsapp', Slots: 'nav-slots', Agente: 'nav-agente' };
 const TELAS_PERFIL = { gestor: ['Gestor Dashboard','Policlínicas','Policlínica','Planos e Slots','Portfólio','Usuários e Permissões'], admin: ['Painel Administrativo','Agente da Plataforma','Carreiras','Oncologia','Oncologia Triagem'], paciente: ['Paciente'] };
 const telaAtual = () => typeof window === 'undefined' ? '' : decodeURIComponent(window.location.pathname.split('/').pop() || '').normalize('NFC').replace(/\.dc\.html$/, '');
 const perfilDe = (tela, meta) => Object.keys(TELAS_PERFIL).find(k => TELAS_PERFIL[k].includes(tela)) || (/^gestor/i.test(meta || '') ? 'gestor' : /^admin/i.test(meta || '') ? 'admin' : /^paciente/i.test(meta || '') ? 'paciente' : 'clinica');
@@ -156,7 +154,7 @@ class Component extends DCLogic {
       if (e.key !== 'Escape') return;
       if (this.state.acct) { this.closeAcct(true); return; }
       // a tela pode fechar o menu no mesmo Esc: só alterna se ele continuar aberto depois dela
-      if (this.props.compact && this.props.menuOpen) setTimeout(() => { if (this.props.compact && this.props.menuOpen && this.props.onMenu) this.props.onMenu(); }, 0);
+      if (this.props.menuOpen) setTimeout(() => { if (this.props.menuOpen && this.props.onMenu) this.props.onMenu(); }, 0);
     };
     this.onDocDown = e => {
       if (!this.state.acct) return;
@@ -177,7 +175,7 @@ class Component extends DCLogic {
   }
   // componentDidUpdate só recebe prevProps: o estado anterior fica guardado aqui
   syncAbas() {
-    const on = !!this.props.compact && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)];
+    const on = !!ABAS[perfilDe(telaAtual(), this.props.userMeta)];
     if (on === this._abas) return;
     this._abas = on;
     // telas que rolam o documento ganham o respiro no body; telas de altura fixa (chat, IA, sala) descontam --abas
@@ -189,8 +187,8 @@ class Component extends DCLogic {
     this.syncAbas();
     if (this.state.acct && !this._acctWas) { const f = this.acctMenuRef.current && this.acctMenuRef.current.querySelector('[role="menuitem"]'); f && f.focus(); }
     this._acctWas = this.state.acct;
-    // menu do telefone aberto: o corpo não rola; ao fechar, o foco volta ao hambúrguer se ficou perdido
-    const lock = !!(this.props.compact && this.props.menuOpen);
+    // menu do telefone aberto: o corpo não rola; ao fechar, o foco volta ao Menu da barra de abas se ficou perdido
+    const lock = !!this.props.menuOpen;
     if (lock !== !!this._lock) {
       this._lock = lock;
       document.documentElement.style.overflow = document.body.style.overflow = lock ? 'hidden' : '';
@@ -218,10 +216,6 @@ class Component extends DCLogic {
       // primeiro nome na barra; o nome completo fica no title
       userShort: (this.props.userName ?? 'Dra. Helena Prado').replace(/^((?:Dra?\.\s)?\S+).*$/, '$1'),
       userMeta: this.props.userMeta ?? 'Cardiologia · CRM-SP 148.392',
-      menuLabel: open ? 'Fechar menu' : 'Abrir menu',
-      l1: open ? 'translateY(7px) rotate(45deg)' : 'none',
-      l2: open ? 0 : 1,
-      l3: open ? 'translateY(-7px) rotate(-45deg)' : 'none',
       onMenu: () => this.props.onMenu && this.props.onMenu(),
       temAbas: !!ABAS[perfilDe(telaAtual(), this.props.userMeta)],
       abas: (() => {
@@ -231,7 +225,7 @@ class Component extends DCLogic {
         return lista.map(t => {
           const [label, icon, destino, n] = t;
           const atual = destino ? !open && aqui(t) : (open || !temAba);
-          return { label, mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', badge: n || false, cor: atual ? 'var(--blue)' : 'var(--muted)',
+          return { label, tour: TOUR_ABA[label] || '', mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', badge: n || false, cor: atual ? 'var(--blue)' : 'var(--muted)',
             link: !!destino, botao: !destino, href: destino ? destino + '.dc.html' : '', atual: atual && destino ? 'page' : 'false',
             onClick: () => this.props.onMenu && this.props.onMenu() };
         });

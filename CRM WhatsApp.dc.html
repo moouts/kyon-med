@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ compactTop }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
         <dc-import name="Sidebar" active="crm" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -272,7 +272,7 @@ class Component extends DCLogic {
     const el = this.msgRef.current;
     if (el) el.scrollTop = el.scrollHeight;
     this.markSeen();
-    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+    this.syncMenu(this.state.menuOpen);
   }
   // a conversa aberta na tela conta como lida
   markSeen() {
@@ -298,7 +298,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this.onPop = () => { if (this.state.w >= 1180) return; const back = { panel: 'chat', chat: 'list', list: 'list' }; this.popping = true; this.setState(s => ({ pane: back[s.pane] || 'list', panelOpen: false })); };
     window.addEventListener('popstate', this.onPop);
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
@@ -361,7 +361,7 @@ class Component extends DCLogic {
       : base;
     return {
       rootRef: this.rootRef, msgRef: this.msgRef,
-      isMobile, showSidebar: w >= 768, compactTop: w < 768, menuOpen: w < 768 && menuOpen,
+      isMobile, showSidebar: false, compactTop: w < 768, menuOpen: menuOpen,
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),

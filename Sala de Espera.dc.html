@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
         <dc-import name="Sidebar" active="sala" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -220,7 +220,7 @@ class Component extends DCLogic {
   cardRef = React.createRef();
   state = { view: null, w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, doc: 'todos', mode: 'todos', called: {}, tick: 0 };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
@@ -229,7 +229,7 @@ class Component extends DCLogic {
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
   // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
-  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
   syncMenu(open) {
@@ -269,7 +269,7 @@ class Component extends DCLogic {
     const chip = (list, cur, key) => list.map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/100% 100% no-repeat', bg: k === cur ? 'var(--new-bg)' : 'var(--surface)', fg: k === cur ? 'var(--blue-h)' : 'var(--text)', hover: k === cur ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ [key]: k }) }));
     return {
       rootRef: this.rootRef,
-      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      isMobile, showSidebar: false, menuOpen: menuOpen,
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),

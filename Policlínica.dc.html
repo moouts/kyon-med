@@ -64,7 +64,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
         <dc-import name="Sidebar" profile="gestor" active="policlinicas" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -135,8 +135,8 @@ const PAY = [
 ];
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, view: null };
-  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
-  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  componentDidMount() { this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); }; window.addEventListener('resize', this.onResize); }
+  componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
@@ -161,7 +161,7 @@ class Component extends DCLogic {
     const { w, menuOpen } = this.state, isMobile = w < 768;
     const view = this.state.view ?? (this.props.vista ?? 'resumo');
     return {
-      isMobile, showSidebar: !isMobile, collapsed: w < 1024, menuOpen: isMobile && menuOpen,
+      isMobile, showSidebar: false, collapsed: w < 1024, menuOpen: menuOpen,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '32px 32px 64px',
       isResumo: view === 'resumo', isPay: view === 'pay', toResumo: () => this.setState({ view: 'resumo' }),

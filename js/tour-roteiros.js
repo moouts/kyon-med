@@ -10,20 +10,20 @@ export const ROTEIROS = {
     passos: [
       { alvo: 'clinica-seletor', ilu: 'clinica', titulo: 'Você está nesta clínica', frase: 'Tudo que você vê e faz vale para a clínica selecionada aqui.', lado: 'baixo' },
       { alvo: 'kpis', ilu: 'relatorios', titulo: 'O dia em quatro números', frase: 'Consultas de hoje, ocupação da agenda, pacientes sem resposta e o que está a receber.', lado: 'baixo' },
-      { alvo: 'nav-whatsapp', ilu: 'whatsapp', titulo: 'Conecte o WhatsApp da clínica', frase: 'É o que liga o agente de IA. O número continua o mesmo, seus pacientes não precisam mudar nada.', lado: 'direita' },
-      { alvo: 'nav-agenda', ilu: 'agenda', titulo: 'A agenda que confirma sozinha', frase: 'Lembrete automático, encaixe e lista de espera para o horário que furar.', lado: 'direita' },
-      { alvo: 'nav-ai', ilu: 'agentes', titulo: 'A rede neural durante a consulta', frase: 'Resumo do paciente, hipóteses, conduta por diretriz. Tudo chega como rascunho para você revisar.', lado: 'direita' },
+      { alvo: 'nav-whatsapp', ilu: 'whatsapp', titulo: 'Conecte o WhatsApp da clínica', frase: 'É o que liga o agente de IA. O número continua o mesmo, seus pacientes não precisam mudar nada.', lado: 'cima' },
+      { alvo: 'nav-agenda', ilu: 'agenda', titulo: 'A agenda que confirma sozinha', frase: 'Lembrete automático, encaixe e lista de espera para o horário que furar.', lado: 'cima' },
+      { alvo: 'menu', ilu: 'agentes', titulo: 'A rede neural e o resto, no menu', frase: 'Resumo do paciente, hipóteses e conduta por diretriz, como rascunho para você revisar. Fica no Menu, com as demais áreas.', lado: 'cima' },
       { alvo: 'ajuda', ilu: 'busca', titulo: 'Qualquer dúvida, aqui', frase: 'Documentação, novidades e suporte. O tour fica aqui também.', lado: 'baixo' }
     ]
   },
-  // clínica no telefone (<768): sem barra lateral nem topo largo, o resto da navegação mora no menu (data-tour="menu")
+  // clínica no telefone (<768): sem topo largo; a navegação é a barra de abas e o resto mora no Menu dela (data-tour="menu")
   clinicaMovel: {
     inicio: 'Dashboard Clínica.dc.html',
     abertura: { frase: 'Vou te mostrar dois lugares em menos de um minuto.' },
     conclusao: { frase: 'Comece conectando o WhatsApp da clínica. Leva dois minutos e liga o agente de IA.', acao: 'Conectar o WhatsApp', href: 'WhatsApp.dc.html' },
     passos: [
       { alvo: 'kpis', ilu: 'relatorios', titulo: 'O dia em quatro números', frase: 'Consultas de hoje, ocupação da agenda, pacientes sem resposta e o que está a receber.', lado: 'baixo' },
-      { alvo: 'menu', ilu: 'busca', titulo: 'Todo o resto, no menu', frase: 'Agenda, WhatsApp, Rede Neural e as demais áreas da clínica ficam aqui, a um toque.', lado: 'baixo' }
+      { alvo: 'menu', ilu: 'busca', titulo: 'Todo o resto, no menu', frase: 'Agenda e Conversas estão na barra; Rede Neural e as demais áreas da clínica ficam no Menu, a um toque.', lado: 'cima' }
     ]
   },
   gestor: {
@@ -35,7 +35,7 @@ export const ROTEIROS = {
       { alvo: 'nova-clinica', ilu: 'clinica', titulo: 'Adicione a primeira clínica', frase: 'Em quatro passos: dados, slot, responsável e revisão.', lado: 'baixo' },
       { alvo: 'carteira', ilu: 'usuarios', titulo: 'Sua carteira', frase: 'Estado, médicos e receita estimada de cada cliente, em um lugar.', lado: 'cima' },
       { alvo: 'faixa-contexto', ilu: 'conexao', titulo: 'Entrar na clínica do cliente', frase: 'Ao abrir uma clínica, você opera dentro dela. A faixa no topo mostra em qual você está.', lado: 'baixo', tela: 'Policlínica.dc.html' },
-      { alvo: 'nav-slots', ilu: 'pagamentos', titulo: 'Quando precisar de mais slots', frase: 'Compra, troca e estado de pagamento de cada slot.', lado: 'direita' }
+      { alvo: 'nav-slots', ilu: 'pagamentos', titulo: 'Quando precisar de mais slots', frase: 'Compra, troca e estado de pagamento de cada slot.', lado: 'cima' }
     ]
   },
   paciente: {
@@ -58,7 +58,7 @@ export const ROTEIROS = {
       { alvo: 'painel-kpis', ilu: 'relatorios', titulo: 'A operação em números', frase: 'Contas ativas, receita recorrente, testes e inadimplência da plataforma.', lado: 'baixo' },
       { alvo: 'contas-atencao', ilu: 'triagem', titulo: 'Onde olhar primeiro', frase: 'Contas inadimplentes, testes expirando e integrações falhando, nesta ordem.', lado: 'cima' },
       { alvo: 'entrar-contexto', ilu: 'usuarios', titulo: 'Suporte dentro da conta, com registro em auditoria', frase: 'Você opera como a clínica. Cada ação fica registrada com o seu nome.', lado: 'esquerda' },
-      { alvo: 'nav-agente', ilu: 'agentes', titulo: 'O agente que atende no site', frase: 'Regras, horário e o que ele pode responder para quem ainda não é cliente.', lado: 'direita' }
+      { alvo: 'nav-agente', ilu: 'agentes', titulo: 'O agente que atende no site', frase: 'Regras, horário e o que ele pode responder para quem ainda não é cliente.', lado: 'cima' }
     ]
   }
 };

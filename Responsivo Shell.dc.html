@@ -549,9 +549,9 @@ const N = (...p) => p.map(([k, v]) => ({ k, v }));
 const NOTES = {
   phone: N(['Navegação','Barra de abas no rodapé, 56px mais a área segura. Ícone de 24px, rótulo de 13px.'],['Topbar','56px mais a área segura superior. Só título e uma ação.'],['Conteúdo','Uma coluna, KPI 2 × 2, tabela vira lista de cards. Respiro lateral de 16px.']),
   menu: N(['Abertura','Folha de baixo para cima, canto superior de 24px, alça de 36 × 5px. Trava a rolagem do corpo.'],['Grupos','Os seis blocos do app expandem ao toque. Linhas de 48px.'],['Rodapé','Sair fixo, acima da barra de gestos.']),
-  tablet: N(['Navegação','Trilho de 72px, ícone de 24px, rótulo em tooltip após 400ms de hover ou toque longo.'],['Topbar','60px. A clínica ativa migra para o topo do trilho, como inicial em quadrado de canto 8px.'],['Conteúdo','KPI 2 × 2. A tabela esconde Profissional; estado e valor nunca saem.']),
-  land: N(['Navegação','Sidebar de 240px, recolhe para trilho de 72px em .24s sem perder estado.'],['Topbar','64px. Clínica vira nome curto.'],['Conteúdo','Duas colunas. A coluna de consultas tem 430px: o container query, não a janela, transforma a tabela em lista.']),
-  desk: N(['Navegação','Trilho de 72px. Abre em 272px por cima do conteúdo, em vidro, sem empurrar a página.'],['Topbar','64px, busca com atalho /, clínica completa, usuário com CRM.'],['Conteúdo','KPI em 4 colunas, conteúdo em 1,6 : 1. Largura trava em 1312px a partir de 1584px de janela.'])
+  tablet: N(['Navegação','Barra de abas no rodapé, como no telefone, com os itens numa faixa central de até 600px. Menu abre um painel de 380px à esquerda, acima da barra.'],['Topbar','64px, busca, seletor de clínica com ícone e conta.'],['Conteúdo','KPI 2 × 2. A tabela esconde Profissional; estado e valor nunca saem.']),
+  land: N(['Navegação','Barra de abas no rodapé, faixa central de até 600px. Menu abre o painel de 380px à esquerda.'],['Topbar','64px. Clínica vira nome curto.'],['Conteúdo','Duas colunas. A coluna de consultas tem 430px: o container query, não a janela, transforma a tabela em lista.']),
+  desk: N(['Navegação','Barra de abas no rodapé também no app do Mac e do Windows, no lugar da barra lateral. Menu abre o painel de 380px à esquerda, acima da barra.'],['Topbar','64px, busca com atalho /, clínica completa, usuário com CRM.'],['Conteúdo','KPI em 4 colunas, conteúdo em 1,6 : 1. Largura trava em 1312px a partir de 1584px de janela.'])
 };
 
 class Component extends DCLogic {

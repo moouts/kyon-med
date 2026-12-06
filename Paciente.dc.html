@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Clínica Vitta Cardio" user-name="Beatriz Nogueira" user-meta="Paciente desde 2024" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
         <dc-import name="Sidebar" profile="paciente" active="{{ section }}" full="{{ true }}" on-navigate="{{ onNav }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -185,8 +185,8 @@ a:hover{color:var(--blue-h)}
         </div>
       </sc-if>
     </main>
-    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
-      <nav aria-label="Seções" style="position:fixed;left:0;right:0;bottom:0;z-index:35;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+    <sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="Seções" style="position:fixed;left:0;right:0;bottom:0;z-index:35;box-sizing:border-box;height:calc(56px + env(safe-area-inset-bottom));padding:0 max(0px, (100% - 600px) / 2) env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
         <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
           <button onClick="{{ t.go }}" aria-current="{{ t.on }}" style="min-height:48px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:{{ t.color }};font-size:13px;font-weight:500;cursor:pointer;touch-action:manipulation;--fo:{{ t.fo }}"><span style="position:relative;width:24px;height:24px;flex:none"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span></span>{{ t.label }}</button>
         </sc-for>
@@ -231,7 +231,7 @@ class Component extends DCLogic {
   rootRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, section: this.props.section ?? 'inicio', seen: {} };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
@@ -240,7 +240,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate(prev) {
     if (prev.section !== this.props.section && this.props.section) this.setState({ section: this.props.section });
-    this.syncMenu(this.state.w < 768 && this.state.menuOpen);
+    this.syncMenu(this.state.menuOpen);
   }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
@@ -271,10 +271,10 @@ class Component extends DCLogic {
     const go = k => SECTIONS[k] && this.setState({ section: k, menuOpen: false });
     return {
       rootRef: this.rootRef,
-      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      isMobile, showSidebar: false, menuOpen: menuOpen,
       collapsed: !!this.props.collapsed,
-      mainPad: isMobile ? '28px 20px calc(56px + 56px + env(safe-area-inset-bottom))' : '48px 32px 72px',
-      // telefone: barra de abas fixa no rodapé, ao alcance do polegar
+      mainPad: isMobile ? '28px 20px calc(56px + 56px + env(safe-area-inset-bottom))' : '48px 32px calc(72px + 56px + env(safe-area-inset-bottom))',
+      // barra de abas fixa no rodapé em todas as larguras (no lugar da barra lateral); Mais abre o menu
       tabs: [['inicio','Início','house'],['consultas','Consultas','calendar-check'],['exames','Exames','flask-conical'],['prescricoes','Receitas','pill'],['mais','Mais','menu']].map(([k, label, icon]) => ({ label, on: k === section, color: k === section ? 'var(--blue)' : 'var(--muted)', mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', maskF: 'url(' + kyonCheio(icon) + ') center/24px 24px no-repeat', fo: k === section ? 1 : 0, go: () => k === 'mais' ? this.setState({ menuOpen: true }) : go(k) })),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       onNav: go, section,

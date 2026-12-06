@@ -59,7 +59,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Rede de Oncologia · DRS XVI Sorocaba" user-name="Ana Lúcia Ferreira" user-meta="Administração da plataforma" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
         <dc-import name="Sidebar" profile="admin" active="oncologia" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -191,7 +191,7 @@ class Component extends DCLogic {
   funnelRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, kpiT: 1, fp: 1, sent: {} };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: w < 768 && s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
@@ -221,7 +221,7 @@ class Component extends DCLogic {
       this.onScroll();
     }).catch(() => {});
   }
-  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
   syncMenu(open) {
@@ -254,7 +254,7 @@ class Component extends DCLogic {
     const URGC = { danger: ['var(--danger)', 1], n1: ['var(--night)', 1], n2: ['var(--night)', .7], n3: ['var(--night)', .45] };
     return {
       rootRef: this.rootRef, funnelRef: this.funnelRef,
-      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      isMobile, showSidebar: false, menuOpen: menuOpen,
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '40px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),

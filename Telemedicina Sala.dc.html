@@ -61,7 +61,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:var(--z-sheet,50);background:var(--surface)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
         <dc-import name="Sidebar" active="telemedicina" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -192,7 +192,7 @@ class Component extends DCLogic {
   rootRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, secs: 742, mic: true, cam: true, share: false, panel: null, ended: false, notes: 'Glicemias de jejum entre 150 e 180 mg/dL. Nega hipoglicemias. Aderente à metformina.', saved: true };
   componentDidMount() {
-    this.onResize = () => { const w = window.innerWidth, h = window.innerHeight; if (w !== this.state.w || h !== this.state.h) this.setState(s => ({ w, h, menuOpen: w < 768 && s.menuOpen })); };
+    this.onResize = () => { const w = window.innerWidth, h = window.innerHeight; if (w !== this.state.w || h !== this.state.h) this.setState(s => ({ w, h, menuOpen: s.menuOpen })); };
     this.armIdle();
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -204,7 +204,7 @@ class Component extends DCLogic {
   // toque: controles somem após 3s sem interação e voltam ao tocar no vídeo
   armIdle() { clearTimeout(this.idleT); this.idleT = setTimeout(() => { if (!document.hidden) this.setState({ idle: true }); }, 3000); }
   // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
-  componentDidUpdate() { this.syncMenu(this.state.w < 768 && this.state.menuOpen); }
+  componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
   syncMenu(open) {
@@ -256,7 +256,7 @@ class Component extends DCLogic {
     const plain = (c) => ({ ...c, bg: 'var(--ice)', fg: 'var(--ink)', hover: 'var(--ice-2)' });
     return {
       rootRef: this.rootRef,
-      isMobile, showSidebar: !isMobile, menuOpen: isMobile && menuOpen,
+      isMobile, showSidebar: false, menuOpen: menuOpen,
       collapsed: this.props.collapsed ?? true,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
