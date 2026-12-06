@@ -117,7 +117,7 @@ a:hover{color:var(--blue-h)}
 @keyframes kyon-sk-sweep{from{--sk-x:-70vw}to{--sk-x:170vw}}
 @keyframes kyon-sk-respiro{0%,100%{opacity:1}50%{opacity:.7}}
 @keyframes kyon-sk-out{to{opacity:0;visibility:hidden}}
-.kyon-sk{--sk-brilho:rgba(255,255,255,.55);position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:var(--ice);pointer-events:none;transition:opacity .2s;animation:kyon-sk-sweep 1.8s cubic-bezier(.45,.05,.35,1) infinite,kyon-sk-out .2s linear 3s forwards}
+.kyon-sk{--sk-brilho:rgba(255,255,255,.55);position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:var(--ice);pointer-events:none;transition:opacity .2s;animation:kyon-sk-sweep 1.8s cubic-bezier(.45,.05,.35,1) infinite,kyon-sk-out .2s linear 10s forwards}
 [data-theme="dark"] .kyon-sk,.kyon-sk[data-theme="dark"]{--sk-brilho:rgba(255,255,255,.07)}
 .kyon-sk.is-saindo{opacity:0}
 .kyon-sk i{display:block;flex:none}
@@ -185,4 +185,9 @@ a:hover{color:var(--blue-h)}
 }
 /* troca do esqueleto para a tela: o conteúdo nasce no lugar que o esqueleto desenhou e só acende; a entrada que sobe (motion.js) volta para o que aparece rolando depois */
 html.kyon-sk-entrada.motion-ok :is([data-rv],[data-tfa],[data-tx]):not(.is-on){translate:none!important}
-@media (prefers-reduced-motion:reduce){.kyon-sk{animation:kyon-sk-out .2s linear 3s forwards}.kyon-sk__b{background-image:none;animation:none}}
+/* Marcador do runtime (support.js) para componente importado que ainda não chegou: sem a caixa cinza de borda escura,
+   no visual do esqueleto. Topo e barra lateral nascem na cor deles, com o fio claro. */
+html .sc-placeholder{background:var(--ice-2);border:0;border-radius:var(--r-sm)}
+html [data-sc-name="Topbar"] .sc-placeholder{background:var(--surface);border-radius:0;border-bottom:1px solid var(--line)}
+html [data-sc-name="Sidebar"] .sc-placeholder{background:var(--surface);border-radius:0;border-right:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.kyon-sk{animation:kyon-sk-out .2s linear 10s forwards}.kyon-sk__b{background-image:none;animation:none}}

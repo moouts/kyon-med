@@ -6,7 +6,7 @@
 // - Genérica (primeira visita ou janela de outro tamanho): topo de 64px, trilho de 72px no navegador do computador ou barra de
 //   abas no celular, tablet/iPad e app instalado; cabeçalho a 24px do topo e coluna de até 1600px com 32px de margem, como as telas.
 // A aba acesa é a que a pessoa acabou de tocar (sessionStorage, gravado pelo Topbar) ou, sem isso, a da própria tela.
-// Mín. 250ms, máx. 3000ms; sai com a casca montada e o layout parado (sai também por CSS se os timers morrerem). Saída: opacity .2s, sem deslocamento.
+// Mín. 250ms, máx. 3000ms (10s se a casca ou um componente importado ainda estiver baixando); sai com a casca montada e o layout parado (sai também por CSS se os timers morrerem). Saída: opacity .2s, sem deslocamento.
 (function () {
   if (window.kyonEsqueleto !== undefined) return;
   var d = document, t0 = performance.now(), gone = false, el = null, lk = null;
@@ -243,6 +243,12 @@
     var tb = d.querySelector('[data-kyon-shell="topbar"]');
     return !querTop || (tb && tb.offsetHeight === 64);
   };
+  // componente importado ainda baixando (topo, barra lateral, blocos): o runtime desenha um marcador cinza no lugar; o esqueleto cobre até ele sumir
+  var faltando = function () {
+    var ps = d.querySelectorAll('.sc-placeholder');
+    for (var i = 0; i < ps.length; i++) { var r = ps[i].getBoundingClientRect(); if (r.width && r.height && r.top < H && r.bottom > 0) return true; }
+    return false;
+  };
   var waiting = false;
   window.kyonPronto = function () {
     if (waiting || gone) return; waiting = true;
@@ -251,12 +257,14 @@
     var tick = function () {
       if (gone) return;
       var s = sig(); still = s === last ? still + 1 : 0; last = s;
-      if (fontsOk && casca() && still >= 8 && performance.now() - t0 >= 250) return out(true);
+      if (fontsOk && casca() && !faltando() && still >= 8 && performance.now() - t0 >= 250) return out(true);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   };
-  setTimeout(out, 3000);
+  // 3s de costume; com a casca ou um componente ainda chegando (rede lenta), espera até 10s
+  var prazo = function () { if (gone) return; if ((!casca() || faltando()) && performance.now() - t0 < 10000) return setTimeout(prazo, 200); out(); };
+  setTimeout(prazo, 3000);
   var mount = function () {
     if (gone || el) return;
     el = d.createElement('div');
