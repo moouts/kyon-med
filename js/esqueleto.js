@@ -35,7 +35,7 @@
     if (g && Date.now() - g.t < 5000 && g.tela === tela) { tocou = g.i !== atual; atual = g.i; }
   } catch (e) {}
 
-  var CHAVE = 'kyon-sk:' + tela, VERSAO = 8;
+  var CHAVE = 'kyon-sk:' + tela, VERSAO = 9;
   var planta = null;
   try {
     var p = JSON.parse(localStorage.getItem(CHAVE) || 'null');
@@ -78,7 +78,7 @@
       '<span class="kyon-sk__dir" style="gap:4px"><span class="kyon-sk__icone">' + b('') + '</span><span class="kyon-sk__icone">' + b('') + '</span></span></div>';
   } else {
     // app (barra de abas) com topo largo: o símbolo abre o topo, antes da busca, como no Topbar
-    topo = '<div class="kyon-sk__top">' + (abas && querTop ? '<img src="' + LOGO + '" alt="" width="34" height="24" style="margin-right:4px">' : '') + b('kyon-sk__busca') + '<span class="kyon-sk__dir">' + b('kyon-sk__sino') + '<i class="kyon-sk__fio"></i>' +
+    topo = '<div class="kyon-sk__top' + (abas ? '' : ' kyon-sk__top--trilho') + '">' + (abas && querTop ? '<img src="' + LOGO + '" alt="" width="34" height="24" style="margin-right:4px">' : '') + b('kyon-sk__busca') + '<span class="kyon-sk__dir">' + b('kyon-sk__sino') + '<i class="kyon-sk__fio"></i>' +
       (W >= 1000 ? b('kyon-sk__pilula') : b('kyon-sk__pilula', 'width:78px')) + '<span class="kyon-sk__conta">' + b('kyon-sk__avatar') +
       (W >= 1180 ? '<span class="kyon-sk__nome">' + b('kyon-sk__l', 'width:81px;height:10px') + b('kyon-sk__l', 'width:186px;height:9px') + '</span>' : '') + b('kyon-sk__seta') + '</span></span></div>';
   }

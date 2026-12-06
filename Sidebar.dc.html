@@ -53,7 +53,7 @@ a:hover{color:var(--blue-h)}
   <sc-if value="{{ scrimOn }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeSheetNav }}" aria-hidden="true" style="position:fixed;inset:0;z-index:1;background:rgba(17,19,21,.32)"></div>
   </sc-if>
-  <div ref="{{ panelRef }}" onMouseEnter="{{ onEnter }}" onMouseLeave="{{ onLeave }}" onFocus="{{ onFocusIn }}" onBlur="{{ onFocusOut }}" onClickCapture="{{ onRailTap }}" style="position:absolute;top:{{ pIn }};left:{{ pIn }};bottom:{{ pIn }};z-index:2;min-width:{{ pMin }};width:{{ panelW }};background-color:{{ panelBg }};backdrop-filter:{{ panelBlur }};-webkit-backdrop-filter:{{ panelBlur }};border-right:{{ panelBR }};border-radius:{{ panelR }};box-shadow:{{ panelRing }};will-change:{{ panelWC }};display:flex;flex-direction:column;overflow:hidden;transition:{{ panelTr }}">
+  <div ref="{{ panelRef }}" data-sb-vidro="{{ sbVidro }}" onMouseEnter="{{ onEnter }}" onMouseLeave="{{ onLeave }}" onFocus="{{ onFocusIn }}" onBlur="{{ onFocusOut }}" onClickCapture="{{ onRailTap }}" style="position:absolute;top:{{ pIn }};left:{{ pIn }};bottom:{{ pIn }};z-index:2;min-width:{{ pMin }};width:{{ panelW }};background-color:{{ panelBg }};backdrop-filter:{{ panelBlur }};-webkit-backdrop-filter:{{ panelBlur }};border-right:{{ panelBR }};border-radius:{{ panelR }};box-shadow:{{ panelRing }};will-change:{{ panelWC }};display:flex;flex-direction:column;overflow:hidden;transition:{{ panelTr }}">
     <sc-if value="{{ showLogo }}" hint-placeholder-val="{{ true }}">
       <div ref="{{ logoBoxRef }}" style="position:relative;height:{{ logoBoxH }};flex:none">
         <a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="position:absolute;top:{{ logoTop }};left:{{ logoLeft }};width:{{ logoAW }};height:26px;display:block">
@@ -741,6 +741,8 @@ class Component extends DCLogic {
       veilOp: pill && open ? 1 : 0,
       rotuloAn: pill && demo == null ? 'kyon-sb-rotulo .24s cubic-bezier(.32,.72,0,1) .04s both' : 'none',
       faixaOn: pill && !!s.temHost,
+      // no vidro, hover e item atual ficam translúcidos (regra [data-sb-vidro] em css/app-base.css)
+      sbVidro: pill ? 'true' : 'false',
       pIn: pill ? '8px' : '0px', pMin: pill ? '56px' : '72px',
       panelR: !pill ? '0px' : expanded ? '24px' : '16px',
       panelBR: pill ? '0' : '1px solid var(--fio-casca, #E0E3EA)',

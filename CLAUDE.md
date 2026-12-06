@@ -25,6 +25,8 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Sem suporte a `backdrop-filter`: sólido a 96%.
 - Onde vale: cards do site e a barra lateral do computador (`Sidebar.dc.html`).
 - Barra lateral no computador: flutua por cima da tela dentro da coluna de 72px. Fechada, coluna de 56px a 8px das bordas; aberta, 272px; raio 16 fechada e 24 aberta (retângulo arredondado, não pílula), por cima do conteúdo (não empurra), com véu `rgba(17,19,21,.06)`. Vidro fosco da barra e da barra de abas: tokens `--vidro-*` (branco 40%, `blur(20px) saturate(1.8)`, fio claro por dentro e sombra suave, sem contorno cinza). O topo branco de 64px continua por baixo da barra até a borda da página. Ícones e logo no mesmo ponto de antes (8 de margem + 4 de respiro).
+- No vidro da barra, hover e item atual são tintas translúcidas (`--sb-hover`, `--sb-atual`, via `[data-sb-vidro]` em `css/app-base.css`), nunca o `--ice`/`--new-bg` chapado.
+- Com trilho, a busca do topo fica a 9,5px da borda da barra fechada (64px), a mesma folga de cima e de baixo (`widePadL` no Topbar, `.kyon-sk__top--trilho` no esqueleto).
 - Fechada, a barra fica só translúcida, sem desfoque (atrás dela só há o fundo liso e a faixa do topo; assim a rolagem não recalcula o desfoque). O desfoque liga no primeiro quadro da abertura e desliga depois de recolher.
 - Abre em 280ms `cubic-bezier(.32,.72,0,1)` e recolhe em 200ms; os rótulos entram com fade e deslize de 6px.
 - Folha do Menu (celular/tablet) e tela cheia ficam sólidas em `--surface`.
