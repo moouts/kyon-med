@@ -41,6 +41,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Topo largo (busca, clínica, conta) a partir de 768px; abaixo disso, topo compacto. Nos dois, o topo rola junto com a tela (não fica preso; regra em `css/app-base.css`), menos com o menu do celular aberto. Com barra de abas (app, tablet) o topo largo abre com o símbolo da Kyon antes da busca.
 - Paciente desenha a própria barra (Mais abre o menu), com a mesma regra.
 - Barra de abas: 64px, sem fio cinza, com o fio branco do vidro (`--vidro-fio`). Troca de aba: quadrado arredondado (`--r-md`, 56px de altura) cobrindo a aba inteira, na tinta do item atual da barra lateral (`--sb-atual`), atrás do ícone aceso (cheio), desliza com mola; o toque acende a aba na hora, o ícone dá um pulo e a tela troca em 220ms. O índice tocado vai para `sessionStorage` (`kyon-aba`) para o esqueleto e a tela nova acenderem a mesma aba.
+- A partir de 768px (tablet/iPad, app do Mac e do Windows) a barra ganha mais destinos entre as abas fixas e o Menu, conforme a largura (`ABAS_MAIS` no Topbar: 768, 1024 e 1280px); a faixa central cresce 110px por aba a mais.
 - Elemento fixo no rodapé ou raiz de altura fixa desconta `var(--abas, 0px)`.
 - Tour guiado: os passos apontam para as abas; com trilho, o campo `trilho` do passo (js/tour-roteiros.js) troca o alvo para o item da barra lateral. Alvo é `data-tour` na tela; passo sem alvo na tela é pulado.
 

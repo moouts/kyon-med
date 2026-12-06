@@ -118,7 +118,7 @@ a:hover{color:var(--blue-h)}
          ícone 24px, rótulo 13px; cada item na largura do nome, mínimo 48px, vãos iguais; em tela larga os itens ficam numa faixa
          central de até 600px. Fica no bloco da Topbar (z 10): acima do conteúdo; a folha do menu (z 50) termina acima dela. -->
     <sc-if value="{{ temAbas }}" hint-placeholder-val="{{ true }}">
-    <nav ref="{{ navRef }}" aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(64px + env(safe-area-inset-bottom));padding:0 calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line);transform:{{ abasY }};transition:transform .28s cubic-bezier(.32,.72,0,1)">
+    <nav ref="{{ navRef }}" aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(64px + env(safe-area-inset-bottom));padding:0 calc(max(var(--s3), (100% - {{ abasMax }}) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max(var(--s3), (100% - {{ abasMax }}) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line);transform:{{ abasY }};transition:transform .28s cubic-bezier(.32,.72,0,1)">
       <span ref="{{ indRef }}" data-aba-ind="" aria-hidden="true" style="position:absolute;top:4px;left:0;width:64px;height:56px;border-radius:var(--r-md);background:var(--sb-atual, var(--active));opacity:0;pointer-events:none"></span>
       <sc-for list="{{ abas }}" as="t" hint-placeholder-count="5">
         <sc-if value="{{ t.link }}" hint-placeholder-val="{{ true }}">
@@ -154,6 +154,21 @@ const ABAS = {
   // paciente: a própria tela (Paciente.dc.html) desenha a barra dela, que troca de seção sem recarregar
 };
 // alvos do tour guiado que moravam na barra lateral
+// tablet/iPad e app do computador: mais destinos entre Pacientes (ou a última aba) e o Menu, conforme a largura. [largura mínima, aba]
+const ABAS_MAIS = {
+  clinica: [[768, ['Espera','armchair','Sala de Espera']], [768, ['Telemedicina','video','Telemedicina']], [768, ['Chat','message-square-text','Chat da Equipe']],
+    [1024, ['Rede Neural','rede-neural','Medical AI']], [1024, ['Kyon Pay','wallet','Kyon Pay']], [1024, ['Relatórios','chart-column','Relatórios']],
+    [1280, ['Faturamento','receipt-text','Faturamento']], [1280, ['Formulários','clipboard-list','Formulários']]],
+  gestor: [[768, ['Usuários','users-round','Usuários e Permissões']], [768, ['Portfólio','briefcase-business','Portfólio']],
+    [1024, ['Formulários','clipboard-list','Formulários']], [1024, ['IA','bot','Integrações de IA']]],
+  admin: [[768, ['Carreiras','briefcase','Carreiras']]]
+};
+const listaAbas = (perfil, w) => {
+  const base = ABAS[perfil] || [];
+  if (!base.length) return base;
+  const mais = (ABAS_MAIS[perfil] || []).filter(([min]) => w >= min).map(([, t]) => t);
+  return base.slice(0, -1).concat(mais, base.slice(-1));
+};
 const TOUR_ABA = { Agenda: 'nav-agenda', Conversas: 'nav-whatsapp', Slots: 'nav-slots', Agente: 'nav-agente' };
 // barra de abas só onde a navegação é ela (celular, tablet/iPad, app instalado do Mac e do Windows: js/tema.js); no navegador do computador o trilho lateral da tela navega
 const usaAbas = w => typeof window !== 'undefined' && (window.kyonAbas ? window.kyonAbas(w) : w < 1024);
@@ -300,8 +315,10 @@ class Component extends DCLogic {
       wideLogo: !compact && usaAbas(this.state.w),
       // com trilho, a busca fica à mesma distância da barra lateral (borda em 64px) que do topo e da base: 9,5px (64 + 9,5 = 73,5 → 1,5px além da coluna de 72)
       widePadL: usaAbas(this.state.w) ? 'var(--s6)' : '1.5px', wideCols: !compact && usaAbas(this.state.w) ? 'auto minmax(0,1fr) auto' : 'minmax(0,1fr) auto',
+      // faixa central das abas: 600px com as cinco; cresce 110px por aba a mais
+      abasMax: (600 + Math.max(0, listaAbas(perfilDe(telaAtual(), this.props.userMeta), this.state.w).length - 5) * 110) + 'px',
       abas: (() => {
-        const tela = telaAtual(), lista = ABAS[perfilDe(tela, this.props.userMeta)] || [];
+        const tela = telaAtual(), lista = listaAbas(perfilDe(tela, this.props.userMeta), this.state.w);
         const aqui = ([, , destino, , outras]) => !!destino && (destino === tela || (outras || []).includes(tela));
         const temAba = lista.some(aqui), toque = this.state.toque;
         return lista.map((t, i) => {
