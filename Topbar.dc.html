@@ -64,6 +64,25 @@ a:hover{color:var(--blue-h)}
         <span style="width:18px;height:2px;border-radius:2px;background:var(--inverse,#111315);transform-origin:center;transition:transform .2s var(--e-soft);transform:{{ l3 }}"></span>
       </button>
     </div>
+    <!-- barra de abas do telefone (Responsivo Shell): 56px + área segura, ícone 24px, rótulo 13px; cada item na largura do nome, mínimo 48px, vãos iguais.
+         Fica no bloco da Topbar (z 10): acima do conteúdo, abaixo da folha do menu (z 50). -->
+    <sc-if value="{{ temAbas }}" hint-placeholder-val="{{ true }}">
+    <nav aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(56px + env(safe-area-inset-bottom));padding:0 calc(var(--s3) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(var(--s3) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line)">
+      <sc-for list="{{ abas }}" as="t" hint-placeholder-count="5">
+        <sc-if value="{{ t.link }}" hint-placeholder-val="{{ true }}">
+          <a href="{{ t.href }}" aria-current="{{ t.atual }}" style="position:relative;min-width:48px;padding:0 var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};text-decoration:none;transition:color .16s">
+            <span aria-hidden="true" style="width:24px;height:24px;background:currentColor;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.label }}
+            <sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:13px;line-height:18px;text-align:center">{{ t.badge }}</span></sc-if>
+          </a>
+        </sc-if>
+        <sc-if value="{{ t.botao }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ t.onClick }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="dialog" style="position:relative;min-width:48px;padding:0 var(--s1);border:0;background:transparent;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};transition:color .16s">
+            <span aria-hidden="true" style="width:24px;height:24px;background:currentColor;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.label }}
+          </button>
+        </sc-if>
+      </sc-for>
+    </nav>
+    </sc-if>
   </sc-if>
   <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
     <div style="height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s4);padding:0 var(--s6)">
@@ -112,6 +131,17 @@ const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n +
 // "Refazer o tour" leva ao roteiro do perfil da tela (js/tour-roteiros.js: tela de início + ?tour=perfil); clínica é o padrão
 const TOUR_INICIO = { clinica: 'Dashboard Clínica.dc.html', gestor: 'Gestor Dashboard.dc.html', paciente: 'Paciente.dc.html', admin: 'Painel Administrativo.dc.html' };
 const tourHref = meta => { const m = meta || ''; const p = /^gestor/i.test(m) ? 'gestor' : /^paciente/i.test(m) ? 'paciente' : /^admin/i.test(m) ? 'admin' : 'clinica'; return TOUR_INICIO[p] + '?tour=' + p; };
+// barra de abas do telefone: cinco destinos por perfil (Responsivo Shell). [rótulo, ícone, tela, contador, outras telas que acendem a aba]
+// Sem tela é o Menu: abre a folha. Tela fora das abas acende o Menu, que é por onde ela se alcança.
+const ABAS = {
+  clinica: [['Início','house','Dashboard Clínica'],['Agenda','calendar-days','Agenda'],['Conversas','messages-square','CRM WhatsApp',7,['WhatsApp','Atendimentos']],['Pacientes','users','Pacientes',0,['Ficha do Paciente','Prontuário','Prontuario Modal']],['Menu','menu']],
+  gestor: [['Início','house','Gestor Dashboard'],['Clínicas','hospital','Policlínicas',0,['Policlínica']],['Slots','layers','Planos e Slots'],['Agenda','calendar-days','Agenda'],['Menu','menu']],
+  admin: [['Início','house','Painel Administrativo'],['Oncologia','heart-pulse','Oncologia'],['Triagem','list-checks','Oncologia Triagem'],['Agente','bot','Agente da Plataforma'],['Menu','menu']]
+  // paciente: a própria tela (Paciente.dc.html) desenha a barra dela, que troca de seção sem recarregar
+};
+const TELAS_PERFIL = { gestor: ['Gestor Dashboard','Policlínicas','Policlínica','Planos e Slots','Portfólio','Usuários e Permissões'], admin: ['Painel Administrativo','Agente da Plataforma','Carreiras','Oncologia','Oncologia Triagem'], paciente: ['Paciente'] };
+const telaAtual = () => typeof window === 'undefined' ? '' : decodeURIComponent(window.location.pathname.split('/').pop() || '').normalize('NFC').replace(/\.dc\.html$/, '');
+const perfilDe = (tela, meta) => Object.keys(TELAS_PERFIL).find(k => TELAS_PERFIL[k].includes(tela)) || (/^gestor/i.test(meta || '') ? 'gestor' : /^admin/i.test(meta || '') ? 'admin' : /^paciente/i.test(meta || '') ? 'paciente' : 'clinica');
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, acct: false };
   menuBtnRef = React.createRef(); acctBtnRef = React.createRef(); acctMenuRef = React.createRef();
@@ -136,15 +166,24 @@ class Component extends DCLogic {
     };
     document.addEventListener('keydown', this.onDocKey);
     document.addEventListener('pointerdown', this.onDocDown, true);
+    this.syncAbas();
   }
   componentWillUnmount() {
     window.removeEventListener('resize', this.onResize); this.ro && this.ro.disconnect();
     document.removeEventListener('keydown', this.onDocKey);
     document.removeEventListener('pointerdown', this.onDocDown, true);
     if (this._lock) document.documentElement.style.overflow = document.body.style.overflow = '';
+    if (this._abas) document.body.style.paddingBottom = '';
   }
   // componentDidUpdate só recebe prevProps: o estado anterior fica guardado aqui
+  syncAbas() {
+    const on = !!this.props.compact && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)];
+    if (on === this._abas) return;
+    this._abas = on;
+    document.body.style.paddingBottom = on ? 'calc(56px + env(safe-area-inset-bottom))' : '';
+  }
   componentDidUpdate() {
+    this.syncAbas();
     if (this.state.acct && !this._acctWas) { const f = this.acctMenuRef.current && this.acctMenuRef.current.querySelector('[role="menuitem"]'); f && f.focus(); }
     this._acctWas = this.state.acct;
     // menu do telefone aberto: o corpo não rola; ao fechar, o foco volta ao hambúrguer se ficou perdido
@@ -180,7 +219,20 @@ class Component extends DCLogic {
       l1: open ? 'translateY(7px) rotate(45deg)' : 'none',
       l2: open ? 0 : 1,
       l3: open ? 'translateY(-7px) rotate(-45deg)' : 'none',
-      onMenu: () => this.props.onMenu && this.props.onMenu()
+      onMenu: () => this.props.onMenu && this.props.onMenu(),
+      temAbas: !!ABAS[perfilDe(telaAtual(), this.props.userMeta)],
+      abas: (() => {
+        const tela = telaAtual(), lista = ABAS[perfilDe(tela, this.props.userMeta)] || [];
+        const aqui = ([, , destino, , outras]) => !!destino && (destino === tela || (outras || []).includes(tela));
+        const temAba = lista.some(aqui);
+        return lista.map(t => {
+          const [label, icon, destino, n] = t;
+          const atual = destino ? !open && aqui(t) : (open || !temAba);
+          return { label, mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', badge: n || false, cor: atual ? 'var(--blue)' : 'var(--muted)',
+            link: !!destino, botao: !destino, href: destino ? destino + '.dc.html' : '', atual: atual && destino ? 'page' : 'false',
+            onClick: () => this.props.onMenu && this.props.onMenu() };
+        });
+      })()
     };
   }
 }
