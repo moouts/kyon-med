@@ -8,6 +8,7 @@
 <body>
 <x-dc>
 <helmet>
+<script src="js/badges.js"></script>
 <script src="js/tema.js"></script>
 <script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"></link>
@@ -71,7 +72,7 @@ a:hover{color:var(--blue-h)}
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Agenda</span></span>
           </h1>
-          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">{{ subtitle }}</p>
+          <p data-tfa="" style="margin:0;font-size:clamp(14px, 4vw, 17px);color:var(--muted);display:flex;align-items:center;gap:var(--s2);white-space:nowrap"><span>{{ subtitle }}</span><sc-if value="{{ temFuro }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="circle-alert-badge" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ furoLabel }}</span></sc-if></p>
         </div>
         <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);min-height:52px;padding:var(--s2) 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:normal;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:20px;height:20px;flex:none;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Novo agendamento
@@ -79,14 +80,23 @@ a:hover{color:var(--blue-h)}
       </div>
 
       <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);min-width:0">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:{{ navGap }};min-width:0">
           <button aria-label="Dia anterior" onClick="{{ goPrev }}" disabled="{{ prevOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ prevCur }};opacity:{{ prevOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
             <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/18px 18px no-repeat;mask:url(icones/chevron-left.svg) center/18px 18px no-repeat"></span>
           </button>
           <button aria-label="Próximo dia" onClick="{{ goNext }}" disabled="{{ nextOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ nextCur }};opacity:{{ nextOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
             <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-right.svg) center/18px 18px no-repeat;mask:url(icones/chevron-right.svg) center/18px 18px no-repeat"></span>
           </button>
-          <button onClick="{{ goToday }}" style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;opacity:{{ todayOp }};transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Hoje</button>
+          <button onClick="{{ goToday }}" style="min-height:42px;padding:{{ hojePad }};border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;opacity:{{ todayOp }};transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Hoje</button>
+          <!-- celular: Dia/Semana/Mês na mesma linha das setas e do Hoje, logo depois dele -->
+          <sc-if value="{{ segAqui }}" hint-placeholder-val="{{ false }}">
+          <div style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill)">
+            <span style="position:absolute;top:4px;left:4px;width:{{ segW }};height:38px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft),width .22s var(--e-soft)"></span>
+            <sc-for list="{{ views }}" as="v" hint-placeholder-count="3">
+              <button onClick="{{ v.onClick }}" style="position:relative;width:{{ v.w }};height:38px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ v.color }};transition:color var(--t-micro)">{{ v.label }}</button>
+            </sc-for>
+          </div>
+          </sc-if>
           <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin-left:{{ dataML }};white-space:nowrap;{{ dataLinha }}">{{ rangeLabel }}</span>
         </div>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
@@ -98,12 +108,14 @@ a:hover{color:var(--blue-h)}
               <span style="position:absolute;right:14px;top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
             </span>
           </sc-if>
+          <sc-if value="{{ segLa }}" hint-placeholder-val="{{ true }}">
           <div style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill)">
             <span style="position:absolute;top:4px;left:4px;width:{{ segW }};height:38px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft),width .22s var(--e-soft)"></span>
             <sc-for list="{{ views }}" as="v" hint-placeholder-count="3">
               <button onClick="{{ v.onClick }}" style="position:relative;width:{{ v.w }};height:38px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ v.color }};transition:color var(--t-micro)">{{ v.label }}</button>
             </sc-for>
           </div>
+          </sc-if>
         </div>
       </div>
 
@@ -412,7 +424,7 @@ class Component extends DCLogic {
     // contagens do dia saem da própria grade
     const shown = dayAppts(dia, day), nAppts = shown.filter(noShow).length, nHoles = shown.length - nAppts;
     const weekCount = di => [0, 1, 2, 3].reduce((n, d) => n + weekAppts(d, day).filter(a => a[0] === di && noShow(a)).length, 0);
-    const views = [['dia','Dia'],['semana','Semana'],['mes','Mês']], SEG_W = [72, 88, 72];
+    const views = [['dia','Dia'],['semana','Semana'],['mes','Mês']], SEG_W = isMobile ? [46, 70, 48] : [72, 88, 72];   // celular: mais estreito para caber ao lado do Hoje
     const vi = views.findIndex(v => v[0] === view);
     const pend = FITS.map((f, k) => ({ ...f, k })).filter(f => !fitsDone.includes(f.k));
     // month: Nov 2026 starts Sunday
@@ -449,8 +461,11 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      subtitle: view === 'dia' ? `${nAppts} consultas em 4 salas` + (nHoles ? ` · ${nHoles} ${nHoles === 1 ? 'horário furado' : 'horários furados'}` : '') : view === 'semana' ? `${DOCS[doc].name} · ${wa.length} consultas na semana` : `Novembro de 2026 · ${monthTotal.toLocaleString('pt-BR')} consultas marcadas`,
+      // horário furado vai num badge ao lado, sem o ponto separador, tudo numa linha
+      temFuro: view === 'dia' && nHoles > 0, furoLabel: `${nHoles} ${nHoles === 1 ? 'horário furado' : 'horários furados'}`,
+      subtitle: view === 'dia' ? `${nAppts} consultas em 4 salas` : view === 'semana' ? `${DOCS[doc].name} · ${wa.length} consultas na semana` : `Novembro de 2026 · ${monthTotal.toLocaleString('pt-BR')} consultas marcadas`,
       // celular: a data desce para a linha de baixo, inteira e sem recuo (antes passava da borda e era cortada)
+      segAqui: isMobile, segLa: !isMobile, navGap: isMobile ? '6px' : 'var(--s2)', hojePad: isMobile ? 'var(--s2) 12px' : 'var(--s2) var(--s5)',
       dataML: isMobile ? '0' : 'var(--s2)', dataLinha: isMobile ? 'flex-basis:100%;margin-top:var(--s1)' : '',
       rangeLabel: view === 'dia' ? `${WEEK_LONG[dia]}, ${WEEK[dia][1]} de novembro` : view === 'semana' ? '16 a 21 de novembro' : 'Novembro de 2026',
       prevOff: !canPrev, nextOff: !canNext, prevOp: canPrev ? '1' : '.4', nextOp: canNext ? '1' : '.4', prevCur: canPrev ? 'pointer' : 'default', nextCur: canNext ? 'pointer' : 'default',
