@@ -2,6 +2,21 @@
 document.documentElement.setAttribute('data-theme', 'light');
 window.kyonTema = function () {};
 
+// Favicon: símbolo da Kyon (o mesmo da barra lateral) azul com o sistema em modo claro e branco com o sistema em modo escuro.
+// favicon.svg traz os dois PNG originais de marca/ e escolhe pelo prefers-color-scheme; ao trocar o modo, a aba recarrega o ícone.
+// Navegador sem favicon SVG (Safari) fica com o ícone do app (marca/icone-32.png).
+(function () {
+  var d = document, h = d.head || d.documentElement;
+  if (!h) return;
+  Array.prototype.forEach.call(d.querySelectorAll('link[rel~="icon"]'), function (l) { l.remove(); });
+  var png = d.createElement('link'); png.rel = 'icon'; png.sizes = '32x32'; png.href = 'marca/icone-32.png?v=20261121c';
+  var svg = d.createElement('link'); svg.rel = 'icon'; svg.type = 'image/svg+xml'; svg.sizes = 'any';
+  var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  var por = function () { svg.href = 'favicon.svg?v=1' + (mq && mq.matches ? '&m=escuro' : ''); };
+  por(); h.appendChild(png); h.appendChild(svg);
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', por); else if (mq.addListener) mq.addListener(por); }
+})();
+
 // Navegação do app: barra de abas (menu shell) no celular, no tablet/iPad (até 1023px ou tela de toque) e no app instalado
 // do Mac e do Windows (PWA, display-mode standalone); no navegador do computador, de 1024px para cima, o trilho lateral.
 // ?shell=abas ou ?shell=trilho força um dos dois nesta aba (para conferir o app sem instalar).

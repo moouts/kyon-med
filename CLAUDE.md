@@ -11,6 +11,7 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 - Sempre `width` e `height` declarados, proporção exata, nunca esticar.
 - Limites do raster: símbolo (314 × 221) até ~100px de altura na tela / 18mm em 300 dpi; logos (258 de altura) até ~120px / 21mm.
 - Pendente: vetor original (.ai, .eps ou .svg de quem desenhou a marca). Até chegar, seguir com os PNG.
+- Favicon: `favicon.svg` (raiz) é só uma caixa quadrada com os dois símbolos originais (azul e branco) em base64, bytes intactos, 314 × 221 centrados; escolhe pelo `prefers-color-scheme` do sistema (claro azul, escuro branco). Injetado pelo `js/tema.js`, com `marca/icone-32.png` de reserva para quem não lê favicon SVG. Trocou o símbolo? Refazer o favicon.svg com os bytes novos e subir o `?v=` dele.
 - Ao trocar arquivo de marca, mudar o `?v=` em todas as referências (atual: `?v=20261121c`).
 
 ## Cards
