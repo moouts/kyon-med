@@ -67,14 +67,15 @@ a:hover{color:var(--blue-h)}
 
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
 
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5);margin-bottom:{{ headGap }}">
-        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+      <!-- celular: Novo agendamento na mesma linha do título (como em Pacientes), o subtítulo embaixo ocupando a largura toda -->
+      <div style="{{ cabBox }}">
+        <div style="{{ cabTit }}">
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Agenda</span></span>
           </h1>
-          <p data-tfa="" style="margin:0;font-size:clamp(14px, 4vw, 17px);color:var(--muted);display:flex;align-items:center;gap:var(--s2);white-space:nowrap"><span>{{ subtitle }}</span><sc-if value="{{ temFuro }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="circle-alert-badge" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ furoLabel }}</span></sc-if></p>
+          <p data-tfa="" style="{{ cabSub }}margin:0;font-size:clamp(14px, 4vw, 17px);color:var(--muted);display:flex;align-items:center;gap:var(--s2);white-space:nowrap"><span>{{ subtitle }}</span><sc-if value="{{ temFuro }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="circle-alert-badge" style="--bi:url(icones/preenchido/circle-alert-badge.svg?v=2);--bd:block;--bpl:7px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ furoLabel }}</span></sc-if></p>
         </div>
-        <button data-tfa=".45" style="display:inline-flex;align-items:center;gap:var(--s2);min-height:52px;padding:var(--s2) 26px;border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:normal;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+        <button data-tfa=".45" style="{{ cabBtn }}display:inline-flex;align-items:center;gap:var(--s2);min-height:52px;padding:{{ btnPad }};border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:normal;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:20px;height:20px;flex:none;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Novo agendamento
         </button>
       </div>
@@ -489,6 +490,9 @@ class Component extends DCLogic {
       // cabeçalho no meio do vão entre o topo e as setas: 24px de respiro + ~7px de entrelinha do título em cima, 24 + 8px embaixo
       headGap: isMobile ? '0' : 'var(--s2)',
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      cabBox: (isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s3);row-gap:var(--s2)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)') + `;margin-bottom:${isMobile ? '0' : 'var(--s2)'}`,
+      cabTit: isMobile ? 'display:contents' : 'display:flex;flex-direction:column;gap:var(--s2)',
+      cabSub: isMobile ? 'grid-column:1 / -1;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;white-space:nowrap;' : '', btnPad: isMobile ? 'var(--s2) 18px' : 'var(--s2) 26px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       // horário furado vai num badge ao lado, sem o ponto separador, tudo numa linha

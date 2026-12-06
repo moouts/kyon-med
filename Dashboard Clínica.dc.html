@@ -73,7 +73,7 @@ a:hover{color:var(--blue-h)}
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">{{ greet2 }}</span></span>
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">Helena</span></span>
           </h1>
-          <p data-tfa="" style="margin:0 0 -4px;font-size:17px;color:#6B7189;text-wrap:{{ subWrap }}">A clínica tem 38 consultas em <span style="white-space:nowrap">4 salas hoje.</span></p>
+          <p data-tfa="" style="margin:0 0 -4px;font-size:clamp(14px, 4.2vw, 17px);color:#6B7189;white-space:nowrap">A clínica tem 38 consultas em 4 salas hoje.</p>
         </div>
         <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;gap:var(--s3)">
           <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadA }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:#D7DDEB;color:var(--ink-h)" style-active="transform:scale(.98)" onClick="{{ openAgenda }}">
@@ -297,7 +297,6 @@ class Component extends DCLogic {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       // celular: subtítulo sem text-wrap pretty (deixa só "hoje." na 2ª linha); botões lado a lado, meio a meio
-      subWrap: isMobile ? 'wrap' : 'pretty',
       // abaixo de 350px os dois não cabem lado a lado sem cortar o texto: voltam a empilhar
       actBox: isMobile ? '1 1 100%' : '0 1 auto',
       actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap', actFlex: isMobile && w >= 350 ? '1 1 0' : '0 0 auto',
