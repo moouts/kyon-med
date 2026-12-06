@@ -26,5 +26,6 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - O Menu da barra abre a `Sidebar` completa: folha inteira no celular, painel de 380px à esquerda a partir de 768px, sempre terminando acima da barra (`bottom: var(--abas)`).
 - Topo largo (busca, clínica, conta) a partir de 768px; abaixo disso, topo compacto.
 - Paciente desenha a própria barra (Mais abre o menu).
+- Troca de aba: pílula `--active` atrás do ícone aceso (cheio), desliza com mola; o toque acende a aba na hora, o ícone dá um pulo e a tela troca em 220ms. O índice tocado vai para `sessionStorage` (`kyon-aba`) para o esqueleto e a tela nova acenderem a mesma aba.
 - Elemento fixo no rodapé ou raiz de altura fixa desconta `var(--abas, 0px)`.
 - O código de empurrar a tela (barra expandida desliza a coluna 200px) continua na Sidebar para quando houver trilho.

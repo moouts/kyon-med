@@ -104,17 +104,18 @@ a:hover{color:var(--blue-h)}
          ícone 24px, rótulo 13px; cada item na largura do nome, mínimo 48px, vãos iguais; em tela larga os itens ficam numa faixa
          central de até 600px. Fica no bloco da Topbar (z 10): acima do conteúdo; a folha do menu (z 50) termina acima dela. -->
     <sc-if value="{{ temAbas }}" hint-placeholder-val="{{ true }}">
-    <nav aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(56px + env(safe-area-inset-bottom));padding:0 calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line)">
+    <nav ref="{{ navRef }}" aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(56px + env(safe-area-inset-bottom));padding:0 calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max(var(--s3), (100% - 600px) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line)">
+      <span ref="{{ indRef }}" data-aba-ind="" aria-hidden="true" style="position:absolute;top:5px;left:0;width:56px;height:28px;border-radius:var(--r-pill);background:var(--active);opacity:0;pointer-events:none"></span>
       <sc-for list="{{ abas }}" as="t" hint-placeholder-count="5">
         <sc-if value="{{ t.link }}" hint-placeholder-val="{{ true }}">
-          <a href="{{ t.href }}" data-tour="{{ t.tour }}" aria-current="{{ t.atual }}" style="position:relative;min-width:48px;padding:0 var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};text-decoration:none;transition:color .16s">
-            <span aria-hidden="true" style="width:24px;height:24px;background:currentColor;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.label }}
+          <a href="{{ t.href }}" onClick="{{ t.onClick }}" data-aba="{{ t.i }}" data-on="{{ t.on }}" data-tour="{{ t.tour }}" aria-current="{{ t.atual }}" style="position:relative;min-width:48px;padding:0 var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};text-decoration:none;transition:color .16s">
+            <span data-aba-ico="" aria-hidden="true" style="position:relative;width:24px;height:24px"><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fc }};transition:opacity .2s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fo }};transition:opacity .2s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span></span>{{ t.label }}
             <sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:13px;line-height:18px;text-align:center">{{ t.badge }}</span></sc-if>
           </a>
         </sc-if>
         <sc-if value="{{ t.botao }}" hint-placeholder-val="{{ false }}">
-          <button type="button" data-tour="menu" ref="{{ menuBtnRef }}" onClick="{{ t.onClick }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="dialog" style="position:relative;min-width:48px;padding:0 var(--s1);border:0;background:transparent;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};transition:color .16s">
-            <span aria-hidden="true" style="width:24px;height:24px;background:currentColor;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.label }}
+          <button type="button" data-aba="{{ t.i }}" data-on="{{ t.on }}" data-tour="menu" ref="{{ menuBtnRef }}" onClick="{{ t.onClick }}" aria-expanded="{{ menuExpanded }}" aria-haspopup="dialog" style="position:relative;min-width:48px;padding:0 var(--s1);border:0;background:transparent;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};transition:color .16s">
+            <span data-aba-ico="" aria-hidden="true" style="position:relative;width:24px;height:24px"><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fc }};transition:opacity .2s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fo }};transition:opacity .2s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span></span>{{ t.label }}
           </button>
         </sc-if>
       </sc-for>
@@ -124,6 +125,9 @@ a:hover{color:var(--blue-h)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1168,&quot;height&quot;:64},&quot;compact&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;menuOpen&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;clinic&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Clínica Vitta Cardio · Moema&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;userName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Dra. Helena Prado&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;userMeta&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Cardiologia · CRM-SP 148.392&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;onMenu&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
 const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
+const kyonCheio = n => (window.kyonIconeCheio ? window.kyonIconeCheio(n) : kyonIcone(n));
+const calmo = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOLA = 'cubic-bezier(.3,1.3,.5,1)';
 // "Refazer o tour" leva ao roteiro do perfil da tela (js/tour-roteiros.js: tela de início + ?tour=perfil); clínica é o padrão
 const TOUR_INICIO = { clinica: 'Dashboard Clínica.dc.html', gestor: 'Gestor Dashboard.dc.html', paciente: 'Paciente.dc.html', admin: 'Painel Administrativo.dc.html' };
 const tourHref = meta => { const m = meta || ''; const p = /^gestor/i.test(m) ? 'gestor' : /^paciente/i.test(m) ? 'paciente' : /^admin/i.test(m) ? 'admin' : 'clinica'; return TOUR_INICIO[p] + '?tour=' + p; };
@@ -141,8 +145,10 @@ const TELAS_PERFIL = { gestor: ['Gestor Dashboard','Policlínicas','Policlínica
 const telaAtual = () => typeof window === 'undefined' ? '' : decodeURIComponent(window.location.pathname.split('/').pop() || '').normalize('NFC').replace(/\.dc\.html$/, '');
 const perfilDe = (tela, meta) => Object.keys(TELAS_PERFIL).find(k => TELAS_PERFIL[k].includes(tela)) || (/^gestor/i.test(meta || '') ? 'gestor' : /^admin/i.test(meta || '') ? 'admin' : /^paciente/i.test(meta || '') ? 'paciente' : 'clinica');
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, acct: false };
-  menuBtnRef = React.createRef(); acctBtnRef = React.createRef(); acctMenuRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, acct: false, toque: null };
+  menuBtnRef = React.createRef(); acctBtnRef = React.createRef(); acctMenuRef = React.createRef(); navRef = React.createRef(); indRef = React.createRef();
+  // começa em false: sem abas próprias (Paciente desenha a barra dela e publica --abas), o Topbar não mexe em nada
+  _abas = false;
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState({ w }); };
     window.addEventListener('resize', this.onResize);
@@ -164,14 +170,61 @@ class Component extends DCLogic {
     };
     document.addEventListener('keydown', this.onDocKey);
     document.addEventListener('pointerdown', this.onDocDown, true);
+    // voltar pelo histórico (bfcache) traz a tela como estava no toque: a aba tocada apaga e a da tela volta a acender
+    this.onShow = e => { if (e.persisted && this.state.toque != null) this.setState({ toque: null }); };
+    window.addEventListener('pageshow', this.onShow);
     this.syncAbas();
+    this.pilula();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.pilula());
   }
   componentWillUnmount() {
+    clearTimeout(this._ir);
+    window.removeEventListener('pageshow', this.onShow);
     window.removeEventListener('resize', this.onResize); this.ro && this.ro.disconnect();
     document.removeEventListener('keydown', this.onDocKey);
     document.removeEventListener('pointerdown', this.onDocDown, true);
     if (this._lock) document.documentElement.style.overflow = document.body.style.overflow = '';
     if (this._abas) { document.body.style.paddingBottom = ''; document.documentElement.style.removeProperty('--abas'); }
+  }
+  // ---------- troca de aba ----------
+  // Toque: a aba acende na hora (ícone cheio, cor, "pulo" do ícone), a pílula desliza até ela e a tela troca quando a
+  // pílula assenta (220ms). O índice vai para o sessionStorage: o esqueleto e a tela nova acendem a mesma aba e a pílula
+  // entra assentando. Tocar na aba da tela atual sobe a página. Cmd/Ctrl/meio-clique seguem o link normal.
+  irAba(e, i, destino, jaAqui) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const nav = this.navRef.current, el = nav && nav.querySelector('[data-aba="' + i + '"] [data-aba-ico]');
+    if (jaAqui && !this.props.menuOpen) { window.scrollTo({ top: 0, behavior: calmo() ? 'auto' : 'smooth' }); this.pular(el); return; }
+    try { sessionStorage.setItem('kyon-aba', JSON.stringify({ i, tela: destino, t: Date.now() })); } catch (x) {}
+    const href = destino + '.dc.html';
+    if (calmo()) { location.href = href; return; }
+    this.setState({ toque: i });
+    this.pular(el);
+    clearTimeout(this._ir); this._ir = setTimeout(() => { location.href = href; }, 220);
+  }
+  pular(el) {
+    if (!el || !el.animate || calmo()) return;
+    el.animate([{ scale: 1 }, { scale: .8, offset: .35 }, { scale: 1.12, offset: .7 }, { scale: 1 }], { duration: 380, easing: 'ease-out' });
+  }
+  // pílula atrás do ícone aceso: mede o item, desliza com mola; sem animação na primeira pintura e quando a janela muda de largura
+  pilula() {
+    const nav = this.navRef.current, ind = this.indRef.current;
+    if (!nav || !ind) return;
+    const on = nav.querySelector('[data-on="1"]');
+    if (!on) { ind.style.opacity = '0'; return; }
+    const x = Math.round(on.offsetLeft + on.offsetWidth / 2 - 28), w = nav.offsetWidth;
+    if (x === this._indX && w === this._indW) return;
+    const primeira = this._indX == null, mudouLargura = !primeira && w !== this._indW;
+    ind.style.transition = primeira || mudouLargura || calmo() ? 'none' : 'transform .42s ' + MOLA + ', opacity .2s';
+    ind.style.transform = 'translateX(' + x + 'px)';
+    ind.style.opacity = '1';
+    if (primeira && !calmo() && ind.animate) {
+      // chegou por toque numa aba: a pílula assenta no lugar (continua o que o toque começou na tela anterior)
+      let veio = false;
+      try { const g = JSON.parse(sessionStorage.getItem('kyon-aba') || 'null'); veio = !!g && Date.now() - g.t < 6000 && g.tela === telaAtual(); if (veio) sessionStorage.removeItem('kyon-aba'); } catch (x) {}
+      if (veio) ind.animate([{ scale: .6, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 360, easing: MOLA });
+    }
+    this._indX = x; this._indW = w;
   }
   // componentDidUpdate só recebe prevProps: o estado anterior fica guardado aqui
   syncAbas() {
@@ -185,6 +238,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate() {
     this.syncAbas();
+    this.pilula();
     if (this.state.acct && !this._acctWas) { const f = this.acctMenuRef.current && this.acctMenuRef.current.querySelector('[role="menuitem"]'); f && f.focus(); }
     this._acctWas = this.state.acct;
     // menu do telefone aberto: o corpo não rola; ao fechar, o foco volta ao Menu da barra de abas se ficou perdido
@@ -208,6 +262,7 @@ class Component extends DCLogic {
       searchPh: this.state.w >= 1080 ? 'Buscar paciente, consulta ou documento' : 'Buscar',
       clinic: this.props.clinic ?? 'Clínica Vitta Cardio · Moema',
       acctOpen: this.state.acct, acctExpanded: this.state.acct ? 'true' : 'false', toggleAcct: () => this.setState(s => ({ acct: !s.acct })),
+      navRef: this.navRef, indRef: this.indRef,
       menuBtnRef: this.menuBtnRef, acctBtnRef: this.acctBtnRef, acctMenuRef: this.acctMenuRef, menuExpanded: open ? 'true' : 'false',
       acctLinks: [['Meu Perfil','Administração.dc.html','user-round'],['Ajuda e documentação','Documentação.dc.html','circle-help'],['Refazer o tour',tourHref(this.props.userMeta),'compass']].map(([label, href, icon]) => ({ label, href, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat' })),
       userName: this.props.userName ?? 'Dra. Helena Prado',
@@ -221,13 +276,17 @@ class Component extends DCLogic {
       abas: (() => {
         const tela = telaAtual(), lista = ABAS[perfilDe(tela, this.props.userMeta)] || [];
         const aqui = ([, , destino, , outras]) => !!destino && (destino === tela || (outras || []).includes(tela));
-        const temAba = lista.some(aqui);
-        return lista.map(t => {
+        const temAba = lista.some(aqui), toque = this.state.toque;
+        return lista.map((t, i) => {
           const [label, icon, destino, n] = t;
-          const atual = destino ? !open && aqui(t) : (open || !temAba);
-          return { label, tour: TOUR_ABA[label] || '', mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', badge: n || false, cor: atual ? 'var(--blue)' : 'var(--muted)',
+          // tocada agora vence: acende antes de a tela trocar
+          const atual = toque != null ? toque === i : destino ? !open && aqui(t) : (open || !temAba);
+          return { i, label, tour: TOUR_ABA[label] || '', on: atual ? '1' : '0',
+            mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', maskF: 'url(' + kyonCheio(icon) + ') center/24px 24px no-repeat',
+            fc: atual ? 0 : 1, fo: atual ? 1 : 0,
+            badge: n || false, cor: atual ? 'var(--blue)' : 'var(--muted)',
             link: !!destino, botao: !destino, href: destino ? destino + '.dc.html' : '', atual: atual && destino ? 'page' : 'false',
-            onClick: () => this.props.onMenu && this.props.onMenu() };
+            onClick: destino ? (e => this.irAba(e, i, destino, aqui(t))) : (() => this.props.onMenu && this.props.onMenu()) };
         });
       })()
     };
