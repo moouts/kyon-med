@@ -110,7 +110,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
       <sc-if value="{{ isRepasses }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
-          <button onClick="{{ openCalc }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro);--hov:color-mix(in oklab, var(--surface), var(--blue) 7%)" style-hover="background:var(--hov)">Calcular repasse</button>
+          <button onClick="{{ openCalc }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:color-mix(in oklab, var(--ink) 55%, var(--muted))" style-active="transform:scale(.98)">Calcular repasse</button>
           <button onClick="{{ openBatch }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">Gerar repasses em lote</button>
         </div>
       </sc-if>
@@ -184,7 +184,8 @@ a:hover{color:var(--blue-h)}
           </sc-for>
         </section>
 
-        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 var(--s2);overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+        <!-- sem respiro embaixo: o hover da última linha vai até a borda arredondada do card -->
+        <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-direction:{{ repCabDir }};align-items:{{ repCabAl }};justify-content:space-between;gap:var(--s2);padding:0 var(--s6) var(--s4)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Repasse por médico</h2>
             <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/16px 16px no-repeat;mask:url(icones/calendar-days.svg) center/16px 16px no-repeat"></span>{{ repDate }}</span>
@@ -202,17 +203,20 @@ a:hover{color:var(--blue-h)}
           </sc-for>
           </sc-if>
           <sc-if value="{{ repTabela }}" hint-placeholder-val="{{ true }}">
-          <div style="display:grid;grid-template-columns:minmax(0,1fr) 56px 108px 108px;gap:var(--s3);align-items:center;height:40px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
-            <span>Médico</span><span style="text-align:right">Atend.</span><span style="text-align:right">Bruto</span><span style="text-align:right">Repasse</span>
+          <!-- uma grade só (linhas em subgrid): folgas iguais entre colunas; Médico à esquerda, Atend. e Bruto centrados, Repasse à direita -->
+          <div style="display:grid;grid-template-columns:var(--s6) minmax(0,max-content) minmax(var(--s4),1fr) max-content minmax(var(--s4),1fr) max-content minmax(var(--s4),1fr) max-content var(--s6)">
+          <div style="grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;height:40px;font-size:13px;font-weight:500;color:var(--muted)">
+            <span style="grid-column:2">Médico</span><span style="grid-column:4;text-align:center">Atend.</span><span style="grid-column:6;text-align:center">Bruto</span><span style="grid-column:8;text-align:right">Repasse</span>
           </div>
           <sc-for list="{{ repasse }}" as="r" hint-placeholder-count="4">
-            <div style="display:grid;grid-template-columns:minmax(0,1fr) 56px 108px 108px;gap:var(--s3);align-items:center;min-height:60px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
-              <span style="display:flex;align-items:center;gap:var(--s3);min-width:0"><span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ r.avBg }};color:{{ r.avFg }};display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1">{{ r.ini }}</span><span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</span></span></span>
-              <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.count }}</span>
-              <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)">{{ r.gross }}</span>
-              <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ r.pay }}</span>
+            <div style="grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:60px;padding:var(--s2) 0;border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
+              <span style="grid-column:2;display:flex;align-items:center;gap:var(--s3);min-width:0"><span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ r.avBg }};color:{{ r.avFg }};display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1">{{ r.ini }}</span><span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</span></span></span>
+              <span style="grid-column:4;text-align:center;font-variant-numeric:tabular-nums">{{ r.count }}</span>
+              <span style="grid-column:6;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap">{{ r.gross }}</span>
+              <span style="grid-column:8;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;white-space:nowrap">{{ r.pay }}</span>
             </div>
           </sc-for>
+          </div>
           </sc-if>
         </section>
       </div>
