@@ -81,7 +81,7 @@ a:hover{color:var(--blue-h)}
       </div>
 
       <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:{{ navGap }};min-width:0">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:{{ navGap }};min-width:0;position:relative;top:{{ navTop }}">
           <button aria-label="Dia anterior" onClick="{{ goPrev }}" disabled="{{ prevOff }}" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:{{ prevCur }};opacity:{{ prevOp }};transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
             <span style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/chevron-left.svg) center/18px 18px no-repeat;mask:url(icones/chevron-left.svg) center/18px 18px no-repeat"></span>
           </button>
@@ -499,7 +499,7 @@ class Component extends DCLogic {
       temFuro: view === 'dia' && nHoles > 0, furoLabel: `${nHoles} ${nHoles === 1 ? 'horário furado' : 'horários furados'}`,
       subtitle: view === 'dia' ? `${nAppts} consultas em 4 salas` : view === 'semana' ? `${todosOn ? 'Todos os médicos' : DOCS[doc].name} · ${wa.length} consultas na semana` : `Novembro de 2026 · ${monthTotal.toLocaleString('pt-BR')} consultas marcadas`,
       // celular: a data desce para a linha de baixo, inteira e sem recuo (antes passava da borda e era cortada)
-      segAqui: isMobile, segLa: !isMobile, navGap: isMobile ? '4px' : 'var(--s2)', hojePad: isMobile ? 'var(--s2) 10px' : 'var(--s2) var(--s5)',
+      segAqui: isMobile, segLa: !isMobile, navGap: isMobile ? '4px' : 'var(--s2)', navTop: isMobile ? '6px' : '0', hojePad: isMobile ? 'var(--s2) 10px' : 'var(--s2) var(--s5)',
       dataML: isMobile ? '0' : 'var(--s2)', dataLinha: isMobile ? 'flex-basis:100%;margin-top:var(--s3)' : '',
       rangeLabel: view === 'dia' ? `${WEEK_LONG[dia]}, ${WEEK[dia][1]} de novembro` : view === 'semana' ? '16 a 21 de novembro' : 'Novembro de 2026',
       prevOff: !canPrev, nextOff: !canNext, prevOp: canPrev ? '1' : '.4', nextOp: canNext ? '1' : '.4', prevCur: canPrev ? 'pointer' : 'default', nextCur: canNext ? 'pointer' : 'default',

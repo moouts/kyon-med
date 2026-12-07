@@ -203,8 +203,46 @@ a:hover{color:var(--blue-h)}
 div:has(> .sc-host > [data-kyon-shell="topbar"]){position:relative!important;top:auto!important}
 /* folha do menu: vidro por cima da tela (o fundo vem do painel da Sidebar), até o rodapé, já que a barra de abas sai;
    com ela aberta o topo volta a ficar preso no alto, no mesmo vidro e sem o fio de baixo (Topbar: topoBg/topoFio), com o X que fecha */
-#menu-movel{background:transparent!important;border-right:0!important;bottom:0!important}
-html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]){position:sticky!important;top:0!important}
+#menu-movel,[data-menu-dialog]{background:transparent!important;border-right:0!important;bottom:0!important}
+html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has([data-menu-dialog]) div:has(> .sc-host > [data-kyon-shell="topbar"]){position:sticky!important;top:0!important}
+/* entrada da folha: o painel de vidro desce e acende (celular) ou desliza da esquerda (a partir de 768px), e os grupos do menu entram em cascata.
+   A animação vai no próprio painel de vidro ([data-sb-vidro]): opacidade num ancestral cortaria o desfoque durante a entrada. */
+@keyframes kyon-folha-desce{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes kyon-folha-lado{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes kyon-folha-item{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{animation:kyon-folha-desce .36s cubic-bezier(.32,.72,0,1) both}
+@media (min-width:768px){:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{animation-name:kyon-folha-lado;animation-duration:.4s}}
+:is(#menu-movel,[data-menu-dialog]) nav > *{animation:kyon-folha-item .42s cubic-bezier(.32,.72,0,1) both}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(1){animation-delay:.04s}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(2){animation-delay:.08s}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(3){animation-delay:.12s}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(4){animation-delay:.16s}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(5){animation-delay:.2s}
+:is(#menu-movel,[data-menu-dialog]) nav > :nth-child(n+6){animation-delay:.24s}
+/* vidro do topo com o menu aberto: numa camada atrás do conteúdo, não no header (que contém a barra de abas fixa) */
+[data-kyon-shell="topbar"]{position:relative;isolation:isolate}
+[data-kyon-shell="topbar"]::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .2s;background:var(--vidro-solido)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-kyon-shell="topbar"]::before{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+}
+[data-topo-vidro="true"]::before{opacity:1}
+/* logo do topo: com o menu aberto o logo completo entra por cima do símbolo, no mesmo ponto e na mesma escala (24/221),
+   revelado da esquerda para a direita; o símbolo apaga só depois de coberto (nada se mexe, sem degrau) */
+[data-logo-troca] [data-logo-nome]{opacity:0;clip-path:inset(0 79.3% 0 0);transition:opacity .16s ease,clip-path .22s cubic-bezier(.32,.72,0,1);pointer-events:none}
+[data-logo-troca] [data-logo-simb]{transition:opacity .1s ease}
+[data-logo-troca="true"] [data-logo-nome="claro"]{opacity:1;clip-path:inset(0 0 0 0);transition:opacity .14s ease,clip-path .5s cubic-bezier(.32,.72,0,1) .05s}
+[data-logo-troca="true"] [data-logo-simb]{opacity:0;transition:opacity .1s ease .14s}
+:root[data-theme="dark"] [data-logo-troca="true"] [data-logo-nome="claro"]{opacity:0}
+:root[data-theme="dark"] [data-logo-troca="true"] [data-logo-nome="escuro"]{opacity:1;clip-path:inset(0 0 0 0);transition:opacity .14s ease,clip-path .5s cubic-bezier(.32,.72,0,1) .05s}
+/* CRM no celular: título, busca e filtros por cima da lista, no vidro da barra de abas (a lista passa por baixo) */
+[data-crm-cab="vidro"]{background:var(--vidro-solido);box-shadow:var(--vidro-fio)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-crm-cab="vidro"]{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+}
+@media (prefers-reduced-motion:reduce){
+  :is(#menu-movel,[data-menu-dialog]) [data-sb-vidro],:is(#menu-movel,[data-menu-dialog]) nav > *{animation:none}
+  [data-logo-troca] *{transition:none!important}
+}
 /* barra de abas: sem fio cinza; o mesmo fio branco por dentro do vidro da barra lateral (--vidro-fio) */
 [data-kyon-shell="tabbar"]{background:var(--vidro-solido)!important;border-top-color:transparent!important;box-shadow:var(--vidro-fio)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
