@@ -518,11 +518,11 @@ const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n +
 const ICON = 'icones/';
 const m = (n, s) => `url(${n === 'wa' ? 'icones/whatsapp.png' : kyonIcone(n)}) center/${s}px ${s}px no-repeat`;
 const GROUPS = [
-  { id: 'atendimento', label: 'Atendimento', items: [['consultas','Consultas','layout-dashboard'],['pacientes','Pacientes','users'],['agenda','Agenda','calendar-days'],['sala','Sala de Espera','armchair'],['telemedicina','Telemedicina','video'],['ai','Rede Neural','rede-neural'],['estoque','Estoque','package']] },
+  { id: 'atendimento', label: 'Atendimento', items: [['consultas','Consultas','layout-dashboard'],['pacientes','Pacientes','users'],['agenda','Agenda','calendar-days'],['sala','Sala de Espera','armchair'],['telemedicina','Telemedicina','video'],['ai','Rede Neural','brilhos'],['estoque','Estoque','package']] },
   { id: 'comunicacao', label: 'Comunicação', items: [['whatsapp','WhatsApp','wa'],['crm','CRM WhatsApp','messages-square'],['relacionamento','Relacionamento','heart-handshake'],['atendimentos','Atendimentos','headset'],['chat','Chat da Equipe','message-square-text']] },
   { id: 'financeiro', label: 'Financeiro', items: [['pay','Kyon Pay','wallet'],['faturamento','Faturamento','receipt-text'],['relatorios','Relatórios','chart-column']] },
   { id: 'automacao', label: 'Automação & IA', items: [['formularios','Formulários','clipboard-list'],['formularios-ia','Formulários IA','notebook-pen'],['integracoes-ia','Integrações de IA','bot']] },
-  { id: 'admin', label: 'Administração', items: [['perfil','Meu Perfil','user-round'],['clinica','Minha Clínica','building-2'],['certificado','Certificado Digital','shield-check'],['permissoes','Permissões','key-round'],['integracoes','Integrações','plug']] },
+  { id: 'admin', label: 'Administração', items: [['perfil','Meu Perfil','user'],['clinica','Minha Clínica','building-2'],['certificado','Certificado Digital','shield-check'],['permissoes','Permissões','key-round'],['integracoes','Integrações','plug']] },
   { id: 'sistema', label: 'Sistema', items: [['apis','APIs','code-xml'],['auditoria','Auditoria','scroll-text'],['armazenamento','Armazenamento','hard-drive'],['configuracoes','Configurações','settings'],['novidades',"What's New",'megaphone']] }
 ];
 const TABSETS = [
