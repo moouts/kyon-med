@@ -131,7 +131,26 @@
     el.__kb = m;
     el.style.webkitMaskImage = m; el.style.maskImage = m;
   }
-  function todas() { var ls = d.querySelectorAll('[role="tablist"]'); for (var i = 0; i < ls.length; i++) bordas(ls[i]); }
+  // celular: o trilho ignora a margem lateral da página (vai de uma borda da tela à outra, com o mesmo respiro por dentro),
+  // para as abas e o degradê chegarem ao limite da tela. Só quando ele está na coluna da página (8 a 32px das duas bordas);
+  // dentro de card ou já sangrando, fica como está. data-sem-sangria tira um trilho da regra.
+  var SG = ['marginLeft', 'marginRight', 'paddingLeft', 'paddingRight', 'scrollPaddingLeft', 'scrollPaddingRight'];
+  function sangra(el) {
+    var w = window.innerWidth;
+    if (el.__sg && el.__sgW === w) return;
+    if (el.__sg) { for (var k = 0; k < SG.length; k++) el.style[SG[k]] = el.__sg[k]; el.__sg = null; }
+    if (w >= 768 || el.hasAttribute('data-sem-sangria')) return;
+    var r = el.getBoundingClientRect();
+    if (!r.width) return;
+    var L = Math.round(r.left), R = Math.round(w - r.right);
+    if (L < 8 || L > 32 || R < 8 || R > 32) return;
+    var cs = getComputedStyle(el);
+    el.__sg = SG.map(function (k) { return el.style[k]; }); el.__sgW = w;
+    el.style.marginLeft = (parseFloat(cs.marginLeft) - L) + 'px'; el.style.marginRight = (parseFloat(cs.marginRight) - R) + 'px';
+    el.style.paddingLeft = (parseFloat(cs.paddingLeft) + L) + 'px'; el.style.paddingRight = (parseFloat(cs.paddingRight) + R) + 'px';
+    el.style.scrollPaddingLeft = L + 'px'; el.style.scrollPaddingRight = R + 'px';
+  }
+  function todas() { var ls = d.querySelectorAll('[role="tablist"]'); for (var i = 0; i < ls.length; i++) { sangra(ls[i]); bordas(ls[i]); } }
   var pend = 0;
   function depois() { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; todas(); }); }
   d.addEventListener('scroll', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('role') === 'tablist') bordas(t); }, true);
