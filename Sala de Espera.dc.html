@@ -166,15 +166,17 @@ a:hover{color:var(--blue-h)}
                   <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:{{ p.chMask }};mask:{{ p.chMask }};-webkit-mask-size:16px 16px;mask-size:16px 16px"></span>{{ p.channel }}
                 </span>
               </div>
-              <!-- foto do paciente em bolinha (sem fotos no protótipo: iniciais) antes do nome; o médico num badge com a bolinha dele -->
+              <!-- bolinha do médico primeiro, sobrepondo de leve a do paciente (sem fotos no protótipo: iniciais); o médico num badge ao lado do tipo de consulta -->
               <div style="display:flex;align-items:center;gap:var(--s3);min-width:0">
-                <span aria-hidden="true" style="width:44px;height:44px;flex:none;border-radius:50%;background:{{ p.avBg }};color:{{ p.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ p.ini }}</span>
-                <div style="display:flex;flex-direction:column;min-width:0;line-height:1.4">
+                <span aria-hidden="true" style="display:flex;flex:none">
+                  <span title="{{ p.medico }}" style="position:relative;z-index:1;width:44px;height:44px;flex:none;border-radius:50%;background:{{ p.docBg }};color:{{ p.docFg }};box-shadow:0 0 0 2px var(--surface);display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ p.docIni }}</span>
+                  <span style="width:44px;height:44px;flex:none;margin-left:-12px;border-radius:50%;background:{{ p.avBg }};color:{{ p.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ p.ini }}</span>
+                </span>
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.4">
                   <span style="font-size:17px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
-                  <span style="font-size:15px;color:var(--muted)">{{ p.tipo }}</span>
+                  <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s2)"><span style="font-size:{{ tipoFs }};color:var(--muted);white-space:nowrap">{{ p.tipo }}</span><span style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s2);border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ p.docBg }};color:{{ p.docFg }}">{{ p.medicoCurto }}</span></span>
                 </div>
               </div>
-              <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--s3) 0 3px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ p.docBg }};color:{{ p.docFg }}"><span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:50%;background:var(--surface);color:{{ p.docFg }};display:grid;place-items:center;font-size:9.5px;font-weight:600;letter-spacing:.02em">{{ p.docIni }}</span>{{ p.medico }}</span>
               <button onClick="{{ p.onCall }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
                 <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/bell.svg) center/16px 16px no-repeat;mask:url(icones/bell.svg) center/16px 16px no-repeat"></span>Chamar
               </button>
@@ -308,6 +310,7 @@ class Component extends DCLogic {
       temMedia: all.length > 0, mediaLabel: `Espera média de ${avg} min`,
       // espera longa (15 min+) muda a cor, como nos cards
       mediaBg: avg >= 15 ? 'var(--warn-bg)' : 'var(--ice)', mediaFg: avg >= 15 ? 'var(--warn)' : 'var(--text)',
+      tipoFs: isMobile ? '14px' : '15px',
       filtCar: isMobile ? '1' : '0',
       filtRow: isMobile ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'display:flex;flex-wrap:nowrap;gap:var(--s2);overflow-x:auto;scrollbar-width:none',
       filtros: (isMobile ? [0, 1, 2] : [1]).flatMap(c => [['todos', 'Todos', 'users']].concat(MODES.slice(1), DOCS.slice(1)).map(([k, label, icon]) => {
@@ -322,7 +325,7 @@ class Component extends DCLogic {
         // atrasado = o horário marcado já passou; espera longa (15 min+) só muda a cor
         const late = AGORA_MIN + tick > minDe(at);
         return {
-          name, wait: `${m} min`, tipo: detail.split(' · ')[0], medico: detail.split(' · ')[1] || '',
+          name, wait: `${m} min`, tipo: detail.split(' · ')[0], medico: detail.split(' · ')[1] || '', medicoCurto: isMobile ? (DOCS.find(x => x[0] === d) || [, ''])[1] : (detail.split(' · ')[1] || ''),
           ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], docIni: AVATAR[d][0], docBg: AVATAR[d][1], docFg: AVATAR[d][2],
           waitNote: late ? `Esperando além do horário das ${at}` : `Check-in para as ${at}`,
           waitFg: late || m >= 15 ? 'var(--warn)' : 'var(--muted)',
