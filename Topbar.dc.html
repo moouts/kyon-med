@@ -128,8 +128,8 @@ a:hover{color:var(--blue-h)}
          ícone 24px, rótulo 13px; cada item na largura do nome, mínimo 48px, vãos iguais; em tela larga os itens ficam numa faixa
          central de até 600px. Fica no bloco da Topbar (z 10): acima do conteúdo; a folha do menu (z 50) termina acima dela. -->
     <sc-if value="{{ temAbas }}" hint-placeholder-val="{{ true }}">
-    <nav ref="{{ navRef }}" aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(72px + env(safe-area-inset-bottom));padding:0 calc(max(var(--s3), (100% - {{ abasMax }}) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max(var(--s3), (100% - {{ abasMax }}) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line);transform:{{ abasY }};transition:transform .28s cubic-bezier(.32,.72,0,1)">
-      <span ref="{{ indRef }}" data-aba-ind="" aria-hidden="true" style="position:absolute;top:8px;left:0;width:64px;height:56px;border-radius:var(--r-md);background:var(--sb-atual, var(--active));opacity:0;pointer-events:none"></span>
+    <nav ref="{{ navRef }}" aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc({{ abasH }} + env(safe-area-inset-bottom));padding:0 calc(max({{ abasLado }}, (100% - {{ abasMax }}) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max({{ abasLado }}, (100% - {{ abasMax }}) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line);transform:{{ abasY }};transition:transform .28s cubic-bezier(.32,.72,0,1)">
+      <span ref="{{ indRef }}" data-aba-ind="" aria-hidden="true" style="position:absolute;top:{{ abasIndTop }};left:0;width:64px;height:56px;border-radius:var(--r-md);background:var(--sb-atual, var(--active));opacity:0;pointer-events:none"></span>
       <sc-for list="{{ abas }}" as="t" hint-placeholder-count="5">
         <sc-if value="{{ t.link }}" hint-placeholder-val="{{ true }}">
           <a href="{{ t.href }}" onClick="{{ t.onClick }}" data-aba="{{ t.i }}" data-on="{{ t.on }}" data-tour="{{ t.tour }}" aria-current="{{ t.atual }}" style="position:relative;min-width:48px;padding:0 var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};text-decoration:none;transition:color .16s">
@@ -152,6 +152,8 @@ const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n +
 const kyonCheio = n => (window.kyonIconeCheio ? window.kyonIconeCheio(n) : kyonIcone(n));
 const calmo = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOLA = 'cubic-bezier(.3,1.3,.5,1)';
+// altura da barra de abas: 72px no celular, 80px a partir de 768px
+const abasAlt = w => (w >= 768 ? '80px' : '72px');
 // Mac (navegador ou app instalado) mostra ⌘K; Windows e o resto, Ctrl K
 const MAC = typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '');
 // "Refazer o tour" leva ao roteiro do perfil da tela (js/tour-roteiros.js: tela de início + ?tour=perfil); clínica é o padrão
@@ -289,10 +291,11 @@ class Component extends DCLogic {
   // componentDidUpdate só recebe prevProps: o estado anterior fica guardado aqui
   syncAbas() {
     const on = usaAbas(this.state.w) && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)];
-    if (on === this._abas) return;
-    this._abas = on;
+    // a partir de 768px (tablet/iPad, apps do Mac e do Windows) a barra é um pouco mais alta: 80px
+    const alt = 'calc(' + abasAlt(this.state.w) + ' + env(safe-area-inset-bottom))';
+    if (on === this._abas && (!on || alt === this._abasAlt)) return;
+    this._abas = on; this._abasAlt = alt;
     // telas que rolam o documento ganham o respiro no body; telas de altura fixa (chat, IA, sala) descontam --abas
-    const alt = 'calc(72px + env(safe-area-inset-bottom))';
     document.body.style.paddingBottom = on ? alt : '';
     if (on) document.documentElement.style.setProperty('--abas', alt); else document.documentElement.style.removeProperty('--abas');
   }
@@ -359,6 +362,8 @@ class Component extends DCLogic {
       // com trilho, a busca fica à mesma distância da barra lateral (borda em 68px) que do topo e da base: 9,5px (68 + 9,5 = 77,5 → 5,5px além da coluna de 72)
       widePadL: usaAbas(this.state.w) ? 'var(--s6)' : '5.5px', wideCols: !compact && usaAbas(this.state.w) ? 'auto minmax(0,1fr) auto' : 'minmax(0,1fr) auto',
       // faixa central das abas: 600px com as cinco; cresce 110px por aba a mais
+      // celular 72px com 12px nas laterais; a partir de 768px 80px (quadrado da aba atual centrado) com 24px
+      abasH: abasAlt(this.state.w), abasIndTop: this.state.w >= 768 ? '12px' : '8px', abasLado: this.state.w >= 768 ? 'var(--s6)' : 'var(--s3)',
       abasMax: (600 + Math.max(0, listaAbas(perfilDe(telaAtual(), this.props.userMeta), this.state.w).length - 5) * 110) + 'px',
       abas: (() => {
         const tela = telaAtual(), lista = listaAbas(perfilDe(tela, this.props.userMeta), this.state.w);

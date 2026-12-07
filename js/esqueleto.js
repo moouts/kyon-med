@@ -39,7 +39,7 @@
 
   // uma planta por tela, casca e largura: abrir a mesma tela no computador não apaga a do celular (sem isso, a outra largura caía
   // na genérica, com a cara do Dashboard, e parecia o esqueleto de outra tela)
-  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 17;
+  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 18;
   var planta = null;
   try { localStorage.removeItem('kyon-sk:' + tela); } catch (e) {}   // chave antiga, de uma planta só por tela
   try {

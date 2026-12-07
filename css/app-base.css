@@ -226,6 +226,7 @@ input[type="checkbox"]:disabled{opacity:.5;cursor:default}
 .kyon-sk__selo{width:84px;height:26px;border-radius:var(--r-pill)}
 /* barra de abas */
 .kyon-sk__abas{flex:none;height:calc(72px + env(safe-area-inset-bottom));padding:0 max(var(--s3),(100% - 600px) / 2) env(safe-area-inset-bottom);display:flex;justify-content:space-between;background:var(--surface);box-shadow:var(--vidro-fio-topo)}
+@media (min-width:768px){.kyon-sk__abas{height:calc(80px + env(safe-area-inset-bottom));padding-left:max(var(--s6),(100% - 600px) / 2);padding-right:max(var(--s6),(100% - 600px) / 2)}}
 .kyon-sk__aba{min-width:48px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:11px;box-sizing:border-box;gap:6px}
 .kyon-sk__aba .kyon-sk__ico{width:24px;height:24px;border-radius:7px}
 .kyon-sk__aba .kyon-sk__l{height:9px;width:38px;border-radius:5px}
@@ -271,6 +272,8 @@ div:has(> .sc-host > [data-kyon-shell="topbar"]){position:relative!important;top
    com ela aberta o topo volta a ficar preso no alto, no mesmo vidro e sem o fio de baixo (Topbar: topoBg/topoFio), com o X que fecha */
 #menu-movel,[data-menu-dialog]{background:transparent!important;border-right:0!important;bottom:0!important}
 html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has([data-menu-dialog]) div:has(> .sc-host > [data-kyon-shell="topbar"]){position:sticky!important;top:0!important}
+/* Rede Neural no tablet/iPad e nos apps: o topo flutua por cima da conversa e sobe com ela (--ia-topo-y, no Medical AI); com o menu aberto volta a 0 */
+html [data-topo-rola="true"][data-sem-topo]:has(> .sc-host > [data-kyon-shell="topbar"]){position:absolute!important;top:calc(-1 * var(--ia-topo-y, 0px))!important}
 /* a trava de rolagem do menu vale só no html: overflow no body também faria dele um contêiner de rolagem e o topo (sticky) não grudaria com a página rolada */
 html:has(#menu-movel) body,html:has([data-menu-dialog]) body{overflow:visible!important}
 /* entrada da folha: o painel de vidro desce e acende (celular) ou desliza da esquerda (a partir de 768px), e os grupos do menu entram em cascata.
@@ -427,3 +430,5 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 /* divisórias entre os grupos da barra lateral (e do trilho do esqueleto): no claro o --line; no escuro mais apagado (55%) */
 :root{--sb-divisoria:var(--line)}
 :root[data-theme="dark"]{--sb-divisoria:color-mix(in oklab, var(--line) 55%, transparent)}
+/* busca do topo no escuro: o texto de exemplo na mesma cor da especialidade da conta ("Cardiologia", --muted) */
+:root[data-theme="dark"] [data-busca-topo]::placeholder{color:var(--muted);opacity:1}

@@ -66,7 +66,7 @@ a:hover{color:var(--blue-h)}
 
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
 
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:{{ cabGap }}">
         <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:720px">
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">{{ greet1 }}</span></span>
@@ -75,7 +75,7 @@ a:hover{color:var(--blue-h)}
           </h1>
           <p data-tfa="" style="margin:0 0 -4px;font-size:clamp(14px, 4.2vw, 17px);color:var(--sub);white-space:nowrap">A clínica tem 38 consultas em 4 salas hoje.</p>
         </div>
-        <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;gap:var(--s3)">
+        <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;gap:{{ actGap }}">
           <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadA }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:color-mix(in oklab, var(--ink) 55%, var(--muted))" style-active="transform:scale(.98)" onClick="{{ openAgenda }}">
             <span style="width:18px;height:18px;margin-left:-5px;background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/18px 18px no-repeat;mask:url(icones/calendar-days.svg) center/18px 18px no-repeat"></span>Abrir agenda
           </button>
@@ -326,8 +326,9 @@ class Component extends DCLogic {
       // abaixo de 350px os dois não cabem lado a lado sem cortar o texto: voltam a empilhar
       actBox: isMobile ? '1 1 100%' : '0 1 auto',
       actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap', actFlex: isMobile && w >= 350 ? '1 1 0' : '0 0 auto',
-      actPadA: isMobile ? '0 var(--s3) 0 15px' : '0 var(--s6) 0 27px', actPadB: isMobile ? '0 var(--s3)' : '0 26px',
-      actFs: isMobile ? '15px' : '16px',
+      // tablet (768 a 1023px): botões um pouco mais justos, para caberem à direita do título como no computador
+      actPadA: isMobile ? '0 var(--s3) 0 15px' : w < 1024 ? '0 var(--s5) 0 23px' : '0 var(--s6) 0 27px', actPadB: isMobile ? '0 var(--s3)' : w < 1024 ? '0 22px' : '0 26px',
+      actFs: isMobile || w < 1024 ? '15px' : '16px', actGap: !isMobile && w < 1024 ? '10px' : 'var(--s3)', cabGap: !isMobile && w < 1024 ? 'var(--s4)' : 'var(--s5)',
       mainPad: isMobile ? 'var(--s6) var(--s5) 48px' : 'var(--s6) var(--s8) var(--s16)',
       cols: w >= 1180 ? 'minmax(0,1.15fr) minmax(0,1fr)' : 'minmax(0,1fr)',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
