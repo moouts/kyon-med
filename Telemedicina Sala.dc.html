@@ -28,8 +28,8 @@
   --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
   --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
   --ring:0 0 0 3px rgba(0,100,255,.12);
-  --elev-lg:0 12px 32px rgba(16,24,40,.10);
-  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --elev-lg:var(--elev-lg);
+  --elev-xl:var(--elev-xl);
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
   --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
   --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
@@ -101,7 +101,7 @@ a:hover{color:var(--blue-h)}
             <span style="position:absolute;left:8px;bottom:8px;height:24px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:13px;font-weight:500;line-height:24px;pointer-events:none">Você</span>
           </div>
 
-          <div onClick="{{ stopProp }}" style="position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:{{ ctrlT }};opacity:{{ ctrlOp }};pointer-events:{{ ctrlPe }};transition:opacity .2s,transform .2s var(--e-soft);display:flex;align-items:center;gap:var(--s2);padding:var(--s2);background:var(--surface);border-radius:var(--r-pill);box-shadow:0 12px 32px rgba(16,24,40,.10);max-width:calc(100% - 24px)">
+          <div onClick="{{ stopProp }}" style="position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:{{ ctrlT }};opacity:{{ ctrlOp }};pointer-events:{{ ctrlPe }};transition:opacity .2s,transform .2s var(--e-soft);display:flex;align-items:center;gap:var(--s2);padding:var(--s2);background:var(--surface);border-radius:var(--r-pill);box-shadow:var(--elev-lg);max-width:calc(100% - 24px)">
             <sc-for list="{{ controls }}" as="c" hint-placeholder-count="4">
               <button onClick="{{ c.onClick }}" aria-label="{{ c.label }}" title="{{ c.label }}" style="width:{{ ctlSize }};height:{{ ctlSize }};flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro);--hov:{{ c.hover }}" style-hover="background:var(--hov)" style-active="transform:scale(.98)">
                 <span style="width:20px;height:20px;background:currentColor;-webkit-mask:{{ c.mask }};mask:{{ c.mask }}"></span>
@@ -243,9 +243,9 @@ class Component extends DCLogic {
     const base = { background: 'var(--surface)', borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' };
     const panelStyle = floating && touch
       // telefone deitado: prontuário em folha de 60% da altura, dentro das áreas seguras
-      ? { ...base, position: 'absolute', left: 'max(16px, env(safe-area-inset-left))', right: 'max(16px, env(safe-area-inset-right))', bottom: 0, height: '60%', borderRadius: '24px 24px 0 0', zIndex: 25, boxShadow: '0 28px 64px rgba(16,24,40,.14)' }
+      ? { ...base, position: 'absolute', left: 'max(16px, env(safe-area-inset-left))', right: 'max(16px, env(safe-area-inset-right))', bottom: 0, height: '60%', borderRadius: '24px 24px 0 0', zIndex: 25, boxShadow: 'var(--elev-xl)' }
       : floating
-      ? { ...base, position: 'absolute', top: isMobile ? 0 : 20, right: isMobile ? 0 : 20, bottom: isMobile ? 0 : 20, width: isMobile ? '100%' : 'min(400px, calc(100% - 40px))', borderRadius: isMobile ? 0 : 24, zIndex: 25, boxShadow: '0 28px 64px rgba(16,24,40,.14)' }
+      ? { ...base, position: 'absolute', top: isMobile ? 0 : 20, right: isMobile ? 0 : 20, bottom: isMobile ? 0 : 20, width: isMobile ? '100%' : 'min(400px, calc(100% - 40px))', borderRadius: isMobile ? 0 : 24, zIndex: 25, boxShadow: 'var(--elev-xl)' }
       : base;
     const ctl = (label, icon, on, onClick, offIcon, danger) => ({
       label, mask: I(on ? icon : offIcon || icon), onClick,

@@ -27,8 +27,8 @@
   --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
   --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
   --ring:0 0 0 3px rgba(0,100,255,.12);
-  --elev-lg:0 12px 32px rgba(16,24,40,.10);
-  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --elev-lg:var(--elev-lg);
+  --elev-xl:var(--elev-xl);
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
   --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
   --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
@@ -293,7 +293,7 @@ class Component extends DCLogic {
     const cur = P[curI] || P[0];
     const panelStyle = docked
       ? { position: 'sticky', top: 88, background: 'var(--surface)', borderRadius: 24, display: 'flex', flexDirection: 'column', minWidth: 0 }
-      : { position: 'fixed', top: 76, right: 12, bottom: 12, width: 'min(400px, calc(100vw - 24px))', zIndex: 35, overflowY: 'auto', background: 'var(--surface)', borderRadius: 24, boxShadow: '0 28px 64px rgba(16,24,40,.14)', display: 'flex', flexDirection: 'column' };
+      : { position: 'fixed', top: 76, right: 12, bottom: 12, width: 'min(400px, calc(100vw - 24px))', zIndex: 35, overflowY: 'auto', background: 'var(--surface)', borderRadius: 24, boxShadow: 'var(--elev-xl)', display: 'flex', flexDirection: 'column' };
     return {
       rootRef: this.rootRef,
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),

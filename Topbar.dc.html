@@ -22,8 +22,8 @@
   --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
   --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
   --ring:0 0 0 3px rgba(0,100,255,.12);
-  --elev-lg:0 12px 32px rgba(16,24,40,.10);
-  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --elev-lg:var(--elev-lg);
+  --elev-xl:var(--elev-xl);
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
   --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
   --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
@@ -113,7 +113,7 @@ a:hover{color:var(--blue-h)}
             </sc-for>
             <!-- aparência: começa no modo do dispositivo (prefers-color-scheme) e só fica fixo depois que a pessoa escolhe (js/tema.js) -->
             <div role="group" aria-label="Aparência" data-tema-sel="" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:var(--s1);padding:4px;border-radius:999px;background:var(--ice)">
-              <span aria-hidden="true" style="position:absolute;top:4px;left:4px;width:calc(50% - 5px);height:40px;border-radius:999px;background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.08),0 2px 8px rgba(16,24,40,.06);transform:{{ temaX }};transition:transform .26s cubic-bezier(.32,.72,0,1)"></span>
+              <span aria-hidden="true" style="position:absolute;top:4px;left:4px;width:calc(50% - 5px);height:40px;border-radius:999px;background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.065),0 2px 8px rgba(16,24,40,.05);transform:{{ temaX }};transition:transform .26s cubic-bezier(.32,.72,0,1)"></span>
               <sc-for list="{{ temas }}" as="tm" hint-placeholder-count="2">
                 <button type="button" role="menuitemradio" aria-checked="{{ tm.on }}" onClick="{{ tm.pick }}" style="position:relative;height:40px;border:0;padding:0 var(--s2);background:transparent;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap;color:{{ tm.fg }};cursor:pointer;transition:color .16s"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ tm.mask }};mask:{{ tm.mask }}"></span>{{ tm.label }}</button>
               </sc-for>

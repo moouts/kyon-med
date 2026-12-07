@@ -27,8 +27,8 @@
   --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
   --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
   --ring:0 0 0 3px rgba(0,100,255,.12);
-  --elev-lg:0 12px 32px rgba(16,24,40,.10);
-  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --elev-lg:var(--elev-lg);
+  --elev-xl:var(--elev-xl);
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
   --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
   --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
@@ -141,7 +141,7 @@ a:hover{color:var(--blue-h)}
                 </div>
               </sc-if>
               <sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ false }}">
-                <article data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+                <article data-rv="" data-balao="esq" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
                   <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;font-weight:500;color:var(--muted)">
                     <img data-tema="claro" src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="width:calc(14px * 314 / 221);height:14px;flex:none"></img><img data-tema="escuro" src="marca/kyon-simbolo-branco.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="width:calc(14px * 314 / 221);height:14px;flex:none"></img>{{ m.label }}
                   </span>
@@ -186,7 +186,7 @@ a:hover{color:var(--blue-h)}
         <div style="flex:none;padding:0 {{ sidePad }} {{ bottomPad }}">
           <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s3);position:relative">
             <sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
-              <div style="position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:{{ palMaxH }};overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-radius:var(--r-card);box-shadow:0 28px 64px rgba(16,24,40,.14);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);z-index:10">
+              <div style="position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:{{ palMaxH }};overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);z-index:10">
                 <sc-for list="{{ palette }}" as="pg" hint-placeholder-count="4">
                   <div style="display:flex;flex-direction:column;gap:2px">
                     <span style="font-size:13px;font-weight:500;color:var(--muted);padding:var(--s2) var(--s3) var(--s1)">{{ pg.label }}</span>
@@ -202,7 +202,7 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-if>
             <sc-if value="{{ mentionOpen }}" hint-placeholder-val="{{ false }}">
-              <div style="position:absolute;left:0;width:min(420px,100%);bottom:calc(100% + 8px);background:var(--surface);border-radius:var(--r-card);box-shadow:0 28px 64px rgba(16,24,40,.14);padding:var(--s3);display:flex;flex-direction:column;gap:2px;z-index:10">
+              <div style="position:absolute;left:0;width:min(420px,100%);bottom:calc(100% + 8px);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s3);display:flex;flex-direction:column;gap:2px;z-index:10">
                 <span style="font-size:13px;font-weight:500;color:var(--muted);padding:var(--s2) var(--s3) var(--s1)">Pacientes</span>
                 <sc-for list="{{ mentions }}" as="mn" hint-placeholder-count="4">
                   <button onClick="{{ mn.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ mn.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s" style-hover="background:var(--ice)">
@@ -389,7 +389,7 @@ class Component extends DCLogic {
     };
     const historyStyle = histDocked
       ? { width: 272, flex: 'none', background: 'var(--surface)', borderRight: '1px solid var(--line)', display: 'flex', flexDirection: 'column', minHeight: 0 }
-      : { position: 'absolute', top: 0, left: 0, bottom: 0, width: 'min(320px, 88%)', zIndex: 25, background: 'var(--surface)', boxShadow: '0 28px 64px rgba(16,24,40,.14)', display: 'flex', flexDirection: 'column', minHeight: 0 };
+      : { position: 'absolute', top: 0, left: 0, bottom: 0, width: 'min(320px, 88%)', zIndex: 25, background: 'var(--surface)', boxShadow: 'var(--elev-xl)', display: 'flex', flexDirection: 'column', minHeight: 0 };
     const hasPatient = msgs.some(m => m.role === 'user' && /@Antônio/.test(m.text));
     return {
       rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef,
@@ -427,7 +427,7 @@ class Component extends DCLogic {
           doc: m.doc || { lines: [] },
           showDoc: !!m.doc && !m.typing,
           docBadge: st === 'created' ? 'Criado · aguarda assinatura' : st === 'review' ? 'Em revisão' : 'Rascunho para revisão',
-          docBdgBg: st === 'created' ? 'var(--ok-bg)' : 'var(--surface)', docBdgFg: st === 'created' ? 'var(--ok-text)' : 'var(--muted)',
+          docBdgBg: st === 'created' ? 'var(--ok-bg)' : 'var(--warn-bg)', docBdgFg: st === 'created' ? 'var(--ok-text)' : 'var(--warn)',
           docOpen: st !== 'created', docCreated: st === 'created',
           onReview: () => this.setState(s => ({ docs: { ...s.docs, [m.id]: 'review' } })),
           onCreate: () => this.setState(s => ({ docs: { ...s.docs, [m.id]: 'created' } })),

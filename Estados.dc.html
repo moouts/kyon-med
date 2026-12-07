@@ -27,8 +27,8 @@
   --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
   --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
   --ring:0 0 0 3px rgba(0,100,255,.12);
-  --elev-lg:0 12px 32px rgba(16,24,40,.10);
-  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --elev-lg:var(--elev-lg);
+  --elev-xl:var(--elev-xl);
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
   --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
   --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
@@ -186,7 +186,7 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeModal }}" data-fade="" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.45);display:grid;place-items:center;padding:var(--s5)">
-      <div role="dialog" aria-modal="true" aria-labelledby="dlg-t" onClick="{{ stop }}" data-pop="" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:28px;box-shadow:0 28px 64px rgba(16,24,40,.14);display:flex;flex-direction:column;gap:var(--s4)">
+      <div role="dialog" aria-modal="true" aria-labelledby="dlg-t" onClick="{{ stop }}" data-pop="" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:28px;box-shadow:var(--elev-xl);display:flex;flex-direction:column;gap:var(--s4)">
         <h2 id="dlg-t" style="margin:0;font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">Cancelar a consulta de Joana Pires?</h2>
         <p style="margin:0;font-size:15px;color:var(--muted);text-wrap:pretty">A paciente recebe o aviso pelo WhatsApp e o horário de hoje às 10:00 volta a ficar livre para encaixe.</p>
         <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Motivo</span>
@@ -214,7 +214,7 @@ a:hover{color:var(--blue-h)}
 
   <div aria-live="polite" style="position:fixed;right:20px;bottom:calc(var(--abas, 0px) + 20px);left:{{ toastLeft }};z-index:var(--z-toast,70);display:flex;flex-direction:column;align-items:flex-end;gap:var(--s3);pointer-events:none">
     <sc-for list="{{ toasts }}" as="t" hint-placeholder-count="0">
-      <div data-toast="{{ t.id }}" style="pointer-events:auto;width:min(420px,100%);background:var(--surface);border-radius:var(--r-fr);padding:var(--s4) var(--s3) var(--s4) var(--s5);box-shadow:0 12px 32px rgba(16,24,40,.10);display:flex;align-items:flex-start;gap:var(--s3)">
+      <div data-toast="{{ t.id }}" style="pointer-events:auto;width:min(420px,100%);background:var(--surface);border-radius:var(--r-fr);padding:var(--s4) var(--s3) var(--s4) var(--s5);box-shadow:var(--elev-lg);display:flex;align-items:flex-start;gap:var(--s3)">
         <span style="width:20px;height:20px;flex:none;margin-top:1px;background:{{ t.color }};-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>
         <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.4">
           <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ t.title }}</span>

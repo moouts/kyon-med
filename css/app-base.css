@@ -11,14 +11,14 @@
   --night:#16224A;
   /* neutros */
   --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
-  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --vidro-bg:rgba(255,255,255,.4); --vidro-solido:rgba(255,255,255,.96); --vidro-blur:blur(20px) saturate(1.8); --vidro-blur-fechado:blur(36px) saturate(1.8); --vidro-bg-barra:rgba(255,255,255,.26); --vidro-bg-barra-aberta:rgba(255,255,255,.18); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.65); --vidro-fio-topo:inset 0 1px 0 rgba(255,255,255,.65); --vidro-borda:0 0 0 1px rgba(22,34,74,.06); --vidro-sombra:0 8px 32px rgba(22,34,74,.08); --sb-hover:rgba(22,34,74,.06); --sb-atual:rgba(0,100,255,.12); --ink-h:color-mix(in oklab, var(--ink) 70%, var(--muted)); --fio-casca:rgba(224,227,234,.65); --surface:#FFFFFF;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --vidro-bg:rgba(255,255,255,.4); --vidro-solido:rgba(255,255,255,.96); --vidro-blur:blur(20px) saturate(1.8); --vidro-blur-fechado:blur(36px) saturate(1.8); --vidro-bg-barra:rgba(255,255,255,.26); --vidro-bg-barra-aberta:rgba(255,255,255,.18); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.65); --vidro-fio-topo:inset 0 1px 0 rgba(255,255,255,.65); --vidro-borda:0 0 0 1px rgba(22,34,74,.06); --vidro-sombra:0 8px 32px rgba(22,34,74,.065); --sb-hover:rgba(22,34,74,.06); --sb-atual:rgba(0,100,255,.12); --ink-h:color-mix(in oklab, var(--ink) 70%, var(--muted)); --fio-casca:rgba(224,227,234,.65); --surface:#FFFFFF;
   /* estado */
   --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
   --warn:#C27A00; --warn-bg:#FEF3C7;
   --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
   --info:#3B82F6; --new-bg:#E0E7FD;
   /* card branco: fio de 1px por dentro e sombra projetada suave */
-  --sombra-card:inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08);
+  --sombra-card:inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.065);
   --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
   /* tintas fixas de pessoa (bolinha de iniciais, badge do médico): uma por nome, com versão escura */
   --tinta-azul-bg:#E0E7FD; --tinta-azul-fg:#0042AD; --tinta-verde-bg:#DCFCE7; --tinta-verde-fg:#15803D;
@@ -28,8 +28,8 @@
   --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
   /* foco e elevação */
   --ring:0 0 0 3px rgba(0,100,255,.12);
-  --elev-lg:0 12px 32px rgba(16,24,40,.10);
-  --elev-xl:0 28px 64px rgba(16,24,40,.14);
+  --elev-lg:0 12px 32px rgba(16,24,40,.08);
+  --elev-xl:0 28px 64px rgba(16,24,40,.11);
   /* espaço */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
   /* tipografia */
@@ -368,7 +368,7 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
    para o lado em que vai. A posição vem do aria-checked; o transform/justify do molde fica sem efeito. */
 [data-tg]{position:relative!important;--tg-k:20px;--tg-x:18px;transition:background-color .28s cubic-bezier(.32,.72,0,1)!important}
 [data-tg="48"]{--tg-k:22px;--tg-x:20px}
-[data-tg-knob]{position:absolute!important;top:3px!important;left:3px!important;width:var(--tg-k)!important;height:var(--tg-k)!important;--tg-s:0px;transform:translateX(var(--tg-p,0px))!important;box-shadow:0 1px 2px rgba(16,24,40,.12),0 2px 6px rgba(16,24,40,.1);transition:transform .42s cubic-bezier(.34,1.42,.64,1),width .24s cubic-bezier(.32,.72,0,1),box-shadow .2s!important;will-change:transform}
+[data-tg-knob]{position:absolute!important;top:3px!important;left:3px!important;width:var(--tg-k)!important;height:var(--tg-k)!important;--tg-s:0px;transform:translateX(var(--tg-p,0px))!important;box-shadow:0 1px 2px rgba(16,24,40,.1),0 2px 6px rgba(16,24,40,.08);transition:transform .42s cubic-bezier(.34,1.42,.64,1),width .24s cubic-bezier(.32,.72,0,1),box-shadow .2s!important;will-change:transform}
 [role="switch"][aria-checked="true"] [data-tg-knob],[role="switch"][aria-checked="true"][data-tg] > [data-tg-knob]{--tg-p:calc(var(--tg-x) - var(--tg-s))}
 [role="switch"]:not([aria-disabled="true"]):active [data-tg-knob]{--tg-s:5px;width:calc(var(--tg-k) + 5px)!important}
 :root[data-theme="dark"] [data-tg-knob]{box-shadow:0 1px 2px rgba(0,0,0,.24),0 2px 6px rgba(0,0,0,.18)}
