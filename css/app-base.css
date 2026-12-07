@@ -11,7 +11,7 @@
   --night:#16224A;
   /* neutros */
   --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
-  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --vidro-bg:rgba(255,255,255,.4); --vidro-solido:rgba(255,255,255,.96); --vidro-blur:blur(20px) saturate(1.8); --vidro-blur-fechado:blur(36px) saturate(1.8); --vidro-bg-barra:rgba(255,255,255,.26); --vidro-bg-barra-aberta:rgba(255,255,255,.18); --vidro-bg-forte:rgba(255,255,255,.72); --vidro-video-bg:rgba(255,255,255,.6); --vidro-video-in:rgba(255,255,255,.55); --vidro-video-btn:rgba(22,34,74,.07); --vidro-video-btn-h:rgba(22,34,74,.13); --vidro-video-fio:rgba(22,34,74,.09); --vidro-video-muted:#4A5068; --vidro-video-ativo-bg:rgba(0,100,255,.13); --vidro-video-ativo-fg:#0042AD; --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.65); --vidro-fio-topo:inset 0 .5px 0 rgba(255,255,255,.65); --vidro-borda:0 0 0 1px rgba(22,34,74,.06); --vidro-sombra:0 8px 32px rgba(22,34,74,.065); --sb-hover:rgba(22,34,74,.06); --sb-atual:rgba(0,100,255,.12); --ink-h:color-mix(in oklab, var(--ink) 70%, var(--muted)); --fio-casca:rgba(224,227,234,.65); --surface:#FFFFFF;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --vidro-bg:rgba(255,255,255,.4); --vidro-solido:rgba(255,255,255,.96); --vidro-blur:blur(20px) saturate(1.8); --vidro-blur-fechado:blur(36px) saturate(1.8); --vidro-bg-barra:rgba(255,255,255,.26); --vidro-bg-barra-aberta:rgba(255,255,255,.18); --vidro-bg-forte:rgba(255,255,255,.72); --vidro-video-bg:rgba(255,255,255,.6); --vidro-video-in:rgba(255,255,255,.55); --vidro-video-btn:rgba(22,34,74,.07); --vidro-video-btn-h:rgba(22,34,74,.13); --vidro-video-fio:rgba(22,34,74,.09); --vidro-video-muted:#4A5068; --vidro-video-ativo-bg:rgba(0,100,255,.13); --vidro-video-ativo-fg:#0042AD; --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.65); --vidro-fio-topo:inset 0 .5px 0 rgba(255,255,255,.65); --vidro-borda:0 0 0 1px rgba(22,34,74,.06); --vidro-sombra:0 8px 32px rgba(22,34,74,.065); --vidro-sombra-barra:0 8px 32px rgba(22,34,74,.05); --sb-hover:rgba(22,34,74,.06); --sb-atual:rgba(0,100,255,.12); --ink-h:color-mix(in oklab, var(--ink) 70%, var(--muted)); --fio-casca:rgba(224,227,234,.65); --surface:#FFFFFF;
   /* estado */
   --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
   --warn:#C27A00; --warn-bg:#FEF3C7;
@@ -56,7 +56,7 @@
   --sub:var(--muted); --muted-2:#6B7189; --agora:#6B7189; --agora-fio:#6B7189; --hover-linha:color-mix(in oklab, var(--surface), #fff 3.5%); --pin-fixo-op:.66; --link-h:#6FA5FF;
   --blue:#0064FF; --kyon:#0064FF; --blue-h:#2E7DFF; --blue-2:#2E7DFF; --night:#1B2440;
   --ink:#F4F6FF; --ink-soft:#8089A3; --text:#DCE2F2; --muted:#9AA4C2;
-  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --vidro-bg:rgba(18,24,41,.44); --vidro-bg-barra:rgba(18,24,41,.3); --vidro-bg-barra-aberta:rgba(18,24,41,.22); --vidro-bg-forte:rgba(26,33,54,.72); --vidro-video-bg:rgba(18,24,41,.58); --vidro-video-in:rgba(255,255,255,.06); --vidro-video-btn:rgba(255,255,255,.1); --vidro-video-btn-h:rgba(255,255,255,.17); --vidro-video-fio:rgba(255,255,255,.09); --vidro-video-muted:#A3ABC2; --vidro-video-ativo-bg:rgba(0,100,255,.5); --vidro-video-ativo-fg:#FFFFFF; --vidro-solido:rgba(18,24,41,.96); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.08); --vidro-fio-topo:inset 0 .5px 0 rgba(255,255,255,.08); --vidro-borda:0 0 0 1px rgba(0,0,0,.35); --vidro-sombra:0 8px 32px rgba(0,0,0,.09); --sb-hover:rgba(255,255,255,.07); --sb-atual:rgba(0,100,255,.24); --fio-casca:rgba(39,47,74,.3); --surface:#121829;
+  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --vidro-bg:rgba(18,24,41,.44); --vidro-bg-barra:rgba(18,24,41,.3); --vidro-bg-barra-aberta:rgba(18,24,41,.22); --vidro-bg-forte:rgba(26,33,54,.72); --vidro-video-bg:rgba(18,24,41,.58); --vidro-video-in:rgba(255,255,255,.06); --vidro-video-btn:rgba(255,255,255,.1); --vidro-video-btn-h:rgba(255,255,255,.17); --vidro-video-fio:rgba(255,255,255,.09); --vidro-video-muted:#A3ABC2; --vidro-video-ativo-bg:rgba(0,100,255,.5); --vidro-video-ativo-fg:#FFFFFF; --vidro-solido:rgba(18,24,41,.96); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.08); --vidro-fio-topo:inset 0 .5px 0 rgba(255,255,255,.08); --vidro-borda:0 0 0 1px rgba(0,0,0,.35); --vidro-sombra:0 8px 32px rgba(0,0,0,.09); --vidro-sombra-barra:0 8px 32px rgba(0,0,0,.07); --sb-hover:rgba(255,255,255,.07); --sb-atual:rgba(0,100,255,.24); --fio-casca:rgba(39,47,74,.3); --surface:#121829;
   --ok:#3DD17A; --ok-text:#5BD08A; --ok-bg:#10301F;
   --warn:#F2B84B; --warn-bg:#33270A;
   --danger:#FF6B6B; --danger-text:#FF8A8A; --danger-bg:#3A1518;
@@ -238,8 +238,8 @@ input[type="checkbox"]:disabled{opacity:.5;cursor:default}
 .kyon-sk__sino{width:20px;height:20px;border-radius:6px;margin-right:12px}
 .kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;overflow:hidden;background:linear-gradient(var(--surface),var(--surface)) 0 0/100% 63px no-repeat,linear-gradient(var(--fio-casca),var(--fio-casca)) 0 63px/100% 1px no-repeat}
 /* a barra flutua: coluna de 60px com raio 16, a 8px das bordas; as peças de dentro nas mesmas coordenadas da Sidebar (itens em x 14) */
-.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:60px;border-radius:16px;background:var(--vidro-bg-barra,var(--surface));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.65),var(--vidro-sombra)}
-:root[data-theme="dark"] .kyon-sk__trilho::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.04),var(--vidro-sombra)}
+.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:60px;border-radius:16px;background:var(--vidro-bg-barra,var(--surface));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.65),var(--vidro-sombra-barra)}
+:root[data-theme="dark"] .kyon-sk__trilho::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.04),var(--vidro-sombra-barra)}
 .kyon-sk__trilho img{position:absolute;top:20px;left:23.92px;display:block;width:28.416px;height:20px;max-width:none}
 .kyon-sk__item{position:absolute;left:14px;width:48px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}
 .kyon-sk__item.is-atual{background:var(--sb-atual,var(--active))}
@@ -376,7 +376,8 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 [data-busca-recolhe="true"]:is(:focus-within,[data-cheia="true"]):hover{background:var(--surface)!important}
 [data-busca-recolhe="true"]:is(:focus-within,[data-cheia="true"]) input{opacity:1}
 /* barra lateral do computador no escuro: fio do vidro um pouco mais discreto que o da barra de abas */
-[data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.65)}
+/* sombra projetada da barra lateral do computador um pouco mais leve que a do vidro (--vidro-sombra-barra: .05 no claro, .07 no escuro) */
+[data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.65);--vidro-sombra:var(--vidro-sombra-barra)}
 :root[data-theme="dark"] [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.04)}
 
 /* Toggles (role=switch): uma animação só em todas as telas. Trilho = [data-tg="44"|"48"], bolinha = [data-tg-knob].
