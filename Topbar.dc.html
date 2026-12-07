@@ -119,8 +119,8 @@ a:hover{color:var(--blue-h)}
          ícone 24px, rótulo 13px; cada item na largura do nome, mínimo 48px, vãos iguais; em tela larga os itens ficam numa faixa
          central de até 600px. Fica no bloco da Topbar (z 10): acima do conteúdo; a folha do menu (z 50) termina acima dela. -->
     <sc-if value="{{ temAbas }}" hint-placeholder-val="{{ true }}">
-    <nav ref="{{ navRef }}" aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(64px + env(safe-area-inset-bottom));padding:0 calc(max(var(--s3), (100% - {{ abasMax }}) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max(var(--s3), (100% - {{ abasMax }}) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line);transform:{{ abasY }};transition:transform .28s cubic-bezier(.32,.72,0,1)">
-      <span ref="{{ indRef }}" data-aba-ind="" aria-hidden="true" style="position:absolute;top:4px;left:0;width:64px;height:56px;border-radius:var(--r-md);background:var(--sb-atual, var(--active));opacity:0;pointer-events:none"></span>
+    <nav ref="{{ navRef }}" aria-label="Navegação principal" data-kyon-shell="tabbar" style="position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(72px + env(safe-area-inset-bottom));padding:0 calc(max(var(--s3), (100% - {{ abasMax }}) / 2) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(max(var(--s3), (100% - {{ abasMax }}) / 2) + env(safe-area-inset-left));display:flex;justify-content:space-between;background:var(--surface);border-top:1px solid var(--line);transform:{{ abasY }};transition:transform .28s cubic-bezier(.32,.72,0,1)">
+      <span ref="{{ indRef }}" data-aba-ind="" aria-hidden="true" style="position:absolute;top:8px;left:0;width:64px;height:56px;border-radius:var(--r-md);background:var(--sb-atual, var(--active));opacity:0;pointer-events:none"></span>
       <sc-for list="{{ abas }}" as="t" hint-placeholder-count="5">
         <sc-if value="{{ t.link }}" hint-placeholder-val="{{ true }}">
           <a href="{{ t.href }}" onClick="{{ t.onClick }}" data-aba="{{ t.i }}" data-on="{{ t.on }}" data-tour="{{ t.tour }}" aria-current="{{ t.atual }}" style="position:relative;min-width:48px;padding:0 var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};text-decoration:none;transition:color .16s">
@@ -267,7 +267,7 @@ class Component extends DCLogic {
     if (on === this._abas) return;
     this._abas = on;
     // telas que rolam o documento ganham o respiro no body; telas de altura fixa (chat, IA, sala) descontam --abas
-    const alt = 'calc(64px + env(safe-area-inset-bottom))';
+    const alt = 'calc(72px + env(safe-area-inset-bottom))';
     document.body.style.paddingBottom = on ? alt : '';
     if (on) document.documentElement.style.setProperty('--abas', alt); else document.documentElement.style.removeProperty('--abas');
   }

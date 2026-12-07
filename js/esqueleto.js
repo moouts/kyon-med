@@ -35,7 +35,7 @@
     if (g && Date.now() - g.t < 5000 && g.tela === tela) { tocou = g.i !== atual; atual = g.i; }
   } catch (e) {}
 
-  var CHAVE = 'kyon-sk:' + tela, VERSAO = 10;
+  var CHAVE = 'kyon-sk:' + tela, VERSAO = 11;
   var planta = null;
   try {
     var p = JSON.parse(localStorage.getItem(CHAVE) || 'null');
@@ -248,7 +248,7 @@
   };
   var casca = function () {
     var tb = d.querySelector('[data-kyon-shell="topbar"]');
-    return !querTop || (tb && tb.offsetHeight === 64);
+    return !querTop || (tb && tb.offsetHeight === 72);
   };
   // componente importado ainda baixando (topo, barra lateral, blocos): o runtime desenha um marcador cinza no lugar; o esqueleto cobre até ele sumir
   var faltando = function () {
