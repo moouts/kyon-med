@@ -96,7 +96,7 @@ a:hover{color:var(--blue-h)}
             <span aria-hidden="true" style="position:absolute;left:8px;right:8px;top:{{ lineTop }};height:2px;border-radius:1px;background:var(--blue);pointer-events:none"></span>
           </sc-if>
         </div>
-        <span aria-hidden="true" style="height:1px;flex:none;margin:{{ sepMargin }}"></span><!-- respiro entre fixados e a navegação, sem fio -->
+        <span aria-hidden="true" style="height:2px;flex:none;margin:{{ sepMargin }}"></span><!-- entre fixados e a navegação, a mesma folga de 2px entre os itens -->
       </div>
     </sc-if>
 
@@ -799,7 +799,7 @@ class Component extends DCLogic {
       })(),
       hasPins: pins.length > 0,
       fixPad: pill ? '0 4px' : '0 12px',
-      sepMargin: expanded ? '12px 0 12px' : '8px 0 8px',
+      sepMargin: '0',
       ctxArea: e => this.openCtx(e, null, 'fix'),
       dragLine, lineTop,
       navPad: full ? '8px 12px 24px' : pill ? '0 4px 16px' : '0 12px 16px', sbw: expanded ? 'thin' : 'none',
