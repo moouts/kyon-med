@@ -118,8 +118,9 @@ a:hover{color:var(--blue-h)}
 
             <sc-if value="{{ isDash }}" hint-placeholder-val="{{ false }}">
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--s5)">
-                <sc-for list="{{ apiKpis }}" as="k" hint-placeholder-count="4"><div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))"><span style="font-size:13px;color:var(--muted)">{{ k.l }}</span><span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k.v }}</span></div></sc-for>
+                <sc-for list="{{ apiKpis }}" as="k" hint-placeholder-count="4"><div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))"><span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:var(--blue);-webkit-mask:{{ k.ic }};mask:{{ k.ic }}"></span>{{ k.l }}</span><span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k.v }}</span></div></sc-for>
               </div>
+              <h2 style="margin:var(--s3) 0 calc(var(--s2) * -1);font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Suas chaves</h2>
               <dc-import name="Molde Lista" state="dados" columns="{{ actCols }}" rows="{{ actRows }}" dense="{{ true }}" hint-size="100%,320px"></dc-import>
             </sc-if>
 
@@ -134,7 +135,7 @@ a:hover{color:var(--blue-h)}
           </div>
         </sc-if>
         <sc-if value="{{ isLogs }}" hint-placeholder-val="{{ false }}">
-          <dc-import name="Molde Lista" illus="busca" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" tabs="{{ tabs }}" pills="{{ logPills }}" filters="{{ logFilters }}" columns="{{ logCols }}" rows="{{ logRows }}" pagination="Mostrando 1 a 8 de 2.418 chamadas · 25 por página" dense="{{ true }}" hint-size="100%,760px"></dc-import>
+          <dc-import name="Molde Lista" illus="busca" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" tabs="{{ tabs }}" pills="{{ logPills }}" pills-top="{{ true }}" filters="{{ logFilters }}" columns="{{ logCols }}" rows="{{ logRows }}" pagination="Mostrando 1 a 8 de 2.418 chamadas · 25 por página" dense="{{ true }}" hint-size="100%,760px"></dc-import>
         </sc-if>
         <sc-if value="{{ isHooks }}" hint-placeholder-val="{{ false }}">
           <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" on-banner="{{ openDocs }}" tabs="{{ tabs }}" primary="Novo webhook" columns="{{ hookCols }}" rows="{{ hookRows }}" empty="{{ hookEmpty }}" hint-size="100%,520px"></dc-import>
@@ -171,7 +172,7 @@ a:hover{color:var(--blue-h)}
   <sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
       <div data-dlg="" onClick="{{ stop }}" role="dialog" aria-modal="true" aria-labelledby="api-key-t" style="width:100%;max-width:560px;max-height:calc(100svh - 32px);overflow:auto;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-        <span id="api-key-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ modalTitle }}</span>
+        <span style="display:flex;align-items:center;gap:var(--s3)"><span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:var(--r-md);background:var(--new-bg);display:grid;place-items:center"><span style="width:20px;height:20px;background:var(--blue);-webkit-mask:url(icones/preenchido/key-round.svg?v=2) center/20px 20px no-repeat;mask:url(icones/preenchido/key-round.svg?v=2) center/20px 20px no-repeat"></span></span><span id="api-key-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ modalTitle }}</span></span>
         <sc-if value="{{ keyForm }}" hint-placeholder-val="{{ true }}">
           <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Nome da chave</span><input data-first="" value="{{ kName }}" onChange="{{ onKName }}" onKeyDown="{{ onKNameKey }}" placeholder="Ex.: Sistema do laboratório" aria-invalid="{{ kNameBad }}" aria-describedby="api-key-err" style="height:48px;padding:0 var(--s4);border:1px solid {{ kNameBorder }};border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
           <fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:var(--s1)">
@@ -275,14 +276,14 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado: this.props.estado ?? 'dados',
       locked, lockOp: locked ? .5 : 1, lockPe: locked ? 'none' : 'auto', lockFilter: locked ? 'grayscale(1)' : 'none',
-      docs: { text: 'Endereço base: https://api.kyon.med/v1', tone: 'plain', cta: 'Abrir documentação' },
+      docs: { text: 'Endereço base: https://api.kyon.med/v1', tone: 'plain', cta: 'Abrir documentação', boxText: true, ctaBlue: true },
       tabs: ['Chaves de API', 'Webhooks', 'Documentação', 'Painel', 'Registros', 'Meus dados'].map((label, i) => ({ label, on: i === tab, color: i === tab ? 'var(--ink)' : 'var(--muted)', line: i === tab ? 'inset 0 -2px 0 var(--blue)' : 'none', onClick: () => this.setState({ tab: i }) })),
       isKeys: tab === 0, isHooks: tab === 1, isDocs: tab === 2, isDash: tab === 3, isLogs: tab === 4, isMe: tab === 5, isCustom: tab === 2 || tab === 3 || tab === 5,
       docCols: w >= 1100 ? '200px minmax(0,1fr)' : 'minmax(0,1fr)', meCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
       docNav: [['doc-base','Endereço base'],['doc-auth','Autenticação'],['doc-endpoints','Endpoints'],['doc-webhooks','Webhooks'],['doc-erros','Erros e limites']].map(([id, label]) => ({ label, href: '#' + id, go: e => { e.preventDefault(); const el = document.getElementById(id); el && window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 88, behavior: 'smooth' }); } })),
       endpoints: [['GET','/v1/appointments','Lista as consultas da clínica. Filtros: status, start e end.'],['POST','/v1/appointments','Cria uma consulta. Exige permissão de criação de consulta.'],['GET','/v1/patients','Lista pacientes com paginação por cursor.'],['POST','/v1/webhooks','Cadastra um endereço para receber eventos.']].map(([m, path, desc]) => ({ m, path, desc, bg: m === 'GET' ? 'var(--ok-bg)' : 'var(--new-bg)', fg: m === 'GET' ? 'var(--ok-text)' : 'var(--blue-h)' })),
       // KPIs e "uso das chaves" saem da mesma lista da aba Chaves
-      apiKpis: [['Chaves de API', String(keys.length)], ['Chaves ativas', String(active)], ['Chaves inativas', String(keys.length - active)], ['Usadas em 30 dias', String(keys.filter(k => k[5] === 'Ativa' && k[4] !== 'nunca').length)]].map(([l, v], i) => ({ l, v, d: String(i) })),
+      apiKpis: [['Chaves de API', String(keys.length)], ['Chaves ativas', String(active)], ['Chaves inativas', String(keys.length - active)], ['Usadas em 30 dias', String(keys.filter(k => k[5] === 'Ativa' && k[4] !== 'nunca').length)]].map(([l, v], i) => ({ l, v, d: String(i), ic: `url(icones/preenchido/${['key-round','circle-check','circle-x','chart-column'][i]}.svg?v=2) center/16px 16px no-repeat` })),
       actCols: [{ label: 'Nome', w: 'minmax(0,1.4fr)', title: true, strong: true }, { label: 'Último uso', w: 'minmax(0,1fr)' }, { label: 'Estado', w: '120px', badge: true }],
       actRows: keys.map(([n, , , , u, st]) => ({ cells: [n, u, { text: st, badge: true, tone: st === 'Ativa' ? 'ok' : 'danger' }] })),
       logPills: [{ label: 'Todas', on: true }, { label: 'Com erro', count: 12 }],

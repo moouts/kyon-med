@@ -117,6 +117,21 @@ input[type="checkbox"]:active,[role="checkbox"]:active{scale:.92}
 input[type="checkbox"]:disabled{opacity:.5;cursor:default}
 [data-theme="dark"] input[type="checkbox"],[data-theme="dark"] [role="checkbox"]{--chk-borda:#3A4566}
 @media (prefers-reduced-motion:reduce){input[type="checkbox"],[role="checkbox"]{transition:none!important}input[type="checkbox"]:active,[role="checkbox"]:active{scale:1}}
+/* Botões dos pop-ups (role=dialog/alertdialog), no celular e no computador:
+   - o botão cinza ao lado do principal de 52px fica com a mesma altura;
+   - hover: cinza escurece para --ice-2, azul para --blue-h, branco para --ice, vermelho escurece de leve (só com mouse);
+   - aperto: fundo um tom abaixo junto do scale do interacao.js; foco de teclado com anel azul. */
+:is([role="dialog"],[role="alertdialog"]) div:has(> button[style*="height: 52px"]) > button:is([style*="height: 4"],[style*="min-height: 4"]):not([aria-label]):not([style^="width"]):not([style*=" width:"]){height:52px!important;min-height:52px!important}
+:is([role="dialog"],[role="alertdialog"]) button[style*="border-radius: var(--r-pill)"]{transition:background-color .16s,color .16s,box-shadow .16s,filter .16s!important}
+@media (hover:hover){
+  :is([role="dialog"],[role="alertdialog"]) button[style*="background: var(--ice)"]:hover{background:var(--ice-2)!important}
+  :is([role="dialog"],[role="alertdialog"]) button[style*="background: var(--surface)"][style*="border-radius: var(--r-pill)"]:hover{background:var(--ice)!important}
+  :is([role="dialog"],[role="alertdialog"]) button[style*="background: var(--blue)"]:hover{background:var(--blue-h)!important}
+  :is([role="dialog"],[role="alertdialog"]) button:is([style*="background: var(--danger)"],[style*="background: var(--danger-text)"]):hover{filter:brightness(.92)}
+}
+:is([role="dialog"],[role="alertdialog"]) button[style*="background: var(--ice)"]:active{background:var(--ice-2)!important}
+:is([role="dialog"],[role="alertdialog"]) button[style*="background: var(--blue)"]:active{background:var(--blue-h)!important}
+:is([role="dialog"],[role="alertdialog"]) button[style*="border-radius: var(--r-pill)"]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 ::selection{background:color-mix(in oklab,var(--blue) 22%,transparent)}
 :where(input,textarea,[contenteditable]){caret-color:var(--blue)}
 :where(button,a,[role="button"],[role="tab"],[role="menuitem"],[role="option"],[role="switch"],summary,label){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
