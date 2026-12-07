@@ -72,8 +72,12 @@ a:hover{color:var(--blue-h)}
         <section data-rv="0" style="position:relative;background:var(--surface);border-radius:{{ cardR }};min-height:0;display:flex;flex-direction:column;overflow:hidden">
           <!-- celular: título, busca e filtros por cima da lista no vidro da barra de abas; a lista rola por baixo (respiro = altura do bloco, --crm-cab) -->
           <div data-crm-cab="{{ cabVidro }}" style="{{ cabPos }}padding:var(--s5) var(--s5) var(--s3);display:flex;flex-direction:column;gap:var(--s4)">
-            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)">
-              <h1 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">CRM WhatsApp</h1>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <!-- celular, sem o topo: o símbolo da Kyon no tamanho do topo (34,1 × 24) antes do título -->
+                <sc-if value="{{ semTopoCab }}" hint-placeholder-val="{{ false }}"><a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="display:block;flex:none;width:34.1px;height:24px"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" width="34" height="24" loading="eager" style="display:block;width:34.1px;height:24px;max-width:none"></img></a></sc-if>
+                <h1 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">CRM WhatsApp</h1>
+              </div>
               <span style="font-size:13px;color:var(--muted)">{{ listCount }}</span>
             </div>
             <label style="min-height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--ice);border-radius:var(--r-md);cursor:text">
@@ -397,6 +401,7 @@ class Component extends DCLogic {
       rootRef: this.rootRef, msgRef: this.msgRef,
       // celular (abaixo de 768px): sem o topo e com o bloco da lista em vidro por cima das conversas
       semTopo: w < 768 && !menuOpen ? 'true' : 'false',
+      semTopoCab: w < 768,
       cabVidro: w < 768 ? 'vidro' : '', cabPos: w < 768 ? 'position:absolute;top:0;left:0;right:0;z-index:2;' : 'flex:none;',
       listaTopo: w < 768 ? 'var(--crm-cab, 180px)' : '0',
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), compactTop: w < 768, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
