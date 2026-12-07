@@ -50,7 +50,8 @@ a:hover{color:var(--blue-h)}
 /* conversas do histórico: hover em cinza claro (a atual fica no azul claro) */
 /* caixa de mensagem e sugestões flutuam por cima da conversa, no vidro da barra de abas; hover em tinta translúcida */
 [data-ia-vidro]{background:var(--vidro-solido)}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-ia-vidro]{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}}
+/* vidro mais forte (72%, o dos cards do site): sobre o cinza chapado da tela a caixa e as sugestões ficam mais claras que o fundo */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-ia-vidro]{background:var(--vidro-bg-forte);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}}
 [data-ia-sug]{box-shadow:var(--vidro-fio)}
 /* "Digite / para ver os comandos" na linha de baixo a partir de 768px (tablet e computador) */
 [data-quebra]{display:none}
@@ -192,7 +193,7 @@ a:hover{color:var(--blue-h)}
                         </div>
                       </sc-if>
                       <sc-if value="{{ m.docCreated }}" hint-placeholder-val="{{ false }}">
-                        <a href="Prontuário.dc.html" style="font-size:15px;font-weight:500">Abrir no prontuário para assinar</a>
+                        <a href="Prontuário.dc.html" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;transition:color var(--t-micro)" style-hover="color:var(--link-h)">Abrir no prontuário para assinar<span aria-hidden="true" style="width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/17px 17px no-repeat;mask:url(icones/arrow-right.svg) center/17px 17px no-repeat"></span></a>
                       </sc-if>
                     </div>
                   </sc-if>
@@ -520,7 +521,7 @@ class Component extends DCLogic {
           text: m.text, typing: !!m.typing,
           doc: m.doc || { lines: [] },
           showDoc: !!m.doc && !m.typing,
-          docBadge: st === 'created' ? 'Criado · aguarda assinatura' : st === 'review' ? 'Em revisão' : 'Rascunho para revisão',
+          docBadge: st === 'created' ? 'Criado, aguarda assinatura' : st === 'review' ? 'Em revisão' : 'Rascunho para revisão',
           docBdgBg: st === 'created' ? 'var(--ok-bg)' : 'var(--warn-bg)', docBdgFg: st === 'created' ? 'var(--ok-text)' : 'var(--warn)',
           docOpen: st !== 'created', docCreated: st === 'created',
           onReview: () => this.setState(s => ({ docs: { ...s.docs, [m.id]: 'review' } })),
