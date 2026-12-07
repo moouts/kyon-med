@@ -243,7 +243,7 @@ input[type="checkbox"]:disabled{opacity:.5;cursor:default}
 .kyon-sk__item.is-atual{background:var(--sb-atual,var(--active))}
 .kyon-sk__trilho .kyon-sk__ico{width:20px;height:20px;border-radius:6px}
 .kyon-sk__item.is-atual .kyon-sk__ico{--sk-c:color-mix(in oklab,var(--blue) 28%,var(--surface))}
-.kyon-sk__sep{position:absolute;left:14px;width:48px;height:1px;background:var(--line)}
+.kyon-sk__sep{position:absolute;left:14px;width:48px;height:1px;background:var(--sb-divisoria)}
 @media (max-width:1179px){.kyon-sk__grade{grid-template-columns:minmax(0,1fr)}.kyon-sk__painel--lado{display:none}}
 @media (max-width:767px){
   .kyon-sk__top{padding:0 var(--s3) 0 var(--s5)}
@@ -421,3 +421,7 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
   [data-ia-nav="true"]{background:var(--vidro-bg-barra);-webkit-backdrop-filter:var(--vidro-blur-fechado);backdrop-filter:var(--vidro-blur-fechado)}
 }
 :root[data-theme="dark"] [data-ia-nav="true"]{--vidro-fio:inset 0 0 0 1px rgba(255,255,255,.04)}
+
+/* divisórias entre os grupos da barra lateral (e do trilho do esqueleto): o fio comum mais apagado, nos dois temas */
+:root{--sb-divisoria:color-mix(in oklab, var(--line) 55%, transparent)}
+:root[data-theme="dark"]{--sb-divisoria:color-mix(in oklab, var(--line) 55%, transparent)}

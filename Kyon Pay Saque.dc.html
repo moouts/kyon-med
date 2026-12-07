@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/badges.js"></script>
+<script src="js/tema.js"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<style data-from="css/app-base.css">
+:root{
+  --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
+  --night:#16224A;
+  --ink:#111315; --ink-soft:#5B6066; --text:#1F2937; --muted:#596079;
+  --ice:#EEF1F8; --ice-2:#E2E7F2; --line:#E7EBF3; --hair:#D8DADE; --surface:#FFFFFF;
+  --ok:#1F9D55; --ok-text:#15803D; --ok-bg:#DCFCE7;
+  --warn:#C27A00; --warn-bg:#FEF3C7;
+  --danger:#EF4444; --danger-text:#B91C1C; --danger-bg:#FEE2E2;
+  --info:#3B82F6; --new-bg:#E0E7FD;
+  --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
+  --ring:0 0 0 3px rgba(0,100,255,.12);
+  --elev-lg:var(--elev-lg);
+  --elev-xl:var(--elev-xl);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px;
+  --fs-cap:13px; --fs-label:14px; --fs-dense:15px; --fs-body:17px;
+  --fs-card:19px; --fs-sub:17px; --fs-title:32px; --fs-kpi:44px;
+  --e-in:cubic-bezier(.2,.75,.15,1);
+  --e-soft:cubic-bezier(.2,.7,.2,1);
+  --e-mask:cubic-bezier(.16,.84,.24,1);
+  --e-out:cubic-bezier(.5,0,.9,.4);
+  --t-micro:.18s; --t-ui:.24s; --t-enter:.9s;
+  --active:var(--new-bg); --r-tag:var(--r-sm); --wrap:1312px; --warning-bg:var(--warn-bg);
+}
+html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-h)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+</style>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<link rel="stylesheet" href="css/app-responsive.css"></link>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
+    <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+      <dc-import name="Sidebar" active="pay" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
+    </div>
+  </sc-if>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
+      <dc-import name="Topbar" marca="pay" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
+        <dc-import name="Sidebar" active="pay" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
+      </div>
+    </sc-if>
+
+    <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
+
+      <div style="display:flex;flex-direction:column;gap:var(--s2)">
+        <a href="Kyon Pay.dc.html" data-tfa="" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-bottom:var(--s1);font-size:15px;font-weight:500;color:var(--blue);transition:color .16s" style-hover="color:var(--link-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/16px 16px no-repeat;mask:url(icones/arrow-left.svg) center/16px 16px no-repeat"></span>Kyon Pay</a>
+        <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em"><span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Sacar saldo</span></span></h1>
+        <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">O valor sai do saldo disponível e vai para a conta da clínica.</p>
+      </div>
+
+      <!-- saque enviado -->
+      <sc-if value="{{ feito }}" hint-placeholder-val="{{ false }}">
+        <section aria-live="polite" style="align-self:center;width:100%;max-width:560px;background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s6) var(--s8);display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+          <span aria-hidden="true" style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--ok-bg);color:var(--ok-text);margin-bottom:var(--s2)"><span style="width:32px;height:32px;background:currentColor;-webkit-mask:url(icones/check.svg) center/32px 32px no-repeat;mask:url(icones/check.svg) center/32px 32px no-repeat"></span></span>
+          <h2 style="margin:0;font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Saque enviado</h2>
+          <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty;max-width:420px">{{ feitoTexto }}</p>
+          <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;margin-top:var(--s1);border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:var(--ice);color:var(--muted)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/file-text.svg) center/16px 16px no-repeat;mask:url(icones/preenchido/file-text.svg) center/16px 16px no-repeat"></span>Protocolo {{ protocolo }}</span>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s3);margin-top:var(--s5);width:100%">
+            <button type="button" onClick="{{ outro }}" style="flex:{{ feitoBtnFlex }};height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">Fazer outro saque</button>
+            <a href="Kyon Pay.dc.html" style="flex:{{ feitoBtnFlex }};height:52px;padding:0 var(--s6);display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">Voltar ao Kyon Pay</a>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ form }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s5);align-items:start">
+          <div style="display:flex;flex-direction:column;gap:var(--s5);min-width:0">
+
+            <!-- quanto: o valor digita da direita para a esquerda (centavos), como no app do banco -->
+            <section data-rv="0" aria-labelledby="sq-valor" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
+                <h2 id="sq-valor" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Quanto sacar</h2>
+                <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/carteira.svg) center/16px 16px no-repeat;mask:url(icones/carteira.svg) center/16px 16px no-repeat"></span>Disponível {{ saldoTxt }}</span>
+              </div>
+              <label style="display:flex;align-items:center;gap:var(--s2);height:{{ campoH }};padding:0 var(--s5);border-radius:var(--r-md);background:var(--ice);box-shadow:{{ campoRing }};cursor:text;transition:box-shadow .16s,background .16s" style-hover="background:var(--ice-2)">
+                <span aria-hidden="true" style="font-size:{{ rsFs }};font-weight:600;color:var(--muted)">R$</span>
+                <input inputmode="numeric" enterkeyhint="done" aria-label="Valor do saque" aria-invalid="{{ invalido }}" aria-describedby="sq-dica" value="{{ valorTxt }}" onChange="{{ onValor }}" onFocus="{{ fimCursor }}" onClick="{{ fimCursor }}" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:{{ valorFs }};font-weight:600;color:{{ valorCor }};letter-spacing:-.025em;font-variant-numeric:tabular-nums"></input>
+              </label>
+              <span id="sq-dica" style="display:inline-flex;align-items:center;gap:6px;margin-top:-4px;font-size:14px;color:{{ dicaCor }}"><sc-if value="{{ erro }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/info.svg) center/16px 16px no-repeat;mask:url(icones/preenchido/info.svg) center/16px 16px no-repeat"></span></sc-if>{{ dica }}</span>
+              <div style="display:flex;gap:var(--s2);{{ rapidoBox }}">
+                <sc-for list="{{ rapidos }}" as="q" hint-placeholder-count="4">
+                  <button type="button" onClick="{{ q.onClick }}" aria-pressed="{{ q.on }}" style="flex:none;height:38px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ q.bg }};color:{{ q.fg }};font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .16s;--hov:{{ q.hover }}" style-hover="background:var(--hov)">{{ q.label }}</button>
+                </sc-for>
+              </div>
+            </section>
+
+            <!-- para onde: uma conta por linha, a escolhida com anel azul -->
+            <section data-rv=".06" aria-labelledby="sq-dest" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+              <h2 id="sq-dest" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Para onde vai</h2>
+              <div role="radiogroup" aria-labelledby="sq-dest" style="display:flex;flex-direction:column;gap:var(--s3)">
+                <sc-for list="{{ contas }}" as="c" hint-placeholder-count="2">
+                  <button type="button" role="radio" aria-checked="{{ c.on }}" onClick="{{ c.onClick }}" style="display:flex;align-items:center;gap:var(--s4);width:100%;padding:var(--s4);border:0;border-radius:var(--r-md);background:{{ c.bg }};box-shadow:{{ c.ring }};text-align:left;cursor:pointer;transition:background .16s,box-shadow .16s;--hov:{{ c.hover }}" style-hover="background:var(--hov)">
+                    <span aria-hidden="true" style="width:44px;height:44px;flex:none;border-radius:var(--r-md);display:grid;place-items:center;background:{{ c.icBg }};color:{{ c.icFg }}"><span style="width:22px;height:22px;background:currentColor;-webkit-mask:url(icones/preenchido/building-2.svg) center/22px 22px no-repeat;mask:url(icones/preenchido/building-2.svg) center/22px 22px no-repeat"></span></span>
+                    <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                      <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--s2)"><span style="font-size:16px;font-weight:500;color:var(--ink)">{{ c.banco }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 var(--s2) 0 6px;border-radius:var(--r-sm);font-size:12px;white-space:nowrap;background:{{ c.tagBg }};color:{{ c.tagFg }}"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ c.tagIc }};mask:{{ c.tagIc }}"></span>{{ c.tag }}</span></span>
+                      <span style="font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere">{{ c.conta }}</span>
+                    </span>
+                    <span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:50%;box-shadow:{{ c.dotRing }};display:grid;place-items:center;transition:box-shadow .16s"><span style="width:10px;height:10px;border-radius:50%;background:var(--on-accent,#FFFFFF);opacity:{{ c.dotOp }};transition:opacity .16s"></span></span>
+                  </button>
+                </sc-for>
+              </div>
+            </section>
+
+            <!-- saque automático: toda segunda, o saldo inteiro vai para a conta principal -->
+            <section data-rv=".12" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5) var(--s6);display:flex;align-items:center;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+              <span aria-hidden="true" style="width:44px;height:44px;flex:none;border-radius:var(--r-md);display:grid;place-items:center;background:var(--new-bg);color:var(--blue-h)"><span style="width:22px;height:22px;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/22px 22px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/22px 22px no-repeat"></span></span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span id="sq-auto" style="font-size:16px;font-weight:500;color:var(--ink)">Saque automático</span><span style="font-size:14px;color:var(--muted);text-wrap:pretty">{{ autoTexto }}</span></span>
+              <button type="button" role="switch" data-tg="48" aria-checked="{{ autoOn }}" aria-labelledby="sq-auto" onClick="{{ toggleAuto }}" style="flex:none;border:0;cursor:pointer"><span data-tg-knob=""></span></button>
+            </section>
+          </div>
+
+          <!-- resumo: fica preso ao rolar no computador -->
+          <aside data-rv=".08" aria-labelledby="sq-resumo" style="position:{{ resumoPos }};top:{{ resumoTop }};background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+            <h2 id="sq-resumo" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Resumo</h2>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{ resumo }}" as="l" hint-placeholder-count="4">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);padding:var(--s3) 0;border-top:{{ l.fio }};font-size:15px"><span style="color:var(--muted);flex:none">{{ l.k }}</span><span style="color:{{ l.cor }};font-weight:{{ l.peso }};text-align:right;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere">{{ l.v }}</span></div>
+              </sc-for>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);padding:var(--s4) 0 0;border-top:1px solid var(--line)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Você recebe</span><span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums">{{ recebeTxt }}</span></div>
+            </div>
+            <button type="button" onClick="{{ abrirConfirma }}" aria-disabled="{{ bloqueado }}" style="height:52px;margin-top:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:{{ btnCursor }};opacity:{{ btnOp }};transition:background var(--t-micro),opacity .16s" style-hover="background:{{ btnHover }}">{{ btnTexto }}</button>
+            <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/shield-check.svg) center/16px 16px no-repeat;mask:url(icones/preenchido/shield-check.svg) center/16px 16px no-repeat"></span>Só para contas no CNPJ da clínica.</span>
+          </aside>
+        </div>
+      </sc-if>
+
+      <!-- últimos saques -->
+      <section data-rv="" aria-labelledby="sq-hist" style="display:flex;flex-direction:column;gap:var(--s4)">
+        <h2 id="sq-hist" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Últimos saques</h2>
+        <sc-if value="{{ largo }}" hint-placeholder-val="{{ true }}">
+          <div data-fim-linha="1" style="--fim:var(--s2);background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+            <div style="display:grid;grid-template-columns:{{ histCols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
+              <span>Data</span><span>Destino</span><span style="text-align:center">Origem</span><span style="text-align:center">Estado</span><span style="text-align:right">Valor</span>
+            </div>
+            <sc-for list="{{ hist }}" as="h" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:{{ histCols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--text);transition:background .16s" style-hover="background:var(--hover-linha)">
+                <span style="font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap">{{ h.data }}</span>
+                <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.banco }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.conta }}</span></span>
+                <span style="text-align:center;color:var(--muted);white-space:nowrap">{{ h.origem }}</span>
+                <span style="text-align:center"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ h.bg }};color:{{ h.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ h.estado }}</span></span>
+                <span style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);font-weight:500">{{ h.valor }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ estreito }}" hint-placeholder-val="{{ false }}">
+          <div data-fim-linha="1" style="--fim:var(--s2);background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+            <sc-for list="{{ hist }}" as="h" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s4) var(--s5);border-top:{{ h.fio }};transition:background .16s" style-hover="background:var(--hover-linha)">
+                <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.banco }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.data }} · {{ h.origem }}</span></span>
+                <span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none"><span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap">{{ h.valor }}</span><span data-badge="" style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 var(--s2) 0 var(--bpl,var(--s2));border-radius:var(--r-sm);font-size:12px;font-weight:500;white-space:nowrap;background:{{ h.bg }};color:{{ h.fg }}" style-before="content:'';display:var(--bd,none);width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/14px 14px no-repeat;mask:var(--bi) center/14px 14px no-repeat">{{ h.estado }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </section>
+    </main>
+  </div>
+
+  <!-- confirmação -->
+  <sc-if value="{{ confirma }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ fecharConfirma }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div data-dlg="" onClick="{{ parar }}" role="alertdialog" aria-modal="true" aria-labelledby="sq-conf-t" aria-describedby="sq-conf-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+        <span id="sq-conf-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Confirmar saque de {{ valorFmt }}</span>
+        <span id="sq-conf-d" style="font-size:15px;color:var(--text);text-wrap:pretty">{{ confTexto }}</span>
+        <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s2)">
+          <button type="button" data-cancel="" onClick="{{ fecharConfirma }}" style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer">Voltar</button>
+          <button type="button" onClick="{{ confirmar }}" style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer">Confirmar saque</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+const SALDO_INICIAL = 4892000; // centavos
+const MINIMO = 1000;
+// contas no CNPJ da clínica: Pix cai na hora e é grátis; TED no próximo dia útil, com tarifa
+const CONTAS = [
+  { banco: 'Itaú Unibanco', conta: 'Ag. 0341 · CC 45.217-3 · Conta principal', tipo: 'Pix', tag: 'Pix, na hora', tarifa: 0, chega: 'Na hora' },
+  { banco: 'Banco do Brasil', conta: 'Ag. 1234-5 · CC 98.765-0', tipo: 'TED', tag: 'TED, 1 dia útil', tarifa: 390, chega: 'Segunda, 23/11' }
+];
+const SAQUES = [
+  ['16/11 · 08:00', 0, 'Automático', 1234000, 'Concluído'],
+  ['09/11 · 08:00', 0, 'Automático', 1098050, 'Concluído'],
+  ['05/11 · 14:22', 1, 'Dra. Helena Prado', 300000, 'Concluído'],
+  ['02/11 · 08:00', 0, 'Automático', 987520, 'Concluído']
+];
+const EST = { 'Concluído': ['var(--ok-bg)', 'var(--ok-text)'], 'Em processamento': ['var(--new-bg)', 'var(--blue-h)'], 'Agendado': ['var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'] };
+const PIX = 'url(icones/pix.png?v=1) center/13px 13px no-repeat';
+const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const num = c => (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, centavos: 0, conta: 0, confirma: false, feito: null, auto: true, saques: SAQUES, saldo: SALDO_INICIAL };
+  componentDidMount() {
+    document.addEventListener('keydown', this.onMenuKey); this.syncMenu();
+    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
+    window.addEventListener('resize', this.onResize);
+    this.ro = new ResizeObserver(this.onResize);
+    this.ro.observe(document.documentElement);
+    this.onResize();
+    import('./motion.js?v=20261122b').then(m => {
+      this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion });
+    }).catch(() => {});
+  }
+  // menu do telefone: Esc fecha, trava a rolagem do corpo, foco entra no menu e volta ao hambúrguer, aria-expanded no gatilho
+  onMenuKey = e => { if (e.key !== 'Escape') return; if (this.state.confirma) this.setState({ confirma: false }); else if (this.state.menuOpen) this.setState({ menuOpen: false }); };
+  syncMenu() {
+    const open = !!this.state.menuOpen;
+    const btn = document.querySelector('button[aria-label="Abrir menu"],button[aria-label="Fechar menu"]');
+    if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-controls', 'menu-movel'); }
+    if (open !== !!this._menuWas) {
+      document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+      if (open) requestAnimationFrame(() => { const f = document.querySelector('#menu-movel a[href], #menu-movel button'); f && f.focus(); });
+      else if (btn && document.getElementById('menu-movel') == null && (!document.activeElement || document.activeElement === document.body)) btn.focus();
+    }
+    this._menuWas = open;
+  }
+  componentDidUpdate() { this.syncMenu(); }
+  componentWillUnmount() {
+    document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
+    window.removeEventListener('resize', this.onResize);
+    this.ro && this.ro.disconnect();
+    this.motion && this.motion.destroy();
+  }
+  renderVals() {
+    const { w, menuOpen, centavos, conta, confirma, feito, auto, saques, saldo } = this.state;
+    const SALDO = saldo;
+    const isMobile = w < 768;
+    const largoGrid = w >= 1100;
+    const c = CONTAS[conta];
+    const recebe = Math.max(0, centavos - c.tarifa);
+    const acima = centavos > SALDO, pouco = centavos > 0 && centavos < MINIMO;
+    const erro = acima || pouco;
+    const ok = centavos >= MINIMO && !acima;
+    const rapidos = [[100000, 'R$ 1.000'], [500000, 'R$ 5.000'], [1000000, 'R$ 10.000'], [SALDO, 'Tudo']];
+    const setValor = v => this.setState({ centavos: Math.min(v, 999999999) });
+    return {
+      rootRef: this.rootRef,
+      isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
+      collapsed: !!this.props.collapsed,
+      mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      form: !feito, feito: !!feito,
+      cols: largoGrid ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
+      resumoPos: largoGrid ? 'sticky' : 'static', resumoTop: largoGrid ? '88px' : 'auto',
+      saldoTxt: brl(SALDO),
+      campoH: isMobile ? '64px' : '76px', rsFs: isMobile ? '22px' : '26px', valorFs: isMobile ? '30px' : '38px',
+      valorTxt: num(centavos), valorCor: centavos ? 'var(--ink)' : 'var(--muted)',
+      invalido: erro ? 'true' : 'false',
+      campoRing: erro ? 'inset 0 0 0 2px var(--danger)' : 'none',
+      // dígitos entram como centavos: digitar 1, 5, 0, 0, 0 dá 150,00
+      onValor: e => { const d = String(e.target.value || '').replace(/\D/g, '').replace(/^0+/, ''); setValor(d ? parseInt(d.slice(0, 11), 10) : 0); },
+      fimCursor: e => { const i = e.target; requestAnimationFrame(() => { try { i.setSelectionRange(i.value.length, i.value.length); } catch (x) {} }); },
+      erro, dica: acima ? 'Acima do saldo disponível de ' + brl(SALDO) + '.' : pouco ? 'O saque mínimo é de ' + brl(MINIMO) + '.' : centavos ? 'Fica ' + brl(SALDO - centavos) + ' de saldo depois do saque.' : 'Mínimo de ' + brl(MINIMO) + '.',
+      dicaCor: erro ? 'var(--danger-text)' : 'var(--muted)',
+      rapidoBox: isMobile ? 'flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--s6));padding:0 var(--s6);scroll-padding:0 var(--s6)' : 'flex-wrap:wrap',
+      rapidos: rapidos.map(([v, label]) => { const on = centavos === v; return { label, on: on ? 'true' : 'false', bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--ink)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => setValor(v) }; }),
+      contas: CONTAS.map((x, i) => { const on = i === conta; return {
+        banco: x.banco, conta: x.conta, tag: x.tag, on: on ? 'true' : 'false',
+        bg: on ? 'color-mix(in oklab, var(--surface), var(--blue) 4%)' : 'var(--surface)', hover: on ? 'color-mix(in oklab, var(--surface), var(--blue) 4%)' : 'var(--hover-linha)',
+        ring: on ? 'inset 0 0 0 2px var(--blue)' : 'inset 0 0 0 1px var(--line)',
+        icBg: on ? 'var(--new-bg)' : 'var(--ice)', icFg: on ? 'var(--blue-h)' : 'var(--muted)',
+        tagBg: x.tipo === 'Pix' ? 'var(--ok-bg)' : 'var(--ice)', tagFg: x.tipo === 'Pix' ? 'var(--ok-text)' : 'var(--muted)',
+        tagIc: x.tipo === 'Pix' ? PIX : 'url(icones/preenchido/clock.svg) center/14px 14px no-repeat',
+        dotRing: on ? 'inset 0 0 0 11px var(--blue)' : 'inset 0 0 0 1.5px var(--chk-borda,#C8CEDB)', dotOp: on ? 1 : 0,
+        onClick: () => this.setState({ conta: i })
+      }; }),
+      autoOn: auto ? 'true' : 'false', toggleAuto: () => this.setState(s => ({ auto: !s.auto })),
+      autoTexto: auto ? 'Toda segunda, o saldo disponível vai inteiro para o Itaú. O próximo é na segunda, 23/11.' : 'Desligado. O saldo fica no Kyon Pay até você sacar.',
+      resumo: [
+        { k: 'Valor do saque', v: brl(centavos), cor: 'var(--ink)', peso: 500, fio: '0' },
+        { k: 'Tarifa', v: c.tarifa ? '− ' + brl(c.tarifa) : 'Grátis', cor: c.tarifa ? 'var(--text)' : 'var(--ok-text)', peso: c.tarifa ? 400 : 500, fio: '1px solid var(--line)' },
+        { k: 'Destino', v: c.banco + ' · ' + c.tipo, cor: 'var(--text)', peso: 400, fio: '1px solid var(--line)' },
+        { k: 'Chega', v: c.chega, cor: 'var(--text)', peso: 400, fio: '1px solid var(--line)' }
+      ],
+      recebeTxt: brl(recebe),
+      bloqueado: ok ? 'false' : 'true', btnOp: ok ? 1 : .45, btnCursor: ok ? 'pointer' : 'not-allowed', btnHover: ok ? 'var(--blue-h)' : 'var(--blue)',
+      btnTexto: ok ? 'Sacar ' + brl(centavos) : 'Sacar',
+      abrirConfirma: () => { if (ok) this.setState({ confirma: true }); },
+      confirma, valorFmt: brl(centavos),
+      confTexto: brl(recebe) + ' vão para o ' + c.banco + ' (' + c.conta.replace(' · Conta principal', '') + ') por ' + c.tipo + (c.tarifa ? ', com tarifa de ' + brl(c.tarifa) : ', sem tarifa') + '. ' + (c.tipo === 'Pix' ? 'Cai na hora.' : 'Cai na segunda, 23/11.'),
+      fecharConfirma: () => this.setState({ confirma: false }),
+      parar: e => e.stopPropagation(),
+      confirmar: () => this.setState(s => ({ confirma: false, saldo: s.saldo - s.centavos, feito: { v: recebe, conta, prot: 'SQ-' + String(Date.now()).slice(-8) }, centavos: 0, saques: [['Agora', conta, 'Dra. Helena Prado', recebe, CONTAS[conta].tipo === 'Pix' ? 'Concluído' : 'Agendado'], ...s.saques] })),
+      feitoTexto: feito ? brl(feito.v) + ' a caminho do ' + CONTAS[feito.conta].banco + '. ' + (CONTAS[feito.conta].tipo === 'Pix' ? 'Pelo Pix, cai em instantes.' : 'Pela TED, cai na segunda, 23/11.') : '',
+      protocolo: feito ? feito.prot : '',
+      feitoBtnFlex: isMobile ? '1 1 100%' : '0 0 auto',
+      outro: () => this.setState({ feito: null }),
+      largo: w >= 900, estreito: w < 900,
+      histCols: '120px minmax(0,1.4fr) minmax(0,1fr) 150px 130px',
+      hist: saques.map(([data, ci, origem, v, estado], i) => ({ data, banco: CONTAS[ci].banco + ' · ' + CONTAS[ci].tipo, conta: CONTAS[ci].conta.replace(' · Conta principal', ''), origem, valor: brl(v), estado, bg: EST[estado][0], fg: EST[estado][1], fio: i ? '1px solid var(--line)' : '0' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

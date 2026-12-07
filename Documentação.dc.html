@@ -48,7 +48,7 @@ a:hover{color:var(--blue-h)}
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 </helmet>
 <div data-motion-root="" style="min-height:100svh;display:flex;flex-direction:column;background:var(--ice)">
-  <header style="position:sticky;top:0;z-index:var(--z-topbar,10);height:64px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:0 var(--s4) 0 var(--s5)">
+  <header style="position:relative;z-index:var(--z-topbar,10);height:64px;box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--fio-casca, #E0E3EA);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:0 var(--s4) 0 var(--s5)">
     <span style="display:flex;align-items:center;gap:var(--s3);min-width:0"><a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="display:flex"><img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="Kyon Med" width="153" height="26" loading="eager" fetchpriority="high" style="display:block;width:153px;height:26px"></img></a><span aria-hidden="true" style="display:{{ hdrLabel }};width:1px;height:24px;background:var(--line)"></span><span style="display:{{ hdrLabel }};font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Documentação</span></span>
     <a href="Dashboard Clínica.dc.html" aria-label="Voltar ao app" style="flex:none;height:42px;min-width:42px;padding:{{ backPad }};display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent);font-size:15px;font-weight:500;white-space:nowrap;transition:background .16s" style-hover="background:var(--blue-h)" style-active="background:var(--blue-h);transform:scale(.97)"><span aria-hidden="true" style="flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/16px 16px no-repeat;mask:url(icones/arrow-left.svg) center/16px 16px no-repeat"></span><span style="display:{{ backLabel }}">Voltar ao app</span></a>
   </header>
@@ -108,7 +108,7 @@ const ART = [
 ];
 // ilustração de cada passo (ilustracoes/docs, claro e escuro) e badge da categoria: ícone cheio e tinta
 const ILU = { 'Tela de conexão do WhatsApp com o código': 'conexao-whatsapp', 'Configuração do agente, bloco O que ele sabe': 'agente-sabe', 'Fila de Atendimentos': 'fila-atendimentos', 'Agenda com consulta do tipo Teleconsulta': 'agenda-teleconsulta', 'Sala de telemedicina com prontuário lateral': 'sala-telemedicina', 'Termo de consentimento na tela do paciente': 'termo-consentimento' };
-const CAT = { 'Automação e IA': ['brilhos', 'var(--new-bg)', 'var(--blue-h)'], 'Atendimento': ['stethoscope', 'var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'] };
+const CAT = { 'Automação e IA': ['brilhos', 'var(--new-bg)', 'var(--blue-h)'], 'Atendimento': ['estrela-medica', 'var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'] };
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, art: 0 };
   componentDidMount() {
