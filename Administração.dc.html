@@ -211,7 +211,7 @@ a:hover{color:var(--blue-h)}
           </div>
           <div style="position:relative">
           <div onScroll="{{ onPermScroll }}" style="overflow-x:auto;overscroll-behavior-x:contain">
-            <div style="min-width:{{ permMin }}">
+            <div style="min-width:{{ permMin }};width:max-content;min-width:100%">
               <div style="display:grid;grid-template-columns:{{ permCols }};gap:var(--s2);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
                 <span>Permissão</span>
                 <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><span style="display:flex;justify-content:center"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 7px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url({{ r.ic }}) center/14px 14px no-repeat;mask:url({{ r.ic }}) center/14px 14px no-repeat"></span>{{ r.nome }}</span></span></sc-for>
@@ -222,7 +222,7 @@ a:hover{color:var(--blue-h)}
                 </sc-if>
                 <sc-if value="{{ p.isRow }}" hint-placeholder-val="{{ true }}">
                   <div style="display:grid;grid-template-columns:{{ permCols }};gap:var(--s2);align-items:center;min-height:48px;padding:0 var(--s6);transition:background .16s" style-hover="background:var(--ice)">
-                    <span style="font-size:15px;color:var(--text)">{{ p.label }}</span>
+                    <span style="font-size:{{ permFs }};white-space:{{ permWs }};color:var(--text)">{{ p.label }}</span>
                     <sc-for list="{{ p.cells }}" as="c" hint-placeholder-count="4">
                       <span style="display:flex;justify-content:center">
                         <button type="button" role="checkbox" aria-checked="{{ c.on }}" aria-label="{{ c.aria }}" onClick="{{ c.onClick }}" style="width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:var(--r-sm);background:{{ c.bg }};box-shadow:{{ c.ring }};cursor:pointer;transition:background .16s">
@@ -429,7 +429,7 @@ class Component extends DCLogic {
       roles: ROLES.map((nome, i) => ({ nome, ic: `icones/preenchido/${ROLE_IC[i]}.svg?v=2` })),
       permFadeL: isMobile && this.state.permL ? 1 : 0, permFadeR: isMobile && !this.state.permEnd ? 1 : 0,
       onPermScroll: e => { const el = e.currentTarget, l = el.scrollLeft > 4, end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4; if (l !== !!this.state.permL || end !== !!this.state.permEnd) this.setState({ permL: l, permEnd: end }); },
-      permCols: isMobile ? 'minmax(196px,1fr) repeat(4,112px)' : 'minmax(220px,1fr) repeat(4,112px)', permMin: isMobile ? '700px' : '740px',
+      permCols: isMobile ? 'max-content repeat(4,104px)' : 'minmax(220px,1fr) repeat(4,112px)', permMin: isMobile ? '0' : '740px', permGap: isMobile ? '4px' : 'var(--s2)', permPadX: isMobile ? '20px' : 'var(--s6)', permFs: isMobile ? '14px' : '15px', permWs: isMobile ? 'nowrap' : 'normal',
       senhaTxt: isMobile ? 'Senha cifrada, usada só para assinar' : 'A senha fica cifrada e só é usada para assinar', senhaFs: '13px',
       perms: PERMS.map(p => p[0] === 'g'
         ? { isGroup: true, isRow: false, label: p[1], ic: GRUPO_IC[p[1]] === 'wa' ? 'icones/whatsapp.png' : `icones/preenchido/${GRUPO_IC[p[1]]}.svg?v=2`, cells: [] }
