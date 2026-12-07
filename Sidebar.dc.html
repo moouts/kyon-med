@@ -620,7 +620,7 @@ class Component extends DCLogic {
     const settled = full || sheetNav || demo === 'aberta' || (demo == null && s.open && s.settled);
     const edit = full && (P.edit ?? s.edit);
     const z = full
-      ? { itemH: '52px', fs: '17px', isz: '22px', headH: '48px', headFs: '20px', headFw: 600, headFg: 'var(--ink)', chev: '20px' }
+      ? { itemH: '52px', fs: '17px', isz: '22px', headH: '48px', headFs: '20px', headFw: 600, headFg: 'color-mix(in oklab, var(--ink) 58%, var(--muted))', chev: '20px' }
       : { itemH: '44px', fs: '15px', isz: '20px', headH: '32px', headFs: '13px', headFw: 500, headFg: 'var(--muted)', chev: '16px' };
     const rowH = parseInt(z.itemH) + 2;
     const cat = this.catalog(), pins = this.pins().filter(id => cat[id]);
