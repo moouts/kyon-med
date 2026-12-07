@@ -270,19 +270,18 @@ input[type="checkbox"]:disabled{opacity:.5;cursor:default}
 div:has(> .sc-host > [data-kyon-shell="topbar"]){position:relative!important;top:auto!important}
 /* folha do menu: vidro por cima da tela (o fundo vem do painel da Sidebar), até o rodapé, já que a barra de abas sai;
    com ela aberta o topo volta a ficar preso no alto, no mesmo vidro e sem o fio de baixo (Topbar: topoBg/topoFio), com o X que fecha */
-#menu-movel,[data-menu-dialog]{background:transparent!important;border-right:0!important;bottom:0!important}
+/* em todas as larguras a folha cobre a tela inteira, como no celular (o right em clamp das telas, que fazia o painel de 380px, fica sem efeito) */
+#menu-movel,[data-menu-dialog]{background:transparent!important;border-right:0!important;bottom:0!important;right:0!important}
 html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has([data-menu-dialog]) div:has(> .sc-host > [data-kyon-shell="topbar"]){position:sticky!important;top:0!important}
 /* Rede Neural no tablet/iPad e nos apps: o topo flutua por cima da conversa e sobe com ela (--ia-topo-y, no Medical AI); com o menu aberto volta a 0 */
 html [data-topo-rola="true"][data-sem-topo]:has(> .sc-host > [data-kyon-shell="topbar"]){position:absolute!important;top:calc(-1 * var(--ia-topo-y, 0px))!important}
 /* a trava de rolagem do menu vale só no html: overflow no body também faria dele um contêiner de rolagem e o topo (sticky) não grudaria com a página rolada */
 html:has(#menu-movel) body,html:has([data-menu-dialog]) body{overflow:visible!important}
-/* entrada da folha: o painel de vidro desce e acende (celular) ou desliza da esquerda (a partir de 768px), e os grupos do menu entram em cascata.
+/* entrada da folha: o painel de vidro desce e acende (em todas as larguras), e os grupos do menu entram em cascata.
    A animação vai no próprio painel de vidro ([data-sb-vidro]): opacidade num ancestral cortaria o desfoque durante a entrada. */
 @keyframes kyon-folha-desce{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-@keyframes kyon-folha-lado{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @keyframes kyon-folha-item{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 :is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{animation:kyon-folha-desce .36s cubic-bezier(.32,.72,0,1) both}
-@media (min-width:768px){:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{animation-name:kyon-folha-lado;animation-duration:.4s}}
 :is(#menu-movel,[data-menu-dialog]) nav > *{animation:kyon-folha-item .42s cubic-bezier(.32,.72,0,1) both}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(1){animation-delay:.04s}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(2){animation-delay:.08s}
@@ -346,16 +345,11 @@ html[style*="--abas"] body,html[style*="--abas"] #dc-root,html[style*="--abas"] 
 /* folha do Menu: item atual e hover também em tinta translúcida, nunca o azul chapado */
 :is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{--ice:var(--sb-hover);--new-bg:var(--sb-atual)}
 /* celular: a folha é um vidro só, do alto da tela ao rodapé; o topo fica por cima dela, transparente, sem a camada própria e sem fio embaixo */
-/* tablet/iPad e apps (a partir de 768px): o painel de 380px também sobe por baixo do topo até o alto da tela, como no celular;
-   o vidro próprio do topo só cobre o que fica à direita do painel (sobre o painel vale o vidro dele, um só) */
+/* o painel sobe por baixo do topo até o alto da tela (celular, tablet/iPad e apps) */
 :is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{margin-top:-64px;padding-top:64px}
 html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has([data-menu-dialog]) div:has(> .sc-host > [data-kyon-shell="topbar"]){z-index:calc(var(--z-sheet,50) + 1)!important}
-@media (max-width:767px){
-  [data-topo-vidro="true"]::before{opacity:0!important}
-}
-@media (min-width:768px){
-  [data-topo-vidro="true"]::before{left:380px}
-}
+/* a folha é um vidro só em todas as larguras: o topo fica por cima dela, transparente, sem a camada própria */
+[data-topo-vidro="true"]::before{opacity:0!important}
 html.kyon-sk-entrada.motion-ok :is([data-rv],[data-tfa],[data-tx]):not(.is-on){translate:none!important}
 /* Marcador do runtime (support.js) para componente importado que ainda não chegou: sem a caixa cinza de borda escura,
    no visual do esqueleto. Topo e barra lateral nascem na cor deles, com o fio claro. */

@@ -838,8 +838,8 @@ class Component extends DCLogic {
       editMask: edit ? SOL('circle-check') : LIN('square-pen'), editFg: edit ? 'var(--blue)' : 'var(--muted)', editW: edit ? 600 : 400,
       onLogout: () => P.onLogout && P.onLogout(),
       sairMask: LINE('log-out'),
-      // celular (< 768px): o seletor rola com a lista, abaixo de Integrações; tablet e apps: fixo acima do Sair
-      temaLista: full && !demo && window.innerWidth < 768, temaSel: full && !demo && window.innerWidth >= 768,
+      // folha do menu (celular, tablet/iPad e apps, sempre em tela inteira): o seletor rola com a lista, abaixo de Integrações
+      temaLista: full && !demo, temaSel: false,
       temaX: this.state.tema === 'escuro' ? 'translateX(calc(100% + 2px))' : 'translateX(0)',
       temas: [['claro','Modo claro','sun'],['escuro','Modo escuro','moon']].map(([k, label, ic]) => {
         const on = this.state.tema === k;
