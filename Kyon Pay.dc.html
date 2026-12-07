@@ -109,9 +109,10 @@ a:hover{color:var(--blue-h)}
       <section data-rv="" style="display:flex;flex-direction:column;gap:var(--s4)">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Transações</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+          <!-- celular: filtros numa linha só, rolando de lado e cortados pelas bordas da tela -->
+          <div style="display:flex;gap:var(--s2);{{ filtBox }}">
             <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
-              <button onClick="{{ f.onClick }}" style="height:36px;padding:0 var(--s4) 0 var(--s3);display:inline-flex;align-items:center;gap:6px;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
+              <button onClick="{{ f.onClick }}" style="flex:none;height:36px;padding:0 var(--s4) 0 var(--s3);display:inline-flex;align-items:center;gap:6px;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
             </sc-for>
           </div>
         </div>
@@ -265,6 +266,7 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       k1: money(48920), k2: money(12480), k3: money(3870),
+      filtBox: isMobile ? 'flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding:0 20px' : 'flex-wrap:wrap',
       filters: FILTERS.map(([k, label, ic]) => ({ label, mask: 'url(icones/' + ic + '.svg) center/16px 16px no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
       txCols: '112px minmax(0,1.6fr) minmax(0,1fr) 108px 100px 84px 100px',
       txs: TX.filter(r => filter === 'todas' || GROUP(r[3]) === filter).map(([date, patient, desc, method, state, gross]) => {
