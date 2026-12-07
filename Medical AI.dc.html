@@ -226,11 +226,11 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-if>
 
-            <form data-ia-vidro="" onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:6px;border-radius:var(--r-card);border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
+            <form data-ia-vidro="" onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:4px;border-radius:var(--r-card);border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
               <button type="button" onClick="{{ openMention }}" aria-label="Mencionar paciente" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">@</button>
               <button type="button" onClick="{{ openPalette }}" aria-label="Comandos" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">/</button>
-              <input enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ phCaixa }}" style="flex:1;min-width:0;height:42px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
-              <button type="submit" aria-label="Enviar" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
+              <input enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ phCaixa }}" style="flex:1;min-width:0;height:40px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
+              <button type="submit" aria-label="Enviar" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
                 <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/arrow-up.svg) center/20px 20px no-repeat;mask:url(icones/arrow-up.svg) center/20px 20px no-repeat"></span>
               </button>
             </form>
@@ -422,7 +422,7 @@ class Component extends DCLogic {
       openHistory: () => { if (histFixo) { try { localStorage.removeItem('kyon-ia-hist'); } catch (e) {} this.setState({ histMin: false }); } else this.setState({ histOpen: true }); }, closeHistory: () => this.setState({ histOpen: false }),
       sidePad: isMobile ? '16px' : '32px', bottomPad: isMobile ? '16px' : '24px',
       // a conversa rola por baixo da caixa e das sugestões (vidro por cima): folga para a última mensagem sair de baixo delas
-      msgPadB: isMobile ? '146px' : '154px',
+      msgPadB: isMobile ? '140px' : '148px',
       // celular: @ e / mais estreitos e o texto da caixa curto, para caber inteiro (com o "@")
       formGap: isMobile ? '4px' : 'var(--s2)', tokW: isMobile ? '34px' : '40px',
       phCaixa: isMobile ? 'Pergunte ou use @' : 'Pergunte, mencione @paciente ou use /comando',
