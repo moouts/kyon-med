@@ -248,9 +248,9 @@ a:hover{color:var(--blue-h)}
                 <div style="flex:1 1 260px;display:flex;flex-direction:column;line-height:1.4;min-width:0">
                   <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ it.name }}</span>
                   <span style="font-size:13px;color:{{ it.metaFg }};white-space:{{ it.metaWs }}">{{ it.meta }}</span>
-                  <sc-if value="{{ it.chip }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:6px;max-width:100%;height:26px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/messages-square.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/messages-square.svg?v=2) center/16px 16px no-repeat"></span>{{ it.chip }}</span></sc-if>
+                  <sc-if value="{{ it.chip }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:6px;max-width:100%;height:26px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ it.chipMask }};mask:{{ it.chipMask }}"></span>{{ it.chip }}</span></sc-if>
                 </div>
-                <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ it.bg }};color:{{ it.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ it.state }}</span>
+                <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ it.bg }};color:{{ it.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ it.state }}</span>
                 <button type="button" onClick="{{ it.onClick }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">{{ it.action }}</button>
               </div>
             </sc-for>
@@ -294,11 +294,11 @@ const PERMS = [
   ['g','Administração'],['ad-perm','Alterar permissões e usuários',[0,0,0,1]]
 ];
 const INTEG = [
-  ['whatsapp','WhatsApp Business','Número (11) 3051-8820','ok','wa','var(--whats)','1.204 conversas em novembro'],
+  ['whatsapp','WhatsApp Business','Número (11) 3051-8820','ok','wa','var(--whats)','1.204 conversas em novembro','messages-square'],
   ['gcal','Google Agenda','Sincroniza a agenda de 4 profissionais','ok','calendar-sync','var(--muted)'],
   ['tiss','Operadoras via TISS 4.01','Unimed, Bradesco, SulAmérica e Amil','ok','receipt-text','var(--muted)'],
   ['lab','Laboratório de análises','Recebe resultados direto no prontuário','err','flask-conical','var(--muted)'],
-  ['nfse','Nota fiscal de serviço','Prefeitura de São Paulo · emissão automática','off','file-text','var(--muted)'],
+  ['nfse','Nota fiscal de serviço','Prefeitura de São Paulo','off','file-text','var(--muted)','Emissão automática','zap'],
   ['conta','Exportação para contabilidade','Arquivo mensal para o escritório contábil','off','file-spreadsheet','var(--muted)']
 ];
 // permissão que depende de outra: marcar a de cima marca a base; desmarcar a base desmarca a de cima
@@ -434,9 +434,9 @@ class Component extends DCLogic {
       perms: PERMS.map(p => p[0] === 'g'
         ? { isGroup: true, isRow: false, label: p[1], ic: GRUPO_IC[p[1]] === 'wa' ? 'icones/whatsapp.png' : `icones/preenchido/${GRUPO_IC[p[1]]}.svg?v=2`, cells: [] }
         : { isGroup: false, isRow: true, label: p[1], cells: perms[p[0]].map((v, ri) => ({ on: !!v, aria: `${p[1]} · ${ROLES[ri]}`, bg: v ? 'var(--blue)' : 'var(--surface)', ring: v ? 'none' : 'inset 0 0 0 1.5px var(--hair)', op: v ? 1 : 0, onClick: () => this.togglePerm(p[0], ri) })) }),
-      integrations: INTEG.map(([k, name, meta, , icon, color, chip], i) => {
+      integrations: INTEG.map(([k, name, meta, , icon, color, chip, chipIc], i) => {
         const st = IST[integ[k]];
-        return { name, chip: chip || '', meta: integ[k] === 'err' ? 'Credencial expirou em 17/11.\nResultados novos não estão chegando.' : meta, metaWs: isMobile ? 'pre-line' : 'normal', metaFg: integ[k] === 'err' ? 'var(--danger-text)' : 'var(--muted)', state: st[0], bg: st[1], fg: st[2], action: st[3], mask: I(icon), iconColor: color, border: i ? '1px solid var(--line)' : '0', onClick: () => integ[k] !== 'ok' && this.setState(s => ({ integ: { ...s.integ, [k]: 'ok' } })) };
+        return { name, chip: chip || '', chipMask: `url(${chipIc === 'zap' ? 'icones/zap.svg' : `icones/preenchido/${chipIc}.svg?v=2`}) center/16px 16px no-repeat`, meta: integ[k] === 'err' ? 'Credencial expirou em 17/11.\nResultados novos não estão chegando.' : meta, metaWs: isMobile ? 'pre-line' : 'normal', metaFg: integ[k] === 'err' ? 'var(--danger-text)' : 'var(--muted)', state: st[0], bg: st[1], fg: st[2], action: st[3], mask: I(icon), iconColor: color, border: i ? '1px solid var(--line)' : '0', onClick: () => integ[k] !== 'ok' && this.setState(s => ({ integ: { ...s.integ, [k]: 'ok' } })) };
       })
     };
   }

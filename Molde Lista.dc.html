@@ -80,7 +80,7 @@ a:hover{color:var(--blue-h)}
   </sc-if>
 
   <sc-if value="{{ hasTabs }}" hint-placeholder-val="{{ false }}">
-    <div role="tablist" style="display:flex;gap:var(--s1);border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none">
+    <div role="tablist" style="display:flex;gap:var(--s1);border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none;{{ tabsBox }}">
       <sc-for list="{{ tabsV }}" as="tb" hint-placeholder-count="2">
         <button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.onClick }}" style="flex:none;min-height:48px;padding:var(--s2) var(--s4);border:0;background:transparent;cursor:pointer;font-size:16px;font-weight:500;color:{{ tb.color }};box-shadow:{{ tb.line }};transition:color var(--t-micro),box-shadow .22s var(--e-soft)">{{ tb.label }}</button>
       </sc-for>
@@ -436,6 +436,7 @@ class Component extends DCLogic {
       emptyTitle: (p.empty && p.empty.title) || '', hasIllus: !!p.illus, illusSrc: 'ilustracoes/' + (p.illus || '') + '.svg', illusSize: narrow ? '120px' : '160px', emptyText: (p.empty && p.empty.text) || '', emptyCta: (p.empty && p.empty.cta) || p.primary || '',
       templates: (p.empty && p.empty.templates) || [], hasTemplates: !!(p.empty && p.empty.templates),
       errorTitle: (p.error && p.error.title) || 'Não conseguimos carregar agora', errorText: (p.error && p.error.text) || 'Nada foi perdido. Tente de novo em alguns segundos.',
+      tabsBox: this.state.sangra ? 'margin:0 -' + this.state.sangra + 'px;padding:0 ' + this.state.sangra + 'px;scroll-padding:0 ' + this.state.sangra + 'px' : '',
       pillsBox: this.state.sangra ? 'flex:0 0 calc(100% + ' + 2 * this.state.sangra + 'px);max-width:none;margin:0 -' + this.state.sangra + 'px;padding:2px ' + this.state.sangra + 'px;scroll-padding:0 ' + this.state.sangra + 'px' : 'max-width:100%;padding:2px',
       pills: pillList.map((x, i) => {
         const on = i === activePill;
