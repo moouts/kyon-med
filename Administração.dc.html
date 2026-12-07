@@ -212,16 +212,16 @@ a:hover{color:var(--blue-h)}
           <div style="position:relative">
           <div onScroll="{{ onPermScroll }}" style="overflow-x:auto;overscroll-behavior-x:contain">
             <div style="min-width:{{ permMin }};width:max-content;min-width:100%">
-              <div style="display:grid;grid-template-columns:{{ permCols }};gap:var(--s2);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
+              <div style="display:grid;grid-template-columns:{{ permCols }};gap:{{ permGap }};align-items:center;height:48px;padding:0 {{ permPadX }};font-size:13px;font-weight:500;color:var(--muted)">
                 <span>Permissão</span>
                 <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><span style="display:flex;justify-content:center"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 7px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url({{ r.ic }}) center/14px 14px no-repeat;mask:url({{ r.ic }}) center/14px 14px no-repeat"></span>{{ r.nome }}</span></span></sc-for>
               </div>
               <sc-for list="{{ perms }}" as="p" hint-placeholder-count="10">
                 <sc-if value="{{ p.isGroup }}" hint-placeholder-val="{{ false }}">
-                  <div style="display:flex;align-items:center;gap:var(--s2);padding:var(--s4) var(--s6) var(--s2);border-top:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:var(--blue);-webkit-mask:url({{ p.ic }}) center/18px 18px no-repeat;mask:url({{ p.ic }}) center/18px 18px no-repeat"></span>{{ p.label }}</div>
+                  <div style="display:flex;align-items:center;gap:var(--s2);padding:var(--s4) {{ permPadX }} var(--s2);border-top:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:var(--blue);-webkit-mask:url({{ p.ic }}) center/18px 18px no-repeat;mask:url({{ p.ic }}) center/18px 18px no-repeat"></span>{{ p.label }}</div>
                 </sc-if>
                 <sc-if value="{{ p.isRow }}" hint-placeholder-val="{{ true }}">
-                  <div style="display:grid;grid-template-columns:{{ permCols }};gap:var(--s2);align-items:center;min-height:48px;padding:0 var(--s6);transition:background .16s" style-hover="background:var(--ice)">
+                  <div style="display:grid;grid-template-columns:{{ permCols }};gap:{{ permGap }};align-items:center;min-height:48px;padding:0 {{ permPadX }};transition:background .16s" style-hover="background:var(--ice)">
                     <span style="font-size:{{ permFs }};white-space:{{ permWs }};color:var(--text)">{{ p.label }}</span>
                     <sc-for list="{{ p.cells }}" as="c" hint-placeholder-count="4">
                       <span style="display:flex;justify-content:center">
@@ -236,7 +236,7 @@ a:hover{color:var(--blue-h)}
             </div>
           </div>
           <span aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:40px;pointer-events:none;background:linear-gradient(to right,var(--surface),transparent);opacity:{{ permFadeL }};transition:opacity .2s"></span>
-          <span aria-hidden="true" style="position:absolute;top:0;bottom:0;right:0;width:40px;pointer-events:none;background:linear-gradient(to left,var(--surface),transparent);opacity:{{ permFadeR }};transition:opacity .2s"></span>
+          <span aria-hidden="true" style="position:absolute;top:0;bottom:0;right:0;width:28px;pointer-events:none;background:linear-gradient(to left,var(--surface),transparent);opacity:{{ permFadeR }};transition:opacity .2s"></span>
           </div>
         </div>
 
@@ -251,7 +251,7 @@ a:hover{color:var(--blue-h)}
                   <sc-if value="{{ it.chip }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:6px;max-width:100%;height:26px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ it.chipMask }};mask:{{ it.chipMask }}"></span>{{ it.chip }}</span></sc-if>
                 </div>
                 <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ it.bg }};color:{{ it.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ it.state }}</span>
-                <button type="button" onClick="{{ it.onClick }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">{{ it.action }}</button>
+                <button type="button" onClick="{{ it.onClick }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ it.actBg }};color:{{ it.actFg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:{{ it.actHov }}" style-active="transform:scale(.98)">{{ it.action }}</button>
               </div>
             </sc-for>
           </div>
@@ -436,7 +436,8 @@ class Component extends DCLogic {
         : { isGroup: false, isRow: true, label: p[1], cells: perms[p[0]].map((v, ri) => ({ on: !!v, aria: `${p[1]} · ${ROLES[ri]}`, bg: v ? 'var(--blue)' : 'var(--surface)', ring: v ? 'none' : 'inset 0 0 0 1.5px var(--hair)', op: v ? 1 : 0, onClick: () => this.togglePerm(p[0], ri) })) }),
       integrations: INTEG.map(([k, name, meta, , icon, color, chip, chipIc], i) => {
         const st = IST[integ[k]];
-        return { name, chip: chip || '', chipMask: `url(${chipIc === 'zap' ? 'icones/zap.svg' : `icones/preenchido/${chipIc}.svg?v=2`}) center/16px 16px no-repeat`, meta: integ[k] === 'err' ? 'Credencial expirou em 17/11.\nResultados novos não estão chegando.' : meta, metaWs: isMobile ? 'pre-line' : 'normal', metaFg: integ[k] === 'err' ? 'var(--danger-text)' : 'var(--muted)', state: st[0], bg: st[1], fg: st[2], action: st[3], mask: I(icon), iconColor: color, border: i ? '1px solid var(--line)' : '0', onClick: () => integ[k] !== 'ok' && this.setState(s => ({ integ: { ...s.integ, [k]: 'ok' } })) };
+        const erro = integ[k] === 'err';
+        return { name, actBg: erro ? 'var(--blue)' : 'var(--ice)', actFg: erro ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', actHov: erro ? 'var(--blue-h)' : 'var(--ice-2)', chip: chip || '', chipMask: `url(${chipIc === 'zap' ? 'icones/zap.svg' : `icones/preenchido/${chipIc}.svg?v=2`}) center/16px 16px no-repeat`, meta: integ[k] === 'err' ? 'Credencial expirou em 17/11.\nResultados novos não estão chegando.' : meta, metaWs: isMobile ? 'pre-line' : 'normal', metaFg: integ[k] === 'err' ? 'var(--danger-text)' : 'var(--muted)', state: st[0], bg: st[1], fg: st[2], action: st[3], mask: I(icon), iconColor: color, border: i ? '1px solid var(--line)' : '0', onClick: () => integ[k] !== 'ok' && this.setState(s => ({ integ: { ...s.integ, [k]: 'ok' } })) };
       })
     };
   }
