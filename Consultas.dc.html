@@ -120,13 +120,13 @@ class Component extends DCLogic {
         { label: 'Data e hora', w: '112px', strong: true },
         { label: 'Paciente', w: 'minmax(0,1.3fr)', title: true, strong: true, align: 'center' },
         { label: 'Médico', w: 'minmax(0,1.2fr)', subMobile: false, align: 'center' },
-        { label: 'Especialidade', w: 'minmax(0,.9fr)', hideMobile: true, hideBelow: 1100, align: 'center' },
+        { label: 'Especialidade', w: 'minmax(112px,.9fr)', nowrap: true, hideMobile: true, hideBelow: 1100, align: 'center' },
         { label: 'Tipo', w: '92px', hideMobile: true, hideBelow: 960, align: 'center' },
-        { label: 'Convênio', w: 'minmax(0,.9fr)', hideBelow: 860 },
+        { label: 'Convênio', w: 'minmax(140px,.9fr)', hideBelow: 860 },
         { label: 'Valor', w: '96px', align: 'right' },
         { label: 'Estado', w: '156px', badge: true }
       ],
-      rows: ROWS.map(([dt, pac, med, crm, esp, tipo, conv, val, st]) => ({ cells: [dt, pac, { text: med, sub: crm }, esp, tipo, conv, val, { text: st, badge: true, tone: ST[st] }], menu: true, href: 'Ficha do Paciente.dc.html' })),
+      rows: ROWS.map(([dt, pac, med, crm, esp, tipo, conv, val, st]) => ({ cells: [dt, pac, { text: med, sub: crm }, esp, tipo, { text: conv, chips: [{ text: conv, ic: conv === 'Particular' ? 'wallet' : 'building-2', bg: 'color-mix(in srgb, var(--ink) 6%, transparent)', fg: 'var(--ink)' }] }, val, { text: st, badge: true, tone: ST[st] }], menu: true, href: 'Ficha do Paciente.dc.html' })),
       empty: { title: 'Nenhuma consulta marcada ainda', text: 'Abra a agenda para liberar os primeiros horários. As consultas marcadas por ali, pelo WhatsApp ou pelo agendamento online aparecem nesta lista.', cta: 'Abrir agenda' },
       noMatch: { title: 'Nenhuma consulta com estes filtros', text: 'Filtros aplicados: novembro, Dra. Camila Rocha e faltas. Limpe um filtro ou escolha outro período.' }
     };
