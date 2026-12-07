@@ -80,10 +80,10 @@ a:hover{color:var(--blue-h)}
         <!-- celular: os dois botões numa linha, meio a meio, como na home -->
         <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;gap:var(--s3)">
           <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadA }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
-            <span style="width:18px;height:18px;flex:none;margin-left:-5px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>Exportar extrato
+            <span style="width:18px;height:18px;flex:none;margin-left:-5px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>{{ txtExtrato }}
           </button>
           <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadB }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
-            <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova cobrança
+            <span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>{{ txtCobranca }}
           </button>
         </div>
       </div>
@@ -248,6 +248,8 @@ class Component extends DCLogic {
     const isMobile = w < 768;
     const money = v => brl(Math.round(v * t));
     return {
+      // celular: rótulos curtos nos dois botões do cabeçalho
+      txtExtrato: isMobile ? 'Extrato' : 'Exportar extrato', txtCobranca: isMobile ? 'Cobrança' : 'Nova cobrança',
       rootRef: this.rootRef,
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
