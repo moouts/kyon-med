@@ -48,6 +48,10 @@ a:hover{color:var(--blue-h)}
 </style>
 <style>
 /* conversas do histórico: hover em cinza claro (a atual fica no azul claro) */
+/* conversa some num degradê acima da caixa de mensagem, sem corte seco */
+[data-ia-compositor]::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px;pointer-events:none;background:linear-gradient(to bottom,color-mix(in oklab, var(--ice) 0%, transparent),var(--ice))}
+/* badge cinza na lista do @: no hover da linha fica um pouco mais escuro que o --ice, para não sumir */
+@media (hover:hover){[data-mn]:hover [data-mn-bdg]{background:color-mix(in oklab, var(--ice), var(--ice-2) 45%)!important}}
 @media (hover:hover){[data-hist="0"]:hover{background:var(--ice)!important}[data-hist="1"]:hover{background:var(--new-bg)!important}}
 </style>
 <link rel="stylesheet" href="css/app-base.css"></link>
@@ -122,7 +126,7 @@ a:hover{color:var(--blue-h)}
             <span style="flex:1"></span>
             <sc-if value="{{ hasPatient }}" hint-placeholder-val="{{ true }}">
               <span data-tfa=".2" style="display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 var(--s5) 0 6px;border-radius:var(--r-pill);background:var(--surface);min-width:0">
-                <span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:var(--tinta-rosa-bg);color:var(--tinta-rosa-fg);display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ patientIni }}</span>
+                <span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ patientAvBg }};color:{{ patientAvFg }};display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ patientIni }}</span>
                 <span style="display:flex;flex-direction:column;min-width:0;line-height:1.25">
                   <span style="font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ patientName }}</span>
                   <span style="font-size:13px;color:var(--muted);white-space:nowrap">{{ patientAge }}</span>
@@ -186,7 +190,7 @@ a:hover{color:var(--blue-h)}
           </div>
         </div>
 
-        <div style="flex:none;padding:0 {{ sidePad }} {{ bottomPad }}">
+        <div data-ia-compositor="" style="flex:none;position:relative;z-index:1;padding:0 {{ sidePad }} {{ bottomPad }}">
           <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s3);position:relative">
             <sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
               <div style="position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:{{ palMaxH }};overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);z-index:10">
@@ -208,9 +212,12 @@ a:hover{color:var(--blue-h)}
               <div style="position:absolute;left:0;width:min(420px,100%);bottom:calc(100% + 8px);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s3);display:flex;flex-direction:column;gap:2px;z-index:10">
                 <span style="font-size:13px;font-weight:500;color:var(--muted);padding:var(--s2) var(--s3) var(--s1)">Pacientes</span>
                 <sc-for list="{{ mentions }}" as="mn" hint-placeholder-count="4">
-                  <button onClick="{{ mn.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ mn.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s" style-hover="background:var(--ice)">
-                    <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ mn.name }}</span>
-                    <span style="font-size:13px;color:var(--muted)">{{ mn.meta }}</span>
+                  <button data-mn="" onClick="{{ mn.onClick }}" style="display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ mn.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s" style-hover="background:var(--ice)">
+                    <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;background:{{ mn.avBg }};color:{{ mn.avFg }};display:grid;place-items:center;font-size:14px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ mn.ini }}</span>
+                    <span style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0">
+                      <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ mn.name }}</span>
+                      <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--s2);font-size:13px;color:var(--muted)">{{ mn.info }}<sc-if value="{{ mn.hasTag }}" hint-placeholder-val="{{ true }}"><span data-mn-bdg="" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--ice);color:var(--muted);font-size:13px;font-weight:600;line-height:1;white-space:nowrap;transition:background .16s">{{ mn.tag }}</span></sc-if></span>
+                    </span>
                   </button>
                 </sc-for>
               </div>
@@ -246,6 +253,10 @@ const CMDS = [
   ['Exames e escores', [['/exames','Ler resultados de exames'],['/laudo','Rascunho de laudo'],['/cid','Sugerir códigos CID-10']]],
   ['Evidência', [['/conduta','Condutas com referência'],['/dose','Ajuste de dose'],['/interacao','Interações medicamentosas']]]
 ];
+// bolinha do paciente: iniciais (nome e sobrenome) e uma tinta fixa por nome (mesma regra de Pacientes e do CRM WhatsApp)
+const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
+const AV = [['var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'], ['var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'], ['var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], ['var(--tinta-laranja-bg)', 'var(--tinta-laranja-fg)'], ['var(--tinta-rosa-bg)', 'var(--tinta-rosa-fg)'], ['var(--tinta-ceu-bg)', 'var(--tinta-ceu-fg)']];
+const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
 const PATIENTS = [
   ['Antônio Carlos Ribeiro','62 anos, Unimed Nacional · consulta hoje'],
   ['Rafael Mendes','47 anos, Particular · retorno em 20/11'],
@@ -375,7 +386,7 @@ class Component extends DCLogic {
     const q = popover === 'palette' ? (tail.startsWith('/') ? tail.slice(1).toLowerCase() : '') : '';
     const palette = CMDS.map(([label, items]) => ({ label, items: items.filter(([c, d]) => !q || c.slice(1).startsWith(q) || d.toLowerCase().includes(q)).map(([cmd, desc]) => ({ cmd, desc, bg: 'transparent', onClick: () => this.insert(cmd) })) })).filter(g => g.items.length);
     const mq = popover === 'mention' && tail.startsWith('@') ? tail.slice(1).toLowerCase() : '';
-    const mentions = PATIENTS.filter(([n]) => !mq || n.toLowerCase().includes(mq)).map(([name, meta]) => ({ name, meta, bg: 'transparent', onClick: () => this.insert('@' + name) }));
+    const mentions = PATIENTS.filter(([n]) => !mq || n.toLowerCase().includes(mq)).map(([name, meta]) => { const [info, tag] = meta.split(' · '); return { name, info, tag: tag || '', hasTag: !!tag, ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], bg: 'transparent', onClick: () => this.insert('@' + name) }; });
     const all = msgs.map((m, i) => ({ ...m, key: i }));
     if (typing) all.push({ role: 'ai', text: typing.text, typing: true });
     const tokenize = text => {
@@ -418,7 +429,7 @@ class Component extends DCLogic {
         const on = id === chat;
         return { title, meta, on: on ? '1' : '0', bg: on ? 'var(--new-bg)' : 'transparent', fg: on ? 'var(--blue-h)' : 'var(--text)', weight: on ? 500 : 400, onClick: () => this.openChat(id) };
       }) })),
-      hasPatient, patientName: 'Antônio Carlos Ribeiro', patientAge: '62 anos', patientIni: 'AR', // bolinha na mesma tinta de Pacientes (corAvatar: rosa)
+      hasPatient, patientName: 'Antônio Carlos Ribeiro', patientAge: '62 anos', patientIni: iniciais('Antônio Carlos Ribeiro'), patientAvBg: corAvatar('Antônio Carlos Ribeiro')[0], patientAvFg: corAvatar('Antônio Carlos Ribeiro')[1],
       isEmpty: all.length === 0,
       msgs: all.map(m => {
         const st = m.id ? docs[m.id] : null;
