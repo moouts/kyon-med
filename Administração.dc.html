@@ -246,7 +246,7 @@ a:hover{color:var(--blue-h)}
         </sc-if>
 
         <sc-if value="{{ hasFooter }}" hint-placeholder-val="{{ true }}">
-          <div style="position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:var(--s4) var(--s6);background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 var(--r-card) var(--r-card)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:var(--s4) var(--s6);background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 var(--r-card) var(--r-card)">
             <span style="font-size:13px;color:{{ statusFg }}">{{ status }}</span>
             <div style="display:flex;align-items:center;gap:var(--s4)">
               <sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ onDiscard }}" style="border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer" style-hover="color:var(--blue-h)">Descartar</button></sc-if>
