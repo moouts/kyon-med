@@ -466,7 +466,7 @@ class Component extends DCLogic {
           // selecionada e hover um pouco mais claros que o --ice
           bg: on ? 'color-mix(in oklab, var(--ice), var(--surface) 35%)' : 'var(--surface)', hover: 'color-mix(in oklab, var(--hover-linha), var(--surface) 35%)',
           // depois da hora: check cinza (enviada), dois cinza (entregue) ou dois azuis (lida); se o paciente respondeu, a nossa já foi lida
-          ...(() => { const t = last[0] === 'p' ? 2 : c.id % 3; return { tickIc: t ? 'icones/check-check.svg' : 'icones/check.svg', tickCor: t === 2 ? 'var(--blue)' : 'var(--muted)', tickLabel: t === 2 ? 'Lida' : t ? 'Entregue' : 'Enviada' }; })(),
+          ...(() => { const t = last[0] === 'p' ? 2 : c.id % 3; return { tickIc: t ? 'icones/wa-check-duplo.svg' : 'icones/wa-check.svg', tickCor: t === 2 ? 'var(--blue)' : 'var(--muted)', tickLabel: t === 2 ? 'Lida' : t ? 'Entregue' : 'Enviada' }; })(),
           onClick: () => this.setState(s => ({ sel: c.id, pane: 'chat', read: { ...s.read, [c.id]: true } }))
         };
       }),
