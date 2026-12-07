@@ -165,7 +165,7 @@ a:hover{color:var(--blue-h)}
 
         <div style="display:{{ certDisp }}">
           <div style="padding:var(--s6);display:grid;grid-template-columns:{{ certCols }};gap:var(--s5);align-items:stretch">
-            <div style="background:var(--ice);border-radius:var(--r-fr);padding:var(--s5) var(--s6) var(--s5) var(--s5);display:flex;flex-direction:column;justify-content:center">
+            <div style="background:var(--ice);border-radius:var(--r-fr);padding:var(--s5) var(--s6) var(--s5) var(--s5);min-width:0;display:flex;flex-direction:column;justify-content:center">
               <div style="display:flex;align-items:center;gap:var(--s5)">
                 <img src="ilustracoes/certificado.svg" alt="" aria-hidden="true" width="{{ certIl }}" height="{{ certIl }}" style="width:{{ certIl }}px;height:{{ certIl }}px;flex:none;display:block">
                 <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0">
@@ -416,7 +416,7 @@ class Component extends DCLogic {
       formKey: this.state.formKey, formRef: this.formRef, permMsg: this.state.permMsg,
       hasFooter: section !== 'integracoes',
       cols2: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
-      certCols: isMobile ? 'minmax(0,1fr)' : w >= 1024 ? 'minmax(0,.82fr) minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      certCols: isMobile ? 'minmax(0,1fr)' : w >= 1024 ? 'minmax(0,.74fr) minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
       cols3: narrow ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
       colsAddr: narrow ? 'minmax(0,1fr)' : '160px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)',
       // celular: dia e chave na mesma linha (chave à direita), os horários embaixo dividindo a largura
