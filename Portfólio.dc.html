@@ -129,7 +129,7 @@ a:hover{color:var(--blue-h)}
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Policlínicas</h2>
           <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
             <sc-for list="{{ sorts }}" as="s" hint-placeholder-count="3">
-              <button onClick="{{ s.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ s.bg }};color:{{ s.fg }};transition:background .16s" style-hover="background:{{ s.hover }}">{{ s.label }}</button>
+              <button onClick="{{ s.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ s.bg }};color:{{ s.fg }};transition:background .16s;--hov:{{ s.hover }}" style-hover="background:var(--hov)">{{ s.label }}</button>
             </sc-for>
           </div>
         </div>
@@ -139,7 +139,7 @@ a:hover{color:var(--blue-h)}
               <span>Policlínica</span><span>Plano</span><span style="text-align:right">Slots</span><span style="text-align:right">Consultas</span><span>Ocupação</span><span style="text-align:right">Receita</span><span>Situação</span>
             </div>
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
-              <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+              <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
                 <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted)">{{ r.city }}</span></span>
                 <span>{{ r.plan }}</span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.slots }}</span>

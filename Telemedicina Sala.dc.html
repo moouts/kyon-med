@@ -103,7 +103,7 @@ a:hover{color:var(--blue-h)}
 
           <div onClick="{{ stopProp }}" style="position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:{{ ctrlT }};opacity:{{ ctrlOp }};pointer-events:{{ ctrlPe }};transition:opacity .2s,transform .2s var(--e-soft);display:flex;align-items:center;gap:var(--s2);padding:var(--s2);background:var(--surface);border-radius:var(--r-pill);box-shadow:0 12px 32px rgba(16,24,40,.10);max-width:calc(100% - 24px)">
             <sc-for list="{{ controls }}" as="c" hint-placeholder-count="4">
-              <button onClick="{{ c.onClick }}" aria-label="{{ c.label }}" title="{{ c.label }}" style="width:{{ ctlSize }};height:{{ ctlSize }};flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro)" style-hover="background:{{ c.hover }}" style-active="transform:scale(.98)">
+              <button onClick="{{ c.onClick }}" aria-label="{{ c.label }}" title="{{ c.label }}" style="width:{{ ctlSize }};height:{{ ctlSize }};flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro);--hov:{{ c.hover }}" style-hover="background:var(--hov)" style-active="transform:scale(.98)">
                 <span style="width:20px;height:20px;background:currentColor;-webkit-mask:{{ c.mask }};mask:{{ c.mask }}"></span>
               </button>
             </sc-for>

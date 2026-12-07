@@ -93,7 +93,7 @@ a:hover{color:var(--blue-h)}
                 <div style="display:flex;flex-direction:column;gap:2px">
                   <span style="height:32px;display:flex;align-items:center;padding:0 var(--s3);font-size:13px;font-weight:500;color:var(--muted)">{{ sec.label }}</span>
                   <sc-for list="{{ sec.items }}" as="c" hint-placeholder-count="3">
-                    <button onClick="{{ c.open }}" style="min-height:48px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3);border:0;border-radius:var(--r-md);background:{{ c.bg }};cursor:pointer;text-align:left;transition:background .16s" style-hover="background:{{ c.hover }}">
+                    <button onClick="{{ c.open }}" style="min-height:48px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3);border:0;border-radius:var(--r-md);background:{{ c.bg }};cursor:pointer;text-align:left;transition:background .16s;--hov:{{ c.hover }}" style-hover="background:var(--hov)">
                       <span style="flex:1;min-width:0;font-size:15px;font-weight:{{ c.weight }};color:{{ c.fg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span>
                       <sc-if value="{{ c.unread }}" hint-placeholder-val="{{ false }}"><span aria-label="Não lida" style="width:8px;height:8px;border-radius:var(--r-pill);background:var(--blue);flex:none"></span></sc-if>
                     </button>

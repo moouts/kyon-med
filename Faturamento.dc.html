@@ -77,7 +77,7 @@ a:hover{color:var(--blue-h)}
         <!-- celular: competência e Novo lote numa linha só, como os botões da home -->
         <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;align-items:center;gap:var(--s3)">
           <span style="position:relative;display:block;flex:{{ selFlex }};min-width:0">
-            <select onChange="{{ onComp }}" value="{{ comp }}" style="width:{{ selW }};height:52px;padding:{{ selPad }};font-size:{{ actFs }} !important;background:var(--surface);border:0;border-radius:var(--r-pill);font-size:16px;font-weight:500;color:var(--ink);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+            <select onChange="{{ onComp }}" value="{{ comp }}" style="width:{{ selW }};height:52px;padding:{{ selPad }};font-size:{{ actFs }} !important;background:var(--surface);border:0;border-radius:var(--r-pill);font-size:16px;font-weight:500;color:var(--ink);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--ice-2);color:color-mix(in oklab, var(--ink) 55%, var(--muted))">
               <option value="nov">{{ compNov }}</option>
               <option value="out">{{ compOut }}</option>
             </select>
@@ -121,7 +121,7 @@ a:hover{color:var(--blue-h)}
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Lotes por operadora</h2>
           <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
             <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
-              <button onClick="{{ f.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}">{{ f.label }}</button>
+              <button onClick="{{ f.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s;--hov:{{ f.hover }}" style-hover="background:var(--hov)">{{ f.label }}</button>
             </sc-for>
           </div>
         </div>
@@ -131,7 +131,7 @@ a:hover{color:var(--blue-h)}
               <span>Lote</span><span>Operadora</span><span style="text-align:right">Guias</span><span style="text-align:right">Valor</span><span>Envio</span><span>Estado</span><span></span>
             </div>
             <sc-for list="{{ lots }}" as="l" hint-placeholder-count="5">
-              <div style="display:grid;grid-template-columns:{{ lotCols }};gap:var(--s4);align-items:center;min-height:60px;padding:0 var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+              <div style="display:grid;grid-template-columns:{{ lotCols }};gap:var(--s4);align-items:center;min-height:60px;padding:0 var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
                 <span style="font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ l.id }}</span>
                 <!-- operadora num badge com ícone (tinta neutra translúcida: aparece também no hover cinza da linha); a competência embaixo -->
                 <span style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;line-height:1.35;min-width:0"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;max-width:100%;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:color-mix(in srgb, var(--ink) 6%, transparent);color:var(--ink)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/building-2.svg) center/16px 16px no-repeat;mask:url(icones/building-2.svg) center/16px 16px no-repeat"></span><span style="overflow:hidden;text-overflow:ellipsis">{{ l.op }}</span></span><span style="font-size:13px;color:var(--muted)">{{ l.comp }}</span></span>
@@ -165,7 +165,7 @@ a:hover{color:var(--blue-h)}
       <!-- celular: Glosas e o card de baixo um pouco mais perto da lista acima -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--s5);align-items:start;margin-top:{{ glosasMt }}">
         <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:0 var(--s6) var(--s4)">
+          <div style="display:flex;flex-direction:{{ repCabDir }};align-items:{{ repCabAl }};justify-content:space-between;gap:var(--s2);padding:0 var(--s6) var(--s4)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Glosas por motivo</h2>
             <span style="display:flex;flex-wrap:nowrap;gap:var(--s2)"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--ice);color:var(--text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/file-text.svg) center/16px 16px no-repeat;mask:url(icones/file-text.svg) center/16px 16px no-repeat"></span>{{ glosaGuias }}</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--danger-bg);color:var(--danger-text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/wallet.svg) center/16px 16px no-repeat;mask:url(icones/wallet.svg) center/16px 16px no-repeat"></span>{{ glosaValor }}</span></span>
           </div>
@@ -184,7 +184,7 @@ a:hover{color:var(--blue-h)}
         </section>
 
         <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:0 var(--s6) var(--s4)">
+          <div style="display:flex;flex-direction:{{ repCabDir }};align-items:{{ repCabAl }};justify-content:space-between;gap:var(--s2);padding:0 var(--s6) var(--s4)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Repasse por médico</h2>
             <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/16px 16px no-repeat;mask:url(icones/calendar-days.svg) center/16px 16px no-repeat"></span>{{ repDate }}</span>
           </div>
@@ -205,7 +205,7 @@ a:hover{color:var(--blue-h)}
             <span>Médico</span><span style="text-align:right">Atend.</span><span style="text-align:right">Bruto</span><span style="text-align:right">Repasse</span>
           </div>
           <sc-for list="{{ repasse }}" as="r" hint-placeholder-count="4">
-            <div style="display:grid;grid-template-columns:minmax(0,1fr) 56px 108px 108px;gap:var(--s3);align-items:center;min-height:60px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) 56px 108px 108px;gap:var(--s3);align-items:center;min-height:60px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
               <span style="display:flex;align-items:center;gap:var(--s3);min-width:0"><span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ r.avBg }};color:{{ r.avFg }};display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1">{{ r.ini }}</span><span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</span></span></span>
               <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.count }}</span>
               <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)">{{ r.gross }}</span>
@@ -376,7 +376,9 @@ class Component extends DCLogic {
         ['A receber das operadoras', money(nov ? 51780 : 8950), nov ? 'Previsão até 15/12' : 'Previsão até 15/11', 'var(--warn-bg)', 'var(--warn)', 'calendar-days'],
         ['Repasse a médicos', money(repTotal), nov ? 'Pagamento em 05/12' : 'Pago em 05/11', nov ? 'var(--new-bg)' : 'var(--ok-bg)', nov ? 'var(--blue-h)' : 'var(--ok-text)', nov ? 'wallet' : 'circle-check']
       ].map(([label, value, note, noteBg, noteFg, ic], i) => ({ label, value, note, noteBg, noteFg, noteMask: 'url(icones/preenchido/' + ic + '.svg?v=2) center/16px 16px no-repeat', delay: String(i * .06) })),
-      filters: FILTERS.map(([k, label]) => ({ label, bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
+      // Glosas por motivo e Repasse por médico: os badges no canto superior direito do card no computador e no tablet; no celular, embaixo do título
+      repCabDir: isMobile ? 'column' : 'row', repCabAl: isMobile ? 'flex-start' : 'center',
+      filters: FILTERS.map(([k, label]) => ({ label, bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'color-mix(in oklab, var(--new-bg), var(--blue) 12%)' : 'color-mix(in oklab, var(--surface), var(--blue) 7%)', onClick: () => this.setState({ filter: k }) })),
       lotCols: '88px minmax(0,1.4fr) 72px 120px 72px 120px 44px',
       lots: lots.map(([id, op, c, guides, value, state, sent]) => ({ id, op, comp: c, guides: String(guides), value: brl(value), state, sent, bg: ST[state][0], fg: ST[state][1] })),
       lotsEmpty: lots.length === 0,

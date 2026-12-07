@@ -89,7 +89,7 @@ a:hover{color:var(--blue-h)}
               <sc-for list="{{ chipRows }}" as="row" hint-placeholder-count="1">
                 <div data-carrossel="{{ row.car }}" style="{{ rowBox }}">
                   <sc-for list="{{ row.items }}" as="q" hint-placeholder-count="6">
-                    <button onClick="{{ q.onClick }}" aria-hidden="{{ q.dup }}" tabindex="{{ q.tab }}" style="flex:none;height:{{ chipH }};display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:{{ q.pad }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:{{ chipFs }};font-weight:500;white-space:nowrap;background:{{ q.bg }};color:{{ q.fg }};box-shadow:{{ q.ring }};transition:background .16s,color .16s;line-height:1.25" style-hover="background:{{ q.hover }}">
+                    <button onClick="{{ q.onClick }}" aria-hidden="{{ q.dup }}" tabindex="{{ q.tab }}" style="flex:none;height:{{ chipH }};display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:{{ q.pad }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:{{ chipFs }};font-weight:500;white-space:nowrap;background:{{ q.bg }};color:{{ q.fg }};box-shadow:{{ q.ring }};transition:background .16s,color .16s;line-height:1.25;--hov:{{ q.hover }}" style-hover="background:var(--hov)">
                       <!-- contador em círculo, antes do nome -->
                       <sc-if value="{{ q.hasCount }}" hint-placeholder-val="{{ true }}"><span style="width:{{ cntSz }};height:{{ cntSz }};flex:none;border-radius:50%;display:grid;place-items:center;font-size:{{ cntFs }};font-weight:600;font-variant-numeric:tabular-nums;background:{{ q.cntBg }};color:{{ q.cntFg }}">{{ q.count }}</span></sc-if>
                       <span>{{ q.label }}</span>
@@ -101,7 +101,7 @@ a:hover{color:var(--blue-h)}
           </div>
           <div style="flex:1;min-height:0;overflow-y:auto;padding-top:{{ listaTopo }}">
             <sc-for list="{{ convs }}" as="c" hint-placeholder-count="7">
-              <button data-flip="{{ c.name }}" onClick="{{ c.onClick }}" style="width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:{{ linhaPad }};border:0;border-top:1px solid var(--line);background:{{ c.bg }};text-align:left;cursor:pointer;transition:background .16s" style-hover="background:{{ c.hover }}">
+              <button data-flip="{{ c.name }}" onClick="{{ c.onClick }}" style="width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:{{ linhaPad }};border:0;border-top:1px solid var(--line);background:{{ c.bg }};text-align:left;cursor:pointer;transition:background .16s;--hov:{{ c.hover }}" style-hover="background:var(--hov)">
                 <!-- foto do paciente em bolinha (sem fotos no protótipo: iniciais) e o WhatsApp no canto inferior direito dela -->
                 <span aria-hidden="true" style="position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:{{ c.avBg }};color:{{ c.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ c.ini }}<span style="position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:{{ c.bg }};display:grid;place-items:center;transition:background .16s"><span style="width:16px;height:16px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/16px 16px no-repeat;mask:url(icones/whatsapp.png) center/16px 16px no-repeat"></span></span></span>
                 <span style="display:flex;flex-direction:column;min-width:0;line-height:1.4">
@@ -464,7 +464,7 @@ class Component extends DCLogic {
           modeBg: m === 'active' ? 'var(--new-bg)' : m === 'paused' ? 'var(--warn-bg)' : 'var(--ice)',
           modeFg: m === 'active' ? 'var(--blue-h)' : m === 'paused' ? 'var(--warn)' : 'var(--text)',
           weight: u ? 600 : 500,
-          bg: on ? 'var(--ice)' : 'var(--surface)', hover: 'var(--ice)',
+          bg: on ? 'var(--ice)' : 'var(--surface)', hover: 'var(--hover-linha)',
           onClick: () => this.setState(s => ({ sel: c.id, pane: 'chat', read: { ...s.read, [c.id]: true } }))
         };
       }),

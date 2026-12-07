@@ -111,7 +111,7 @@ a:hover{color:var(--blue-h)}
           <!-- celular: filtros numa linha só, rolando de lado e cortados pelas bordas da tela -->
           <div style="display:flex;gap:var(--s2);{{ filtBox }}">
             <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
-              <button onClick="{{ f.onClick }}" style="flex:none;height:36px;padding:0 var(--s4) 0 var(--s3);display:inline-flex;align-items:center;gap:6px;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
+              <button onClick="{{ f.onClick }}" style="flex:none;height:36px;padding:0 var(--s4) 0 var(--s3);display:inline-flex;align-items:center;gap:6px;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s;--hov:{{ f.hover }}" style-hover="background:var(--hov)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
             </sc-for>
           </div>
         </div>
@@ -121,7 +121,7 @@ a:hover{color:var(--blue-h)}
               <span>Data</span><span>Paciente</span><span>Forma</span><span>Estado</span><span style="text-align:right">Bruto</span><span style="text-align:right">Taxa</span><span style="text-align:right">Líquido</span>
             </div>
             <sc-for list="{{ txs }}" as="t" hint-placeholder-count="8">
-              <div data-pop="" style="display:grid;grid-template-columns:{{ txCols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--text);transition:background .16s" style-hover="background:var(--ice)">
+              <div data-pop="" style="display:grid;grid-template-columns:{{ txCols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--text);transition:background .16s" style-hover="background:var(--hover-linha)">
                 <span style="font-variant-numeric:tabular-nums;color:var(--muted)">{{ t.date }}</span>
                 <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.patient }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.desc }}</span></span>
                 <span style="min-width:0;display:flex;align-items:center;gap:var(--s2)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:var(--blue);-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.method }}</span></span>
@@ -157,7 +157,7 @@ a:hover{color:var(--blue-h)}
             <span>Forma</span><span style="text-align:right">Taxa</span><span style="text-align:right">Recebe em</span>
           </div>
           <sc-for list="{{ fees }}" as="fe" hint-placeholder-count="7">
-            <div style="display:grid;grid-template-columns:{{ feeCols }};gap:{{ feeGap }};min-height:52px;align-items:center;padding:0 {{ feePadX }};border-top:1px solid var(--line);font-size:{{ feeFs }};transition:background .16s" style-hover="background:var(--ice)">
+            <div style="display:grid;grid-template-columns:{{ feeCols }};gap:{{ feeGap }};min-height:52px;align-items:center;padding:0 {{ feePadX }};border-top:1px solid var(--line);font-size:{{ feeFs }};transition:background .16s" style-hover="background:var(--hover-linha)">
               <span style="min-width:0;display:flex;align-items:center;gap:var(--s2);color:var(--ink)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:{{ fe.mask }};mask:{{ fe.mask }}"></span><span style="min-width:0;white-space:{{ feeWs }};overflow:hidden;text-overflow:ellipsis">{{ fe.name }}</span></span>
               <span style="text-align:right;font-variant-numeric:tabular-nums">{{ fe.rate }}</span>
               <span style="text-align:right;color:var(--muted);font-variant-numeric:tabular-nums">{{ fe.term }}</span>

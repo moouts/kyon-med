@@ -100,7 +100,7 @@ a:hover{color:var(--blue-h)}
             </label>
             <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
               <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
-                <button onClick="{{ c.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ c.bg }};color:{{ c.fg }};transition:background .16s" style-hover="background:{{ c.hover }}">{{ c.label }}</button>
+                <button onClick="{{ c.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ c.bg }};color:{{ c.fg }};transition:background .16s;--hov:{{ c.hover }}" style-hover="background:var(--hov)">{{ c.label }}</button>
               </sc-for>
             </div>
           </div>
@@ -110,7 +110,7 @@ a:hover{color:var(--blue-h)}
                 <span>Produto</span><span>Local</span><span style="text-align:right">Quantidade</span><span>Validade</span><span>Situação</span>
               </div>
               <sc-for list="{{ products }}" as="p" hint-placeholder-count="8">
-                <div style="display:grid;grid-template-columns:{{ pCols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+                <div style="display:grid;grid-template-columns:{{ pCols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
                   <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span><span style="font-size:13px;color:var(--muted)">{{ p.cat }} · lote {{ p.lot }}</span></span>
                   <span style="color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.loc }}</span>
                   <span style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.35"><span style="color:var(--ink);font-variant-numeric:tabular-nums">{{ p.qty }}</span><span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">mín. {{ p.min }}</span></span>
@@ -143,7 +143,7 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ isHistorico }}" hint-placeholder-val="{{ false }}">
         <div data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <sc-for list="{{ history }}" as="h" hint-placeholder-count="8">
-            <div style="display:grid;grid-template-columns:{{ hCols }};gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) var(--s6);border-top:{{ h.border }};font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+            <div style="display:grid;grid-template-columns:{{ hCols }};gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) var(--s6);border-top:{{ h.border }};font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
               <sc-if value="{{ h.showDate }}" hint-placeholder-val="{{ true }}"><span style="color:var(--muted);font-variant-numeric:tabular-nums">{{ h.date }}</span></sc-if>
               <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.product }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.note }}</span></span>
               <span style="text-align:right;font-variant-numeric:tabular-nums;font-weight:500;color:{{ h.qtyFg }}">{{ h.qty }}</span>

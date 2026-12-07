@@ -111,12 +111,12 @@ a:hover{color:var(--blue-h)}
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
               <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
-                <button onClick="{{ f.onClick }}" style="height:32px;padding:0 var(--s3);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:13px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}">{{ f.label }}</button>
+                <button onClick="{{ f.onClick }}" style="height:32px;padding:0 var(--s3);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:13px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s;--hov:{{ f.hover }}" style-hover="background:var(--hov)">{{ f.label }}</button>
               </sc-for>
             </div>
           </div>
           <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="6">
-            <article data-rv="{{ t.delay }}" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2);box-shadow:{{ t.ring }};cursor:pointer;transition:box-shadow .16s" style-hover="box-shadow:{{ t.hoverRing }}">
+            <article data-rv="{{ t.delay }}" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2);box-shadow:{{ t.ring }};cursor:pointer;transition:box-shadow .16s;--hov:{{ t.hoverRing }}" style-hover="box-shadow:var(--hov)">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)">
                 <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted)">
                   <span style="width:16px;height:16px;background:var(--muted);-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span>{{ t.kind }} · {{ t.date }}

@@ -168,11 +168,11 @@ a:hover{color:var(--blue-h)}
           <a href="#" style="font-size:15px;font-weight:500">Ver os 214</a>
         </div>
         <sc-for list="{{ overdue }}" as="o" hint-placeholder-count="5">
-          <div style="display:grid;grid-template-columns:{{ odCols }};gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
+          <div style="display:grid;grid-template-columns:{{ odCols }};gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
             <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500">{{ o.id }}</span><span style="font-size:13px;color:var(--muted)">{{ o.cid }}</span></span>
             <span style="color:var(--text);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.unit }}</span>
             <span style="font-variant-numeric:tabular-nums;color:var(--danger-text);font-weight:500;white-space:nowrap">{{ o.days }}</span>
-            <span style="display:flex;justify-content:flex-end"><button onClick="{{ o.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ o.btnBg }};color:{{ o.btnFg }};font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:{{ o.btnHover }}">{{ o.action }}</button></span>
+            <span style="display:flex;justify-content:flex-end"><button onClick="{{ o.onClick }}" style="height:36px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ o.btnBg }};color:{{ o.btnFg }};font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro);--hov:{{ o.btnHover }}" style-hover="background:var(--hov)">{{ o.action }}</button></span>
           </div>
         </sc-for>
       </section>

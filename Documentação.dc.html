@@ -57,7 +57,7 @@ a:hover{color:var(--blue-h)}
     <nav aria-label="Artigos" style="position:{{ navPos }};top:96px;display:flex;flex-direction:{{ navDir }};gap:var(--s1);overflow-x:auto;scrollbar-width:none">
       <span style="display:{{ navLabelDisplay }};padding:0 var(--s3) var(--s2);font-size:13px;font-weight:500;color:var(--muted)">Artigos</span>
       <sc-for list="{{ articles }}" as="a" hint-placeholder-count="3">
-        <button onClick="{{ a.open }}" aria-current="{{ a.on }}" style="flex:none;min-height:44px;padding:var(--s2) var(--s3);border:0;border-radius:var(--r-md);background:{{ a.bg }};color:{{ a.fg }};font-size:15px;font-weight:{{ a.weight }};text-align:left;cursor:pointer;white-space:{{ a.ws }};transition:background .16s" style-hover="background:{{ a.hover }}">{{ a.title }}</button>
+        <button onClick="{{ a.open }}" aria-current="{{ a.on }}" style="flex:none;min-height:44px;padding:var(--s2) var(--s3);border:0;border-radius:var(--r-md);background:{{ a.bg }};color:{{ a.fg }};font-size:15px;font-weight:{{ a.weight }};text-align:left;cursor:pointer;white-space:{{ a.ws }};transition:background .16s;--hov:{{ a.hover }}" style-hover="background:var(--hov)">{{ a.title }}</button>
       </sc-for>
     </nav>
     <article style="max-width:720px;width:100%;display:flex;flex-direction:column;gap:var(--s6)">

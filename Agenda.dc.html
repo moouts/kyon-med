@@ -206,7 +206,7 @@ a:hover{color:var(--blue-h)}
                 <span style="font-size:13px;font-weight:500;color:var(--muted);padding:0 var(--s1) var(--s2)">{{ wk }}</span>
               </sc-for>
               <sc-for list="{{ month }}" as="m" hint-placeholder-count="35">
-                <button onClick="{{ m.onClick }}" style="min-height:{{ cellH }};border:0;border-radius:var(--r-md);background:{{ m.bg }};padding:{{ cellPad }};display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);text-align:left;cursor:{{ m.cursor }};min-width:0;box-shadow:{{ m.ring }};transition:background .16s" style-hover="background:{{ m.hover }}">
+                <button onClick="{{ m.onClick }}" style="min-height:{{ cellH }};border:0;border-radius:var(--r-md);background:{{ m.bg }};padding:{{ cellPad }};display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);text-align:left;cursor:{{ m.cursor }};min-width:0;box-shadow:{{ m.ring }};transition:background .16s;--hov:{{ m.hover }}" style-hover="background:var(--hov)">
                   <span style="font-size:15px;font-weight:{{ m.weight }};color:{{ m.color }};font-variant-numeric:tabular-nums">{{ m.day }}</span>
                   <sc-if value="{{ m.showInfo }}" hint-placeholder-val="{{ false }}">
                     <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ m.info }}</span>

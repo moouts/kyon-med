@@ -686,9 +686,9 @@ class Component extends DCLogic {
         pinLabel: (pinned ? 'Desafixar ' : 'Fixar ') + c.label,
         pinMask: LIN('pin').replace('100% 100%', '16px 16px'), pinMaskF: SOL('pin').replace('100% 100%', '16px 16px'),
         pinFo: pinned ? 1 : 0, pinFoH: dis ? 0 : 1,
-        // fixado: pin cheio em cinza a 80%; os de contorno a 60%; os dois acendem no hover
+        // fixado: pin cheio em cinza a 80% (66% no escuro, --pin-fixo-op); os de contorno a 60%; os dois acendem no hover
         pinFg: dis ? 'var(--hair)' : 'var(--muted)', pinFgH: dis ? 'var(--hair)' : 'var(--ink)',
-        pinOp: showPin ? (pinned ? .8 : .6) : 0, pinPe: showPin ? 'auto' : 'none', pinCursor: dis ? 'not-allowed' : 'pointer',
+        pinOp: showPin ? (pinned ? 'var(--pin-fixo-op,.8)' : .6) : 0, pinPe: showPin ? 'auto' : 'none', pinCursor: dis ? 'not-allowed' : 'pointer',
         togglePin: e => {
           e.stopPropagation();
           const fk = 'pin:' + id;

@@ -75,9 +75,9 @@ a:hover{color:var(--blue-h)}
   </sc-if>
 
   <sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:{{ bannerPad }};border-radius:var(--r-fr);background:{{ bannerBg }};color:{{ bannerFg }};font-size:15px;font-weight:500">
-      <span style="flex:1 1 0;min-width:min(100%,200px);display:flex;align-items:flex-start;gap:var(--s3)"><sc-if value="{{ hasBannerIc }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:20px;height:20px;flex:none;margin-top:1px;background:currentColor;-webkit-mask:{{ bannerIc }};mask:{{ bannerIc }}"></span></sc-if><sc-if value="{{ bannerCaixa }}" hint-placeholder-val="{{ false }}"><span style="position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:10px 52px 10px 14px;border-radius:var(--r-md);background:var(--ice)"><span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted)"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:var(--blue);-webkit-mask:url(icones/link.svg) center/14px 14px no-repeat;mask:url(icones/link.svg) center/14px 14px no-repeat"></span>{{ bannerLabel }}</span><span style="color:var(--ink);overflow-wrap:anywhere">{{ bannerValue }}</span><button type="button" onClick="{{ copiarBanner }}" aria-label="{{ copiarAria }}" style="position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:var(--r-pill);background:transparent;color:{{ copiarFg }};display:grid;place-items:center;cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--ice-2)"><span aria-hidden="true" style="width:18px;height:18px;background:currentColor;-webkit-mask:{{ copiarIc }};mask:{{ copiarIc }}"></span></button></span></sc-if><sc-if value="{{ bannerSoTexto }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow-wrap:anywhere">{{ bannerText }}</span></sc-if><sc-if value="{{ hasBannerX }}" hint-placeholder-val="{{ false }}"><button onClick="{{ fecharBanner }}" aria-label="Fechar aviso" style="width:32px;height:32px;flex:none;margin:-6px -8px -6px 0;border:0;border-radius:var(--r-pill);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .16s" style-hover="background:var(--sb-hover)"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button></sc-if></span>
-      <sc-if value="{{ hasBannerCta }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onBanner }}" style="display:inline-flex;align-items:center;gap:var(--s2);min-height:{{ bannerCtaH }};padding:{{ bannerCtaPad }};border:0;border-radius:var(--r-pill);background:{{ bannerCtaBg }};color:{{ bannerCtaFg }};font-size:15px;font-weight:500;line-height:1.25;cursor:pointer;transition:background var(--t-micro)" style-hover="background:{{ bannerCtaHov }};color:{{ bannerCtaHovFg }}">{{ bannerCta }}<sc-if value="{{ bannerCtaSeta }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/18px 18px no-repeat;mask:url(icones/arrow-right.svg) center/18px 18px no-repeat"></span></sc-if></button></sc-if>
+    <div role="status" style="display:flex;flex-wrap:wrap;flex-direction:{{ bannerDir }};align-items:{{ bannerAl }};align-self:{{ bannerSelf }};width:{{ bannerW }};justify-content:space-between;gap:var(--s3) var(--s5);padding:{{ bannerPad }};border-radius:var(--r-fr);background:{{ bannerBg }};color:{{ bannerFg }};font-size:15px;font-weight:500">
+      <span style="flex:{{ bannerTxtFlex }};min-width:min(100%,200px);display:flex;align-items:flex-start;gap:var(--s3)"><sc-if value="{{ hasBannerIc }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:20px;height:20px;flex:none;margin-top:1px;background:currentColor;-webkit-mask:{{ bannerIc }};mask:{{ bannerIc }}"></span></sc-if><sc-if value="{{ bannerCaixa }}" hint-placeholder-val="{{ false }}"><span style="position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:10px 52px 10px 14px;border-radius:var(--r-md);background:var(--ice)"><span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted)"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:var(--blue);-webkit-mask:url(icones/link.svg) center/14px 14px no-repeat;mask:url(icones/link.svg) center/14px 14px no-repeat"></span>{{ bannerLabel }}</span><span style="color:var(--ink);overflow-wrap:anywhere">{{ bannerValue }}</span><button type="button" onClick="{{ copiarBanner }}" aria-label="{{ copiarAria }}" style="position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:var(--r-pill);background:transparent;color:{{ copiarFg }};display:grid;place-items:center;cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--ice-2)"><span aria-hidden="true" style="width:18px;height:18px;background:currentColor;-webkit-mask:{{ copiarIc }};mask:{{ copiarIc }}"></span></button></span></sc-if><sc-if value="{{ bannerSoTexto }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow-wrap:anywhere">{{ bannerText }}</span></sc-if><sc-if value="{{ hasBannerX }}" hint-placeholder-val="{{ false }}"><button onClick="{{ fecharBanner }}" aria-label="Fechar aviso" style="width:32px;height:32px;flex:none;margin:-6px -8px -6px 0;border:0;border-radius:var(--r-pill);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .16s" style-hover="background:var(--sb-hover)"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button></sc-if></span>
+      <sc-if value="{{ hasBannerCta }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onBanner }}" style="display:inline-flex;align-items:center;gap:var(--s2);min-height:{{ bannerCtaH }};padding:{{ bannerCtaPad }};border:0;border-radius:var(--r-pill);background:{{ bannerCtaBg }};color:{{ bannerCtaFg }};font-size:15px;font-weight:500;line-height:1.25;cursor:pointer;transition:background var(--t-micro);--hov:{{ bannerCtaHov }};--hov-fg:{{ bannerCtaHovFg }}" style-hover="background:var(--hov);color:var(--hov-fg)">{{ bannerCta }}<sc-if value="{{ bannerCtaSeta }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/18px 18px no-repeat;mask:url(icones/arrow-right.svg) center/18px 18px no-repeat"></span></sc-if></button></sc-if>
     </div>
   </sc-if>
 
@@ -85,7 +85,7 @@ a:hover{color:var(--blue-h)}
     <div style="display:flex;min-width:0">
         <div style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;{{ pillsBox }}">
           <sc-for list="{{ pills }}" as="p" hint-placeholder-count="4">
-            <button onClick="{{ p.onClick }}" aria-pressed="{{ p.on }}" style="flex:none;min-height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:{{ p.pad }};border:0;border-radius:var(--r-pill);background:{{ p.bg }};color:{{ p.fg }};font-size:15px;font-weight:500;line-height:1.3;cursor:pointer;transition:background .16s" style-hover="background:{{ p.hover }}"><sc-if value="{{ p.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;flex:none;border-radius:var(--r-pill);display:grid;place-items:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;background:{{ p.cbg }};color:{{ p.cfg }}">{{ p.count }}</span></sc-if>{{ p.label }}</button>
+            <button onClick="{{ p.onClick }}" aria-pressed="{{ p.on }}" style="flex:none;min-height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:{{ p.pad }};border:0;border-radius:var(--r-pill);background:{{ p.bg }};color:{{ p.fg }};font-size:{{ pillFs }};font-weight:500;line-height:1.3;cursor:pointer;transition:background .16s;--hov:{{ p.hover }}" style-hover="background:var(--hov)"><sc-if value="{{ p.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;flex:none;border-radius:var(--r-pill);display:grid;place-items:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;background:{{ p.cbg }};color:{{ p.cfg }}">{{ p.count }}</span></sc-if>{{ p.label }}</button>
           </sc-for>
         </div>
     </div>
@@ -146,21 +146,21 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ isData }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex;flex-direction:column;gap:var(--s4);min-width:0">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);{{ barraLinha }}">
         <!-- celular: a fileira vai de uma borda da tela à outra (cortada pela tela, não pelo conteúdo) -->
         <sc-if value="{{ pillsAqui }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;{{ pillsBox }}">
           <sc-for list="{{ pills }}" as="p" hint-placeholder-count="4">
-            <button onClick="{{ p.onClick }}" aria-pressed="{{ p.on }}" style="flex:none;min-height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:{{ p.pad }};border:0;border-radius:var(--r-pill);background:{{ p.bg }};color:{{ p.fg }};font-size:15px;font-weight:500;line-height:1.3;cursor:pointer;transition:background .16s" style-hover="background:{{ p.hover }}"><sc-if value="{{ p.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;flex:none;border-radius:var(--r-pill);display:grid;place-items:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;background:{{ p.cbg }};color:{{ p.cfg }}">{{ p.count }}</span></sc-if>{{ p.label }}</button>
+            <button onClick="{{ p.onClick }}" aria-pressed="{{ p.on }}" style="flex:none;min-height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:{{ p.pad }};border:0;border-radius:var(--r-pill);background:{{ p.bg }};color:{{ p.fg }};font-size:{{ pillFs }};font-weight:500;line-height:1.3;cursor:pointer;transition:background .16s;--hov:{{ p.hover }}" style-hover="background:var(--hov)"><sc-if value="{{ p.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;flex:none;border-radius:var(--r-pill);display:grid;place-items:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;background:{{ p.cbg }};color:{{ p.cfg }}">{{ p.count }}</span></sc-if>{{ p.label }}</button>
           </sc-for>
         </div>
         </sc-if>
         <div style="display:flex;flex-wrap:{{ filtWrap }};gap:var(--s2);align-items:center;flex:{{ ctrlFlex }};{{ filtBox }}">
           <sc-for list="{{ filters }}" as="f" hint-placeholder-count="2">
-            <label style="position:relative;flex:none;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3) var(--s1) var(--s4);border:0;border-radius:var(--r-md);background:{{ f.bg }};cursor:pointer;text-align:left;line-height:1.3;font-size:14px" style-focus-within="box-shadow:var(--ring)"><span style="color:var(--muted)">{{ f.label }}</span><span style="color:var(--ink);font-weight:500">{{ f.value }}</span><span style="width:14px;height:14px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/14px 14px no-repeat;mask:url(icones/chevron-down.svg) center/14px 14px no-repeat"></span><select aria-label="{{ f.label }}" value="{{ f.sel }}" onChange="{{ f.onChange }}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;cursor:pointer;font-size:16px;appearance:none;-webkit-appearance:none"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></label>
+            <label style="position:relative;flex:none;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:{{ filtPad }};border:0;border-radius:var(--r-md);background:{{ f.bg }};cursor:pointer;text-align:left;line-height:1.3;font-size:14px" style-focus-within="box-shadow:var(--ring)"><span style="color:var(--muted)">{{ f.label }}</span><span style="color:var(--ink);font-weight:500">{{ f.value }}</span><span style="width:14px;height:14px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/14px 14px no-repeat;mask:url(icones/chevron-down.svg) center/14px 14px no-repeat"></span><select aria-label="{{ f.label }}" value="{{ f.sel }}" onChange="{{ f.onChange }}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;cursor:pointer;font-size:16px;appearance:none;-webkit-appearance:none"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></label>
           </sc-for>
           <sc-if value="{{ buscaDentro }}" hint-placeholder-val="{{ true }}">
-            <label style="min-height:40px;width:{{ searchW }};max-width:100%;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border-radius:var(--r-md);background:var(--surface)">
+            <label data-busca-recolhe="{{ buscaRecolhe }}" data-cheia="{{ buscaCheia }}" style="min-height:40px;width:{{ searchW }};max-width:100%;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border-radius:var(--r-md);background:var(--surface);cursor:text;{{ buscaExtra }}">
               <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/16px 16px no-repeat;mask:url(icones/search.svg) center/16px 16px no-repeat"></span>
               <input type="search" aria-label="{{ searchPh }}" placeholder="{{ searchPh }}" enterkeyhint="search" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onQKey }}" style="flex:1;min-width:0;align-self:stretch;text-overflow:ellipsis;border:0;outline:0;background:transparent;font-size:16px;color:var(--text)"></input>
             </label>
@@ -201,7 +201,7 @@ a:hover{color:var(--blue-h)}
             <sc-if value="{{ hasActionCol }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
           </div>
           <sc-for list="{{ rowsV }}" as="r" hint-placeholder-count="6">
-            <div role="row" onClick="{{ r.onRow }}" style="cursor:{{ r.cursor }};display:grid;grid-template-columns:{{ gridCols }};gap:var(--s4);align-items:center;min-height:{{ rowH }};padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;background:{{ r.bg }};transition:background .16s" style-hover="background:{{ r.hover }}">
+            <div role="row" onClick="{{ r.onRow }}" style="cursor:{{ r.cursor }};display:grid;grid-template-columns:{{ gridCols }};gap:var(--s4);align-items:center;min-height:{{ rowH }};padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;background:{{ r.bg }};transition:background .16s;--hov:{{ r.hover }}" style-hover="background:var(--hov)">
               <sc-if value="{{ selectable }}" hint-placeholder-val="{{ false }}">
                 <button onClick="{{ r.toggle }}" role="checkbox" aria-checked="{{ r.sel }}" aria-label="Selecionar linha" style="width:24px;height:24px;border-radius:var(--r-sm);border:1.5px solid {{ r.boxBorder }};background:{{ r.boxBg }};display:grid;place-items:center;cursor:pointer;padding:0"><span style="width:14px;height:14px;background:var(--on-accent,#FFFFFF);opacity:{{ r.checkOp }};-webkit-mask:url(icones/check.svg) center/14px 14px no-repeat;mask:url(icones/check.svg) center/14px 14px no-repeat"></span></button>
               </sc-if>
@@ -217,7 +217,7 @@ a:hover{color:var(--blue-h)}
               </sc-for>
               <sc-if value="{{ hasActionCol }}" hint-placeholder-val="{{ false }}">
                 <span style="display:flex;justify-content:flex-end;gap:var(--s2)">
-                  <sc-if value="{{ r.hasAction }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.onAction }}" data-tour="{{ r.tour }}" style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:{{ r.actBg }};color:{{ r.actFg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s" style-hover="background:{{ r.actHover }}">{{ r.action }}</button></sc-if>
+                  <sc-if value="{{ r.hasAction }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.onAction }}" data-tour="{{ r.tour }}" style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:{{ r.actBg }};color:{{ r.actFg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s;--hov:{{ r.actHover }}" style-hover="background:var(--hov)">{{ r.action }}</button></sc-if>
                   <sc-if value="{{ r.hasMenu }}" hint-placeholder-val="{{ false }}"><button aria-label="Mais ações" style="width:42px;height:42px;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text);--fo:0;transition:background .16s" style-hover="background:var(--ice);--fo:1"><span style="position:relative;width:18px;height:18px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:url(icones/ellipsis.svg) center/18px 18px no-repeat;mask:url(icones/ellipsis.svg) center/18px 18px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:url(icones/preenchido/ellipsis.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/ellipsis.svg?v=2) center/18px 18px no-repeat"></span></span></button></sc-if>
                 </span>
               </sc-if>
@@ -374,7 +374,7 @@ class Component extends DCLogic {
     const keep = !!(c.mono || c.nowrap || col.nowrap || align === 'right');
     return {
       ...foto(c, c.text), ...extras(c), dir: c.foto || c.num ? 'row' : 'column', gap: c.foto ? 'var(--s3)' : c.num ? 'var(--s2)' : '0',
-      ws: keep ? 'nowrap' : 'normal', ov: keep ? 'hidden' : 'visible',
+      ws: 'nowrap', ov: keep ? 'hidden' : 'visible',
       isBadge: !!c.badge, isText: !c.badge && !(c.chips && c.chips.length), text: c.text ?? '', sub: c.sub || '', hasSub: !!c.sub,
       bg: t ? t[0] : 'transparent', fg: t ? t[1] : 'var(--text)',
       color: TXT[c.color] || c.color || (col.strong ? 'var(--ink)' : 'var(--text)'),
@@ -382,8 +382,8 @@ class Component extends DCLogic {
       size: c.size || (c.mono ? '14px' : '15px'),
       // com foto, o texto fica centrado na altura da bolinha
       // com foto, nome e linha de baixo alinhados à esquerda entre si, ao lado da bolinha
-      txtAl: c.foto ? 'flex-start' : 'inherit',
-      align, items: c.foto ? 'center' : align === 'right' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start'
+      txtAl: c.foto || c.num != null ? 'flex-start' : 'inherit',
+      align, items: c.foto || c.num != null ? 'center' : align === 'right' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start'
     };
   }
   // opções de um filtro: as que a tela passou, ou os valores distintos da coluna de mesmo nome
@@ -412,6 +412,10 @@ class Component extends DCLogic {
     const vis = allCols.map((c, j) => !(c.hideBelow && this.state.w < c.hideBelow) ? j : -1).filter(j => j >= 0);
     const cols = allCols;
     const narrow = w < 640;
+    // pills-baixo no computador largo (w é a largura do conteúdo): filtros, pílulas e a busca na extrema direita numa linha só;
+    // sem espaço para a busca inteira, ela vira a lupa e abre ao clicar; mais estreito, as pílulas voltam para a linha de baixo
+    const linhaUnica = !narrow && !!p.pillsBaixo && !!p.search && !p.pillsTop && w >= 1100;
+    const buscaRecolhe = linhaUnica && w < 1320;
     const cabEmPe = narrow && !!(p.counters || []).length && !!(p.primary || p.secondary);
     const doisBtn = narrow && !!p.primary && !!p.secondary;
     const layout = p.layout || 'table';
@@ -468,7 +472,7 @@ class Component extends DCLogic {
       // sem título, contadores nem botões o cabeçalho não existe (não deixa uma faixa vazia acima do conteúdo)
       temCab: !!p.title || !!(p.counters || []).length || !!p.primary || !!p.secondary, menosTopo: +p.menosTopo || 0,
       // contadores-abaixo (computador): título e botões na mesma linha (botões centrados na linha do título), contadores embaixo do título
-      ...(() => { const ab = !narrow && !!p.contadoresAbaixo && !!(p.counters || []).length; return { cabEsqDir: ab ? 'column' : 'row', cabEsqAl: ab ? 'flex-start' : 'center', cabEsqGap: ab ? 'var(--s3)' : 'var(--s2) var(--s5)', cabEsqFlex: ab ? '1 1 0' : '1 1 auto', btnMt: ab ? 'calc(clamp(24px,2.4vw,32px) * 1.15 / 2 - 26px)' : '0', cabAlAb: ab }; })(),
+      ...(() => { const ab = !narrow && !!p.contadoresAbaixo && !!(p.counters || []).length; return { cabEsqDir: ab ? 'column' : 'row', cabEsqAl: ab ? 'flex-start' : 'center', cabEsqGap: ab ? 'var(--s3)' : 'var(--s2) var(--s5)', cabEsqFlex: ab || (!narrow && !!(p.primary || p.secondary)) ? '1 1 0' : '1 1 auto', btnMt: ab ? 'calc(clamp(24px,2.4vw,32px) * 1.15 / 2 - 26px)' : '0', cabAlAb: ab }; })(),
       cabJust: p.title || (p.counters || []).length ? 'space-between' : 'flex-start', cabEsqDisp: p.title || (p.counters || []).length ? (cabEmPe ? 'contents' : 'flex') : 'none',
       // celular com contadores: título (e subtítulo), depois os botões, depois os contadores; com dois botões, os dois numa linha, meio a meio (como na home)
       paginFs: narrow ? '13px' : '14px', cabDir: cabEmPe ? 'column' : 'row', cabAl: cabEmPe ? 'stretch' : (!narrow && !!p.contadoresAbaixo && !!(p.counters || []).length) ? 'flex-start' : 'center', cabGap: cabEmPe ? 'var(--s3)' : 'var(--s4) var(--s5)',
@@ -480,7 +484,8 @@ class Component extends DCLogic {
       hasBanner: !!p.banner && !this.state.bannerOff,
       // banner.boxText: o texto num retângulo cinza; banner.ctaBlue: botão azul com seta
       // banner.boxText: rótulo (banner.label, mais claro, com ícone) e valor (banner.value) num retângulo cinza, com botão de copiar no canto
-      bannerCaixa: !!(p.banner && p.banner.boxText), bannerSoTexto: !(p.banner && p.banner.boxText),
+      bannerCaixa: !!(p.banner && p.banner.boxText),
+      bannerDir: p.banner && p.banner.boxText && !narrow ? 'column' : 'row', bannerAl: p.banner && p.banner.boxText && !narrow ? 'stretch' : 'center', bannerSelf: p.banner && p.banner.boxText && !narrow ? 'flex-start' : 'auto', bannerW: p.banner && p.banner.boxText && !narrow ? 'min(100%, 420px)' : 'auto', bannerTxtFlex: p.banner && p.banner.boxText && !narrow ? 'none' : '1 1 0', bannerSoTexto: !(p.banner && p.banner.boxText),
       bannerLabel: p.banner && p.banner.label || '', bannerValue: p.banner && (p.banner.value || p.banner.text) || '',
       copiarAria: this.state.copiado ? 'Copiado' : 'Copiar', copiarFg: this.state.copiado ? 'var(--ok-text)' : 'var(--muted)',
       copiarIc: `url(icones/${this.state.copiado ? 'check' : 'copy'}.svg) center/18px 18px no-repeat`,
@@ -496,21 +501,26 @@ class Component extends DCLogic {
       templates: (p.empty && p.empty.templates) || [], hasTemplates: !!(p.empty && p.empty.templates),
       errorTitle: (p.error && p.error.title) || 'Não conseguimos carregar agora', errorText: (p.error && p.error.text) || 'Nada foi perdido. Tente de novo em alguns segundos.',
       tabsBox: this.state.sangra ? 'margin:0 -' + this.state.sangra + 'px;padding:0 ' + this.state.sangra + 'px;scroll-padding:0 ' + this.state.sangra + 'px' : '',
-      // pills-baixo (computador): as pílulas descem para a linha de baixo dos filtros e da busca
-      pillsBox: (!narrow && p.pillsBaixo ? 'order:2;flex-basis:100%;' : '') + (this.state.sangra ? 'flex:0 0 calc(100% + ' + 2 * this.state.sangra + 'px);max-width:none;margin:0 -' + this.state.sangra + 'px;padding:2px ' + this.state.sangra + 'px;scroll-padding:0 ' + this.state.sangra + 'px' : 'max-width:100%;padding:2px'),
+      // pills-baixo (computador): as pílulas entram na linha dos filtros, logo depois deles, e a busca vai para a extrema direita;
+      // sem espaço, as pílulas rolam de lado (degradê nas bordas) em vez de quebrar a linha
+      barraLinha: linhaUnica ? 'flex-wrap:nowrap;justify-content:flex-start;gap:var(--s2)' : '',
+      pillFs: linhaUnica ? '14px' : '15px', filtPad: linhaUnica ? 'var(--s1) var(--s2) var(--s1) var(--s3)' : 'var(--s1) var(--s3) var(--s1) var(--s4)',
+      buscaExtra: linhaUnica ? (buscaRecolhe ? 'order:2;margin-left:auto;flex:none' : 'order:2;margin-left:auto;flex:1 1 220px;min-width:200px;max-width:320px') : '',
+      buscaRecolhe: buscaRecolhe ? 'true' : 'false', buscaCheia: this.state.q ? 'true' : 'false',
+      pillsBox: (linhaUnica ? 'order:1;flex:0 1 auto;min-width:0;' : !narrow && p.pillsBaixo ? 'order:2;flex-basis:100%;' : '') + (this.state.sangra ? 'flex:0 0 calc(100% + ' + 2 * this.state.sangra + 'px);max-width:none;margin:0 -' + this.state.sangra + 'px;padding:2px ' + this.state.sangra + 'px;scroll-padding:0 ' + this.state.sangra + 'px' : 'max-width:100%;padding:2px'),
       pills: pillList.map((x, i) => {
         const on = i === activePill;
-        return { label: x.label, count: x.count, hasCount: x.count != null, on, bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', cbg: on ? 'var(--blue)' : 'var(--ice)', cfg: on ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', pad: x.count != null ? 'var(--s1) var(--s4) var(--s1) 8px' : 'var(--s1) var(--s4)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => { this.setState({ pill: i, page: 0, sel: {} }); x.onClick && x.onClick(); p.onPill && p.onPill(i, x); } };
+        return { label: x.label, count: x.count, hasCount: x.count != null, on, bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', cbg: on ? 'var(--blue)' : 'var(--ice)', cfg: on ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', pad: x.count != null ? (linhaUnica ? 'var(--s1) var(--s3) var(--s1) 6px' : 'var(--s1) var(--s4) var(--s1) 8px') : (linhaUnica ? 'var(--s1) var(--s3)' : 'var(--s1) var(--s4)'), hover: on ? 'color-mix(in oklab, var(--new-bg), var(--blue) 12%)' : 'color-mix(in oklab, var(--surface), var(--blue) 7%)', onClick: () => { this.setState({ pill: i, page: 0, sel: {} }); x.onClick && x.onClick(); p.onPill && p.onPill(i, x); } };
       }),
       filters: filterDefs.map(({ f, fi, opts, k }) => ({
         label: f.label, value: opts[k].label, sel: String(k), bg: k > 0 ? 'var(--new-bg)' : 'var(--surface)',
         opts: opts.map((o, oi) => ({ value: String(oi), label: o.label })),
         onChange: e => { const v = +e.target.value; this.setState(s => ({ fsel: { ...s.fsel, [fi]: v }, page: 0, sel: {} })); p.onFilter && p.onFilter(fi, opts[v].label); }
       })),
-      hasSearch: !!p.search, buscaDentro: !!p.search && !(narrow && (p.filters || []).length), buscaFora: !!p.search && narrow && !!(p.filters || []).length, searchPh: p.search || '', searchW: narrow ? '100%' : '260px', ctrlFlex: narrow ? '1 1 100%' : '0 1 auto',
+      hasSearch: !!p.search, buscaDentro: !!p.search && !(narrow && (p.filters || []).length), buscaFora: !!p.search && narrow && !!(p.filters || []).length, searchPh: p.search || '', searchW: narrow ? '100%' : '320px', ctrlFlex: narrow ? '1 1 100%' : '0 1 auto',
       pillsTopo: !!p.pillsTop && (p.pills || []).length > 0, pillsAqui: !p.pillsTop,
       filtWrap: narrow ? 'nowrap' : 'wrap',
-      filtBox: narrow && this.state.sangra ? 'overflow-x:auto;scrollbar-width:none;max-width:none;flex:0 0 calc(100% + ' + 2 * this.state.sangra + 'px);margin:0 -' + this.state.sangra + 'px;padding:0 ' + this.state.sangra + 'px;scroll-padding:0 ' + this.state.sangra + 'px' : '',
+      filtBox: linhaUnica ? 'display:contents' : narrow && this.state.sangra ? 'overflow-x:auto;scrollbar-width:none;max-width:none;flex:0 0 calc(100% + ' + 2 * this.state.sangra + 'px);margin:0 -' + this.state.sangra + 'px;padding:0 ' + this.state.sangra + 'px;scroll-padding:0 ' + this.state.sangra + 'px' : '',
       q: this.state.q, onQ: e => { const q = e.target.value; this.setState({ q, page: 0, sel: {} }); p.onSearch && p.onSearch(q); },
       onQKey: e => { if (e.key === 'Escape' && this.state.q) { e.preventDefault(); this.setState({ q: '', page: 0 }); p.onSearch && p.onSearch(''); } },
       hasBulk: selCount > 0 && !!p.bulk, bulkLabel: selCount + (selCount === 1 ? ' selecionada' : ' selecionadas'),
@@ -529,7 +539,7 @@ class Component extends DCLogic {
         const act = r.actionTone === 'primary' ? ['var(--blue)', 'var(--on-accent,#FFFFFF)', 'var(--blue-h)'] : ['var(--ice)', 'var(--ink)', 'var(--ice-2)'];
         return {
           cells: vis.map(j => this.cell(cells[j], cols[j] || {})),
-          bg: on ? 'var(--ice)' : 'transparent', hover: 'var(--ice)', cardBg: 'var(--surface)',
+          bg: on ? 'var(--ice)' : 'transparent', hover: 'var(--hover-linha)', cardBg: 'var(--surface)',
           sel: on, boxBg: on ? 'var(--blue)' : 'var(--surface)', boxBorder: on ? 'var(--blue)' : 'var(--hair)', checkOp: on ? 1 : 0,
           toggle: e => { e && e.stopPropagation && e.stopPropagation(); this.setState(s => ({ sel: { ...s.sel, [i]: !s.sel[i] } })); },
           // clique na linha: pisca --new-bg por 200ms antes de abrir o detalhe

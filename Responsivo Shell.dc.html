@@ -210,7 +210,7 @@ a:hover{color:var(--blue-h)}
             <sc-for list="{{ railGroups }}" as="g" hint-placeholder-count="6">
               <div style="display:flex;flex-direction:column;align-items:center;gap:var(--s1);padding-top:{{ g.padTop }};border-top:{{ g.border }};margin:0 var(--s3)">
                 <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="5">
-                  <button data-rail="{{ it.id }}" aria-label="{{ it.label }}" onMouseEnter="{{ it.onEnter }}" onMouseLeave="{{ it.onLeave }}" onTouchStart="{{ it.onEnter }}" onTouchEnd="{{ it.onLeave }}" style="width:48px;height:48px;flex:none;border:0;border-radius:var(--r-md);display:grid;place-items:center;background:{{ it.bg }};cursor:pointer;transition:background .16s" style-hover="background:{{ it.hover }}">
+                  <button data-rail="{{ it.id }}" aria-label="{{ it.label }}" onMouseEnter="{{ it.onEnter }}" onMouseLeave="{{ it.onLeave }}" onTouchStart="{{ it.onEnter }}" onTouchEnd="{{ it.onLeave }}" style="width:48px;height:48px;flex:none;border:0;border-radius:var(--r-md);display:grid;place-items:center;background:{{ it.bg }};cursor:pointer;transition:background .16s;--hov:{{ it.hover }}" style-hover="background:var(--hov)">
                     <span style="width:24px;height:24px;background:{{ it.icon }};-webkit-mask:{{ it.mask }};mask:{{ it.mask }}"></span>
                   </button>
                 </sc-for>
@@ -449,7 +449,7 @@ a:hover{color:var(--blue-h)}
                   <span>Horário</span><span>Paciente</span><span>Profissional</span><span>Estado</span><span style="text-align:right">Valor</span>
                 </div>
                 <sc-for list="{{ appts }}" as="r" hint-placeholder-count="5">
-                  <div style="display:grid;grid-template-columns:56px minmax(0,1.2fr) minmax(0,1.2fr) 156px 96px;gap:var(--s4);align-items:center;min-height:60px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--text);transition:background .16s" style-hover="background:var(--ice)">
+                  <div style="display:grid;grid-template-columns:56px minmax(0,1.2fr) minmax(0,1.2fr) 156px 96px;gap:var(--s4);align-items:center;min-height:60px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--text);transition:background .16s" style-hover="background:var(--hover-linha)">
                     <span style="font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ r.time }}</span>
                     <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)">{{ r.patient }}</span><span style="font-size:13px;color:var(--muted)">{{ r.plan }}</span></span>
                     <span style="display:flex;flex-direction:column;line-height:1.3;min-width:0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.doctor }}</span><span style="font-size:13px;color:var(--muted)">{{ r.crm }}</span></span>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" aria-hidden="true"><style>
+.f{animation:flutua 3.6s ease-in-out infinite}
+.anel{transform-origin:106px 100px;animation:gira 14s linear infinite}
+.selo{transform-origin:106px 100px;animation:pulsa 3.6s ease-in-out infinite}
+.b{transform-box:fill-box;transform-origin:center;animation:brilha 2.4s ease-in-out infinite}
+.b2{animation-delay:1.2s}
+.l{transform-box:fill-box;transform-origin:left center;animation:escreve 3.6s ease-in-out infinite}
+.l2{animation-delay:.3s}.l3{animation-delay:.6s}
+@keyframes flutua{50%{transform:translateY(-4px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes pulsa{50%{transform:scale(1.05)}}
+@keyframes brilha{0%,100%{opacity:.25;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}
+@keyframes escreve{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.72)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="8" y="8" width="144" height="144" rx="40" fill="#E2E7F2"/>
+<path class="b" d="M132 34q0 8 8 8q-8 0-8 8q0-8-8-8q8 0 8-8z" fill="#0064FF"/>
+<path class="b b2" d="M28 112q0 5 5 5q-5 0-5 5q0-5-5-5q5 0 5-5z" fill="#0064FF"/>
+<g class="f">
+<rect x="32" y="28" width="80" height="102" rx="16" fill="#FFFFFF"/>
+<rect x="44" y="42" width="34" height="8" rx="4" fill="#0064FF"/>
+<rect class="l" x="44" y="60" width="56" height="6" rx="3" fill="#D8DADE"/>
+<rect class="l l2" x="44" y="72" width="46" height="6" rx="3" fill="#D8DADE"/>
+<rect class="l l3" x="44" y="84" width="32" height="6" rx="3" fill="#D8DADE"/>
+<path d="M96 112L90 138L98 132L104 139L108 116Z" fill="#0042AD"/>
+<path d="M116 112L122 138L114 132L108 139L104 116Z" fill="#0042AD"/>
+<circle class="anel" cx="106" cy="100" r="25" stroke="#0064FF" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+<g class="selo"><circle cx="106" cy="100" r="19" fill="#0064FF"/><path d="M97.5 100.5l6 6 11-12" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>

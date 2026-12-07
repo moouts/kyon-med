@@ -22,7 +22,7 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 
 - Checkbox: o mesmo do "Manter conectado" do login (kyonmed.com/login) em todas as telas: 20 × 20, canto 6, contorno de 1,5px `#C8CEDB`; marcado, azul com o check branco de 13px centrado. Regra global em `css/app-base.css` para `input[type=checkbox]` e `[role=checkbox]` (o conteúdo do botão some, o check vem do fundo).
 - Botões dos pop-ups (`role=dialog`/`alertdialog`): o cinza ao lado do principal de 52px fica com 52px; hover cinza → `--ice-2`, azul → `--blue-h`, branco → `--ice` (regras em `css/app-base.css`, valem para todos os pop-ups).
-- Molde Lista: `banner.boxText` põe o texto num retângulo cinza e `banner.ctaBlue` deixa o botão só em texto azul com seta; `pills-top` sobe as pílulas para logo abaixo do subtítulo; célula com `chips` vira badges com ícone e com `num` ganha o número num círculo antes do texto.
+- Molde Lista: `banner.boxText` põe o texto num retângulo cinza (no computador o card fica estreito, até 420px, com o botão embaixo) e `banner.ctaBlue` deixa o botão só em texto azul com seta; com `pillsBaixo` e busca, a partir de 1100px de conteúdo pílulas e filtros ficam numa linha só e a busca vai para a direita (abaixo de 1320px recolhe na lupa e abre ao focar); o botão principal fica à direita do título mesmo com subtítulo longo; a bolinha com número centra o texto ao lado; `pills-top` sobe as pílulas para logo abaixo do subtítulo; célula com `chips` vira badges com ícone e com `num` ganha o número num círculo antes do texto.
 - Ícone do WhatsApp em máscara: `icones/whatsapp.png` (o `wa.svg` é uma imagem vazia).
 
 ## Vidro
@@ -36,7 +36,8 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Com trilho, a busca do topo fica a 9,5px da borda da barra fechada (68px), a mesma folga de cima e de baixo (`widePadL` no Topbar, `.kyon-sk__top--trilho` no esqueleto).
 - Barra lateral com vidro próprio, mais transparente que o dos cards: fechada `--vidro-bg-barra` (branco 26%, escuro 30%); aberta `--vidro-bg-barra-aberta` (branco 18%, escuro 22%). Fechada, desfoque mais forte (`--vidro-blur-fechado`, 36px); aberta, `--vidro-blur` (20px).
 - Lista da barra lateral: degradê de 34px (começa transparente já na borda, para a lista chegar mais perto do Chat Interno e do Sair) embaixo quando há mais itens abaixo (por cima do rodapé) e em cima quando ela já rolou (por baixo dos fixados). Entre os fixados (Chat Interno) e a lista, a mesma folga de 2px entre os itens.
-- Pin da barra lateral: o do fixado é cheio e cinza a 80% (`--muted`, `--ink` no hover), nunca azul; os de contorno ficam a 60% e acendem no hover.
+- Pin da barra lateral: o do fixado é cheio e cinza a 80% (66% no escuro, `--pin-fixo-op`; `--muted`, `--ink` no hover), nunca azul; os de contorno ficam a 60% e acendem no hover.
+- No escuro, o fio do vidro da barra lateral do computador fica mais discreto que o da barra de abas (`rgba(255,255,255,.055)`).
 - What's New fica no menu da conta, abaixo de Ajuda e documentação, não na barra lateral.
 - Área sensível do mouse: a coluna inteira, da borda da tela à borda direita do painel (inclui os 8px fora do vidro); abre 60ms depois de o ponteiro chegar, também quando ele já está parado ali ao carregar.
 - Abre em 280ms `cubic-bezier(.32,.72,0,1)` e recolhe em 200ms; os rótulos entram com fade e deslize de 6px.
@@ -49,6 +50,9 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Cores só por token (`css/app-base.css`, bloco `[data-theme="dark"]`). Nada de hex fixo em fundo ou texto. Tintas de pessoa (bolinha de iniciais, badge do médico): `--tinta-{azul,verde,roxo,laranja,rosa,ceu}-{bg,fg}`, com versão escura.
 - Tour guiado sempre claro, mesmo com o produto no escuro: o balão e o cartão (`data-kyon-tour`) entram no bloco de tokens do claro (`:root,[data-kyon-tour]` em `css/app-base.css`) e mantêm as ilustrações claras.
 - Hover nunca com cor fixa (nada de `#D7DDEB` ou `rgba(0,0,0,…)`): fundo por token (`--ice-2`, `--blue-h`, `--sb-hover`); vermelho escurece com `color-mix(in oklab, var(--danger), #000 14%)` nos dois temas.
+- `style-hover` com valor que muda por item (`{{ x.hover }}`) sai vazio quando o valor tem vírgula (`color-mix`): passar o valor numa variável no `style` (`--hov:{{ x.hover }}`) e usar `style-hover="background:var(--hov)"`.
+- Hover de linha de lista e de linha clicável dentro de card: `--hover-linha` (claro: `--ice` mais leve; escuro: um pouco mais claro que o card, nunca o `--ice` escuro). Pílulas: inativa `color-mix(in oklab, var(--surface), var(--blue) 7%)`, ativa `color-mix(in oklab, var(--new-bg), var(--blue) 12%)`.
+- Textos secundários do Dashboard por token: `--sub` (subtítulo; no escuro `--muted`), `--muted-2` (Todos os profissionais), `--agora` e `--agora-fio` (linha "acontecendo agora"). Link com seta (Ver planos): hover em `--link-h` e a seta anda 3px.
 - Botão claro de ação (Abrir agenda, seletor de clínica do topo): no hover o texto e o ícone clareiam (`color-mix` com `--muted`).
 - Marca no escuro: só arquivos originais de fundo escuro (`data-tema="claro"`/`"escuro"` em dois `<img>`, sem `display` no style). Kyon Pay no título: `kyon-pay-curta.png` no claro, `kyon-pay-fundo-escuro.png` no escuro.
 

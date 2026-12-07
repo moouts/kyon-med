@@ -73,7 +73,7 @@ a:hover{color:var(--blue-h)}
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">{{ greet2 }}</span></span>
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">Helena</span></span>
           </h1>
-          <p data-tfa="" style="margin:0 0 -4px;font-size:clamp(14px, 4.2vw, 17px);color:#6B7189;white-space:nowrap">A clínica tem 38 consultas em 4 salas hoje.</p>
+          <p data-tfa="" style="margin:0 0 -4px;font-size:clamp(14px, 4.2vw, 17px);color:var(--sub);white-space:nowrap">A clínica tem 38 consultas em 4 salas hoje.</p>
         </div>
         <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;gap:var(--s3)">
           <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadA }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:color-mix(in oklab, var(--ink) 55%, var(--muted))" style-active="transform:scale(.98)" onClick="{{ openAgenda }}">
@@ -114,7 +114,7 @@ a:hover{color:var(--blue-h)}
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4);padding:0 var(--s6) var(--s4)">
             <div style="display:flex;flex-direction:column;gap:2px">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Agenda de hoje</h2>
-              <span style="font-size:15px;color:#6B7189">Todos os profissionais</span>
+              <span style="font-size:15px;color:var(--muted-2)">Todos os profissionais</span>
             </div>
             <a href="Agenda.dc.html" style="display:inline-flex;align-items:center;gap:var(--s1);margin-top:3px;font-size:15px;font-weight:500;white-space:nowrap">Ver agenda<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></a>
           </div>
@@ -128,12 +128,12 @@ a:hover{color:var(--blue-h)}
           <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="8">
             <sc-if value="{{ a.isNow }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s6)">
-                <span style="font-size:14.5px;font-weight:500;color:#9A9FB3;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;margin-right:-4px;transform:translate(-3px,-1.5px)">{{ a.time }}</span>
-                <span style="flex:1;height:1.5px;border-radius:var(--r-pill);background:#E0E3E9"></span>
+                <span style="font-size:14.5px;font-weight:500;color:var(--agora);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;margin-right:-4px;transform:translate(-3px,-1.5px)">{{ a.time }}</span>
+                <span style="flex:1;height:1.5px;border-radius:var(--r-pill);background:var(--agora-fio)"></span>
               </div>
             </sc-if>
             <sc-if value="{{ a.isSlot }}" hint-placeholder-val="{{ true }}">
-              <div style="display:grid;grid-template-columns:{{ agCol }} minmax(0,1fr) auto;gap:var(--s3) {{ agGap }};align-items:center;min-height:64px;padding:var(--s3) {{ agPadR }} var(--s3) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s;--bh:{{ a.bg }};--bhh:{{ a.hoverBg }}" style-hover="background:var(--ice) !important;--bh:var(--bhh) !important">
+              <div style="display:grid;grid-template-columns:{{ agCol }} minmax(0,1fr) auto;gap:var(--s3) {{ agGap }};align-items:center;min-height:64px;padding:var(--s3) {{ agPadR }} var(--s3) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s;--bh:{{ a.bg }};--bhh:{{ a.hoverBg }}" style-hover="background:var(--hover-linha) !important;--bh:var(--bhh) !important">
                 <span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ a.time }}</span>
                 <div style="display:flex;flex-direction:column;min-width:0;line-height:1.35">
                   <span style="font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.patient }}</span>
@@ -150,7 +150,7 @@ a:hover{color:var(--blue-h)}
             <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s2)">
               <div style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0">
                 <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Fila do WhatsApp</h2>
-                <span style="font-size:15px;color:#6B7189;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ queueHint }}</span>
+                <span style="font-size:15px;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ queueHint }}</span>
               </div>
               <a href="CRM WhatsApp.dc.html" style="display:inline-flex;align-items:center;gap:var(--s1);margin-top:3px;font-size:15px;font-weight:500;white-space:nowrap">Abrir CRM<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></a>
             </div>
@@ -165,7 +165,7 @@ a:hover{color:var(--blue-h)}
             </div>
           </div>
           <sc-for list="{{ chats }}" as="c" hint-placeholder-count="5">
-            <div data-pop="" style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:var(--s4) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s" style-hover="background:var(--ice);--selo:var(--ice)">
+            <div data-pop="" style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:var(--s4) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s" style-hover="background:var(--hover-linha);--selo:var(--hover-linha)">
               <!-- foto do paciente em bolinha (sem fotos no protótipo: iniciais) e o WhatsApp no canto inferior direito dela, como no CRM -->
               <span aria-hidden="true" style="position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:{{ c.avBg }};color:{{ c.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ c.ini }}<span style="position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--selo,var(--surface));display:grid;place-items:center;transition:background .16s"><span style="width:16px;height:16px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/16px 16px no-repeat;mask:url(icones/whatsapp.png) center/16px 16px no-repeat"></span></span></span>
               <div style="display:flex;flex-direction:column;min-width:0;line-height:1.4">

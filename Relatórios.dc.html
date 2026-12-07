@@ -88,7 +88,7 @@ a:hover{color:var(--blue-h)}
           </sc-for>
         </div>
         <span style="position:relative;display:block;min-width:0">
-          <select onChange="{{ onDoc }}" value="{{ doc }}" aria-label="Profissional" style="width:{{ selW }};text-overflow:ellipsis;height:42px;padding:{{ selPad }};background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+          <select onChange="{{ onDoc }}" value="{{ doc }}" aria-label="Profissional" style="width:{{ selW }};text-overflow:ellipsis;height:42px;padding:{{ selPad }};background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--ice-2);color:color-mix(in oklab, var(--ink) 55%, var(--muted))">
             <option value="all">{{ todosProf }}</option>
             <option value="helena">Dra. Helena Prado</option>
             <option value="paulo">Dr. Paulo Arantes</option>
@@ -98,7 +98,7 @@ a:hover{color:var(--blue-h)}
           <span style="position:absolute;right:{{ chevR }};top:13px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
         </span>
         <span style="position:relative;display:block;min-width:0">
-          <select onChange="{{ onConv }}" value="{{ conv }}" aria-label="Convênio" style="width:{{ selW }};text-overflow:ellipsis;height:42px;padding:{{ selPad }};background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer">
+          <select onChange="{{ onConv }}" value="{{ conv }}" aria-label="Convênio" style="width:{{ selW }};text-overflow:ellipsis;height:42px;padding:{{ selPad }};background:var(--surface);border:0;border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--ice-2);color:color-mix(in oklab, var(--ink) 55%, var(--muted))">
             <option value="all">{{ todosConv }}</option>
             <option value="part">Particular</option>
             <option value="unimed">Unimed Nacional</option>
@@ -162,8 +162,8 @@ a:hover{color:var(--blue-h)}
           </div>
           <div style="display:flex;flex-direction:column;gap:var(--s4)">
             <sc-for list="{{ occBars }}" as="o" hint-placeholder-count="4">
-              <div style="display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:var(--s4);align-items:center;font-size:15px">
-                <span style="color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.label }}</span>
+              <div style="display:grid;grid-template-columns:minmax(0,{{ occCol }}) minmax(0,1fr) 44px;gap:var(--s4);align-items:center;font-size:15px">
+                <span style="display:flex;align-items:center;gap:var(--s2);min-width:0"><span aria-hidden="true" title="{{ o.label }}" style="width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;letter-spacing:.02em;background:{{ o.bg }};color:{{ o.fg }}">{{ o.ini }}</span><span style="color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.label }}</span></span>
                 <div style="height:8px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar="{{ o.delay }}" style="height:100%;width:{{ o.w }};border-radius:var(--r-pill);background:var(--blue);opacity:{{ o.op }};transform-origin:left center"></div></div>
                 <span style="text-align:right;color:var(--ink);font-variant-numeric:tabular-nums">{{ o.w }}</span>
               </div>
@@ -198,7 +198,7 @@ a:hover{color:var(--blue-h)}
           <div style="display:flex;flex-direction:column;gap:var(--s4)">
             <sc-for list="{{ channels }}" as="c" hint-placeholder-count="5">
               <div style="display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:var(--s4);align-items:center;font-size:15px">
-                <span style="color:var(--text)">{{ c.label }}</span>
+                <span style="min-width:0"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;max-width:100%;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url({{ c.ic }}) center/16px 16px no-repeat;mask:url({{ c.ic }}) center/16px 16px no-repeat"></span>{{ c.label }}</span></span>
                 <div style="height:8px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar="{{ c.delay }}" style="height:100%;width:{{ c.w }};border-radius:var(--r-pill);background:var(--blue);opacity:{{ c.op }};transform-origin:left center"></div></div>
                 <span style="text-align:right;color:var(--ink);font-variant-numeric:tabular-nums">{{ c.v }}</span>
               </div>
@@ -225,6 +225,14 @@ const CONV = { all: 1, part: .42, unimed: .22, bradesco: .14, sul: .10 };
 const TICKET = 236;
 const OCC = [['Dra. Helena Prado',91],['Dr. Paulo Arantes',84],['Dra. Camila Rocha',78],['Dr. Ricardo Tanaka',72]];
 const MIX = [['Convênios',58],['Pix',22],['Cartão',16],['Boleto',4]];
+const TINTA_MED = ['azul', 'verde', 'roxo', 'laranja'];
+const CANAL_COR = {
+  WhatsApp: { ic: 'icones/whatsapp.png', bg: 'var(--ok-bg)', fg: 'var(--ok-text)' },
+  Instagram: { ic: 'icones/instagram.svg', bg: 'var(--tinta-rosa-bg)', fg: 'var(--tinta-rosa-fg)' },
+  Google: { ic: 'icones/search.svg', bg: 'var(--tinta-azul-bg)', fg: 'var(--tinta-azul-fg)' },
+  'Indicação': { ic: 'icones/heart-handshake.svg', bg: 'var(--tinta-roxo-bg)', fg: 'var(--tinta-roxo-fg)' },
+  Site: { ic: 'icones/link.svg', bg: 'var(--tinta-ceu-bg)', fg: 'var(--tinta-ceu-fg)' }
+};
 const CH = [['WhatsApp',52],['Instagram',38],['Google',27],['Indicação',21],['Site',8]];
 const NOSHOW = [7.1,6.8,7.4,6.9,6.2,6.0,5.8,5.4,5.6,5.1,4.9,4.8];
 
@@ -309,10 +317,11 @@ class Component extends DCLogic {
       revenue: (total * TICKET).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }),
       revMix: mix.map(([label, v], i) => ({ label, w: v + '%', op: 1 - i * .22, delay: String(i * .06) })),
       occ: occ + '%',
-      occBars: OCC.map(([label, v], i) => ({ label, w: v + '%', op: doc === 'all' || label.toLowerCase().includes(doc) ? 1 : .3, delay: String(i * .06) })),
+      occCol: isMobile ? '170px' : '200px',
+      occBars: OCC.map(([label, v], i) => ({ label, ini: label.replace(/^Dra?\.\s*/, '').split(' ').map(x => x[0]).join(''), bg: 'var(--tinta-' + TINTA_MED[i] + '-bg)', fg: 'var(--tinta-' + TINTA_MED[i] + '-fg)', w: v + '%', op: doc === 'all' || label.toLowerCase().includes(doc) ? 1 : .3, delay: String(i * .06) })),
       noShow: '4,8%', linePts, lineFrom: 'Setembro', lineTo: 'Novembro',
       newPatients: String(chVals.reduce((a, b) => a + b, 0)),
-      channels: CH.map(([label, v], i) => ({ label, v: String(chVals[i]), w: Math.round(v / 52 * 100) + '%', op: 1 - i * .16, delay: String(i * .06) }))
+      channels: CH.map(([label, v], i) => ({ label, ...CANAL_COR[label], v: String(chVals[i]), w: Math.round(v / 52 * 100) + '%', op: 1 - i * .16, delay: String(i * .06) }))
     };
   }
 }

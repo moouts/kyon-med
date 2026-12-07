@@ -5,6 +5,7 @@
    Tema: js/tema.js no <head> aplica data-theme antes de pintar. */
 
 :root,[data-kyon-tour]{
+  --sub:#6B7189; --muted-2:#6B7189; --agora:#9A9FB3; --agora-fio:#E0E3E9; --hover-linha:color-mix(in oklab, var(--ice) 62%, var(--surface)); --link-h:var(--blue-h);
   /* marca */
   --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
   --night:#16224A;
@@ -52,6 +53,7 @@
 /* Tema escuro do Kyon Med (e do Kyon Agents): js/tema.js põe data-theme="dark" na raiz quando o dispositivo está no modo escuro
    ou quando a pessoa escolhe Modo escuro no menu da conta. Só a cor muda; raio, espaço, peso e tamanho são os mesmos. */
 :root[data-theme="dark"],[data-theme="dark"]{
+  --sub:var(--muted); --muted-2:#6B7189; --agora:#6B7189; --agora-fio:#6B7189; --hover-linha:color-mix(in oklab, var(--surface), #fff 3.5%); --pin-fixo-op:.66; --link-h:#6FA5FF;
   --blue:#0064FF; --kyon:#0064FF; --blue-h:#2E7DFF; --blue-2:#2E7DFF; --night:#1B2440;
   --ink:#F4F6FF; --ink-soft:#8089A3; --text:#DCE2F2; --muted:#9AA4C2;
   --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --vidro-bg:rgba(18,24,41,.44); --vidro-bg-barra:rgba(18,24,41,.3); --vidro-bg-barra-aberta:rgba(18,24,41,.22); --vidro-solido:rgba(18,24,41,.96); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.08); --vidro-borda:0 0 0 1px rgba(0,0,0,.35); --vidro-sombra:0 8px 32px rgba(0,0,0,.11); --sb-hover:rgba(255,255,255,.07); --sb-atual:rgba(0,100,255,.24); --fio-casca:rgba(39,47,74,.65); --surface:#121829;
@@ -99,6 +101,7 @@ img[data-tema="claro"]{display:block}
 :root[data-theme="dark"] img[src="ilustracoes/agentes.svg"]{content:url(../ilustracoes/escuro/agentes.svg)}
 :root[data-theme="dark"] img[src="ilustracoes/usuarios.svg"]{content:url(../ilustracoes/escuro/usuarios.svg)}
 :root[data-theme="dark"] img[src="ilustracoes/clinica.svg"]{content:url(../ilustracoes/escuro/clinica.svg)}
+:root[data-theme="dark"] img[src="ilustracoes/certificado.svg"]{content:url(../ilustracoes/escuro/certificado.svg)}
 :root[data-theme="dark"] img[src="ilustracoes/slots.svg"]{content:url(../ilustracoes/escuro/slots.svg)}
 /* tour guiado sempre claro, mesmo com o produto no escuro: o balão e o cartão (data-kyon-tour, js/tour.js) repetem os tokens do claro
    (seletor do bloco :root acima) e ficam com as ilustrações claras */
@@ -346,3 +349,14 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 @keyframes kyon-pisca{0%,100%{opacity:1}50%{opacity:.2}}
 [data-pisca]{animation:kyon-pisca 1.2s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){[data-pisca]{animation:none}}
+
+/* Molde Lista, linha única (pills-baixo no computador de 1180 a 1439px): a busca da extrema direita recolhe na lupa e abre ao clicar;
+   com texto digitado fica aberta. As pílulas ao lado encolhem e rolam de lado enquanto ela está aberta. */
+[data-busca-recolhe="true"]{width:40px!important;min-width:40px;padding:0 12px!important;overflow:hidden;cursor:pointer!important;transition:width .24s cubic-bezier(.2,.7,.2,1),background .16s}
+[data-busca-recolhe="true"]:hover{background:var(--ice-2)!important}
+[data-busca-recolhe="true"] input{opacity:0;transition:opacity .16s}
+[data-busca-recolhe="true"]:is(:focus-within,[data-cheia="true"]){width:280px!important;padding:0 var(--s4)!important;cursor:text!important}
+[data-busca-recolhe="true"]:is(:focus-within,[data-cheia="true"]):hover{background:var(--surface)!important}
+[data-busca-recolhe="true"]:is(:focus-within,[data-cheia="true"]) input{opacity:1}
+/* barra lateral do computador no escuro: fio do vidro um pouco mais discreto que o da barra de abas */
+:root[data-theme="dark"] [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 1px rgba(255,255,255,.055)}

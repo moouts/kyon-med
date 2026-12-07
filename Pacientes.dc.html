@@ -81,14 +81,14 @@ a:hover{color:var(--blue-h)}
       </div>
 
       <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
-        <label style="flex:1 1 340px;min-width:min(100%,340px);max-width:520px;height:48px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--surface);border-radius:var(--r-md);border:1px solid transparent;cursor:text">
+        <label style="flex:1 1 260px;min-width:min(100%,240px);max-width:520px;height:48px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--surface);border-radius:var(--r-md);border:1px solid transparent;cursor:text">
           <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
           <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Nome, CPF ou telefone" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:16px;color:var(--text)"></input>
         </label>
         <!-- celular: filtros numa linha, carrossel sem fim (três cópias) arrastável, cortado pelas bordas da tela -->
         <div data-carrossel="{{ fCar }}" style="{{ fRow }}">
           <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
-            <button onClick="{{ f.onClick }}" aria-pressed="{{ f.on }}" aria-hidden="{{ f.dup }}" tabindex="{{ f.tab }}" style="flex:{{ fFlex }};min-width:max-content;height:48px;display:inline-flex;align-items:center;justify-content:{{ fJust }};flex-direction:{{ fDir }};gap:var(--s2);padding:0 var(--s5);white-space:nowrap;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:{{ fIc }};height:{{ fIc }};flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
+            <button onClick="{{ f.onClick }}" aria-pressed="{{ f.on }}" aria-hidden="{{ f.dup }}" tabindex="{{ f.tab }}" style="flex:{{ fFlex }};min-width:max-content;height:48px;display:inline-flex;align-items:center;justify-content:{{ fJust }};flex-direction:{{ fDir }};gap:var(--s2);padding:{{ fPad }};white-space:nowrap;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s;--hov:{{ f.hover }}" style-hover="background:var(--hov)"><span aria-hidden="true" style="width:{{ fIc }};height:{{ fIc }};flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
           </sc-for>
         </div>
       </div>
@@ -101,7 +101,7 @@ a:hover{color:var(--blue-h)}
                 <span>Paciente</span><span style="text-align:right">Idade</span><span>Convênio</span><span>Última consulta</span><span>Próxima</span>
               </div>
               <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
-                <button data-pac-row="{{ r.idx }}" onClick="{{ r.onClick }}" style="width:100%;display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border:0;border-top:1px solid var(--line);background:{{ r.bg }};font-size:15px;color:var(--text);text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)">
+                <button data-pac-row="{{ r.idx }}" onClick="{{ r.onClick }}" style="width:100%;display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border:0;border-top:1px solid var(--line);background:{{ r.bg }};font-size:15px;color:var(--text);text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--hover-linha)">
                   <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ r.cpf }}</span></span>
                   <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.age }}</span>
                   <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.plan }}</span>
@@ -301,7 +301,7 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       // celular: filtros empilhados com o ícone na esquerda do botão e o texto na direita
       // celular: cada filtro na largura do texto, ícone (um pouco maior) antes do texto
-      fFlex: isMobile ? '0 0 auto' : '1 1 auto', fJust: 'center', fDir: 'row', fIc: isMobile ? '21px' : '18px',
+      fFlex: '0 0 auto', fPad: isMobile ? '0 var(--s5)' : '0 var(--s4)', fJust: 'center', fDir: 'row', fIc: isMobile ? '21px' : '18px',
       cabBox: isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s3);row-gap:var(--s2)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)',
       cabTit: isMobile ? 'display:contents' : 'display:flex;flex-direction:column;gap:var(--s2)',
       cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;' : '', btnPad: isMobile ? '0 18px' : '0 26px',
@@ -309,7 +309,7 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       query, onQuery: e => this.setState({ query: e.target.value }),
       fCar: isMobile ? '1' : '0',
-      fRow: isMobile ? 'flex:0 0 calc(100% + 40px);min-width:0;display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'flex:1 1 auto;display:flex;flex-wrap:wrap;gap:var(--s2)',
+      fRow: isMobile ? 'flex:0 0 calc(100% + 40px);min-width:0;display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'flex:0 1 auto;display:flex;flex-wrap:wrap;gap:var(--s2)',
       filters: (isMobile ? [0, 1, 2] : [1]).flatMap(c => FILTERS.map(f => [c, ...f])).map(([c, k, label, icon]) => ({ label, on: String(k === filter), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1', mask: 'url(' + kyonIcone(icon) + ') center/' + (isMobile ? '21px 21px' : '18px 18px') + ' no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
       layoutCols: docked ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
       cols: 'minmax(0,1.8fr) 56px minmax(0,1.1fr) 132px minmax(0,1.2fr)',

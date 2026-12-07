@@ -90,7 +90,7 @@ a:hover{color:var(--blue-h)}
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Desta clínica</h2>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:var(--s3)">
             <sc-for list="{{ shortcuts }}" as="s" hint-placeholder-count="5">
-              <button onClick="{{ s.go }}" style="min-height:96px;background:var(--surface);border:0;border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s3);cursor:pointer;text-align:left;transition:background .16s" style-hover="background:var(--ice)">
+              <button onClick="{{ s.go }}" style="min-height:96px;background:var(--surface);border:0;border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s3);cursor:pointer;text-align:left;transition:background .16s" style-hover="background:var(--hover-linha)">
                 <span style="width:24px;height:24px;background:var(--blue);-webkit-mask:{{ s.mask }};mask:{{ s.mask }}"></span>
                 <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:16px;font-weight:500;color:var(--ink)">{{ s.label }}</span><span style="font-size:13px;color:var(--muted)">{{ s.meta }}</span></span>
               </button>
