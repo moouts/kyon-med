@@ -90,5 +90,6 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - CRM no tablet/iPad e nos apps (768 a 1179px, com barra de abas): o jeito do celular, sem cartão (lista de ponta a ponta) e com título, busca e filtros no vidro por cima da lista, mas com o topo e em medidas de tablet (folga de 24px, título 24px, busca 48px, filtros de 38px numa linha só, rolando de lado).
 - Kyon Pay no celular: o logo `kyon-pay-curta.png` (794 × 258) com 40px de altura faz as vezes do título; o h1 fica só para leitor de tela.
 - Ações do cabeçalho no celular numa linha só, como na home (Kyon Pay, Faturamento).
-- Cabeçalho no celular (Agenda, Pacientes, Telemedicina e Relatórios): o botão principal fica na linha do título, à direita; o subtítulo vai embaixo, numa linha só.
+- Cabeçalho no celular (Agenda, Pacientes e Relatórios): o botão principal fica na linha do título, à direita; o subtítulo vai embaixo, numa linha só.
+- Telemedicina no celular: título em 32px, subtítulo embaixo e o Nova sala virtual abaixo dele, alinhado à esquerda.
 - Badge com ícone fixo pode levar `--bi`/`--bd`/`--bpl` direto no style, sem depender do `badges.js`.

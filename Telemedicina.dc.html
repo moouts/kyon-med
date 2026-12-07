@@ -66,7 +66,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </sc-if>
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s6)">
-      <!-- celular: Nova sala virtual na mesma linha do título (como Agenda e Pacientes), o subtítulo embaixo ocupando a largura toda -->
+      <!-- celular: título, subtítulo e, abaixo, Nova sala virtual alinhado à esquerda -->
       <div data-cab="8" style="{{ cabBox }}">
         <div style="{{ cabTit }}">
           <h1 data-tfa="0" style="margin:0;font-size:{{ h1Fs }};line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Telemedicina</h1>
@@ -221,11 +221,11 @@ class Component extends DCLogic {
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(s.w) : s.w < 1024), menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(s.w) : s.w < 1024), collapsed: s.w < 1024,
       toggleMenu: () => this.setState(x => ({ menuOpen: !x.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 16px 48px' : '24px 32px 64px',
-      cabBox: isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s2);row-gap:var(--s2)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)',
-      cabTit: isMobile ? 'display:contents' : 'display:flex;flex-direction:column;gap:var(--s2)',
-      cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;' : '', btnPad: isMobile ? '0 14px' : '0 26px',
-      // celular: título um pouco maior (26px); para caber ao lado do Nova sala virtual, a folga entre os dois e o respiro do botão encolhem 4px
-      h1Fs: isMobile ? '26px' : 'clamp(24px,2.4vw,32px)', illusSize: isMobile ? '120px' : '160px',
+      cabBox: isMobile ? 'display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)',
+      cabTit: 'display:flex;flex-direction:column;gap:var(--s2)',
+      cabSub: '', cabBtn: '', btnPad: isMobile ? '0 22px' : '0 26px',
+      // celular: título no tamanho das outras telas (32px), com o botão na linha de baixo
+      h1Fs: isMobile ? '32px' : 'clamp(24px,2.4vw,32px)', illusSize: isMobile ? '120px' : '160px',
       kpis: [['Consultas ativas', cnt('Em andamento'), 'Acontecendo agora'], ['Agendadas', cnt('Agendada'), 'Próximos 7 dias'], ['Concluídas', cnt('Concluída') + 41, 'Em novembro'], ['Minutos totais', 1286, 'Em novembro']].map(([l, v, sub], i) => ({ l, v: Math.round(v * t).toLocaleString('pt-BR'), s: sub, d: String(i), mask: 'url(' + kyonIcone(['video', 'fino/calendar-days', 'circle-check-badge', 'history'][i]) + ') center/15px 15px no-repeat' })),
       filterCols: s.w >= 1100 ? 'minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto' : s.w >= 640 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
       q: s.q, onQ: e => this.setState({ q: e.target.value }),
