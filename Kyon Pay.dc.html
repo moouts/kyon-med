@@ -149,7 +149,8 @@ a:hover{color:var(--blue-h)}
         </sc-if>
       </section>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--s5);align-items:start">
+      <!-- celular: Taxas e o card de baixo um pouco mais perto da lista acima -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--s5);align-items:start;margin-top:{{ taxasMt }}">
         <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;flex-direction:column;gap:2px;padding:0 var(--s6) var(--s3)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Taxas por forma de recebimento</h2>
@@ -259,6 +260,7 @@ class Component extends DCLogic {
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
+      taxasMt: isMobile ? '-12px' : '0px',
       logoPagina: !isMobile, tituloA: isMobile ? 'Financeiro' : 'Kyon',
       txtAberto: isMobile ? '14 em aberto' : '14 cobranças em aberto',
       actBox: isMobile ? '1 1 100%' : '0 1 auto',

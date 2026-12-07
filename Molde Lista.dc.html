@@ -159,13 +159,20 @@ a:hover{color:var(--blue-h)}
           <sc-for list="{{ filters }}" as="f" hint-placeholder-count="2">
             <label style="position:relative;flex:none;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3) var(--s1) var(--s4);border:0;border-radius:var(--r-md);background:{{ f.bg }};cursor:pointer;text-align:left;line-height:1.3;font-size:14px" style-focus-within="box-shadow:var(--ring)"><span style="color:var(--muted)">{{ f.label }}</span><span style="color:var(--ink);font-weight:500">{{ f.value }}</span><span style="width:14px;height:14px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/14px 14px no-repeat;mask:url(icones/chevron-down.svg) center/14px 14px no-repeat"></span><select aria-label="{{ f.label }}" value="{{ f.sel }}" onChange="{{ f.onChange }}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;cursor:pointer;font-size:16px;appearance:none;-webkit-appearance:none"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></label>
           </sc-for>
-          <sc-if value="{{ hasSearch }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ buscaDentro }}" hint-placeholder-val="{{ true }}">
             <label style="min-height:40px;width:{{ searchW }};max-width:100%;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border-radius:var(--r-md);background:var(--surface)">
               <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/16px 16px no-repeat;mask:url(icones/search.svg) center/16px 16px no-repeat"></span>
               <input type="search" aria-label="{{ searchPh }}" placeholder="{{ searchPh }}" enterkeyhint="search" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onQKey }}" style="flex:1;min-width:0;align-self:stretch;text-overflow:ellipsis;border:0;outline:0;background:transparent;font-size:16px;color:var(--text)"></input>
             </label>
           </sc-if>
         </div>
+        <!-- celular com filtros: os filtros rolam de lado numa linha e a busca fica na linha de baixo -->
+        <sc-if value="{{ buscaFora }}" hint-placeholder-val="{{ true }}">
+          <label style="flex:1 1 100%;min-height:40px;width:{{ searchW }};max-width:100%;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border-radius:var(--r-md);background:var(--surface)">
+            <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/16px 16px no-repeat;mask:url(icones/search.svg) center/16px 16px no-repeat"></span>
+            <input type="search" aria-label="{{ searchPh }}" placeholder="{{ searchPh }}" enterkeyhint="search" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onQKey }}" style="flex:1;min-width:0;align-self:stretch;text-overflow:ellipsis;border:0;outline:0;background:transparent;font-size:16px;color:var(--text)"></input>
+          </label>
+        </sc-if>
       </div>
 
       <sc-if value="{{ hasBulk }}" hint-placeholder-val="{{ false }}">
@@ -494,7 +501,7 @@ class Component extends DCLogic {
         opts: opts.map((o, oi) => ({ value: String(oi), label: o.label })),
         onChange: e => { const v = +e.target.value; this.setState(s => ({ fsel: { ...s.fsel, [fi]: v }, page: 0, sel: {} })); p.onFilter && p.onFilter(fi, opts[v].label); }
       })),
-      hasSearch: !!p.search, searchPh: p.search || '', searchW: narrow ? '100%' : '260px', ctrlFlex: narrow ? '1 1 100%' : '0 1 auto',
+      hasSearch: !!p.search, buscaDentro: !!p.search && !(narrow && (p.filters || []).length), buscaFora: !!p.search && narrow && !!(p.filters || []).length, searchPh: p.search || '', searchW: narrow ? '100%' : '260px', ctrlFlex: narrow ? '1 1 100%' : '0 1 auto',
       pillsTopo: !!p.pillsTop && (p.pills || []).length > 0, pillsAqui: !p.pillsTop,
       filtWrap: narrow ? 'nowrap' : 'wrap',
       filtBox: narrow && this.state.sangra ? 'overflow-x:auto;scrollbar-width:none;max-width:none;flex:0 0 calc(100% + ' + 2 * this.state.sangra + 'px);margin:0 -' + this.state.sangra + 'px;padding:0 ' + this.state.sangra + 'px;scroll-padding:0 ' + this.state.sangra + 'px' : '',
