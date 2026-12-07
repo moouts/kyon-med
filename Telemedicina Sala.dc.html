@@ -108,7 +108,7 @@ a:hover{color:var(--blue-h)}
               </button>
             </sc-for>
             <span style="width:1px;height:28px;background:var(--line);flex:none;margin:0 var(--s1)"></span>
-            <button onClick="{{ endCall }}" style="height:{{ ctlSize }};flex:none;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--danger-text)" style-active="transform:scale(.98)">
+            <button onClick="{{ endCall }}" style="height:{{ ctlSize }};flex:none;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:color-mix(in oklab, var(--danger), #000 14%)" style-active="transform:scale(.98)">
               <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/phone-off.svg) center/18px 18px no-repeat;mask:url(icones/phone-off.svg) center/18px 18px no-repeat"></span>
               <sc-if value="{{ endLabel }}" hint-placeholder-val="{{ true }}"><span>Encerrar</span></sc-if>
             </button>

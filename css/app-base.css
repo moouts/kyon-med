@@ -4,7 +4,7 @@
    Componente (botão, card, badge) continua inline em cada tela, lendo estes tokens.
    Tema: js/tema.js no <head> aplica data-theme antes de pintar. */
 
-:root{
+:root,[data-kyon-tour]{
   /* marca */
   --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
   --night:#16224A;
@@ -100,6 +100,10 @@ img[data-tema="claro"]{display:block}
 :root[data-theme="dark"] img[src="ilustracoes/usuarios.svg"]{content:url(../ilustracoes/escuro/usuarios.svg)}
 :root[data-theme="dark"] img[src="ilustracoes/clinica.svg"]{content:url(../ilustracoes/escuro/clinica.svg)}
 :root[data-theme="dark"] img[src="ilustracoes/slots.svg"]{content:url(../ilustracoes/escuro/slots.svg)}
+/* tour guiado sempre claro, mesmo com o produto no escuro: o balão e o cartão (data-kyon-tour, js/tour.js) repetem os tokens do claro
+   (seletor do bloco :root acima) e ficam com as ilustrações claras */
+[data-kyon-tour]{color:var(--text);color-scheme:light}
+:root[data-theme="dark"] [data-kyon-tour] img[src^="ilustracoes/"]{content:normal}
 
 html,body{margin:0;background:var(--ice);color:var(--text);font-family:"Inter",system-ui,-apple-system,sans-serif;font-optical-sizing:auto;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}

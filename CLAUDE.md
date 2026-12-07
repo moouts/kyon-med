@@ -47,6 +47,9 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Seletor Modo claro / Modo escuro (sol e lua, pílula deslizante): no menu da conta do topo, abaixo de Refazer o tour, e na folha do Menu (celular, tablet, apps), acima do Sair. Os dois começam no modo do dispositivo.
 - Azul no escuro: o mesmo azul elétrico da Kyon do claro (`--blue`/`--kyon` `#0064FF`), nunca um azul clareado; hover e links em `--blue-h` `#2E7DFF`.
 - Cores só por token (`css/app-base.css`, bloco `[data-theme="dark"]`). Nada de hex fixo em fundo ou texto. Tintas de pessoa (bolinha de iniciais, badge do médico): `--tinta-{azul,verde,roxo,laranja,rosa,ceu}-{bg,fg}`, com versão escura.
+- Tour guiado sempre claro, mesmo com o produto no escuro: o balão e o cartão (`data-kyon-tour`) entram no bloco de tokens do claro (`:root,[data-kyon-tour]` em `css/app-base.css`) e mantêm as ilustrações claras.
+- Hover nunca com cor fixa (nada de `#D7DDEB` ou `rgba(0,0,0,…)`): fundo por token (`--ice-2`, `--blue-h`, `--sb-hover`); vermelho escurece com `color-mix(in oklab, var(--danger), #000 14%)` nos dois temas.
+- Botão claro de ação (Abrir agenda, seletor de clínica do topo): no hover o texto e o ícone clareiam (`color-mix` com `--muted`).
 - Marca no escuro: só arquivos originais de fundo escuro (`data-tema="claro"`/`"escuro"` em dois `<img>`, sem `display` no style). Kyon Pay no título: `kyon-pay-curta.png` no claro, `kyon-pay-fundo-escuro.png` no escuro.
 
 ## Planos
