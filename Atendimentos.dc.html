@@ -125,7 +125,7 @@ class Component extends DCLogic {
         { label: 'Última mensagem', w: 'minmax(0,1.8fr)', maxW: '280px', align: 'center' },
         { label: 'Espera', w: '80px', align: 'center', nowrap: true },
         { label: 'Responsável', w: 'minmax(0,.9fr)', hideBelow: 880, align: 'center' },
-        { label: 'Estado', w: '148px', badge: true, align: 'center' }
+        { label: 'Estado', w: '148px', badge: true, align: 'center', centro: true }
       ],
       rows: ROWS.map(([name, phone, ch, msg, min, who, st, tone]) => ({
         cells: [{ text: name, sub: phone, foto: iniciais(name), fotoWa: ch === 'WhatsApp' }, { text: '', chips: [CANAL[ch] || { text: ch, ic: 'icones/message-square-text.svg' }] }, msg, { text: min + ' min', color: min > 15 ? 'warn' : 'ink', weight: min > 15 ? 600 : 400 }, { text: who, color: who === 'Sem responsável' ? 'muted' : 'ink' }, { text: st, badge: true, tone }],
