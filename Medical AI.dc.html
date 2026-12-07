@@ -523,8 +523,9 @@ class Component extends DCLogic {
       },
       onFocus: () => this.setState({ focused: true }),
       onBlur: () => setTimeout(() => this.setState({ focused: false }), 150),
-      inputBorder: focused ? 'var(--blue)' : 'transparent',
-      inputRing: focused ? '0 0 0 3px rgba(0,100,255,.12),var(--vidro-fio)' : 'var(--vidro-fio)',
+      // ao focar a caixa não ganha contorno azul nem anel: fica igual, só com o fio do vidro
+      inputBorder: 'transparent',
+      inputRing: 'var(--vidro-fio)',
       sendBg: draft.trim() && !typing ? 'var(--blue)' : 'var(--hair)',
       onSend: e => { e.preventDefault(); const t = this.state.draft.trim(); if (t) this.ask(t); }
     };
