@@ -152,12 +152,12 @@ a:hover{color:var(--blue-h)}
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Taxas por forma de recebimento</h2>
             <span style="font-size:15px;color:var(--muted)">Plano Growth · valores por transação</span>
           </div>
-          <div style="display:grid;grid-template-columns:minmax(0,1fr) 96px 88px;gap:var(--s4);height:40px;align-items:center;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted);border-top:1px solid var(--line)">
+          <div style="display:grid;grid-template-columns:{{ feeCols }};gap:{{ feeGap }};height:40px;align-items:center;padding:0 {{ feePadX }};font-size:13px;font-weight:500;color:var(--muted);border-top:1px solid var(--line)">
             <span>Forma</span><span style="text-align:right">Taxa</span><span style="text-align:right">Recebe em</span>
           </div>
           <sc-for list="{{ fees }}" as="fe" hint-placeholder-count="7">
-            <div style="display:grid;grid-template-columns:minmax(0,1fr) 96px 88px;gap:var(--s4);min-height:52px;align-items:center;padding:0 var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
-              <span style="color:var(--ink)">{{ fe.name }}</span>
+            <div style="display:grid;grid-template-columns:{{ feeCols }};gap:{{ feeGap }};min-height:52px;align-items:center;padding:0 {{ feePadX }};border-top:1px solid var(--line);font-size:{{ feeFs }};transition:background .16s" style-hover="background:var(--ice)">
+              <span style="min-width:0;display:flex;align-items:center;gap:var(--s2);color:var(--ink)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:{{ fe.mask }};mask:{{ fe.mask }}"></span><span style="min-width:0;white-space:{{ feeWs }};overflow:hidden;text-overflow:ellipsis">{{ fe.name }}</span></span>
               <span style="text-align:right;font-variant-numeric:tabular-nums">{{ fe.rate }}</span>
               <span style="text-align:right;color:var(--muted);font-variant-numeric:tabular-nums">{{ fe.term }}</span>
             </div>
@@ -172,7 +172,7 @@ a:hover{color:var(--blue-h)}
           <div style="display:flex;flex-direction:column;gap:var(--s4)">
             <sc-for list="{{ mix }}" as="mx" hint-placeholder-count="4">
               <div style="display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:var(--s4);align-items:center;font-size:15px">
-                <span style="color:var(--text)">{{ mx.label }}</span>
+                <span style="display:flex;align-items:center;gap:var(--s2);color:var(--text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:{{ mx.mask }};mask:{{ mx.mask }}"></span>{{ mx.label }}</span>
                 <div style="height:8px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><div data-bar="{{ mx.delay }}" style="height:100%;width:{{ mx.w }};border-radius:var(--r-pill);background:var(--blue);opacity:{{ mx.op }};transform-origin:left center"></div></div>
                 <span style="text-align:right;color:var(--ink);font-variant-numeric:tabular-nums">{{ mx.w }}</span>
               </div>
@@ -202,6 +202,8 @@ const FILTERS = [['todas','Todas','layers'],['pix','Pix','zap'],['cartao','Cart�
 const GROUP = m => m === 'Pix' ? 'pix' : m === 'Boleto' ? 'boleto' : 'cartao';
 const FEES = [['Pix','0,99%','D+0'],['Cartão de débito','1,49%','D+1'],['Crédito à vista','2,99%','D+2'],['Crédito em 2 a 6 vezes','3,49%','D+30'],['Crédito em 7 a 12 vezes','3,99%','D+30'],['Link de pagamento','2,99%','D+2'],['Boleto','R$ 2,49','D+1']];
 const MIX = [['Pix',54],['Crédito',31],['Débito',9],['Boleto',6]];
+// ícone de cada forma de recebimento
+const ICF = n => 'url(icones/' + (/^Pix/.test(n) ? 'zap' : /^Boleto/.test(n) ? 'barcode' : /^Link/.test(n) ? 'link' : 'credit-card') + '.svg) center/16px 16px no-repeat';
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 class Component extends DCLogic {
@@ -272,8 +274,10 @@ class Component extends DCLogic {
         const refunded = state === 'Estornado';
         return { date, patient, desc, method, state, gross: brl(gross), fee: '− ' + brl(fee), net: brl(Math.round((gross - fee) * 100) / 100), strike: refunded ? 'line-through' : 'none', bg: ST[state][0], fg: ST[state][1] };
       }),
-      fees: FEES.map(([name, rate, term]) => ({ name, rate, term })),
-      mix: MIX.map(([label, v], i) => ({ label, w: v + '%', op: 1 - i * .2, delay: String(i * .06) }))
+      // celular: forma numa linha só (colunas de taxa e prazo mais estreitas, 14px)
+      feeCols: isMobile ? 'minmax(0,1fr) 64px 52px' : 'minmax(0,1fr) 96px 88px', feeGap: isMobile ? 'var(--s3)' : 'var(--s4)', feePadX: isMobile ? 'var(--s5)' : 'var(--s6)', feeFs: isMobile ? '14px' : '15px', feeWs: isMobile ? 'nowrap' : 'normal',
+      fees: FEES.map(([name, rate, term]) => ({ name, rate, term, mask: ICF(name) })),
+      mix: MIX.map(([label, v], i) => ({ label, mask: ICF(label), w: v + '%', op: 1 - i * .2, delay: String(i * .06) }))
     };
   }
 }
