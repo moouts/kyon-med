@@ -7,6 +7,9 @@
 // - Teclado: Enter ou Espaço num botão dá o mesmo pulso.
 // - Pula quem já tem retorno próprio: :active com transform/scale nas folhas de estilo (style-active das telas),
 //   abas da barra (data-aba, data-on), campos de texto e [data-no-press].
+// - Toque (celular, iPad, tablet): o aperto espera 60ms para não piscar quando o dedo começa a rolar; toque mais rápido que isso
+//   ganha um pulso curto ao soltar. O :hover das telas (style-hover) vira :active, porque no toque o hover fica preso depois do
+//   toque; assim o mesmo realce aparece enquanto o dedo está em cima e some ao soltar. App do Mac e do Windows têm mouse: nada muda.
 // - prefers-reduced-motion: nada.
 (function () {
   if (window.kyonInteracao) return;
@@ -49,27 +52,59 @@
     if (r.width > 720 || !r.width) return 0;
     return m <= 56 ? .94 : m <= 160 ? .96 : m <= 360 ? .98 : .99;
   }
+  // toque: :hover das folhas vira :active (refaz quando surgem folhas ou regras novas)
+  var semHover = window.matchMedia ? window.matchMedia('(hover: none)') : { matches: false }, vistas = typeof WeakSet === 'function' ? new WeakSet() : null, conta = -1;
+  function trocar(regras) {
+    for (var i = 0; i < regras.length; i++) {
+      var r = regras[i];
+      if (r.cssRules && !r.selectorText) { trocar(r.cssRules); continue; }
+      if (!r.selectorText || vistas.has(r)) continue;
+      vistas.add(r);
+      if (r.selectorText.indexOf(':hover') > -1) { try { r.selectorText = r.selectorText.replace(/:hover/g, ':active'); } catch (e) {} }
+    }
+  }
+  function hoverDoToque() {
+    if (!semHover.matches || !vistas) return;
+    var n = 0, i;
+    for (i = 0; i < d.styleSheets.length; i++) { try { n += d.styleSheets[i].cssRules.length; } catch (e) {} }
+    if (n === conta) return;
+    conta = n;
+    for (i = 0; i < d.styleSheets.length; i++) { try { trocar(d.styleSheets[i].cssRules); } catch (e) {} }
+    folhas = -1;   // os seletores mudaram: relê quem já afunda no :active
+  }
   function escalaAgora(el) { var s = getComputedStyle(el).scale; return !s || s === 'none' ? '1' : s.split(' ')[0]; }
 
-  var cur = null, anim = null, x0 = 0, y0 = 0;
-  function soltar() {
+  var cur = null, anim = null, x0 = 0, y0 = 0, espera = 0, fCur = 1;
+  function soltar(e) {
     if (!cur) return;
-    var el = cur, a = anim, s = escalaAgora(el);
+    var el = cur, a = anim, tocou = espera && e && e.type === 'pointerup';
+    clearTimeout(espera); espera = 0;
     cur = anim = null;
-    if (a) a.cancel();
+    // toque rápido (antes do aperto começar): pulso curto, para o dedo sentir o botão
+    if (tocou) { el.animate([{ scale: '1' }, { scale: String(fCur), offset: .4 }, { scale: '1' }], { duration: 260, easing: MOLA }); return; }
+    if (!a) return;
+    var s = escalaAgora(el);
+    a.cancel();
     el.animate([{ scale: s }, { scale: '1' }], { duration: 280, easing: MOLA });
   }
+  function cancelar() { if (!cur) return; clearTimeout(espera); espera = 0; var el = cur, a = anim; cur = anim = null; if (a) { var s = escalaAgora(el); a.cancel(); el.animate([{ scale: s }, { scale: '1' }], { duration: 200, easing: ENTRA }); } }
   d.addEventListener('pointerdown', function (e) {
+    hoverDoToque();
     if (calmo.matches || e.button > 0 || cur) return;
     var el = alvo(e.target), f = el && fundo(el);
     if (!f) return;
-    cur = el; x0 = e.clientX; y0 = e.clientY;
-    anim = el.animate([{ scale: '1' }, { scale: String(f) }], { duration: 120, easing: ENTRA, fill: 'forwards' });
+    cur = el; fCur = f; x0 = e.clientX; y0 = e.clientY;
+    var aperta = function () { espera = 0; if (cur === el) anim = el.animate([{ scale: '1' }, { scale: String(f) }], { duration: 120, easing: ENTRA, fill: 'forwards' }); };
+    if (e.pointerType === 'touch') espera = setTimeout(aperta, 60); else aperta();
   }, true);
-  d.addEventListener('pointermove', function (e) { if (cur && Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 8) soltar(); }, { capture: true, passive: true });
-  ['pointerup', 'pointercancel', 'dragstart', 'contextmenu'].forEach(function (n) { d.addEventListener(n, soltar, true); });
-  window.addEventListener('blur', soltar);
-  window.addEventListener('pagehide', soltar);
+  // dedo andou mais de 8px: é rolagem, desiste sem pulso
+  d.addEventListener('pointermove', function (e) { if (cur && Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 8) cancelar(); }, { capture: true, passive: true });
+  d.addEventListener('pointerup', soltar, true);
+  ['pointercancel', 'dragstart', 'contextmenu'].forEach(function (n) { d.addEventListener(n, cancelar, true); });
+  window.addEventListener('blur', cancelar);
+  window.addEventListener('pagehide', cancelar);
+  // o hover do toque já troca na carga, antes do primeiro toque
+  if (semHover.matches) { setTimeout(hoverDoToque, 800); setTimeout(hoverDoToque, 3000); }
 
   d.addEventListener('keydown', function (e) {
     if (calmo.matches || e.repeat || (e.key !== 'Enter' && e.key !== ' ')) return;

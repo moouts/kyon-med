@@ -51,6 +51,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 ## Interação
 - Retorno ao toque vem de `js/interacao.js` (carregado pelo `tema.js`): só a propriedade `scale` via WAAPI, sem mexer em layout. Afunda menos quanto maior o alvo; acima de 720px de largura não mexe.
 - Quem já afunda no `:active` (style-active das telas), abas da barra (`data-aba`, `data-on`), arrastáveis, desabilitados e campos ficam de fora. Para excluir outro elemento: `data-no-press`.
+- Toque (celular, iPad, tablet): o aperto espera 60ms (rolagem não pisca); toque rápido ganha um pulso ao soltar. O `style-hover` das telas vira `:active` (`interacao.js`), porque no toque o hover fica preso; app do Mac e do Windows (mouse) não muda. Sem realce cinza do sistema, sem espera do toque duplo (`touch-action:manipulation`) e, no toque, sem menu de toque longo nem seleção de texto em botões e abas.
 - `prefers-reduced-motion` desliga tudo.
 
 ## Cabeçalho das telas
@@ -62,6 +63,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - `js/esqueleto.js` mede a tela pronta ao sair (caixas, ícones, imagens, linhas de texto; em três camadas: fluxo, sticky e fixo) e guarda a planta no `localStorage` (`kyon-sk:<tela>`). Na próxima carga, com a mesma largura, altura e casca, desenha essa planta no lugar exato: a troca para a tela não tem degrau.
 - Primeira visita: forma genérica com as medidas do Dashboard (cabeçalho a 24px, coluna de até 1600px com 32px de margem, topo e trilho iguais aos reais). Mudou a casca ou o topo? Ajustar a genérica em `css/app-base.css` (.kyon-sk) e subir `VERSAO` no esqueleto para descartar plantas velhas.
 - Logo depois do esqueleto, a entrada do `motion.js` só acende (opacidade), sem subir (`html.kyon-sk-entrada`).
+- Com trilho (computador), a planta não mede a barra lateral: o esqueleto desenha sempre o trilho genérico (`trilho` em `js/esqueleto.js`, posições da Sidebar real), por cima da planta, igual em todas as telas. Mudou a barra? Ajustar `Y`, os fios e subir `VERSAO`.
 - Fios do esqueleto só em `--line`, nunca `--hair`. Carregando: brilho diagonal que atravessa a tela e respiro dos blocos (1 a .7); `prefers-reduced-motion` desliga os dois.
 
 ## Logo da barra lateral

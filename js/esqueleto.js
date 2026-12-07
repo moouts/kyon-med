@@ -35,7 +35,7 @@
     if (g && Date.now() - g.t < 5000 && g.tela === tela) { tocou = g.i !== atual; atual = g.i; }
   } catch (e) {}
 
-  var CHAVE = 'kyon-sk:' + tela, VERSAO = 12;
+  var CHAVE = 'kyon-sk:' + tela, VERSAO = 13;
   var planta = null;
   try {
     var p = JSON.parse(localStorage.getItem(CHAVE) || 'null');
@@ -101,15 +101,16 @@
     '<div class="kyon-sk__acoes">' + b('kyon-sk__btn kyon-sk__btn--claro') + b('kyon-sk__btn') + '</div></div>' +
     '<div class="kyon-sk__grade">' + painel(false, 7) + painel(true, 5) + '</div></div>';
   if (querTop && !abas) {
-    // trilho igual ao da Sidebar: símbolo 28,42 × 20 em (21,92; 20); itens de 47 × 44 em x 12 com ícone de 20 no meio; fio depois do fixado
-    var Y = [64, 125, 194, 240, 286, 332, 378, 424, 493, 539, 585, 654, 700, 746, 815];
+    // trilho igual ao da Sidebar, o mesmo em todas as telas (a planta não mede a barra): símbolo 28,42 × 20 em (21,92; 20);
+    // itens de 48 × 44 em x 12 com ícone de 20 no meio; fixados em 64 e 110 (2px entre eles e a lista); fio no topo de cada grupo; Sair a 56px da base
+    var Y = [64, 110, 179, 225, 271, 317, 363, 409, 478, 524, 570, 639, 685, 731, 800, 869, 915, 961, 1007];
     var ITEM = { 'Dashboard Clínica': 1, 'Consultas': 2, 'Pacientes': 3, 'Ficha do Paciente': 3, 'Prontuário': 3, 'Agenda': 4, 'Sala de Espera': 5, 'Telemedicina': 6, 'Telemedicina Sala': 6,
       'Análise de IA': 7, 'WhatsApp': 8, 'CRM WhatsApp': 9, 'Atendimentos': 10, 'Kyon Pay': 11, 'Faturamento': 12, 'Relatórios': 13, 'Formulários': 14, 'Chat da Equipe': 0 };
-    var on = tela in ITEM ? ITEM[tela] : -1, limite = H - 120;
+    var on = tela in ITEM ? ITEM[tela] : -1, limite = H - 68;
     trilho = '<div class="kyon-sk__trilho"><img src="' + LOGO + '" alt="" width="31" height="22">';
     Y.forEach(function (y, k) { if (y + 44 <= limite) trilho += '<span class="kyon-sk__item' + (k === on ? ' is-atual' : '') + '" style="top:' + y + 'px">' + b('kyon-sk__ico') + '</span>'; });
-    trilho += '<i class="kyon-sk__sep" style="top:116px"></i>';
-    [102, 56].forEach(function (y) { trilho += '<span class="kyon-sk__item" style="top:' + (H - y) + 'px">' + b('kyon-sk__ico') + '</span>'; });
+    [166, 465, 626, 787].forEach(function (y) { if (y < limite) trilho += '<i class="kyon-sk__sep" style="top:' + y + 'px"></i>'; });
+    trilho += '<span class="kyon-sk__item" style="top:' + (H - 56) + 'px">' + b('kyon-sk__ico') + '</span>';
     trilho += '</div>';
   } else if (querTop) {
     barra = '<div class="kyon-sk__abas">';
@@ -118,7 +119,8 @@
     for (var t = 0; t < 5; t++) barra += '<span class="kyon-sk__aba' + (t === atual ? ' is-atual' : '') + '" style="width:' + LA[t][0] + 'px">' + b('kyon-sk__ico') + b('kyon-sk__l', 'width:' + LA[t][1] + 'px') + '</span>';
     barra += '</div>';
   }
-  var html = planta ? desenharPlanta(planta) + desenharPlanta(planta.s) + desenharPlanta(planta.f) + desenharPlanta(planta.b, H) : trilho + topo + corpo + barra;
+  // com trilho, a barra lateral é sempre a genérica, por cima da planta: igual em todas as telas
+  var html = planta ? desenharPlanta(planta) + desenharPlanta(planta.s) + desenharPlanta(planta.f) + desenharPlanta(planta.b, H) + trilho : trilho + topo + corpo + barra;
 
   // ---------- medir a tela pronta ----------
   var cor = function (v) { var s = d.createElement('i'); s.style.color = v; s.style.display = 'none'; d.body.appendChild(s); var c = getComputedStyle(s).color; s.remove(); return c; };
@@ -145,6 +147,8 @@
       var andar = function (e, clip, dx, dy, emSf, emTinta, A) {
         if (++n > 4000) return;
         if (e.classList && e.classList.contains('kyon-sk')) return;
+        // trilho do computador: fica de fora da planta, o esqueleto desenha o genérico (o mesmo em todas as telas)
+        if (!abas && e.getAttribute('data-kyon-shell') === 'sidebar') return;
         if (e.hasAttribute('data-kyon-tour') || e.getAttribute('role') === 'tooltip' || e.id === 'kyon-tour') return;
         var cs = getComputedStyle(e);
         if (cs.display === 'none' || cs.visibility === 'hidden') return;

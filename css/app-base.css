@@ -104,7 +104,9 @@ a:hover{color:var(--blue-h)}
 /* texto selecionado e cursor dos campos no azul da marca; o retorno ao toque dos botões vem de js/interacao.js */
 ::selection{background:color-mix(in oklab,var(--blue) 22%,transparent)}
 :where(input,textarea,[contenteditable]){caret-color:var(--blue)}
-:where(button,a,[role="button"],[role="tab"]){-webkit-tap-highlight-color:transparent}
+:where(button,a,[role="button"],[role="tab"],[role="menuitem"],[role="option"],[role="switch"],summary,label){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* toque (celular, iPad, tablet): sem o menu de toque longo do sistema e sem selecionar texto ao apertar botões e abas, como num app */
+@media (hover:none){:where(button,[role="button"],[role="tab"],[data-aba]){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
 /* Cabeçalho das telas (título, subtítulo, ações): a partir de 768px fica no meio do vão, 24px de respiro em cima (padding da tela)
    e 32px até o bloco seguinte. data-cab é o que falta sobre o gap da coluna de cada tela (24 → 8, 20 → 12, 48 → -16). */
 @media (min-width:768px){[data-cab="8"]{margin-bottom:8px}[data-cab="12"]{margin-bottom:12px}[data-cab="16"]{margin-bottom:16px}[data-cab="-16"]{margin-bottom:-16px}}
@@ -172,13 +174,13 @@ a:hover{color:var(--blue-h)}
 .kyon-sk__sino{width:20px;height:20px;border-radius:6px;margin-right:12px}
 .kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;overflow:hidden;background:linear-gradient(var(--surface),var(--surface)) 0 0/100% 63px no-repeat,linear-gradient(var(--fio-casca),var(--fio-casca)) 0 63px/100% 1px no-repeat}
 /* a barra flutua: coluna de 56px com raio 16, a 8px das bordas; as peças de dentro seguem nas mesmas coordenadas do trilho */
-.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:56px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:56px;border-radius:16px;background:var(--vidro-bg-barra,var(--surface));box-shadow:var(--vidro-fio),var(--vidro-sombra)}
 .kyon-sk__trilho img{position:absolute;top:20px;left:21.92px;display:block;width:28.416px;height:20px;max-width:none}
-.kyon-sk__item{position:absolute;left:12px;width:47px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}
-.kyon-sk__item.is-atual{background:var(--active)}
+.kyon-sk__item{position:absolute;left:12px;width:48px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}
+.kyon-sk__item.is-atual{background:var(--sb-atual,var(--active))}
 .kyon-sk__trilho .kyon-sk__ico{width:20px;height:20px;border-radius:6px}
 .kyon-sk__item.is-atual .kyon-sk__ico{--sk-c:color-mix(in oklab,var(--blue) 28%,var(--surface))}
-.kyon-sk__sep{position:absolute;left:12px;width:47px;height:1px;background:var(--line)}
+.kyon-sk__sep{position:absolute;left:12px;width:48px;height:1px;background:var(--line)}
 @media (max-width:1179px){.kyon-sk__grade{grid-template-columns:minmax(0,1fr)}.kyon-sk__painel--lado{display:none}}
 @media (max-width:767px){
   .kyon-sk__top{padding:0 var(--s3) 0 var(--s5)}
