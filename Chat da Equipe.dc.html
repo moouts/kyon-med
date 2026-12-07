@@ -114,7 +114,7 @@ a:hover{color:var(--blue-h)}
               <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="5">
                 <div style="display:flex;flex-direction:column;align-items:{{ m.align }};gap:var(--s1)">
                   <span style="font-size:13px;color:var(--muted)">{{ m.who }} · {{ m.time }}</span>
-                  <div style="max-width:min(560px,86%);padding:var(--s3) var(--s4);border-radius:var(--r-fr);background:{{ m.bg }};border:{{ m.border }};font-size:16px;line-height:1.45;color:var(--text);user-select:text;text-wrap:pretty;white-space:pre-wrap">{{ m.text }}</div>
+                  <div data-balao="{{ m.lado }}" style="max-width:min(560px,86%);padding:var(--s3) var(--s4);border-radius:20px;background:{{ m.bg }};font-size:16px;line-height:1.45;color:{{ m.fg }};user-select:text;text-wrap:pretty;white-space:pre-wrap">{{ m.text }}</div>
                   <sc-if value="{{ m.hasCite }}" hint-placeholder-val="{{ false }}">
                     <a href="#" style="max-width:min(360px,86%);display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-fr);background:var(--surface);border:1px solid var(--line);color:var(--ink)">
                       <span style="width:36px;height:36px;flex:none;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;font-size:13px;font-weight:600">{{ m.citeIni }}</span>
@@ -252,7 +252,7 @@ class Component extends DCLogic {
       onDraft: e => { const v = e.target.value; this.setState(s => ({ drafts: { ...s.drafts, [cur]: v } })); },
       onKey: e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); this.send(); } },
       onSend: e => { e.preventDefault(); this.send(); },
-      msgs: (MSGS[cur] || []).concat(sent[cur] || []).map(([who, time, text, cite, mine]) => ({ who, time, text, align: mine ? 'flex-end' : 'flex-start', bg: mine ? 'var(--ice)' : 'var(--surface)', border: mine ? '1px solid var(--ice)' : '1px solid var(--line)', hasCite: !!cite, citeName: cite || '', citeIni: cite ? ini(cite) : '' })),
+      msgs: (MSGS[cur] || []).concat(sent[cur] || []).map(([who, time, text, cite, mine]) => ({ who, time, text, align: mine ? 'flex-end' : 'flex-start', lado: mine ? 'dir' : 'esq', bg: mine ? 'var(--blue)' : 'var(--ice)', fg: mine ? 'var(--on-accent,#FFFFFF)' : 'var(--text)', hasCite: !!cite, citeName: cite || '', citeIni: cite ? ini(cite) : '' })),
       memberCount: roster.length,
       members: roster.map(([name, role, on]) => ({ name, role, ini: ini(name), dot: on ? 'var(--ok)' : 'var(--hair)' }))
     };
