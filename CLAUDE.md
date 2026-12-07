@@ -93,3 +93,6 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Cabeçalho no celular (Agenda, Pacientes e Relatórios): o botão principal fica na linha do título, à direita; o subtítulo vai embaixo, numa linha só.
 - Telemedicina no celular: título em 32px, subtítulo embaixo e o Nova sala virtual abaixo dele, alinhado à esquerda.
 - Badge com ícone fixo pode levar `--bi`/`--bd`/`--bpl` direto no style, sem depender do `badges.js`.
+- Select com a seta do sistema leva `data-seta` (regra em `css/app-base.css`): seta própria de 18px a 12px da borda, igual no celular e no computador.
+- Tela sem `motion.js` não usa `data-rv`/`data-tfa`/`data-tx`: um molde que liga o motor (`html.motion-ok`) esconde esses elementos da tela e eles nunca acendem.
+- Exclusões do WhatsApp: o número com a foto de perfil em bolinha (ícone de pessoa na tinta fixa, selo do WhatsApp), aviso amarelo com ícone e X, e Adicionar número à esquerda (Molde Lista: `foto`/`fotoWa` na célula do título, `icon`/`close` no banner).

@@ -65,7 +65,7 @@
 
         <sc-if value="{{ isAnamnese }}" hint-placeholder-val="{{ true }}">
           <div style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s4)">
-            <sc-for list="{{ selects }}" as="sl" hint-placeholder-count="2"><label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">{{ sl.k }}</span><select disabled="{{ locked }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:{{ fieldBg }};font-size:16px;color:var(--ink)"><option>{{ sl.v }}</option></select></label></sc-for>
+            <sc-for list="{{ selects }}" as="sl" hint-placeholder-count="2"><label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">{{ sl.k }}</span><select data-seta="" disabled="{{ locked }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:{{ fieldBg }};font-size:16px;color:var(--ink)"><option>{{ sl.v }}</option></select></label></sc-for>
           </div>
         </sc-if>
         <sc-for list="{{ fields }}" as="f" hint-placeholder-count="3">

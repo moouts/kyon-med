@@ -65,7 +65,7 @@ a:hover{color:var(--blue-h)}
     </sc-if>
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s5)">
       <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
-        <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+        <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="display:flex;flex-direction:column;gap:var(--s1);max-width:640px"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">API e webhooks fazem parte do plano Scale</span><span style="font-size:17px;color:var(--muted);text-wrap:pretty">Com eles, o sistema do laboratório, do ERP ou do seu site conversa direto com a Kyon. Seu plano atual é o Growth.</span></span>
           <a href="Planos.dc.html" style="height:52px;padding:0 26px;display:inline-flex;align-items:center;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">Ver planos</a>
         </div>
@@ -77,7 +77,7 @@ a:hover{color:var(--blue-h)}
         <sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:var(--s6)">
             <div data-cab="8" style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
-              <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">API e Integrações</h1>
+              <h1 style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">API e Integrações</h1>
               <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação.</p>
             </div>
             <div role="tablist" style="display:flex;gap:var(--s1);border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none">
@@ -118,7 +118,7 @@ a:hover{color:var(--blue-h)}
 
             <sc-if value="{{ isDash }}" hint-placeholder-val="{{ false }}">
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--s5)">
-                <sc-for list="{{ apiKpis }}" as="k" hint-placeholder-count="4"><div data-rv="{{ k.d }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))"><span style="font-size:13px;color:var(--muted)">{{ k.l }}</span><span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k.v }}</span></div></sc-for>
+                <sc-for list="{{ apiKpis }}" as="k" hint-placeholder-count="4"><div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))"><span style="font-size:13px;color:var(--muted)">{{ k.l }}</span><span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k.v }}</span></div></sc-for>
               </div>
               <dc-import name="Molde Lista" state="dados" columns="{{ actCols }}" rows="{{ actRows }}" dense="{{ true }}" hint-size="100%,320px"></dc-import>
             </sc-if>
@@ -139,7 +139,7 @@ a:hover{color:var(--blue-h)}
         <sc-if value="{{ isHooks }}" hint-placeholder-val="{{ false }}">
           <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" on-banner="{{ openDocs }}" tabs="{{ tabs }}" primary="Novo webhook" columns="{{ hookCols }}" rows="{{ hookRows }}" empty="{{ hookEmpty }}" hint-size="100%,520px"></dc-import>
           <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ true }}">
-            <section data-rv="1" style="margin-top:var(--s5);background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+            <section style="margin-top:var(--s5);background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2)"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Últimas entregas · laboratorio.vitta.com.br</h2><span style="font-size:14px;color:var(--muted)">{{ delCount }}</span></div>
               <sc-for list="{{ deliveries }}" as="d" hint-placeholder-count="6">
                 <div style="display:grid;grid-template-columns:{{ delCols }};gap:var(--s1) var(--s4);align-items:center;min-height:48px;border-top:1px solid var(--line);font-size:15px">
@@ -158,7 +158,7 @@ a:hover{color:var(--blue-h)}
 
   <sc-if value="{{ revoke }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeRevoke }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
-      <div data-rv="2" data-dlg="" onClick="{{ stop }}" role="alertdialog" aria-modal="true" aria-labelledby="api-rev-t" aria-describedby="api-rev-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+      <div data-dlg="" onClick="{{ stop }}" role="alertdialog" aria-modal="true" aria-labelledby="api-rev-t" aria-describedby="api-rev-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <span id="api-rev-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ revokeTitle }}</span>
         <span id="api-rev-d" style="font-size:15px;color:var(--text);text-wrap:pretty">{{ revokeText }}</span>
         <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap">

@@ -118,7 +118,7 @@ a:hover{color:var(--blue-h)}
               <sc-for list="{{ p.cells }}" as="c" hint-placeholder-count="5">
                 <label style="display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:var(--s3);align-items:center;min-height:48px;border-top:1px solid var(--line);padding-top:var(--s2)">
                   <span style="font-size:14px;color:var(--text)">{{ c.clinic }}</span>
-                  <select aria-label="{{ c.aria }}" title="{{ c.title }}" disabled="{{ c.locked }}" value="{{ c.v }}" onChange="{{ c.set }}" style="cursor:{{ c.cur }};height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:12px;background:{{ c.bg }};color:{{ c.fg }};font-size:16px;font-weight:500">
+                  <select data-seta="" aria-label="{{ c.aria }}" title="{{ c.title }}" disabled="{{ c.locked }}" value="{{ c.v }}" onChange="{{ c.set }}" style="cursor:{{ c.cur }};height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:12px;background:{{ c.bg }};color:{{ c.fg }};font-size:16px;font-weight:500">
                     <option value="Sem acesso">Sem acesso</option><option value="Leitura">Leitura</option><option value="Operação">Operação</option><option value="Administração">Administração</option>
                   </select>
                 </label>
@@ -136,7 +136,7 @@ a:hover{color:var(--blue-h)}
         <span id="convite-titulo" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Convidar pessoa</span>
         <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">E-mail</span><input ref="{{ emailRef }}" type="email" inputmode="email" autocomplete="email" placeholder="nome@empresa.com.br" value="{{ email }}" onChange="{{ onEmail }}" onKeyDown="{{ onEmailKey }}" aria-invalid="{{ emailBad }}" aria-describedby="convite-erro" style="height:48px;padding:0 var(--s4);border:1px solid {{ emailBorder }};border-radius:var(--r-md);font-size:16px;outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><span id="convite-erro" role="alert" style="font-size:13px;color:var(--danger-text)">{{ emailErr }}</span></label>
         <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Nível em todas as clínicas</span>
-          <select value="{{ invLevel }}" onChange="{{ onInvLevel }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;background:var(--surface)"><option value="Leitura">Leitura</option><option value="Operação">Operação</option><option value="Administração">Administração</option></select>
+          <select data-seta="" value="{{ invLevel }}" onChange="{{ onInvLevel }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;background:var(--surface)"><option value="Leitura">Leitura</option><option value="Operação">Operação</option><option value="Administração">Administração</option></select>
           <span style="font-size:13px;color:var(--muted)">Depois do aceite, você ajusta clínica por clínica na tabela.</span>
         </label>
         <div style="display:flex;justify-content:flex-end;gap:var(--s3)">

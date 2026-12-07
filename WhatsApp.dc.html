@@ -65,7 +65,7 @@ a:hover{color:var(--blue-h)}
     </sc-if>
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
       <div style="display:flex;flex-direction:column;gap:var(--s2);min-width:0">
-        <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Conexão com o WhatsApp</h1>
+        <h1 style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Conexão com o WhatsApp</h1>
         <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Conecte o número da clínica, teste o agente antes de publicar e diga quem ele nunca deve atender.</p>
         <!-- celular: o Conectar número sai do molde e fica aqui, abaixo do subtítulo, à esquerda -->
         <sc-if value="{{ ctaCab }}" hint-placeholder-val="{{ false }}">
@@ -79,7 +79,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Molde Conexão" title="" sub="" state="{{ estado }}" primary="{{ moldePrimary }}" items="{{ items }}" empty="{{ empty }}" error="{{ error }}" on-connect="{{ openFlow }}" hint-size="100%,520px"></dc-import>
 
       <sc-if value="{{ showHours }}" hint-placeholder-val="{{ true }}">
-        <section data-rv="0" style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+        <section style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="padding:var(--s6) var(--s6) 0;display:flex;flex-direction:column;gap:var(--s1)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Horário de atendimento</h2>
             <span style="font-size:15px;color:var(--muted);text-wrap:pretty">Dentro do horário, o agente marca e a equipe assume quando precisa. Fora dele, o agente avisa e deixa a conversa na fila de amanhã.</span>
@@ -111,7 +111,7 @@ a:hover{color:var(--blue-h)}
         <section style="background:var(--surface);border-radius:var(--r-card);display:grid;grid-template-columns:{{ sbCols }};min-height:520px;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);border-right:{{ sbBorder }};border-bottom:{{ sbBorderB }}">
             <div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ambiente de teste</h2><span style="font-size:14px;color:var(--muted);text-wrap:pretty">Converse com o agente como se fosse um paciente. Nada sai pelo WhatsApp real.</span></div>
-            <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Agente</span><select onChange="{{ pickAgent }}" value="{{ agent }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);font-size:16px;color:var(--ink)"><option value="">Escolha um agente</option><option value="ana">Ana, Vitta Cardio Moema</option><option value="joao">João, Vitta Cardio Campinas</option></select></label>
+            <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Agente</span><select data-seta="" onChange="{{ pickAgent }}" value="{{ agent }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);font-size:16px;color:var(--ink)"><option value="">Escolha um agente</option><option value="ana">Ana, Vitta Cardio Moema</option><option value="joao">João, Vitta Cardio Campinas</option></select></label>
             <sc-if value="{{ hasAgent }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--s2);font-size:14px;color:var(--text)"><span>Tom: formal e profissional</span><span>Marca consulta sozinho, 24 horas por dia</span><span>2 regras e 1 mídia automática</span></div></sc-if>
             <div style="display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:auto">
               <button onClick="{{ clearChat }}" disabled="{{ noMsgs }}" style="height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;opacity:{{ toolOp }}">Limpar conversa</button>
@@ -253,9 +253,9 @@ class Component extends DCLogic {
       cantSend: !agent || !(st.draft || '').trim(), sendBg: agent && (st.draft || '').trim() ? 'var(--blue)' : 'var(--hair)',
       send: e => { e.preventDefault(); const d = (this.state.draft || '').trim(); if (!d || !agent) return; const n = (this.state.sb || []).filter(m => m[0] === 'a').length; this.setState(x => ({ draft: '', sb: (x.sb || []).concat([['p', d]]) })); clearTimeout(this.sbTimer); this.sbTimer = setTimeout(() => { if ((this.state.sbAgent || '') !== agent) return; this.setState(x => ({ sb: (x.sb || []).concat([['a', REPLY[Math.min(n, REPLY.length - 1)]]]) })); }, 700); },
       exclState: excl.length ? 'dados' : 'vazio',
-      exclBanner: { text: 'Vale para todos os agentes desta conta. Dá para remover um número a qualquer momento.', tone: 'plain' },
+      exclBanner: { text: 'Vale para todos os agentes desta conta. Dá para remover um número a qualquer momento.', tone: 'warn', icon: 'circle-alert', close: true },
       exclCols: [{ label: 'Número', w: 'minmax(0,1fr)', title: true, strong: true }, { label: 'Motivo', w: 'minmax(0,1.4fr)' }, { label: 'Desde', w: '120px', hideBelow: 760 }],
-      exclRows: excl.map(([n, m, d]) => ({ cells: [{ text: n, mono: true }, m, d], action: 'Remover' })),
+      exclRows: excl.map(([n, m, d]) => ({ cells: [{ text: n, mono: true, foto: true, fotoWa: true }, m, d], action: 'Remover' })),
       exclEmpty: { title: 'Nenhum número na lista', text: 'Adicione aqui fornecedores, o fixo da clínica ou quem pediu para não receber mensagens do agente.', cta: 'Adicionar número' },
       openExcl: () => this.setState({ exclModal: true }), closeExcl: () => this.setState({ exclModal: false }), exclModal: !!st.exclModal,
       mL: isMobile ? '0' : '50%', mT: isMobile ? 'auto' : '50%', mR: isMobile ? '0' : 'auto', mB: isMobile ? '0' : 'auto', mX: isMobile ? 'none' : 'translate(-50%,-50%)', mW: isMobile ? '100%' : 'min(520px, calc(100vw - 32px))', mRad: isMobile ? 'var(--r-card) var(--r-card) 0 0' : 'var(--r-card)'

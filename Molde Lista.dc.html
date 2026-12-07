@@ -46,8 +46,8 @@ a:hover{color:var(--blue-h)}
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 </helmet>
 <div ref="{{ rootRef }}" style="display:flex;flex-direction:column;gap:var(--s6);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);min-width:0">
-  <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s5)">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);flex:1 1 auto;min-width:0">
+  <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:{{ cabJust }};gap:var(--s4) var(--s5)">
+    <div style="display:{{ cabEsqDisp }};flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);flex:1 1 auto;min-width:0">
       <sc-if value="{{ hasTitle }}" hint-placeholder-val="{{ true }}">
         <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ title }}</h1>
         <sc-if value="{{ hasSubText }}" hint-placeholder-val="{{ true }}"><p style="margin:0;flex-basis:100%;order:3;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">{{ sub }}</p></sc-if>
@@ -73,8 +73,8 @@ a:hover{color:var(--blue-h)}
   </div>
 
   <sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}">
-    <div role="status" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:var(--s4) var(--s5);border-radius:var(--r-fr);background:{{ bannerBg }};color:{{ bannerFg }};font-size:15px;font-weight:500">
-      <span style="text-wrap:pretty">{{ bannerText }}</span>
+    <div role="status" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:{{ bannerPad }};border-radius:var(--r-fr);background:{{ bannerBg }};color:{{ bannerFg }};font-size:15px;font-weight:500">
+      <span style="flex:1 1 0;min-width:min(100%,200px);display:flex;align-items:flex-start;gap:var(--s3)"><sc-if value="{{ hasBannerIc }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:20px;height:20px;flex:none;margin-top:1px;background:currentColor;-webkit-mask:{{ bannerIc }};mask:{{ bannerIc }}"></span></sc-if><span style="flex:1;min-width:0;text-wrap:pretty">{{ bannerText }}</span><sc-if value="{{ hasBannerX }}" hint-placeholder-val="{{ false }}"><button onClick="{{ fecharBanner }}" aria-label="Fechar aviso" style="width:32px;height:32px;flex:none;margin:-6px -8px -6px 0;border:0;border-radius:var(--r-pill);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .16s" style-hover="background:rgba(0,0,0,.06)"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button></sc-if></span>
       <sc-if value="{{ hasBannerCta }}" hint-placeholder-val="{{ false }}"><button onClick="{{ onBanner }}" style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;line-height:1.25;cursor:pointer">{{ bannerCta }}</button></sc-if>
     </div>
   </sc-if>
@@ -184,12 +184,13 @@ a:hover{color:var(--blue-h)}
                 <button onClick="{{ r.toggle }}" role="checkbox" aria-checked="{{ r.sel }}" aria-label="Selecionar linha" style="width:24px;height:24px;border-radius:var(--r-sm);border:1.5px solid {{ r.boxBorder }};background:{{ r.boxBg }};display:grid;place-items:center;cursor:pointer;padding:0"><span style="width:14px;height:14px;background:var(--on-accent,#FFFFFF);opacity:{{ r.checkOp }};-webkit-mask:url(icones/check.svg) center/14px 14px no-repeat;mask:url(icones/check.svg) center/14px 14px no-repeat"></span></button>
               </sc-if>
               <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="5">
-                <span role="cell" style="min-width:0;display:flex;flex-direction:column;align-items:{{ c.items }};line-height:1.3;text-align:{{ c.align }}">
+                <span role="cell" style="min-width:0;display:flex;flex-direction:{{ c.dir }};align-items:{{ c.items }};gap:{{ c.gap }};line-height:1.3;text-align:{{ c.align }}">
+                  <sc-if value="{{ c.hasFoto }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:relative;width:36px;height:36px;flex:none;border-radius:50%;background:{{ c.fotoBg }};color:{{ c.fotoFg }};display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1">{{ c.fotoIni }}<sc-if value="{{ c.fotoIc }}" hint-placeholder-val="{{ true }}"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/user-round.svg) center/18px 18px no-repeat;mask:url(icones/user-round.svg) center/18px 18px no-repeat"></span></sc-if><sc-if value="{{ c.fotoWa }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;right:-4px;bottom:-4px;width:19px;height:19px;border-radius:50%;background:var(--surface);display:grid;place-items:center"><span style="width:14px;height:14px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/14px 14px no-repeat;mask:url(icones/whatsapp.png) center/14px 14px no-repeat"></span></span></sc-if></span></sc-if>
                   <sc-if value="{{ c.isBadge }}" hint-placeholder-val="{{ false }}"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:{{ c.bg }};color:{{ c.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ c.text }}</span></sc-if>
-                  <sc-if value="{{ c.isText }}" hint-placeholder-val="{{ true }}">
+                  <sc-if value="{{ c.isText }}" hint-placeholder-val="{{ true }}"><span style="min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:inherit">
                     <span style="max-width:100%;color:{{ c.color }};font-weight:{{ c.weight }};font-family:{{ c.font }};font-size:{{ c.size }};font-variant-numeric:tabular-nums;white-space:{{ c.ws }};overflow:{{ c.ov }};text-overflow:ellipsis;overflow-wrap:break-word">{{ c.text }}</span>
                     <sc-if value="{{ c.hasSub }}" hint-placeholder-val="{{ false }}"><span style="max-width:100%;font-size:13px;color:var(--muted);white-space:{{ c.ws }};overflow:{{ c.ov }};text-overflow:ellipsis;overflow-wrap:break-word">{{ c.sub }}</span></sc-if>
-                  </sc-if>
+                  </span></sc-if>
                 </span>
               </sc-for>
               <sc-if value="{{ hasActionCol }}" hint-placeholder-val="{{ false }}">
@@ -208,9 +209,12 @@ a:hover{color:var(--blue-h)}
           <sc-for list="{{ rowsV }}" as="r" hint-placeholder-count="4">
             <div onClick="{{ r.onRow }}" style="cursor:{{ r.cursor }};background:{{ r.cardBg }};border-radius:var(--r-fr);padding:var(--s4);display:flex;flex-direction:column;gap:10px">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
+                <span style="display:flex;align-items:center;gap:var(--s3);min-width:0">
+                <sc-if value="{{ r.hasFoto }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:{{ r.fotoBg }};color:{{ r.fotoFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1">{{ r.fotoIni }}<sc-if value="{{ r.fotoIc }}" hint-placeholder-val="{{ true }}"><span style="width:22px;height:22px;background:currentColor;-webkit-mask:url(icones/user-round.svg) center/22px 22px no-repeat;mask:url(icones/user-round.svg) center/22px 22px no-repeat"></span></sc-if><sc-if value="{{ r.fotoWa }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--surface);display:grid;place-items:center"><span style="width:16px;height:16px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/16px 16px no-repeat;mask:url(icones/whatsapp.png) center/16px 16px no-repeat"></span></span></sc-if></span></sc-if>
                 <span style="display:flex;flex-direction:column;min-width:0;line-height:1.3">
                   <span style="font-size:17px;font-weight:600;color:var(--ink);text-wrap:pretty">{{ r.title }}</span>
                   <sc-if value="{{ r.hasTitleSub }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--muted)">{{ r.titleSub }}</span></sc-if>
+                </span>
                 </span>
                 <sc-if value="{{ r.hasBadge }}" hint-placeholder-val="{{ false }}"><span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:{{ r.badgeBg }};color:{{ r.badgeFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.badge }}</span></sc-if>
               </div>
@@ -267,6 +271,11 @@ a:hover{color:var(--blue-h)}
 const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
 // Molde de lista: cabeçalho, filtros, tabela/lista/cards, paginação e os quatro estados.
 // Cell: string | { text, sub, badge:true, tone, color, weight, mono, size, align }
+// foto de perfil sem foto no protótipo: tinta fixa por texto (mesma paleta do CRM)
+const AV = [['#E0E7FD', '#0042AD'], ['#DCFCE7', '#15803D'], ['#EDE7FE', '#6D28D9'], ['#FFEDD5', '#C2410C'], ['#FCE7F3', '#BE185D'], ['#E0F2FE', '#0369A1']];
+const corAvatar = n => AV[[...String(n)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
+// foto: true (ícone de pessoa) ou as iniciais; fotoWa põe o selo do WhatsApp
+const foto = (c, txt) => { if (!c || !c.foto) return { hasFoto: false, fotoIni: '', fotoIc: false, fotoWa: false, fotoBg: '', fotoFg: '' }; const k = corAvatar(txt); return { hasFoto: true, fotoIni: typeof c.foto === 'string' ? c.foto : '', fotoIc: typeof c.foto !== 'string', fotoWa: !!c.fotoWa, fotoBg: k[0], fotoFg: k[1] }; };
 const TONE = { ok: ['var(--ok-bg)','var(--ok-text)'], warn: ['var(--warn-bg)','var(--warn)'], danger: ['var(--danger-bg)','var(--danger-text)'], info: ['var(--new-bg)','var(--blue-h)'], neutral: ['var(--ice)','var(--text)'] };
 const TXT = { ok: 'var(--ok-text)', warn: 'var(--warn)', danger: 'var(--danger-text)', info: 'var(--blue-h)', muted: 'var(--muted)', ink: 'var(--ink)' };
 // fundos dos círculos de contador: todos aguentam número branco (≥ 4.5:1)
@@ -296,7 +305,7 @@ function pillTest(x) {
 }
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { w: 1100, pill: null, sel: {}, q: '', fsel: {}, page: 0 };
+  state = { w: 1100, pill: null, sel: {}, q: '', fsel: {}, page: 0, bannerOff: false };
   componentDidMount() {
     import('./motion.js?v=20261122b').then(m => { this.m = m; this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
     const el = this.rootRef.current;
@@ -327,6 +336,7 @@ class Component extends DCLogic {
     // nowrap só em dado que não pode quebrar: código (mono), valor/hora alinhados à direita, ou marcado
     const keep = !!(c.mono || c.nowrap || col.nowrap || align === 'right');
     return {
+      ...foto(c, c.text), dir: c.foto ? 'row' : 'column', gap: c.foto ? 'var(--s3)' : '0',
       ws: keep ? 'nowrap' : 'normal', ov: keep ? 'hidden' : 'visible',
       isBadge: !!c.badge, isText: !c.badge, text: c.text ?? '', sub: c.sub || '', hasSub: !!c.sub,
       bg: t ? t[0] : 'transparent', fg: t ? t[1] : 'var(--text)',
@@ -413,7 +423,10 @@ class Component extends DCLogic {
       onPrimary: () => p.onPrimary && p.onPrimary(), onSecondary: () => p.onSecondary && p.onSecondary(),
       hasTabs: !!(p.tabs && p.tabs.length),
       tabsV: (p.tabs || []).map(t => ({ label: t.label, on: !!t.on, color: t.on ? 'var(--ink)' : 'var(--muted)', line: t.on ? 'inset 0 -2px 0 var(--blue)' : 'none', onClick: () => t.onClick && t.onClick() })),
-      hasBanner: !!p.banner, onBanner: () => p.onBanner && p.onBanner(), bannerText: p.banner ? p.banner.text : '', bannerBg: bt[0], bannerFg: bt[1], bannerCta: p.banner && p.banner.cta || '', hasBannerCta: !!(p.banner && p.banner.cta),
+      cabJust: p.title || (p.counters || []).length ? 'space-between' : 'flex-start', cabEsqDisp: p.title || (p.counters || []).length ? 'flex' : 'none',
+      hasBannerIc: !!(p.banner && p.banner.icon), bannerIc: p.banner && p.banner.icon ? 'url(icones/' + p.banner.icon + '.svg) center/20px 20px no-repeat' : 'none',
+      hasBannerX: !!(p.banner && p.banner.close), fecharBanner: () => this.setState({ bannerOff: true }), bannerPad: p.banner && p.banner.close ? 'var(--s4) var(--s4) var(--s4) var(--s5)' : 'var(--s4) var(--s5)',
+      hasBanner: !!p.banner && !this.state.bannerOff, onBanner: () => p.onBanner && p.onBanner(), bannerText: p.banner ? p.banner.text : '', bannerBg: bt[0], bannerFg: bt[1], bannerCta: p.banner && p.banner.cta || '', hasBannerCta: !!(p.banner && p.banner.cta),
       isLoading: st === 'carregando', isEmpty: st === 'vazio', isError: st === 'erro', isData: st === 'dados' || st === 'semresultado',
       noMatch: st === 'semresultado' || localEmpty, noMatchTitle: localEmpty ? 'Nenhum resultado com estes filtros' : (p.noMatch && p.noMatch.title) || 'Nenhum resultado com estes filtros', noMatchText: localEmpty ? (searchOn ? 'Nada encontrado para “' + this.state.q.trim() + '”. ' : '') + 'Limpe a busca ou um filtro.' : (p.noMatch && p.noMatch.text) || 'Limpe um filtro ou amplie o período.',
       canClear: localEmpty, clearFilters: () => this.setState({ q: '', fsel: {}, pill: Math.max(0, pillList.findIndex(isAllPill)), page: 0 }),
@@ -456,7 +469,7 @@ class Component extends DCLogic {
           cursor: r.onOpen || r.href ? 'pointer' : 'default',
           onRow: e => { if (!(r.onOpen || r.href) || (e.target.closest && e.target.closest('button,a,input'))) return; const el = e.currentTarget; this.m && this.m.flash(el); setTimeout(() => { if (r.href) window.location.href = r.href; else r.onOpen(); }, 200); },
           action: r.action || '', tour: r.tour || '', hasAction: !!r.action, hasMenu: !!r.menu, onAction: () => r.onAction && r.onAction(), actBg: act[0], actFg: act[1], actHover: act[2],
-          title: tObj.text, titleSub: tObj.sub || '', hasTitleSub: !!tObj.sub,
+          ...foto(tObj, tObj.text), title: tObj.text, titleSub: tObj.sub || '', hasTitleSub: !!tObj.sub,
           hasBadge: !!bc, badge: bc ? bc.text : '', badgeBg: btone ? btone[0] : '', badgeFg: btone ? btone[1] : '',
           pairs: cells.map((c, j) => ({ c, j })).filter(({ j }) => j !== tIdx && j !== badgeIdx && cols[j] && !cols[j].hideMobile).slice(0, 4).map(({ c, j }) => {
             const o = typeof c === 'object' && c ? c : { text: c };
