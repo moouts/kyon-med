@@ -151,7 +151,7 @@ a:hover{color:var(--blue-h)}
           <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s5)">
             <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
               <div data-rv="" style="padding:var(--s12) 0 0;display:flex;flex-direction:column;gap:var(--s3);max-width:620px">
-                <h2 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">Em que caso você quer ajuda?</h2>
+                <h2 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ saudacao }}</h2>
                 <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Mencione um paciente com @ para usar o prontuário dele. <span data-quebra=""></span>Digite / para ver os comandos. A decisão clínica é sempre sua.</p>
               </div>
             </sc-if>
@@ -273,6 +273,41 @@ a:hover{color:var(--blue-h)}
 const SUGESTOES = [['Prescrição', '/receita', 'pill'], ['Resumo do prontuário', '/resumo', 'clipboard-list'], ['Exames', '/exames', 'flask-conical'], ['Atestado', '/atestado', 'file-text'], ['Interações', '/interacao', 'shield-alert']];
 // ícone cinza antes do nome de cada grupo de comandos
 const GRUPO_IC = { 'Paciente': 'user-round', 'Documentos': 'file-text', 'Exames e escores': 'flask-conical', 'Evidência': 'scroll-text' };
+// saudação da tela vazia: pela hora do dia, com Dr. ou Dra. e o primeiro nome de quem está logado; uma variação sorteada por visita
+const USUARIO = 'Dra. Helena Prado';
+const SAUDACOES = {
+  madrugada: [
+    t => `Madrugada longa, ${t.nome}? Em qual caso você precisa de ajuda?`,
+    t => `Ainda ${t.o('acordado', 'acordada')}, ${t.nome}? Me conte o caso que eu adianto o resto.`,
+    t => `Plantão de madrugada, ${t.nome}? Vamos juntos a esse caso.`,
+    t => `Noite em claro, ${t.nome}? Qual paciente vamos ver agora?`
+  ],
+  manha: [
+    t => `Bom dia, ${t.nome}. Em qual caso você precisa de ajuda?`,
+    t => `Bom dia, ${t.nome}. Por qual paciente vamos começar hoje?`,
+    t => `Café na mão, ${t.nome}? Em qual caso posso ajudar?`,
+    t => `${t.o('Pronto', 'Pronta')} para a agenda, ${t.nome}? Me diga o primeiro caso.`
+  ],
+  tarde: [
+    t => `Boa tarde, ${t.nome}. Em qual caso você precisa de ajuda?`,
+    t => `Boa tarde, ${t.nome}. Qual caso vamos revisar agora?`,
+    t => `Agenda cheia hoje, ${t.nome}? Me passe o caso e eu adianto.`,
+    t => `Entre uma consulta e outra, ${t.nome}? Em qual caso posso ajudar?`
+  ],
+  noite: [
+    t => `Boa noite, ${t.nome}. Em qual caso você precisa de ajuda?`,
+    t => `Boa noite, ${t.nome}. Fechando o dia com qual paciente?`,
+    t => `Plantão à noite, ${t.nome}? Em qual caso posso ajudar?`,
+    t => `Último caso do dia, ${t.nome}? Vamos a ele.`
+  ]
+};
+const saudacao = (h, k) => {
+  const fem = /^Dra\./.test(USUARIO), primeiro = USUARIO.replace(/^Dra?\.\s*/, '').split(' ')[0];
+  const t = { nome: (fem ? 'Dra. ' : 'Dr. ') + primeiro, o: (m, f) => (fem ? f : m) };
+  const fase = h < 5 ? 'madrugada' : h < 12 ? 'manha' : h < 18 ? 'tarde' : 'noite';
+  const lista = SAUDACOES[fase];
+  return lista[k % lista.length](t);
+};
 const CMDS = [
   ['Paciente', [['/resumo','Resumo do prontuário'],['/diagnostico','Hipóteses para revisão'],['/evolucao','Evolução entre consultas'],['/risco','Escores de risco cardiovascular']]],
   ['Documentos', [['/receita','Rascunho de receita'],['/guia','Rascunho de guia SADT'],['/atestado','Rascunho de atestado']]],
@@ -317,7 +352,7 @@ class Component extends DCLogic {
   inputRef = React.createRef();
   state = {
     w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
-    chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, histMin: (() => { try { return localStorage.getItem('kyon-ia-hist') === 'min'; } catch (e) { return false; } })(), popover: null, docs: {}, typing: null, fb: {}, copiado: null,
+    saudK: Math.floor(Math.random() * 4), chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, histMin: (() => { try { return localStorage.getItem('kyon-ia-hist') === 'min'; } catch (e) { return false; } })(), popover: null, docs: {}, typing: null, fb: {}, copiado: null,
     // mensagens guardadas por conversa do histórico (só a conversa 1 tem dados neste protótipo)
     byChat: {}
   };
@@ -449,6 +484,7 @@ class Component extends DCLogic {
     const hasPatient = msgs.some(m => m.role === 'user' && /@Antônio/.test(m.text));
     return {
       rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef,
+      saudacao: saudacao(new Date().getHours(), this.state.saudK),
       // sem o topo no celular (menu fechado) e no computador com trilho
       isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", iaNav: trilho && histDocked, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
