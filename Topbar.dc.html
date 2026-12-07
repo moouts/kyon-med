@@ -100,7 +100,7 @@ a:hover{color:var(--blue-h)}
           <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}">
             <span style="display:flex;flex-direction:column;min-width:0;line-height:1.25">
               <span title="{{ userName }}" style="font-size:14.5px;font-weight:500;color:var(--ink);white-space:nowrap">{{ userShort }}</span>
-              <span style="font-size:13px;color:var(--muted);white-space:nowrap">{{ userMeta }}</span>
+              <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap">{{ metaTxt }}<sc-if value="{{ temCrm }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:4px;height:20px;margin:1px 0;padding:0 7px 0 5px;border-radius:6px;font-size:12px;font-weight:600;line-height:1;background:var(--ice);color:var(--muted)"><span aria-hidden="true" style="width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat;mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat"></span>{{ crmTxt }}</span></sc-if></span>
             </span>
           </sc-if>
           <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
@@ -344,6 +344,8 @@ class Component extends DCLogic {
       // primeiro nome na barra; o nome completo fica no title
       userShort: (this.props.userName ?? 'Dra. Helena Prado').replace(/^((?:Dra?\.\s)?\S+).*$/, '$1'),
       userMeta: this.props.userMeta ?? 'Cardiologia · CRM-SP 148.392',
+      // CRM num badge cinza com o caduceu, depois da especialidade
+      ...(() => { const m = String(this.props.userMeta ?? 'Cardiologia · CRM-SP 148.392'); const i = m.indexOf(' · CRM'); return i < 0 ? { metaTxt: m, temCrm: false, crmTxt: '' } : { metaTxt: m.slice(0, i), temCrm: true, crmTxt: m.slice(i + 3) }; })(),
       onMenu: () => this.props.onMenu && this.props.onMenu(),
       temAbas: usaAbas(this.state.w) && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)],
       // app (barra de abas) com o topo largo: sem trilho, o símbolo da Kyon abre o topo, antes da busca

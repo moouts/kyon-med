@@ -38,6 +38,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Lista da barra lateral: degradê de 34px (começa transparente já na borda, para a lista chegar mais perto do Chat Interno e do Sair) embaixo quando há mais itens abaixo (por cima do rodapé) e em cima quando ela já rolou (por baixo dos fixados). Entre os fixados (Chat Interno) e a lista, a mesma folga de 2px entre os itens.
 - Pin da barra lateral: o do fixado é cheio e cinza a 80% (66% no escuro, `--pin-fixo-op`; `--muted`, `--ink` no hover), nunca azul; os de contorno ficam a 60% e acendem no hover.
 - No escuro, o fio do vidro da barra lateral do computador fica mais discreto que o da barra de abas (`rgba(255,255,255,.055)`).
+- Conta no topo: a especialidade em texto e o CRM num badge cinza (`--ice`, `--muted`, 20px, 12px semibold) com o caduceu (`icones/preenchido/caduceu.svg`); o Topbar separa o `userMeta` em " · CRM".
 - What's New fica no menu da conta, abaixo de Ajuda e documentação, não na barra lateral.
 - Área sensível do mouse: a coluna inteira, da borda da tela à borda direita do painel (inclui os 8px fora do vidro); abre 60ms depois de o ponteiro chegar, também quando ele já está parado ali ao carregar.
 - Abre em 280ms `cubic-bezier(.32,.72,0,1)` e recolhe em 200ms; os rótulos entram com fade e deslize de 6px.
