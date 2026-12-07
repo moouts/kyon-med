@@ -407,7 +407,8 @@ class Component extends DCLogic {
       semTopoCab: w < 768,
       cabVidro: movel ? 'vidro' : '', cabPos: movel ? 'position:absolute;top:0;left:0;right:0;z-index:2;' : 'flex:none;',
       listaTopo: movel ? 'var(--crm-cab, 180px)' : '0',
-      cabPad: tab ? 'var(--s6) var(--s6) var(--s4)' : 'var(--s5) var(--s5) var(--s3)',
+      // celular: linha do título (28,5px) centrada em 31,5px, a mesma altura do símbolo no topo das outras telas (19,5 a 43,5); o que falta em cima vai para baixo e a lista não se mexe
+      cabPad: tab ? 'var(--s6) var(--s6) var(--s4)' : '17.25px var(--s5) 14.75px',
       tituloFs: tab ? '24px' : '19px', buscaH: tab ? '48px' : '44px',
       linhaPad: tab ? 'var(--s4) var(--s6)' : 'var(--s4) var(--s5)',
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), compactTop: w < 768, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
