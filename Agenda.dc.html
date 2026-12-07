@@ -237,7 +237,7 @@ a:hover{color:var(--blue-h)}
                 <div style="display:flex;align-items:center;gap:var(--s3);min-width:0">
                 <span aria-hidden="true" style="display:flex;flex:none">
                   <span title="{{ f.doc }}" style="position:relative;z-index:1;width:44px;height:44px;flex:none;border-radius:50%;background:{{ f.docBg }};color:{{ f.docFg }};box-shadow:0 0 0 2px var(--surface);display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ f.docIni }}</span>
-                  <span style="width:44px;height:44px;flex:none;margin-left:-14px;border-radius:50%;background:{{ f.avBg }};color:{{ f.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ f.ini }}</span>
+                  <span style="width:44px;height:44px;flex:none;margin-left:-12px;border-radius:50%;background:{{ f.avBg }};color:{{ f.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ f.ini }}</span>
                 </span>
                 <div style="display:flex;flex-direction:column;line-height:1.4;min-width:0">
                   <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ f.name }}</span>
@@ -539,7 +539,7 @@ class Component extends DCLogic {
       freeCount: String(free),
       freeLabel: 'horários livres hoje à tarde',
       fitCount: `${pend.length} ${pend.length === 1 ? 'pedido' : 'pedidos'}`,
-      fits: pend.map(f => ({ name: f.name, want: f.want, pref: f.pref, slot: f.slot, doc: DOCS[f.doc].name, docBg: AV[f.doc][0], docFg: AV[f.doc][1], docIni: iniciais(DOCS[f.doc].name), ini: iniciais(f.name), avBg: corAvatar(f.name)[0], avFg: corAvatar(f.name)[1], onFit: () => this.setState(s => ({ fitsDone: s.fitsDone.concat(f.k), added: s.added.concat([[f.doc, f.slot, 1, f.name, f.type, 'ok']]), view: 'dia', dia: HOJE })) })),
+      fits: pend.map(f => ({ name: f.name, want: f.want, pref: f.pref, slot: f.slot, doc: DOCS[f.doc].name, docBg: AV[f.doc][0], docFg: AV[f.doc][1], docIni: iniciais(DOCS[f.doc].name.replace(/^Dra?\.\s*/, '')), ini: iniciais(f.name), avBg: corAvatar(f.name)[0], avFg: corAvatar(f.name)[1], onFit: () => this.setState(s => ({ fitsDone: s.fitsDone.concat(f.k), added: s.added.concat([[f.doc, f.slot, 1, f.name, f.type, 'ok']]), view: 'dia', dia: HOJE })) })),
       fitsEmpty: pend.length === 0,
       waitlist: WAIT.map(([name, meta, since, old]) => ({ name, meta, since, sinceFg: old ? 'var(--warn)' : 'var(--muted)' }))
     };
