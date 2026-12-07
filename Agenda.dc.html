@@ -142,9 +142,13 @@ a:hover{color:var(--blue-h)}
             <div data-rv=".06" style="display:grid;grid-template-columns:{{ gridCols }};grid-template-rows:auto repeat(20,56px);column-gap:var(--s2);position:relative;min-width:{{ gridMinW }}">
               <span style="grid-column:1;grid-row:1"></span>
               <sc-for list="{{ heads }}" as="h" hint-placeholder-count="4">
-                <div style="grid-row:1;grid-column:{{ h.col }};background:var(--surface);border-radius:var(--r-fr);padding:var(--s3) var(--s4);margin-bottom:var(--s3);display:flex;flex-direction:column;line-height:1.35;min-width:0">
+                <div style="grid-row:1;grid-column:{{ h.col }};background:var(--surface);border-radius:var(--r-fr);padding:var(--s3) var(--s4) var(--s3) {{ h.padL }};margin-bottom:var(--s3);display:flex;align-items:center;gap:var(--s3);min-width:0">
+                  <!-- dia: a bolinha do médico (iniciais na tinta dele até chegarem as fotos) antes do nome -->
+                  <sc-if value="{{ h.hasAv }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ h.avBg }};color:{{ h.avFg }};display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1;letter-spacing:.02em">{{ h.ini }}</span></sc-if>
+                  <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0">
                   <span style="font-size:15px;font-weight:500;color:{{ h.color }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.title }}</span>
                   <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.meta }}</span>
+                  </span>
                 </div>
               </sc-for>
               <!-- coluna das horas: uma faixa branca só, do topo dos cartões dos médicos até o fim da grade, com o canto dos cartões. Gruda à esquerda
@@ -434,12 +438,12 @@ class Component extends DCLogic {
       const docs = isMobile && !todosOn ? [doc] : [0, 1, 2, 3];
       const today = dayAppts(dia, day);
       nCols = docs.length;
-      heads = docs.map((d, k) => ({ col: String(k + 2), title: DOCS[d].name, color: 'var(--ink)', meta: `${DOCS[d].spec}, ${DOCS[d].room} · ${today.filter(a => a[0] === d && noShow(a)).length} consultas` }));
+      heads = docs.map((d, k) => ({ col: String(k + 2), title: DOCS[d].name, color: 'var(--ink)', hasAv: true, padL: 'var(--s3)', ini: iniciais(DOCS[d].name.replace(/^Dra?\.\s*/, '')), avBg: AV[d][0], avFg: AV[d][1], meta: `${DOCS[d].spec}, ${DOCS[d].room} · ${today.filter(a => a[0] === d && noShow(a)).length} consultas` }));
       items = today.filter(a => docs.includes(a[0])).map(a => ({ col: docs.indexOf(a[0]) + 2, a, key: apptKey(dia, a[0], a), min: minFor(dia), max: maxFor(dia) }));
     } else {
       nCols = 6;
       const wa = weekAppts(doc, day);
-      heads = WEEK.map(([d, n], k) => ({ col: String(k + 2), title: `${d} ${n}`, color: k === HOJE ? 'var(--blue)' : 'var(--ink)', meta: `${wa.filter(a => a[0] === k && noShow(a)).length} consultas` }));
+      heads = WEEK.map(([d, n], k) => ({ col: String(k + 2), title: `${d} ${n}`, hasAv: false, padL: 'var(--s4)', color: k === HOJE ? 'var(--blue)' : 'var(--ink)', meta: `${wa.filter(a => a[0] === k && noShow(a)).length} consultas` }));
       items = wa.map(a => ({ col: a[0] + 2, a, key: apptKey(a[0], doc, a), min: minFor(a[0]), max: maxFor(a[0]) }));
     }
     const blocks = items.map(({ col, a, key, min, max }) => this.block(col, a, key, min, max));
