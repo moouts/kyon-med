@@ -54,7 +54,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - No escuro, o fio do vidro da barra lateral do computador fica mais discreto que o da barra de abas (`rgba(255,255,255,.04)`).
 - Busca do topo: o atalho mostra ⌘K no Mac (navegador ou app) e Ctrl K no Windows e no resto (`MAC` no Topbar); a tecla leva o foco à busca.
 - Conta no topo: a especialidade em texto e o CRM num badge cinza (`--ice`, `--muted`, 20px, 12px semibold) com o caduceu (`icones/preenchido/caduceu.svg`); o Topbar separa o `userMeta` em " · CRM". No hover da conta o badge escurece para `--ice-2` (`--crm-bg`), para não sumir no fundo `--ice`.
-- Badge "Novo" do menu (Faturamento): texto centrado (`line-height:1`) e opacidade .8, nos dois temas.
+- Badge "Novo" do menu (quarto campo do item no `Sidebar.dc.html`): texto centrado (`line-height:1`) e opacidade .8, nos dois temas. Hoje nenhum item leva (o do Faturamento saiu).
 - Badge cinza dentro de linha com hover (Agenda de hoje, "Finalizada"): no hover fica um pouco mais escuro que a linha (`color-mix(in oklab, var(--ice), var(--ice-2) 45%)`), nunca some no `--hover-linha`.
 - Folha do Menu no escuro (celular, tablet/iPad, apps): ícones de contorno mais finos, de `icones/fino/` (traço 1,6 no lugar de 2; estrela-médica 1,3), via `FINO`/`LINE` no `Sidebar.dc.html`. Item novo no menu precisa da cópia fina também.
 - What's New fica no menu da conta, abaixo de Ajuda e documentação, não na barra lateral.
