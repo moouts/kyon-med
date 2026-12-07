@@ -52,7 +52,7 @@ a:hover{color:var(--blue-h)}
 </helmet>
 <div ref="{{ rootRef }}" style="height:calc(100svh - var(--abas, 0px));display:flex;background:var(--ice);overflow:hidden">
   <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
-    <div style="height:100svh;position:relative;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+    <div style="height:100svh;position:sticky;top:0;flex:none;width:72px;z-index:var(--z-sidebar,30)">
       <dc-import name="Sidebar" active="telemedicina" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
     </div>
   </sc-if>
