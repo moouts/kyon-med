@@ -74,7 +74,7 @@ a:hover{color:var(--blue-h)}
                 <span style="position:relative;width:{{ z.isz }};height:{{ z.isz }};flex:none">
                   <span style="position:absolute;inset:0;opacity:{{ it.iconOp }};transition:opacity .16s">
                     <span style="position:absolute;inset:0;background:var(--ic);opacity:calc(1 - var(--fo,0));transition:background .16s,opacity .16s;-webkit-mask:{{ it.mask }};mask:{{ it.mask }}"></span>
-                    <span style="position:absolute;inset:0;background:var(--ic);opacity:var(--fo,0);transition:background .16s,opacity .16s;-webkit-mask:{{ it.maskF }};mask:{{ it.maskF }}"></span>
+                    <span style="position:absolute;inset:0;background:var(--ic);opacity:var(--fo,0);transition:background .16s,opacity .16s;-webkit-mask:{{ it.maskF }};mask:{{ it.maskF }}"></span><sc-if value="{{ it.pay }}" hint-placeholder-val="{{ false }}"><span data-pay-ic="" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" width="314" height="221" loading="eager" style="display:block;width:{{ z.paySw }};height:{{ z.paySh }};max-width:none"></img><span style="font-size:{{ z.payFs }};line-height:1;font-weight:600;letter-spacing:-.01em;color:var(--ic)">Pay</span></span></sc-if>
                   </span>
                   <sc-if value="{{ it.dot }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--surface)"></span></sc-if>
                 </span>
@@ -116,7 +116,7 @@ a:hover{color:var(--blue-h)}
                   <button data-tour="nav-{{ it.id }}" data-sb-focus="item:{{ it.id }}" aria-label="{{ it.aria }}" aria-current="{{ it.current }}" onClick="{{ it.onClick }}" onKeyDown="{{ it.key }}" style="width:100%;height:{{ z.itemH }};border:0;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:0 {{ it.padR }} 0 14px;border-radius:var(--r-md);background:{{ it.bg }};color:{{ it.color }};--ic:{{ it.icon }};--fo:{{ it.fo }};font:inherit;font-size:{{ z.fs }};font-weight:{{ it.weight }};text-align:left;white-space:nowrap;transition:background .16s,color .16s" style-hover="background:var(--new-bg);color:var(--blue-h);--ic:var(--blue-h);--fo:1">
                     <span style="position:relative;width:{{ z.isz }};height:{{ z.isz }};flex:none">
                       <span style="position:absolute;inset:0;background:var(--ic);opacity:calc(1 - var(--fo,0));transition:background .16s,opacity .16s;-webkit-mask:{{ it.mask }};mask:{{ it.mask }}"></span>
-                      <span style="position:absolute;inset:0;background:var(--ic);opacity:var(--fo,0);transition:background .16s,opacity .16s;-webkit-mask:{{ it.maskF }};mask:{{ it.maskF }}"></span>
+                      <span style="position:absolute;inset:0;background:var(--ic);opacity:var(--fo,0);transition:background .16s,opacity .16s;-webkit-mask:{{ it.maskF }};mask:{{ it.maskF }}"></span><sc-if value="{{ it.pay }}" hint-placeholder-val="{{ false }}"><span data-pay-ic="" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" width="314" height="221" loading="eager" style="display:block;width:{{ z.paySw }};height:{{ z.paySh }};max-width:none"></img><span style="font-size:{{ z.payFs }};line-height:1;font-weight:600;letter-spacing:-.01em;color:var(--ic)">Pay</span></span></sc-if>
                       <sc-if value="{{ it.dot }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px var(--surface)"></span></sc-if>
                     </span>
                     <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;animation:{{ rotuloAn }}">{{ it.label }}</span></sc-if>
@@ -142,7 +142,7 @@ a:hover{color:var(--blue-h)}
           <button data-tour="nav-{{ it.id }}" data-sb-focus="item:{{ it.id }}" aria-label="{{ it.aria }}" aria-current="{{ it.current }}" onClick="{{ it.onClick }}" onKeyDown="{{ it.key }}" style="width:100%;height:{{ z.itemH }};border:0;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:0 {{ it.padR }} 0 14px;border-radius:var(--r-md);background:{{ it.bg }};color:{{ it.footFg }};--ic:{{ it.footFg }};--fo:{{ it.fo }};font:inherit;font-size:{{ z.fs }};font-weight:{{ it.weight }};text-align:left;white-space:nowrap;transition:background .16s,color .16s" style-hover="background:var(--ice);--fo:1">
             <span style="position:relative;width:{{ z.isz }};height:{{ z.isz }};flex:none">
               <span style="position:absolute;inset:0;background:var(--ic);opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:{{ it.mask }};mask:{{ it.mask }}"></span>
-              <span style="position:absolute;inset:0;background:var(--ic);opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:{{ it.maskF }};mask:{{ it.maskF }}"></span>
+              <span style="position:absolute;inset:0;background:var(--ic);opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:{{ it.maskF }};mask:{{ it.maskF }}"></span><sc-if value="{{ it.pay }}" hint-placeholder-val="{{ false }}"><span data-pay-ic="" aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" width="314" height="221" loading="eager" style="display:block;width:{{ z.paySw }};height:{{ z.paySh }};max-width:none"></img><span style="font-size:{{ z.payFs }};line-height:1;font-weight:600;letter-spacing:-.01em;color:var(--ic)">Pay</span></span></sc-if>
             </span>
             <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;animation:{{ rotuloAn }}">{{ it.label }}</span></sc-if>
           </button>
@@ -221,6 +221,7 @@ a:hover{color:var(--blue-h)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:272,&quot;height&quot;:900},&quot;profile&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;clinica&quot;,&quot;gestor&quot;,&quot;paciente&quot;,&quot;admin&quot;],&quot;default&quot;:&quot;clinica&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;active&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;consultas&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;full&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;tema&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;claro&quot;,&quot;escuro&quot;],&quot;default&quot;:&quot;claro&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;demo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;trilho&quot;,&quot;transicao&quot;,&quot;aberta&quot;,&quot;dica&quot;,&quot;tablet&quot;,&quot;tablet-folha&quot;],&quot;default&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;fixados&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[]&quot;},&quot;edit&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;boolean&quot;},&quot;height&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;demoHover&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;demoDrag&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;},&quot;demoCtx&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;},&quot;demoTip&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;},&quot;demoSheet&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;object&quot;},&quot;onNavigate&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id: string) =&gt; void&quot;},&quot;onLogout&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
 const ICON = 'icones/';
 // contorno é o padrão; preenchido só sinaliza estado (ponteiro sobre, ativo, fixado)
+const SEM_IC = 'linear-gradient(transparent,transparent)';
 const LIN = n => `url(${ICON}${n}.svg) center/100% 100% no-repeat`;
 const SOL = n => `url(${ICON}preenchido/${n}.svg?v=2) center/100% 100% no-repeat`;
 const E_SOFT = 'cubic-bezier(.2,.7,.2,1)';
@@ -620,8 +621,8 @@ class Component extends DCLogic {
     const settled = full || sheetNav || demo === 'aberta' || (demo == null && s.open && s.settled);
     const edit = full && (P.edit ?? s.edit);
     const z = full
-      ? { itemH: '52px', fs: '17px', isz: '22px', headH: '48px', headFs: '20px', headFw: 600, headFg: 'color-mix(in srgb, var(--ink) 58%, transparent)', chev: '20px', bdgH: '24px', bdgPad: '10px', bdgFs: '14px', cntH: '24px', cntFs: '13px' }
-      : { itemH: '44px', fs: '15px', isz: '20px', headH: '32px', headFs: '13px', headFw: 500, headFg: 'var(--muted)', chev: '16px', bdgH: '20px', bdgPad: 'var(--s2)', bdgFs: '13px', cntH: '20px', cntFs: '12px' };
+      ? { itemH: '52px', fs: '17px', isz: '22px', paySw: '20px', paySh: '14.076px', payFs: '9.5px', headH: '48px', headFs: '20px', headFw: 600, headFg: 'color-mix(in srgb, var(--ink) 58%, transparent)', chev: '20px', bdgH: '24px', bdgPad: '10px', bdgFs: '14px', cntH: '24px', cntFs: '13px' }
+      : { itemH: '44px', fs: '15px', isz: '20px', paySw: '18px', paySh: '12.669px', payFs: '8.5px', headH: '32px', headFs: '13px', headFw: 500, headFg: 'var(--muted)', chev: '16px', bdgH: '20px', bdgPad: 'var(--s2)', bdgFs: '13px', cntH: '20px', cntFs: '12px' };
     const rowH = parseInt(z.itemH) + 2;
     const cat = this.catalog(), pins = this.pins().filter(id => cat[id]);
     const limit = pins.length >= MAX;
@@ -655,8 +656,10 @@ class Component extends DCLogic {
         id, label: c.label, aria: expanded ? undefined : c.label, badge: c.badge, hasBadge: !!c.badge && expanded, count: c.count, hasCount: !!c.count && expanded, dot: !!c.count && !expanded,
         current: on ? 'page' : 'false',
         padR: expanded ? '44px' : '14px',
-        mask: c.icon === 'wa' ? 'url(icones/whatsapp.png) center/100% 100% no-repeat' : LIN(c.icon),
-        maskF: c.icon === 'wa' ? 'url(icones/whatsapp.png) center/100% 100% no-repeat' : SOL(c.icon),
+        // Kyon Pay: o símbolo original da Kyon (PNG, cor intacta) com "Pay" em texto embaixo no lugar da carteira
+        pay: id === 'pay',
+        mask: id === 'pay' ? SEM_IC : c.icon === 'wa' ? 'url(icones/whatsapp.png) center/100% 100% no-repeat' : LIN(c.icon),
+        maskF: id === 'pay' ? SEM_IC : c.icon === 'wa' ? 'url(icones/whatsapp.png) center/100% 100% no-repeat' : SOL(c.icon),
         fo: on ? 1 : 0,
         bg: on ? 'var(--new-bg)' : 'transparent', color: on ? 'var(--blue-h)' : 'var(--text)', icon: on ? 'var(--blue-h)' : 'var(--muted)',
         footFg: on ? 'var(--blue-h)' : 'var(--muted)',

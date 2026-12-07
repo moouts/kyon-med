@@ -126,7 +126,7 @@ a:hover{color:var(--blue-h)}
       <sc-for list="{{ abas }}" as="t" hint-placeholder-count="5">
         <sc-if value="{{ t.link }}" hint-placeholder-val="{{ true }}">
           <a href="{{ t.href }}" onClick="{{ t.onClick }}" data-aba="{{ t.i }}" data-on="{{ t.on }}" data-tour="{{ t.tour }}" aria-current="{{ t.atual }}" style="position:relative;min-width:48px;padding:0 var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:500;line-height:1.2;color:{{ t.cor }};text-decoration:none;transition:color .16s">
-            <span data-aba-ico="" aria-hidden="true" style="position:relative;width:24px;height:24px"><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fc }};transition:opacity .2s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fo }};transition:opacity .2s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span></span>{{ t.label }}
+            <span data-aba-ico="" aria-hidden="true" style="position:relative;width:24px;height:24px"><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fc }};transition:opacity .2s;-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="position:absolute;inset:0;background:currentColor;opacity:{{ t.fo }};transition:opacity .2s;-webkit-mask:{{ t.maskF }};mask:{{ t.maskF }}"></span><sc-if value="{{ t.pay }}" hint-placeholder-val="{{ false }}"><span data-pay-ic="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" width="314" height="221" loading="eager" style="display:block;width:22px;height:15.484px;max-width:none"></img><span style="font-size:9.5px;line-height:1;font-weight:600;letter-spacing:-.01em">Pay</span></span></sc-if></span>{{ t.label }}
             <sc-if value="{{ t.badge }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:13px;line-height:18px;text-align:center">{{ t.badge }}</span></sc-if>
           </a>
         </sc-if>
@@ -344,7 +344,9 @@ class Component extends DCLogic {
           // tocada agora vence: acende antes de a tela trocar
           const atual = toque != null ? toque === i : destino ? !open && aqui(t) : (open || !temAba);
           return { i, label, tour: TOUR_ABA[label] || '', on: atual ? '1' : '0',
-            mask: 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', maskF: 'url(' + kyonCheio(icon) + ') center/24px 24px no-repeat',
+            // Kyon Pay: símbolo original da Kyon com "Pay" em texto embaixo, no lugar da carteira
+            pay: label === 'Kyon Pay',
+            mask: label === 'Kyon Pay' ? 'linear-gradient(transparent,transparent)' : 'url(' + kyonIcone(icon) + ') center/24px 24px no-repeat', maskF: label === 'Kyon Pay' ? 'linear-gradient(transparent,transparent)' : 'url(' + kyonCheio(icon) + ') center/24px 24px no-repeat',
             fc: atual ? 0 : 1, fo: atual ? 1 : 0,
             badge: n || false, cor: atual ? 'var(--blue)' : 'var(--muted)',
             link: !!destino, botao: !destino, href: destino ? destino + '.dc.html' : '', atual: atual && destino ? 'page' : 'false',
