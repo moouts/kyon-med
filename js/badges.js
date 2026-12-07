@@ -7,7 +7,7 @@
     [/cancel|recus|negad|falt|vencid|expirad|erro|falh|bloque|inativ|desconect|glosa|estorn|reprov|offline|sem conex|inadimpl|devolv/i, 'circle-x'],
     [/sem confirm|não confirm|aguard|pendent|atras|análise|analise|revis|vence |vence$|expira |baixo|crític|critic|atenção|parcial|incomplet/i, 'circle-alert-badge'],
     [/conclu|finaliz|confirm|pago|paga$|aprovad|ativ|conectad|enviad|em dia|válid|valid|recebid|liberad|assinad|emitid|publicad|disponív|online|ok$/i, 'circle-check-badge'],
-    [/em atendimento|atendendo/i, 'stethoscope'],
+    [/em atendimento|atendendo/i, 'estrela-medica'],
     [/sala de espera|na espera|esperando/i, 'armchair'],
     [/teleconsulta|vídeo|video/i, 'video'],
     [/agendad|marcad/i, 'calendar-check'],

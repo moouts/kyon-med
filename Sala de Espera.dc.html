@@ -218,7 +218,7 @@ const AVATAR = { helena: ['HP', 'var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'],
 const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
 const AV = [['var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'], ['var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'], ['var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], ['var(--tinta-laranja-bg)', 'var(--tinta-laranja-fg)'], ['var(--tinta-rosa-bg)', 'var(--tinta-rosa-fg)'], ['var(--tinta-ceu-bg)', 'var(--tinta-ceu-fg)']];
 const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
-const DOCS = [['todos','Todos','users'],['helena','Dra. Helena','stethoscope'],['paulo','Dr. Paulo','stethoscope'],['camila','Dra. Camila','stethoscope'],['ricardo','Dr. Ricardo','stethoscope']];
+const DOCS = [['todos','Todos','users'],['helena','Dra. Helena','estrela-medica'],['paulo','Dr. Paulo','estrela-medica'],['camila','Dra. Camila','estrela-medica'],['ricardo','Dr. Ricardo','estrela-medica']];
 const MODES = [['todos','Todos','users'],['presencial','Presencial','hospital'],['virtual','Teleconsulta','video']];
 const ROOM = { helena: 'Sala 1', paulo: 'Sala 2', camila: 'Sala 3', ricardo: 'Sala 4' };
 // relógio do cenário: sexta, 20/11/2026, 09:32 (+1 min a cada tick)
@@ -341,7 +341,7 @@ class Component extends DCLogic {
         };
       }),
       showViews: !isMobile, isRoom: !isMobile && view === 'room', isDesk: isMobile || view === 'desk',
-      views: [['desk','Recepção','users'],['room','Meu consultório','stethoscope']].map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat', on: k === view, bg: k === view ? 'var(--blue)' : 'transparent', fg: k === view ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', pick: () => this.setState({ view: k }) })),
+      views: [['desk','Recepção','users'],['room','Meu consultório','estrela-medica']].map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat', on: k === view, bg: k === view ? 'var(--blue)' : 'transparent', fg: k === view ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', pick: () => this.setState({ view: k }) })),
       cardRef: this.cardRef,
       roomKicker: mine.length ? 'Próximo paciente na sua sala' : 'Ninguém aguardando para você agora',
       hasNext: mine.length > 0,

@@ -228,7 +228,7 @@ const QUEUES = {
     ['Aline Castro','A receita saiu com a dose errada','52 min']
   ] }
 };
-const ST_ICON = { 'Finalizada': 'circle-check-badge', 'Em atendimento': 'stethoscope', 'Na sala de espera': 'armchair', 'Confirmada': 'circle-check-badge', 'Sem confirmação': 'circle-alert-badge', 'Cancelada': 'circle-x' };
+const ST_ICON = { 'Finalizada': 'circle-check-badge', 'Em atendimento': 'estrela-medica', 'Na sala de espera': 'armchair', 'Confirmada': 'circle-check-badge', 'Sem confirmação': 'circle-alert-badge', 'Cancelada': 'circle-x' };
 // "Todos" junta as conversas das outras filas (sem repetir), da mais recente para a mais antiga
 const waitMin = s => s === 'agora' ? 0 : /h/.test(s) ? (+s.split('h')[0]) * 60 + (+s.split('h')[1] || 0) : parseInt(s);
 QUEUES.todos.items = [...QUEUES.todos.items, ...QUEUES.marcar.items, ...QUEUES.sem.items]

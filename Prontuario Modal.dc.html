@@ -132,7 +132,7 @@ const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n +
 const kyonCheio = n => (window.kyonIconeCheio ? window.kyonIconeCheio(n) : 'icones/' + n + '.svg');
 const IF = n => `url(${kyonCheio(n)}) center/18px 18px no-repeat`;
 const I = n => `url(${kyonIcone(n)}) center/18px 18px no-repeat`;
-const TABS = [['anamnese','Anamnese','stethoscope'],['exames','Exames','flask-conical'],['diagnostico','Diagnóstico','clipboard-check'],['seguranca','Segurança','shield-alert'],['cirurgia','Cirurgia','scissors'],['gravacao','Gravação','mic'],['documentos','Documentos','paperclip'],['emitidos','Emitidos','file-check-2']];
+const TABS = [['anamnese','Anamnese','estrela-medica'],['exames','Exames','flask-conical'],['diagnostico','Diagnóstico','clipboard-check'],['seguranca','Segurança','shield-alert'],['cirurgia','Cirurgia','scissors'],['gravacao','Gravação','mic'],['documentos','Documentos','paperclip'],['emitidos','Emitidos','file-check-2']];
 const COPY = {
   anamnese: ['Anamnese', 'Queixa, história da doença atual e exame físico', [['Queixa principal','Retorno de hipertensão. Pressão alta em casa nas últimas duas semanas, sem sintomas.',3],['História da doença atual','Em uso de losartana 50 mg há 5 semanas. PA domiciliar média de 142/88 mmHg.',3],['Exame físico','PA 148/92 mmHg sentado, FC 74 bpm, ausculta cardíaca sem sopros, sem edema.',3]]],
   exames: ['Exames', 'Solicitados, realizados e resultados', [['Exames realizados','Ecocardiograma 28/10: hipertrofia ventricular esquerda leve. Perfil lipídico 12/11: LDL 128 mg/dL.',3],['Exames solicitados','MAPA de 24 horas.',2]]],
