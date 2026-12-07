@@ -10,7 +10,7 @@
 <helmet>
 <script src="js/badges.js"></script>
 <script src="js/tema.js"></script>
-<script src="js/esqueleto.js" data-casca="sidebar topbar"></script>
+<script src="js/esqueleto.js" data-casca="sidebar topbar sem-trilho"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"></link>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
@@ -57,18 +57,14 @@ a:hover{color:var(--blue-h)}
 @media (min-width:768px){[data-quebra]{display:block}}
 @media (hover:hover){[data-ia-sug]:hover{background:var(--sb-hover);color:var(--blue-h)}}
 /* badge cinza na lista do @: no hover da linha fica um pouco mais escuro que o --ice, para não sumir */
-@media (hover:hover){[data-mn]:hover [data-mn-bdg]{background:color-mix(in oklab, var(--ice), var(--ice-2) 45%)!important}}
+[data-ia-campo]::placeholder{color:color-mix(in oklab, var(--muted) 72%, transparent)}
 @media (hover:hover){[data-hist="0"]:hover{background:var(--ice)!important}[data-hist="1"]:hover{background:var(--new-bg)!important}}
 </style>
 <link rel="stylesheet" href="css/app-base.css"></link>
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 </helmet>
 <div ref="{{ rootRef }}" style="height:calc(100svh - var(--abas, 0px));display:flex;background:var(--ice);overflow:hidden">
-  <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
-    <div style="height:100svh;position:relative;flex:none;width:72px;z-index:var(--z-sidebar,30);background:{{ railBg }}">
-      <dc-import name="Sidebar" active="ai" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
-    </div>
-  </sc-if>
+  <!-- computador (trilho): sem a barra lateral; o painel de conversas faz o papel dela, com o símbolo e "Rede Neural" no alto e Voltar para a Kyon Med acima do Sair -->
   <div style="flex:1;min-width:0;display:flex;flex-direction:column">
     <!-- celular e computador: sem o topo (a tela tem o próprio cabeçalho); a barra de abas, que mora no Topbar, continua. Com o menu aberto o topo volta, com o X -->
     <div data-sem-topo="{{ semTopo }}" style="flex:none;z-index:var(--z-topbar,10)">
@@ -85,6 +81,12 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ true }}">
         <aside style="{{ historyStyle }}">
           <div style="flex:none;padding:var(--s5) var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s3)">
+            <sc-if value="{{ iaNav }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;align-items:center;gap:10px;height:24px;padding-left:8px;margin-bottom:var(--s2)">
+                <img data-tema="claro" src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="width:28.416px;height:20px;flex:none"></img><img data-tema="escuro" src="marca/kyon-simbolo-branco.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="width:28.416px;height:20px;flex:none"></img>
+                <span style="font-family:Inter,system-ui,-apple-system,sans-serif;font-size:18px;font-weight:600;line-height:1;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Rede Neural</span>
+              </div>
+            </sc-if>
             <div style="display:flex;gap:var(--s2)">
               <button onClick="{{ newChat }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
                 <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/square-pen.svg) center/18px 18px no-repeat;mask:url(icones/square-pen.svg) center/18px 18px no-repeat"></span>Nova conversa
@@ -114,6 +116,12 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-for>
           </div>
+          <sc-if value="{{ iaNav }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:none;padding:var(--s2) var(--s3) var(--s4);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px">
+              <a href="Dashboard Clínica.dc.html" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border-radius:var(--r-md);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap;transition:background .16s" style-hover="background:var(--ice);color:var(--ink)"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/20px 20px no-repeat;mask:url(icones/arrow-left.svg) center/20px 20px no-repeat"></span>Voltar para a Kyon Med</a>
+              <button type="button" aria-label="Sair" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border:0;border-radius:var(--r-md);background:transparent;color:var(--muted);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/log-out.svg) center/20px 20px no-repeat;mask:url(icones/log-out.svg) center/20px 20px no-repeat"></span>Sair</button>
+            </div>
+          </sc-if>
         </aside>
       </sc-if>
 
@@ -226,13 +234,13 @@ a:hover{color:var(--blue-h)}
             </sc-if>
             <sc-if value="{{ mentionOpen }}" hint-placeholder-val="{{ false }}">
               <div style="position:absolute;left:0;width:min(420px,100%);bottom:calc(100% + 8px);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s3);display:flex;flex-direction:column;gap:2px;z-index:10">
-                <span style="font-size:13px;font-weight:500;color:var(--muted);padding:var(--s2) var(--s3) var(--s1)">Pacientes</span>
+                <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);padding:var(--s2) var(--s3) var(--s1)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(icones/users.svg) center/15px 15px no-repeat;mask:url(icones/users.svg) center/15px 15px no-repeat"></span>Pacientes</span>
                 <sc-for list="{{ mentions }}" as="mn" hint-placeholder-count="4">
                   <button data-mn="" onClick="{{ mn.onClick }}" style="display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ mn.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s" style-hover="background:var(--ice)">
                     <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;background:{{ mn.avBg }};color:{{ mn.avFg }};display:grid;place-items:center;font-size:14px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ mn.ini }}</span>
                     <span style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0">
                       <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ mn.name }}</span>
-                      <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--s2);font-size:13px;color:var(--muted)">{{ mn.info }}<sc-if value="{{ mn.hasTag }}" hint-placeholder-val="{{ true }}"><span data-mn-bdg="" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--ice);color:var(--muted);font-size:13px;font-weight:600;line-height:1;white-space:nowrap;transition:background .16s">{{ mn.tag }}</span></sc-if></span>
+                      <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--s2);font-size:13px;color:var(--muted)">{{ mn.info }}<sc-if value="{{ mn.hasTag }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 var(--s2) 0 7px;border-radius:var(--r-sm);background:{{ mn.tagBg }};color:{{ mn.tagFg }};font-size:13px;font-weight:600;line-height:1;white-space:nowrap"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ mn.tagIc }};mask:{{ mn.tagIc }}"></span>{{ mn.tag }}</span></sc-if></span>
                     </span>
                   </button>
                 </sc-for>
@@ -240,17 +248,17 @@ a:hover{color:var(--blue-h)}
             </sc-if>
 
             <form data-ia-vidro="" onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:4px;border-radius:16px;border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
-              <button type="button" onClick="{{ openMention }}" aria-label="Mencionar paciente" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">@</button>
-              <button type="button" onClick="{{ openPalette }}" aria-label="Comandos" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">/</button>
-              <input enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ phCaixa }}" style="flex:1;min-width:0;height:40px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
-              <button type="submit" aria-label="Enviar" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
+<span style="display:flex;flex:none"><button type="button" onClick="{{ openMention }}" aria-label="Mencionar paciente" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;padding:0 0 4px;border:0;border-radius:14px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500;line-height:1;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)">@</button>
+              <button type="button" onClick="{{ openPalette }}" aria-label="Comandos" style="width:{{ barraW }};height:40px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:14px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500;line-height:1;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)">/</button></span>
+              <input data-ia-campo="" enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ phCaixa }}" style="flex:1;min-width:0;height:40px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
+              <button type="submit" aria-label="Enviar" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
                 <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/arrow-up.svg) center/20px 20px no-repeat;mask:url(icones/arrow-up.svg) center/20px 20px no-repeat"></span>
               </button>
             </form>
             <!-- sugestões abaixo da caixa: um toque põe o comando na caixa; numa linha, rolando de lado se não couber -->
             <div style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 {{ sugMargem }};padding:0 {{ sugRespiro }}">
               <sc-for list="{{ sugestoes }}" as="sg" hint-placeholder-count="5">
-                <button type="button" data-ia-vidro="" data-ia-sug="" onClick="{{ sg.onClick }}" style="flex:none;height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 18px 0 14px;border:0;border-radius:12px;color:var(--text);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:{{ sg.mask }};mask:{{ sg.mask }}"></span>{{ sg.label }}</button>
+                <button type="button" data-ia-vidro="" data-ia-sug="" onClick="{{ sg.onClick }}" style="flex:none;height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 18px 0 14px;border:0;border-radius:12px;color:color-mix(in oklab, var(--text) 66%, transparent);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:{{ sg.mask }};mask:{{ sg.mask }}"></span>{{ sg.label }}</button>
               </sc-for>
             </div>
           </div>
@@ -273,6 +281,8 @@ const CMDS = [
 const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
 const AV = [['var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'], ['var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'], ['var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], ['var(--tinta-laranja-bg)', 'var(--tinta-laranja-fg)'], ['var(--tinta-rosa-bg)', 'var(--tinta-rosa-fg)'], ['var(--tinta-ceu-bg)', 'var(--tinta-ceu-fg)']];
 const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
+// badge de cada paciente na lista do @: ícone cheio e tinta própria
+const TAG = { 'consulta hoje': ['calendar-check', 'var(--new-bg)', 'var(--blue-h)'], 'retorno em 20/11': ['calendar-days', 'var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], 'primeira consulta': ['user-plus', 'var(--ok-bg)', 'var(--ok-text)'], 'teleconsulta': ['video', 'var(--tinta-ceu-bg)', 'var(--tinta-ceu-fg)'] };
 const PATIENTS = [
   ['Antônio Carlos Ribeiro','62 anos, Unimed Nacional · consulta hoje'],
   ['Rafael Mendes','47 anos, Particular · retorno em 20/11'],
@@ -407,14 +417,16 @@ class Component extends DCLogic {
   renderVals() {
     const { w, menuOpen, chat, msgs, draft, focused, histOpen, histMin, popover, docs, typing, fb, copiado } = this.state;
     const isMobile = w < 768;
-    const histFixo = w >= 1180;
+    // trilho (navegador do computador): o painel de conversas substitui a barra lateral e fica sempre ao lado
+    const trilho = !(window.kyonAbas ? window.kyonAbas(w) : w < 1024);
+    const histFixo = w >= 1180 || trilho;
     // no computador o painel fixo pode ser recolhido (fica guardado); o botão do topo da conversa abre de volta
     const histDocked = histFixo && !histMin;
     const tail = draft.split(/\s/).pop();
     const q = popover === 'palette' ? (tail.startsWith('/') ? tail.slice(1).toLowerCase() : '') : '';
     const palette = CMDS.map(([label, items]) => ({ label, items: items.filter(([c, d]) => !q || c.slice(1).startsWith(q) || d.toLowerCase().includes(q)).map(([cmd, desc]) => ({ cmd, desc, bg: 'transparent', onClick: () => this.insert(cmd) })) })).filter(g => g.items.length);
     const mq = popover === 'mention' && tail.startsWith('@') ? tail.slice(1).toLowerCase() : '';
-    const mentions = PATIENTS.filter(([n]) => !mq || n.toLowerCase().includes(mq)).map(([name, meta]) => { const [info, tag] = meta.split(' · '); return { name, info, tag: tag || '', hasTag: !!tag, ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], bg: 'transparent', onClick: () => this.insert('@' + name) }; });
+    const mentions = PATIENTS.filter(([n]) => !mq || n.toLowerCase().includes(mq)).map(([name, meta]) => { const [info, tag] = meta.split(' · '); const tg = TAG[tag] || ['calendar-days', 'var(--ice)', 'var(--text)']; return { name, info, tag: tag ? tag[0].toUpperCase() + tag.slice(1) : '', hasTag: !!tag, tagIc: `url(icones/preenchido/${tg[0]}.svg?v=2) center/14px 14px no-repeat`, tagBg: tg[1], tagFg: tg[2], ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], bg: 'transparent', onClick: () => this.insert('@' + name) }; });
     const all = msgs.map((m, i) => ({ ...m, key: i }));
     if (typing) all.push({ role: 'ai', text: typing.text, typing: true });
     const tokenize = text => {
@@ -436,11 +448,11 @@ class Component extends DCLogic {
     return {
       rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef,
       // sem o topo no celular (menu fechado) e no computador com trilho
-      isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
+      isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", iaNav: trilho && histDocked, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      showHistory: histDocked || (!histFixo && histOpen), historyStyle, historyDocked: histDocked, railBg: histDocked ? 'var(--surface)' : 'transparent', historyFloating: !histFixo, historyToggle: !histDocked,
+      showHistory: histDocked || (!histFixo && histOpen), historyStyle, historyDocked: histDocked, historyFloating: !histFixo, historyToggle: !histDocked,
       histBtnLabel: histFixo ? 'Mostrar conversas' : 'Histórico',
       histBtnMask: 'url(' + kyonIcone(histFixo ? 'panel-left-open' : 'history') + ') center/18px 18px no-repeat',
       minHistory: () => { try { localStorage.setItem('kyon-ia-hist', 'min'); } catch (e) {} this.setState({ histMin: true }); },
@@ -449,7 +461,7 @@ class Component extends DCLogic {
       // a conversa rola por baixo da caixa e das sugestões (vidro por cima): folga para a última mensagem sair de baixo delas
       msgPadB: isMobile ? '140px' : '148px',
       // celular: @ e / mais estreitos e o texto da caixa curto, para caber inteiro (com o "@")
-      formGap: isMobile ? '4px' : 'var(--s2)', tokW: isMobile ? '34px' : '40px',
+      formGap: isMobile ? '4px' : 'var(--s2)', tokW: isMobile ? '34px' : '40px', barraW: isMobile ? '24px' : '28px',
       phCaixa: isMobile ? 'Pergunte ou use @' : 'Pergunte, mencione @paciente ou use /comando',
       // sugestões: no celular a fileira vai até as bordas da tela e rola de lado
       sugMargem: isMobile ? '-16px' : '0', sugRespiro: isMobile ? '16px' : '0',

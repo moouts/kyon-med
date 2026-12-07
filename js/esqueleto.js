@@ -22,6 +22,8 @@
   // Casca declarada na tag: <script src="js/esqueleto.js" data-casca="sidebar topbar">. "sidebar" ficou da época do trilho e é ignorado.
   var cas = ' ' + ((me && me.getAttribute('data-casca')) || '') + ' ';
   var querTop = cas.indexOf(' topbar ') > -1;
+  // "sem-trilho": tela que troca a barra lateral do computador por um painel próprio (Rede Neural); o esqueleto não desenha o trilho
+  var semTrilho = cas.indexOf(' sem-trilho ') > -1;
   var b = function (cls, style) { return '<i class="kyon-sk__b ' + cls + '"' + (style ? ' style="' + style + '"' : '') + '></i>'; };
   var LOGO = 'marca/kyon-simbolo-azul.png?v=20261121c';
 
@@ -37,7 +39,7 @@
 
   // uma planta por tela, casca e largura: abrir a mesma tela no computador não apaga a do celular (sem isso, a outra largura caía
   // na genérica, com a cara do Dashboard, e parecia o esqueleto de outra tela)
-  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 16;
+  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 17;
   var planta = null;
   try { localStorage.removeItem('kyon-sk:' + tela); } catch (e) {}   // chave antiga, de uma planta só por tela
   try {
@@ -81,7 +83,7 @@
       '<span class="kyon-sk__dir" style="gap:4px"><span class="kyon-sk__icone">' + b('') + '</span><span class="kyon-sk__icone">' + b('') + '</span></span></div>';
   } else {
     // app (barra de abas) com topo largo: o símbolo abre o topo, antes da busca, como no Topbar
-    topo = '<div class="kyon-sk__top' + (abas ? '' : ' kyon-sk__top--trilho') + '">' + (abas && querTop ? '<img src="' + LOGO + '" alt="" width="34" height="24" style="margin-right:4px">' : '') + b('kyon-sk__busca') + '<span class="kyon-sk__dir">' + b('kyon-sk__sino') + '<i class="kyon-sk__fio"></i>' +
+    topo = '<div class="kyon-sk__top' + (abas || semTrilho ? '' : ' kyon-sk__top--trilho') + '">' + (abas && querTop ? '<img src="' + LOGO + '" alt="" width="34" height="24" style="margin-right:4px">' : '') + b('kyon-sk__busca') + '<span class="kyon-sk__dir">' + b('kyon-sk__sino') + '<i class="kyon-sk__fio"></i>' +
       (W >= 1000 ? b('kyon-sk__pilula') : b('kyon-sk__pilula', 'width:78px')) + '<span class="kyon-sk__conta">' + b('kyon-sk__avatar') +
       (W >= 1180 ? '<span class="kyon-sk__nome">' + b('kyon-sk__l', 'width:81px;height:10px') + b('kyon-sk__l', 'width:186px;height:9px') + '</span>' : '') + b('kyon-sk__seta') + '</span></span></div>';
   }
@@ -103,7 +105,7 @@
   corpo = '<div class="kyon-sk__body"><div class="kyon-sk__head"><div class="kyon-sk__txt">' + b('kyon-sk__title') + b('kyon-sk__sub') + '</div>' +
     '<div class="kyon-sk__acoes">' + b('kyon-sk__btn kyon-sk__btn--claro') + b('kyon-sk__btn') + '</div></div>' +
     '<div class="kyon-sk__grade">' + painel(false, 7) + painel(true, 5) + '</div></div>';
-  if (querTop && !abas) {
+  if (querTop && !abas && !semTrilho) {
     // trilho igual ao da Sidebar, o mesmo em todas as telas (a planta não mede a barra): símbolo 28,42 × 20 em (23,92; 20);
     // itens de 48 × 44 em x 14 com ícone de 20 no meio; fixados em 64 e 110 (2px entre eles e a lista); fio no topo de cada grupo; Sair a 56px da base
     var Y = [64, 110, 179, 225, 271, 317, 363, 409, 478, 524, 570, 639, 685, 731, 800, 869, 915, 961, 1007];
@@ -115,7 +117,7 @@
     [166, 465, 626, 787].forEach(function (y) { if (y < limite) trilho += '<i class="kyon-sk__sep" style="top:' + y + 'px"></i>'; });
     trilho += '<span class="kyon-sk__item" style="top:' + (H - 56) + 'px">' + b('kyon-sk__ico') + '</span>';
     trilho += '</div>';
-  } else if (querTop) {
+  } else if (querTop && abas) {
     barra = '<div class="kyon-sk__abas">';
     // largura de cada aba e do rótulo como na barra real (Início, Agenda, Conversas, Pacientes, Menu)
     var LA = [[48, 33], [56, 48], [74, 66], [69, 61], [48, 35]];

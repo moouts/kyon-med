@@ -71,43 +71,43 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ inCall }}" hint-placeholder-val="{{ true }}">
         <section data-rv="0" onClick="{{ wake }}" style="position:relative;min-height:0;min-width:0;border-radius:{{ stageR }};background:var(--night);overflow:hidden">
           <div style="position:absolute;inset:0">
-            <image-slot id="tele-paciente" shape="rect" placeholder="Imagem da câmera da paciente"></image-slot>
+            <video ref="{{ videoRef }}" src="midia/tele-paciente.mp4" preload="auto" aria-label="Câmera da paciente" style="width:100%;height:100%;object-fit:cover;display:block"></video>
           </div>
 
-          <div style="position:absolute;top:16px;left:16px;right:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
-            <div style="display:flex;flex-direction:column;line-height:1.35;padding:var(--s3) var(--s4);background:var(--surface);border-radius:var(--r-fr);pointer-events:auto">
+          <div style="position:absolute;top:16px;left:16px;right:{{ ovRight }};display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
+            <div data-tele-vidro="" style="display:flex;flex-direction:column;line-height:1.35;padding:var(--s3) var(--s4);border-radius:var(--r-fr);pointer-events:auto">
               <span style="font-size:15px;font-weight:500;color:var(--ink)">Beatriz Nogueira</span>
-              <span style="font-size:13px;color:var(--muted)">Teleconsulta · Dra. Camila Rocha</span>
+              <span style="font-size:13px;color:var(--vidro-video-muted)">Teleconsulta · Dra. Camila Rocha</span>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:var(--s2);pointer-events:auto">
               <sc-if value="{{ sharing }}" hint-placeholder-val="{{ false }}">
                 <span style="display:inline-flex;align-items:center;height:36px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);font-size:13px;font-weight:500">Compartilhando sua tela</span>
               </sc-if>
-              <span style="display:inline-flex;align-items:center;gap:var(--s3);height:36px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--surface);font-size:13px;color:var(--muted)">
-                <span data-loop="pulse" data-dur="2000" style="width:8px;height:8px;border-radius:var(--r-pill);background:var(--danger)"></span>
+              <span data-tele-vidro="" style="display:inline-flex;align-items:center;gap:var(--s3);height:36px;padding:0 var(--s4);border-radius:var(--r-pill);font-size:13px;color:var(--vidro-video-muted)">
+                <span data-pisca="" style="width:8px;height:8px;border-radius:var(--r-pill);background:var(--danger)"></span>
                 <span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ elapsed }}</span>
                 <span>Conexão boa</span>
               </span>
             </div>
           </div>
 
-          <div style="position:absolute;right:16px;bottom:{{ selfBottom }};width:{{ selfW }};aspect-ratio:16/10;border-radius:var(--r-fr);overflow:hidden;background:var(--night);box-shadow:0 0 0 2px var(--surface)">
+          <div style="position:absolute;right:{{ ovRight }};bottom:{{ selfBottom }};width:{{ selfW }};aspect-ratio:16/10;border-radius:var(--r-fr);overflow:hidden;background:var(--night);box-shadow:0 0 0 2px var(--surface)">
             <sc-if value="{{ camOn }}" hint-placeholder-val="{{ true }}">
               <image-slot id="tele-voce" shape="rect" placeholder="Sua câmera"></image-slot>
             </sc-if>
             <sc-if value="{{ camOff }}" hint-placeholder-val="{{ false }}">
               <div style="position:absolute;inset:0;display:grid;place-items:center;color:var(--on-accent,#FFFFFF);font-size:13px">Câmera desligada</div>
             </sc-if>
-            <span style="position:absolute;left:8px;bottom:8px;height:24px;padding:0 var(--s3);border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:13px;font-weight:500;line-height:24px;pointer-events:none">Você</span>
+            <span data-tele-vidro="" style="position:absolute;left:8px;bottom:8px;height:24px;padding:0 var(--s3);border-radius:var(--r-pill);color:var(--ink);font-size:13px;font-weight:500;line-height:24px;pointer-events:none">Você</span>
           </div>
 
-          <div onClick="{{ stopProp }}" style="position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:{{ ctrlT }};opacity:{{ ctrlOp }};pointer-events:{{ ctrlPe }};transition:opacity .2s,transform .2s var(--e-soft);display:flex;align-items:center;gap:var(--s2);padding:var(--s2);background:var(--surface);border-radius:var(--r-pill);box-shadow:var(--elev-lg);max-width:calc(100% - 24px)">
+          <div onClick="{{ stopProp }}" data-tele-vidro="" style="position:absolute;left:{{ ctrlLeft }};bottom:calc(env(safe-area-inset-bottom) + 20px);transform:{{ ctrlT }};opacity:{{ ctrlOp }};pointer-events:{{ ctrlPe }};transition:opacity .2s,transform .2s var(--e-soft);display:flex;align-items:center;gap:var(--s2);padding:var(--s2);border-radius:var(--r-pill);max-width:calc(100% - 24px)">
             <sc-for list="{{ controls }}" as="c" hint-placeholder-count="4">
               <button onClick="{{ c.onClick }}" aria-label="{{ c.label }}" title="{{ c.label }}" style="width:{{ ctlSize }};height:{{ ctlSize }};flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro);--hov:{{ c.hover }}" style-hover="background:var(--hov)" style-active="transform:scale(.98)">
                 <span style="width:20px;height:20px;background:currentColor;-webkit-mask:{{ c.mask }};mask:{{ c.mask }}"></span>
               </button>
             </sc-for>
-            <span style="width:1px;height:28px;background:var(--line);flex:none;margin:0 var(--s1)"></span>
+            <span style="width:1px;height:28px;background:var(--vidro-video-fio);flex:none;margin:0 var(--s1)"></span>
             <button onClick="{{ endCall }}" style="height:{{ ctlSize }};flex:none;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--danger);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:color-mix(in oklab, var(--danger), #000 14%)" style-active="transform:scale(.98)">
               <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/phone-off.svg) center/18px 18px no-repeat;mask:url(icones/phone-off.svg) center/18px 18px no-repeat"></span>
               <sc-if value="{{ endLabel }}" hint-placeholder-val="{{ true }}"><span>Encerrar</span></sc-if>
@@ -129,49 +129,70 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ showPanel }}" hint-placeholder-val="{{ true }}">
-        <aside data-rv=".08" style="{{ panelStyle }}">
-          <div style="flex:none;display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);padding:var(--s5) var(--s4) var(--s4) var(--s6);border-bottom:1px solid var(--line)">
+        <aside data-rv=".08" data-tele-vidro="" style="{{ panelStyle }}">
+          <div style="flex:none;display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);padding:var(--s5) var(--s4) var(--s4) var(--s6);border-bottom:1px solid var(--vidro-video-fio)">
             <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Prontuário</h2>
-              <span style="font-size:15px;color:var(--muted)">71 anos, SulAmérica · Prontuário 002197</span>
+              <span style="font-size:15px;color:var(--vidro-video-muted)">71 anos, SulAmérica · Prontuário 002197</span>
             </div>
-            <button onClick="{{ togglePanel }}" aria-label="Recolher prontuário" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--ice)">
+            <button onClick="{{ togglePanel }}" aria-label="Recolher prontuário" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--vidro-video-btn-h)">
               <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/panel-right-close.svg) center/18px 18px no-repeat;mask:url(icones/panel-right-close.svg) center/18px 18px no-repeat"></span>
             </button>
           </div>
           <div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column">
+            <!-- registro de áudio da consulta (como a referência): ponto que pisca, onda ao vivo, transcrição digitando e controles -->
+            <div style="margin:var(--s5) var(--s6) 0;padding:var(--s5);border-radius:var(--r-fr);background:var(--vidro-video-in);box-shadow:inset 0 0 0 1px var(--vidro-video-fio);display:flex;flex-direction:column;gap:var(--s4)">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <span style="display:flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:600;color:var(--ink)"><span data-pisca="" style="width:10px;height:10px;flex:none;border-radius:50%;background:{{ recDot }};animation-play-state:{{ recPlay }}"></span>Consulta · Beatriz Nogueira</span>
+                <span style="display:flex;align-items:center;gap:var(--s2);padding-left:18px"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--vidro-video-btn);color:var(--text)">{{ recEstado }}</span><span style="font-size:14px;font-weight:500;color:var(--vidro-video-muted);font-variant-numeric:tabular-nums">{{ recClock }}</span></span>
+              </div>
+              <div data-onda="" aria-hidden="true" style="display:flex;align-items:center;gap:3px;height:52px;color:var(--ink);overflow:hidden">
+                <sc-for list="{{ onda }}" as="o" hint-placeholder-count="30"><span style="flex:none;width:2px;height:{{ o.h }};border-radius:2px;background:currentColor;opacity:{{ o.op }};animation:{{ o.anim }};animation-play-state:{{ recPlay }}"></span></sc-for>
+                <span style="flex:none;width:2px;height:46px;margin:0 3px;border-radius:2px;background:var(--danger)"></span>
+                <span style="flex:1;min-width:12px;height:2px;background-image:radial-gradient(circle, var(--vidro-video-muted) 1px, transparent 1.4px);background-size:6px 2px;opacity:.75"></span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:var(--s2);min-height:104px">
+                <span style="font-size:14px;line-height:1.45;color:var(--vidro-video-muted);opacity:.8;text-wrap:pretty">{{ trAnterior }}</span>
+                <span style="font-size:16px;line-height:1.45;font-weight:500;color:var(--ink);text-wrap:pretty">{{ trAtual }}<span data-cursor="" aria-hidden="true" style="display:{{ cursorDisp }};width:2px;height:1.1em;margin-left:2px;vertical-align:-.18em;background:currentColor"></span></span>
+              </div>
+              <div style="display:flex;align-items:center;gap:var(--s2)">
+                <button onClick="{{ recMicClick }}" aria-label="{{ recMicLabel }}" title="{{ recMicLabel }}" style="width:48px;height:48px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:{{ recMicBg }};color:{{ recMicFg }};box-shadow:inset 0 0 0 1.5px {{ recMicRing }};cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span style="width:20px;height:20px;background:currentColor;-webkit-mask:{{ recMicMask }};mask:{{ recMicMask }}"></span></button>
+                <button onClick="{{ recPausaClick }}" disabled="{{ recParado }}" aria-label="{{ recPausaLabel }}" title="{{ recPausaLabel }}" style="width:48px;height:48px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--vidro-video-btn);color:var(--ink);cursor:pointer;opacity:{{ recPausaOp }};transition:background var(--t-micro)" style-hover="background:var(--vidro-video-btn-h)"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:{{ recPausaMask }};mask:{{ recPausaMask }}"></span></button>
+                <button onClick="{{ recClick }}" style="flex:1;min-width:0;height:48px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ recBtnBg }};color:{{ recBtnFg }};font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;--hov:{{ recBtnHov }};transition:background var(--t-micro)" style-hover="background:var(--hov)"><span aria-hidden="true" style="width:{{ recBtnIcW }};height:{{ recBtnIcW }};flex:none;border-radius:{{ recBtnIcR }};background:currentColor;-webkit-mask:{{ recBtnIcMask }};mask:{{ recBtnIcMask }}"></span>{{ recBtnLabel }}</button>
+              </div>
+            </div>
             <div style="padding:var(--s5) var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
               <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
                 <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--warn-bg);color:var(--warn)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Diabetes tipo 2</span>
                 <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--danger-bg);color:var(--danger-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Alergia a sulfa</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:var(--s1)">
-                <span style="font-size:14px;font-weight:500;color:var(--muted)">Motivo</span>
+                <span style="font-size:14px;font-weight:500;color:var(--vidro-video-muted)">Motivo</span>
                 <span style="font-size:15px;color:var(--text);text-wrap:pretty">Retorno para ajuste de dose após glicemias de jejum entre 150 e 180 mg/dL nas últimas duas semanas.</span>
               </div>
             </div>
-            <div style="margin:0 var(--s6);padding:var(--s5);background:var(--ice);border-radius:var(--r-fr);display:flex;flex-direction:column;gap:var(--s1)">
-              <span style="font-size:13px;color:var(--muted)">Hemoglobina glicada · 28/08</span>
+            <div style="margin:0 var(--s6);padding:var(--s5);background:var(--vidro-video-in);box-shadow:inset 0 0 0 1px var(--vidro-video-fio);border-radius:var(--r-fr);display:flex;flex-direction:column;gap:var(--s1)">
+              <span style="font-size:13px;color:var(--vidro-video-muted)">Hemoglobina glicada · 28/08</span>
               <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">7,8%</span>
               <span style="font-size:13px;color:var(--warn)">Acima da meta de 7%</span>
             </div>
             <div style="padding:var(--s5) var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
-              <span style="font-size:14px;font-weight:500;color:var(--muted)">Em uso</span>
+              <span style="font-size:14px;font-weight:500;color:var(--vidro-video-muted)">Em uso</span>
               <sc-for list="{{ meds }}" as="m" hint-placeholder-count="3">
                 <div style="display:flex;flex-direction:column;line-height:1.4">
                   <span style="font-size:15px;color:var(--ink)">{{ m.name }}</span>
-                  <span style="font-size:13px;color:var(--muted)">{{ m.how }}</span>
+                  <span style="font-size:13px;color:var(--vidro-video-muted)">{{ m.how }}</span>
                 </div>
               </sc-for>
             </div>
-            <label style="padding:var(--s4) var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s2)">
-              <span style="font-size:14px;font-weight:500;color:var(--muted)">Anotações da consulta</span>
-              <textarea rows="5" value="{{ notes }}" onChange="{{ onNotes }}" style="width:100%;padding:var(--s3) var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px;line-height:1.5;color:var(--text);outline:0;resize:vertical;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></textarea>
-              <span style="font-size:13px;color:var(--muted)">{{ savedNote }}</span>
+            <label style="padding:var(--s4) var(--s6);border-top:1px solid var(--vidro-video-fio);display:flex;flex-direction:column;gap:var(--s2)">
+              <span style="font-size:14px;font-weight:500;color:var(--vidro-video-muted)">Anotações da consulta</span>
+              <textarea rows="5" value="{{ notes }}" onChange="{{ onNotes }}" style="width:100%;padding:var(--s3) var(--s4);background:var(--vidro-video-in);border:1px solid var(--vidro-video-fio);border-radius:var(--r-md);font-size:15px;line-height:1.5;color:var(--text);outline:0;resize:vertical;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></textarea>
+              <span style="font-size:13px;color:var(--vidro-video-muted)">{{ savedNote }}</span>
             </label>
-            <div style="padding:var(--s4) var(--s6) var(--s6);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--s2)">
+            <div style="padding:var(--s4) var(--s6) var(--s6);border-top:1px solid var(--vidro-video-fio);display:flex;flex-wrap:wrap;gap:var(--s2)">
               <sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
-                <button style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
+                <button style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--vidro-video-btn);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--vidro-video-btn-h);color:var(--ink)" style-active="transform:scale(.98)">
                   <span style="width:16px;height:16px;background:currentColor;-webkit-mask:{{ a.mask }};mask:{{ a.mask }}"></span>{{ a.label }}
                 </button>
               </sc-for>
@@ -186,11 +207,16 @@ a:hover{color:var(--blue-h)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
 const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
 const I = (n, s = 20) => `url(${kyonIcone(n)}) center/${s}px ${s}px no-repeat`;
+// transcrição do registro de áudio (digita uma fala por vez, como a referência)
+const FALAS = [['Você','Como ficaram as glicemias desde a última consulta?'],['Paciente','De manhã ficou entre 150 e 180. À noite está melhor, perto de 130.'],['Você','A senhora tem tomado a metformina depois do almoço e do jantar?'],['Paciente','Tenho, sim. Só esqueci duas vezes no fim de semana.'],['Você','Sentiu tremor, suor frio ou tontura em algum momento?'],['Paciente','Não, nada disso. Só um pouco de cansaço no fim da tarde.']];
+// onda: barras já gravadas (paradas, mais claras) e as últimas ao vivo; altura 0 vira um ponto
+const ONDA = [10,22,14,30,8,0,18,34,26,12,0,0,20,40,30,16,0,24,12,0,0,36,44,28,18,32,22,40,14,26];
 const MEDS = [['Metformina 850 mg','1 comprimido após almoço e jantar'],['Gliclazida MR 30 mg','1 comprimido no café da manhã'],['Losartana 50 mg','1 comprimido pela manhã']];
 
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, secs: 742, mic: true, cam: true, share: false, panel: null, ended: false, notes: 'Glicemias de jejum entre 150 e 180 mg/dL. Nega hipoglicemias. Aderente à metformina.', saved: true };
+  videoRef = React.createRef();
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, secs: 742, recOn: true, recPausa: false, recSecs: 254, trI: 1, trN: 0, trHold: 0, mic: true, cam: true, share: false, panel: null, ended: false, notes: 'Glicemias de jejum entre 150 e 180 mg/dL. Nega hipoglicemias. Aderente à metformina.', saved: true };
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth, h = window.innerHeight; if (w !== this.state.w || h !== this.state.h) this.setState(s => ({ w, h, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     this.armIdle();
@@ -198,13 +224,30 @@ class Component extends DCLogic {
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
-    this.clock = setInterval(() => { if (!this.state.ended) this.setState(s => ({ secs: s.secs + 1 })); }, 1000);
+    this.clock = setInterval(() => { if (!this.state.ended) this.setState(s => ({ secs: s.secs + 1, recSecs: s.recOn && !s.recPausa ? s.recSecs + 1 : s.recSecs })); }, 1000);
+    // transcrição: digita a fala atual; terminada, espera um pouco e passa para a próxima
+    this.reduzido = !!this.props.reduceMotion || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.digita = setInterval(() => {
+      const s = this.state; if (s.ended || !s.recOn || s.recPausa || document.hidden) return;
+      const len = FALAS[s.trI][1].length;
+      if (this.reduzido) { if (s.trHold < 44) this.setState({ trN: len, trHold: s.trHold + 1 }); else this.setState({ trI: (s.trI + 1) % FALAS.length, trN: len, trHold: 0 }); return; }
+      if (s.trN < len) this.setState({ trN: Math.min(len, s.trN + 2) });
+      else if (s.trHold < 18) this.setState({ trHold: s.trHold + 1 });
+      else this.setState({ trI: (s.trI + 1) % FALAS.length, trN: 0, trHold: 0 });
+    }, 90);
+    this.ligaVideo();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
   // toque: controles somem após 3s sem interação e voltam ao tocar no vídeo
   armIdle() { clearTimeout(this.idleT); this.idleT = setTimeout(() => { if (!document.hidden) this.setState({ idle: true }); }, 3000); }
   // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
-  componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
+  componentDidUpdate() { this.syncMenu(this.state.menuOpen); this.ligaVideo(); }
+  // vídeo da paciente: mudo, em loop, inline; parado com movimento reduzido. Remonta ao retomar a chamada
+  ligaVideo() {
+    const v = this.videoRef.current; if (!v || v === this._v) return; this._v = v;
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
+    if (!this.reduzido) { const p = v.play(); p && p.catch(() => {}); }
+  }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
   syncMenu(open) {
@@ -228,10 +271,10 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
-    clearInterval(this.clock); clearTimeout(this.saveT);
+    clearInterval(this.clock); clearInterval(this.digita); clearTimeout(this.saveT);
   }
   renderVals() {
-    const { w, menuOpen, secs, mic, cam, share, ended, notes, saved, idle } = this.state;
+    const { w, menuOpen, secs, mic, cam, share, ended, notes, saved, idle, recOn, recPausa, recSecs, trI, trN } = this.state;
     const h = this.state.h ?? (typeof window !== 'undefined' ? window.innerHeight : 900);
     const isMobile = w < 768;
     const dock = w >= 1180;
@@ -240,27 +283,32 @@ class Component extends DCLogic {
     const panel = this.state.panel ?? dock;
     const showPanel = panel;
     const floating = showPanel && !dock;
-    const base = { background: 'var(--surface)', borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' };
+    // computador: o vídeo ocupa a tela toda e o prontuário flutua por cima, em vidro (encerrada, volta para a coluna ao lado)
+    const dockOver = dock && showPanel && !ended;
+    const base = { borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' };
     const panelStyle = floating && touch
       // telefone deitado: prontuário em folha de 60% da altura, dentro das áreas seguras
-      ? { ...base, position: 'absolute', left: 'max(16px, env(safe-area-inset-left))', right: 'max(16px, env(safe-area-inset-right))', bottom: 0, height: '60%', borderRadius: '24px 24px 0 0', zIndex: 25, boxShadow: 'var(--elev-xl)' }
+      ? { ...base, position: 'absolute', left: 'max(16px, env(safe-area-inset-left))', right: 'max(16px, env(safe-area-inset-right))', bottom: 0, height: '60%', borderRadius: '24px 24px 0 0', zIndex: 25 }
       : floating
-      ? { ...base, position: 'absolute', top: isMobile ? 0 : 20, right: isMobile ? 0 : 20, bottom: isMobile ? 0 : 20, width: isMobile ? '100%' : 'min(400px, calc(100% - 40px))', borderRadius: isMobile ? 0 : 24, zIndex: 25, boxShadow: 'var(--elev-xl)' }
+      ? { ...base, position: 'absolute', top: isMobile ? 0 : 20, right: isMobile ? 0 : 20, bottom: isMobile ? 0 : 20, width: isMobile ? '100%' : 'min(400px, calc(100% - 40px))', borderRadius: isMobile ? 0 : 24, zIndex: 25 }
+      : dockOver
+      ? { ...base, position: 'absolute', top: 36, right: 36, bottom: 36, width: 380, zIndex: 25 }
       : base;
     const ctl = (label, icon, on, onClick, offIcon, danger) => ({
       label, mask: I(on ? icon : offIcon || icon), onClick,
-      bg: danger && !on ? 'var(--danger-bg)' : on && !danger ? 'var(--new-bg)' : 'var(--ice)',
-      fg: danger && !on ? 'var(--danger-text)' : on && !danger ? 'var(--blue-h)' : 'var(--ink)',
-      hover: danger && !on ? 'var(--danger-bg)' : on && !danger ? 'var(--new-bg)' : 'var(--ice-2)'
+      bg: danger && !on ? 'var(--danger-bg)' : on && !danger ? 'var(--vidro-video-ativo-bg)' : 'var(--vidro-video-btn)',
+      fg: danger && !on ? 'var(--danger-text)' : on && !danger ? 'var(--vidro-video-ativo-fg)' : 'var(--ink)',
+      hover: danger && !on ? 'var(--danger-bg)' : on && !danger ? 'var(--vidro-video-ativo-bg)' : 'var(--vidro-video-btn-h)'
     });
-    const plain = (c) => ({ ...c, bg: 'var(--ice)', fg: 'var(--ink)', hover: 'var(--ice-2)' });
+    const plain = (c) => ({ ...c, bg: 'var(--vidro-video-btn)', fg: 'var(--ink)', hover: 'var(--vidro-video-btn-h)' });
     return {
       rootRef: this.rootRef,
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: this.props.collapsed ?? true,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      cols: dock && showPanel ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
+      cols: dock && showPanel && ended ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
+      ovRight: dockOver ? '412px' : '16px', ctrlLeft: dockOver ? 'calc((100% - 396px) / 2)' : '50%',
       mainPad: isMobile ? '0' : '20px',
       stageR: isMobile ? '0' : '24px',
       inCall: !ended, ended,
@@ -285,6 +333,29 @@ class Component extends DCLogic {
       ctrlOp: touch && idle && !(floating) ? 0 : 1, ctrlT: touch && idle && !floating ? 'translate(-50%,12px)' : 'translate(-50%,0)', ctrlPe: touch && idle && !floating ? 'none' : 'auto',
       togglePanel: () => this.setState({ panel: !showPanel }),
       meds: MEDS.map(([name, how]) => ({ name, how })),
+      ...(() => {
+        const vivo = recOn && !recPausa, fala = FALAS[trI], ant = FALAS[(trI + FALAS.length - 1) % FALAS.length];
+        const ic = (n, z) => `url(${kyonIcone(n)}) center/${z}px ${z}px no-repeat`;
+        return {
+          videoRef: this.videoRef,
+          recDot: recOn ? 'var(--danger)' : 'var(--vidro-video-muted)', recPlay: vivo ? 'running' : 'paused',
+          recEstado: !recOn ? 'parado' : recPausa ? 'pausado' : 'gravando',
+          recClock: `${String(Math.floor(recSecs / 60)).padStart(2, '0')}:${String(recSecs % 60).padStart(2, '0')}`,
+          onda: ONDA.map((v, i) => { const live = i >= ONDA.length - 10; return { h: v ? v + 'px' : '2px', op: live ? '1' : '.55', anim: live && v ? `kyon-onda ${(.7 + (i % 4) * .12).toFixed(2)}s ease-in-out ${(-(i % 5) * .17).toFixed(2)}s infinite alternate` : 'none' }; }),
+          trAnterior: `${ant[0]}: ${ant[1]}`, trAtual: `${fala[0]}: ${fala[1].slice(0, trN)}`, cursorDisp: vivo ? 'inline-block' : 'none',
+          recMicLabel: mic ? 'Desligar microfone' : 'Ligar microfone', recMicClick: () => this.setState(s => ({ mic: !s.mic })),
+          recMicBg: mic ? 'var(--vidro-video-ativo-bg)' : 'var(--danger-bg)', recMicFg: mic ? 'var(--vidro-video-ativo-fg)' : 'var(--danger-text)',
+          recMicRing: mic ? 'color-mix(in oklab, var(--blue) 45%, transparent)' : 'transparent', recMicMask: ic(mic ? 'mic' : 'mic-off', 20),
+          recParado: !recOn, recPausaOp: recOn ? '1' : '.45',
+          recPausaLabel: recPausa ? 'Continuar registro' : 'Pausar registro', recPausaMask: `url(icones/preenchido/${recPausa ? 'play' : 'pause'}.svg?v=2) center/18px 18px no-repeat`,
+          recPausaClick: () => this.setState(s => ({ recPausa: !s.recPausa })),
+          recClick: () => this.setState(s => ({ recOn: !s.recOn, recPausa: false })),
+          recBtnLabel: recOn ? 'Parar registro' : 'Retomar registro',
+          recBtnBg: recOn ? 'var(--danger)' : 'var(--vidro-video-btn)', recBtnFg: recOn ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)',
+          recBtnHov: recOn ? 'color-mix(in oklab, var(--danger), #000 14%)' : 'var(--vidro-video-btn-h)',
+          recBtnIcW: recOn ? '13px' : '18px', recBtnIcR: recOn ? '3px' : '0', recBtnIcMask: recOn ? 'none' : ic('mic', 18)
+        };
+      })(),
       notes,
       onNotes: e => { this.setState({ notes: e.target.value, saved: false }); clearTimeout(this.saveT); this.saveT = setTimeout(() => this.setState({ saved: true }), 900); },
       savedNote: saved ? 'Salvo no prontuário como rascunho' : 'Salvando…',
