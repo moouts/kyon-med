@@ -78,6 +78,9 @@ img[data-tema="escuro"]{display:none}
 img[data-tema="claro"]{display:block}
 :root[data-theme="dark"] img[data-tema="claro"]{display:none}
 :root[data-theme="dark"] img[data-tema="escuro"]{display:block}
+/* Kyon Pay no título (escuro): símbolo original e "Pay" branco, composição do kyon-pay-curta.png */
+[data-pay-escuro]{display:none}
+:root[data-theme="dark"] [data-pay-escuro]{display:inline-block}
 :root[data-theme="dark"] img[src^="marca/kyon-med-fundo-claro.png"]{content:url(../marca/kyon-med-fundo-escuro.png?v=20261121c)}
 :root[data-theme="dark"] img[src^="marca/kyon-pay-fundo-claro.png"]{content:url(../marca/kyon-pay-fundo-escuro.png?v=20261121c)}
 :root[data-theme="dark"] img[src="ilustracoes/agenda.svg"]{content:url(../ilustracoes/escuro/agenda.svg)}

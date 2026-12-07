@@ -645,8 +645,8 @@ class Component extends DCLogic {
     const settled = full || sheetNav || demo === 'aberta' || (demo == null && s.open && s.settled);
     const edit = full && (P.edit ?? s.edit);
     const z = full
-      ? { itemH: '52px', fs: '17px', isz: '22px', payW: '20.224px', payH: '24px', headH: '48px', headFs: '20px', headFw: 600, headFg: 'color-mix(in srgb, var(--ink) 58%, transparent)', chev: '20px', bdgH: '24px', bdgPad: '10px', bdgFs: '14px', cntH: '24px', cntFs: '13px' }
-      : { itemH: '44px', fs: '15px', isz: '20px', payW: '18.538px', payH: '22px', headH: '32px', headFs: '13px', headFw: 500, headFg: 'var(--muted)', chev: '16px', bdgH: '20px', bdgPad: 'var(--s2)', bdgFs: '13px', cntH: '20px', cntFs: '12px' };
+      ? { itemH: '52px', fs: '17px', isz: '22px', payW: '21.909px', payH: '26px', headH: '48px', headFs: '20px', headFw: 600, headFg: 'color-mix(in srgb, var(--ink) 58%, transparent)', chev: '20px', bdgH: '24px', bdgPad: '10px', bdgFs: '14px', cntH: '24px', cntFs: '13px' }
+      : { itemH: '44px', fs: '15px', isz: '20px', payW: '20.224px', payH: '24px', headH: '32px', headFs: '13px', headFw: 500, headFg: 'var(--muted)', chev: '16px', bdgH: '20px', bdgPad: 'var(--s2)', bdgFs: '13px', cntH: '20px', cntFs: '12px' };
     const rowH = parseInt(z.itemH) + 2;
     const cat = this.catalog(), pins = this.pins().filter(id => cat[id]);
     const limit = pins.length >= MAX;

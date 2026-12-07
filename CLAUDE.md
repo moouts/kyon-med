@@ -12,7 +12,7 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 - Limites do raster: símbolo (314 × 221) até ~100px de altura na tela / 18mm em 300 dpi; logos (258 de altura) até ~120px / 21mm.
 - Pendente: vetor original (.ai, .eps ou .svg de quem desenhou a marca). Até chegar, seguir com os PNG.
 - Favicon: `favicon.svg` (raiz) é só uma caixa quadrada com os dois símbolos originais (azul e branco) em base64, bytes intactos, 314 × 221 centrados; escolhe pelo `prefers-color-scheme` do sistema (claro azul, escuro branco). Injetado pelo `js/tema.js`, com `marca/icone-32.png` de reserva para quem não lê favicon SVG. Trocou o símbolo? Refazer o favicon.svg com os bytes novos e subir o `?v=` dele.
-- Kyon Pay no menu (barra lateral, folha do menu, barra de abas): no lugar da carteira, o logo do menu enviado pelo usuário (`marca/kyon-pay-menu.png`, 407 × 483, símbolo com "Pay" embaixo; bytes intactos) usado como máscara, em uma cor só, a do item (cinza, azul no atual), na proporção exata (computador 18,538 × 22, celular 20,224 × 24, barra de abas 21,066 × 25). Cor única pedida pelo usuário; é a única exceção à regra de não recolorir marca.
+- Kyon Pay no menu (barra lateral, folha do menu, barra de abas): no lugar da carteira, o logo do menu enviado pelo usuário (`marca/kyon-pay-menu.png`, 407 × 483, símbolo com "Pay" embaixo; bytes intactos) usado como máscara, em uma cor só, a do item (cinza, azul no atual), na proporção exata (computador 20,224 × 24, celular 21,909 × 26, barra de abas 22,752 × 27). Cor única pedida pelo usuário; é a única exceção à regra de não recolorir marca.
 - Ao trocar arquivo de marca, mudar o `?v=` em todas as referências (atual: `?v=20261121c`).
 
 ## Cards
@@ -75,7 +75,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Hover de linha de lista e de linha clicável dentro de card: `--hover-linha` (claro: `--ice` mais leve; escuro: um pouco mais claro que o card, nunca o `--ice` escuro). Pílulas: inativa `color-mix(in oklab, var(--surface), var(--blue) 7%)`, ativa `color-mix(in oklab, var(--new-bg), var(--blue) 12%)`.
 - Textos secundários do Dashboard por token: `--sub` (subtítulo; no escuro `--muted`), `--muted-2` (Todos os profissionais), `--agora` e `--agora-fio` (linha "acontecendo agora"). Link com seta (Ver planos, Ver tudo na auditoria): hover só em `--link-h`; a seta não se mexe.
 - Botão claro de ação (Abrir agenda, Calcular repasse do Faturamento, seletor de clínica do topo): no hover o texto e o ícone clareiam (`color-mix` com `--muted`).
-- Marca no escuro: só arquivos originais de fundo escuro (`data-tema="claro"`/`"escuro"` em dois `<img>`, sem `display` no style). Kyon Pay no título: `kyon-pay-curta.png` no claro, `kyon-pay-fundo-escuro.png` no escuro.
+- Marca no escuro: só arquivos originais de fundo escuro (`data-tema="claro"`/`"escuro"` em dois `<img>`, sem `display` no style). Kyon Pay no título: `kyon-pay-curta.png` no claro; no escuro, pedido do usuário, o mesmo arquivo com o símbolo na cor original (recorte até 44,08%, no vão) e o "Pay" branco (o arquivo como máscara, `[data-pay-escuro]`), sem o "Kyon".
 
 ## Planos
 - Cabeçalho padrão com Mensal/Anual (−17%) à direita; plano atual (teste grátis do Growth, dias restantes em badge e barra); três planos (Growth com anel azul e Recomendado, economia anual em badge verde); implementação; comparação por grupo (marca, traço ou limite); adicionais; perguntas frequentes (uma aberta por vez). No celular os planos viram carrossel com o Growth primeiro.
