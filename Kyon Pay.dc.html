@@ -199,12 +199,14 @@ const TX = [
   ['18/11 · 16:45','Renata Vasconcelos','Primeira consulta · Dra. Camila Rocha','Pix','Pago',450]
 ];
 const ST = { 'Pago': ['var(--ok-bg)','var(--ok-text)'], 'Pendente': ['var(--warn-bg)','var(--warn)'], 'Estornado': ['var(--danger-bg)','var(--danger-text)'] };
-const FILTERS = [['todas','Todas','layers'],['pix','Pix','zap'],['cartao','Cartão','credit-card'],['boleto','Boleto','barcode']];
+const FILTERS = [['todas','Todas','layers'],['pix','Pix','pix'],['cartao','Cartão','credit-card'],['boleto','Boleto','barcode']];
 const GROUP = m => m === 'Pix' ? 'pix' : m === 'Boleto' ? 'boleto' : 'cartao';
 const FEES = [['Pix','0,99%','D+0'],['Cartão de débito','1,49%','D+1'],['Crédito à vista','2,99%','D+2'],['Crédito em 2 a 6 vezes','3,49%','D+30'],['Crédito em 7 a 12 vezes','3,99%','D+30'],['Link de pagamento','2,99%','D+2'],['Boleto','R$ 2,49','D+1']];
 const MIX = [['Pix',54],['Crédito',31],['Débito',9],['Boleto',6]];
 // ícone de cada forma de recebimento
-const ICF = n => 'url(icones/' + (/^Pix/.test(n) ? 'zap' : /^Boleto/.test(n) ? 'barcode' : /^Link/.test(n) ? 'link' : 'credit-card') + '.svg) center/16px 16px no-repeat';
+// Pix: o símbolo oficial do Pix (icones/pix.png, enviado pelo usuário) em máscara, na cor do texto como os outros ícones
+const PIX = 'url(icones/pix.png?v=1) center/15px 15px no-repeat';
+const ICF = n => /^Pix/.test(n) ? PIX : 'url(icones/' + (/^Boleto/.test(n) ? 'barcode' : /^Link/.test(n) ? 'link' : 'credit-card') + '.svg) center/16px 16px no-repeat';
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 class Component extends DCLogic {
@@ -268,7 +270,7 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       k1: money(48920), k2: money(12480), k3: money(3870),
       filtBox: isMobile ? 'flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding:0 20px' : 'flex-wrap:wrap',
-      filters: FILTERS.map(([k, label, ic]) => ({ label, mask: 'url(icones/' + ic + '.svg) center/16px 16px no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
+      filters: FILTERS.map(([k, label, ic]) => ({ label, mask: ic === 'pix' ? PIX : 'url(icones/' + ic + '.svg) center/16px 16px no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
       txCols: '112px minmax(0,1.6fr) minmax(0,1fr) 108px 100px 84px 100px',
       txs: TX.filter(r => filter === 'todas' || GROUP(r[3]) === filter).map(([date, patient, desc, method, state, gross]) => {
         const [pct, fix] = FEE[method];
