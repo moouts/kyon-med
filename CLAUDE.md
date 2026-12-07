@@ -30,9 +30,9 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Claro: `rgba(255,255,255,.72)` + `backdrop-filter: blur(24px) saturate(1.6)`. Escuro: `rgba(18,24,41,.72)`.
 - Sem suporte a `backdrop-filter`: sólido a 96%.
 - Onde vale: cards do site e a barra lateral do computador (`Sidebar.dc.html`).
-- Barra lateral no computador: flutua por cima da tela dentro da coluna de 72px. Fechada, coluna de 56px a 8px das bordas; aberta, 272px; raio 16 fechada e 24 aberta (retângulo arredondado, não pílula), por cima do conteúdo (não empurra), com véu `rgba(17,19,21,.06)`. Vidro fosco da barra e da barra de abas: tokens `--vidro-*` (branco 40%, `blur(20px) saturate(1.8)`, fio claro por dentro e sombra suave, sem contorno cinza). O topo branco de 64px continua por baixo da barra até a borda da página e sobe junto quando a página rola (faixa `data-sb-faixa` no Sidebar). Ícones e logo no mesmo ponto de antes (8 de margem + 4 de respiro).
+- Barra lateral no computador: flutua por cima da tela dentro da coluna de 72px. Fechada, coluna de 60px a 8px das bordas, com 6px de respiro por dentro até os itens; aberta, 288px; raio 16 fechada e 24 aberta (retângulo arredondado, não pílula), por cima do conteúdo (não empurra), com véu `rgba(17,19,21,.06)`. Vidro fosco da barra e da barra de abas: tokens `--vidro-*` (branco 40%, `blur(20px) saturate(1.8)`, fio claro por dentro e sombra suave, sem contorno cinza). O topo branco de 64px continua por baixo da barra até a borda da página e sobe junto quando a página rola (faixa `data-sb-faixa` no Sidebar). Ícones e logo a 14px da borda da tela (8 de margem + 6 de respiro).
 - No vidro da barra, hover e item atual são tintas translúcidas (`--sb-hover`, `--sb-atual`, via `[data-sb-vidro]` em `css/app-base.css`), nunca o `--ice`/`--new-bg` chapado.
-- Com trilho, a busca do topo fica a 9,5px da borda da barra fechada (64px), a mesma folga de cima e de baixo (`widePadL` no Topbar, `.kyon-sk__top--trilho` no esqueleto).
+- Com trilho, a busca do topo fica a 9,5px da borda da barra fechada (68px), a mesma folga de cima e de baixo (`widePadL` no Topbar, `.kyon-sk__top--trilho` no esqueleto).
 - Barra lateral com vidro próprio, mais transparente que o dos cards: fechada `--vidro-bg-barra` (branco 26%, escuro 30%); aberta `--vidro-bg-barra-aberta` (branco 18%, escuro 22%). Fechada, desfoque mais forte (`--vidro-blur-fechado`, 36px); aberta, `--vidro-blur` (20px).
 - Lista da barra lateral: degradê de 34px (começa transparente já na borda, para a lista chegar mais perto do Chat Interno e do Sair) embaixo quando há mais itens abaixo (por cima do rodapé) e em cima quando ela já rolou (por baixo dos fixados). Entre os fixados (Chat Interno) e a lista, a mesma folga de 2px entre os itens.
 - Pin da barra lateral: o do fixado é cheio e cinza a 80% (`--muted`, `--ink` no hover), nunca azul; os de contorno ficam a 60% e acendem no hover.
@@ -75,7 +75,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Fios do esqueleto só em `--line`, nunca `--hair`. Carregando: brilho diagonal que atravessa a tela e respiro dos blocos (1 a .7); `prefers-reduced-motion` desliga os dois.
 
 ## Logo da barra lateral
-- Símbolo do trilho e logo completo na mesma escala (20/221: símbolo 28,42 × 20, logo 137,28 × 23,35) e no mesmo ponto (21,92 × 20): o símbolo fica sempre aceso e o nome entra por cima ao abrir a barra. Nada se mexe. Trocar tamanho de um exige trocar o outro.
+- Símbolo do trilho e logo completo na mesma escala (20/221: símbolo 28,42 × 20, logo 137,28 × 23,35) e no mesmo ponto (23,92 × 20): o símbolo fica sempre aceso e o nome entra por cima ao abrir a barra. Nada se mexe. Trocar tamanho de um exige trocar o outro.
 
 ## Pessoas
 - CRM: filtros com o contador num círculo antes do nome; no celular numa linha só, em carrossel sem fim de 38px cortado pelas bordas.

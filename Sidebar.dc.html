@@ -326,7 +326,7 @@ class Component extends DCLogic {
     this.onDocMove = e => {
       if (!this.canHover() || this.state.drag) return;
       const aberta = this.state.open || this.T.open;
-      if (!aberta && (e.clientX > 80 || this.pointerInside)) return;
+      if (!aberta && (e.clientX > 84 || this.pointerInside)) return;
       const p = this.panelRef.current; if (!p) return;
       const r = p.getBoundingClientRect();
       const inside = e.clientX >= 0 && e.clientX < r.right && e.clientY >= r.top - 8 && e.clientY < r.bottom + 8;
@@ -365,7 +365,7 @@ class Component extends DCLogic {
     if (dt) this.later('demotip', () => {
       const p = this.panelRef.current; if (!p) return;
       const el = p.querySelector(`[data-sb-row="${dt.id}"]` + (dt.pin ? ' [data-sb-focus^="pin"]' : ''));
-      this.tipAt(el, dt.text, dt.left || '80px', true);
+      this.tipAt(el, dt.text, dt.left || '84px', true);
     }, 120);
   }
   componentWillUnmount() {
@@ -677,14 +677,14 @@ class Component extends DCLogic {
         togglePin: e => {
           e.stopPropagation();
           const fk = 'pin:' + id;
-          if (dis) { this.tipAt(e.currentTarget, 'Limite de 5 fixados. Desafixe um para fixar outro.', '280px', true); this.setState({ live: 'Limite de 5 fixados. Desafixe um para fixar outro.' }); return; }
+          if (dis) { this.tipAt(e.currentTarget, 'Limite de 5 fixados. Desafixe um para fixar outro.', '296px', true); this.setState({ live: 'Limite de 5 fixados. Desafixe um para fixar outro.' }); return; }
           this.setState({ tip: null }); this.togglePin(id, fk);
         },
         pinFocus: () => this.setState({ focusPin: id }), pinBlur: () => this.setState(st => st.focusPin === id ? { focusPin: null, tip: st.tip && st.tip.keep ? null : st.tip } : null),
-        pinEnter: e => { if (dis) this.tipAt(e.currentTarget, 'Limite de 5 fixados. Desafixe um para fixar outro.', '280px', true); },
+        pinEnter: e => { if (dis) this.tipAt(e.currentTarget, 'Limite de 5 fixados. Desafixe um para fixar outro.', '296px', true); },
         pinLeave: () => { if (this.state.tip && this.state.tip.keep) this.setState({ tip: null }); },
         enter: e => {
-          if (!expanded) { const el = e.currentTarget; this.later('tip', () => { if (!this.state.open) this.tipAt(el, c.label, '80px'); }, TIP_MS); }
+          if (!expanded) { const el = e.currentTarget; this.later('tip', () => { if (!this.state.open) this.tipAt(el, c.label, '84px'); }, TIP_MS); }
           else if (this.state.hover !== id) this.setState({ hover: id });
         },
         leave: () => { this.clear('tip'); this.setState(st => ({ hover: st.hover === id ? null : st.hover, tip: st.tip && !st.tip.keep ? null : st.tip })); },
@@ -742,10 +742,10 @@ class Component extends DCLogic {
     const tip = s.tip;
     const tipVisible = !!tip && (tip.keep || !expanded);
 
-    // no computador a barra flutua por cima da tela: pílula de 56px a 8px das bordas quando fechada, retângulo arredondado
-    // de 272px quando aberta, com vidro. Os ícones ficam no mesmo ponto de antes (8 de margem + 4 de respiro = os 12 do trilho).
+    // no computador a barra flutua por cima da tela: coluna de 60px a 8px das bordas quando fechada (dentro do trilho de 72),
+    // retângulo arredondado de 288px quando aberta, com vidro. Por dentro, 6px de respiro até os itens (8 de margem + 6 = 14).
     const pill = !full && !sheetNav;
-    const panelW = full ? '100%' : demo === 'transicao' ? '168px' : expanded ? '272px' : pill ? '56px' : '72px';
+    const panelW = full ? '100%' : demo === 'transicao' ? '168px' : expanded ? '288px' : pill ? '60px' : '72px';
     return {
       z, groups, pinRows, footRows, expanded,
       asideRef: this.asideRef, panelRef: this.panelRef, navRef: this.navRef, fixRef: this.fixRef, ctxRef: this.ctxRef, sheetRef: this.sheetRef,
@@ -757,14 +757,14 @@ class Component extends DCLogic {
       faixaOn: pill && !!s.temHost,
       // no vidro, hover e item atual ficam translúcidos (regra [data-sb-vidro] em css/app-base.css)
       sbVidro: pill ? 'true' : 'false',
-      pIn: pill ? '8px' : '0px', pMin: pill ? '56px' : '72px',
+      pIn: pill ? '8px' : '0px', pMin: pill ? '60px' : '72px',
       panelR: !pill ? '0px' : expanded ? '24px' : '16px',
       panelBR: pill || full ? '0' : '1px solid var(--fio-casca, #E0E3EA)',
       // vidro: fio claro por dentro e sombra suave, sem contorno cinza (tokens --vidro-* em css/app-base.css)
       // folha do menu (celular/tablet): vidro da barra de abas por cima da tela, com o fio branco por dentro
       panelRing: pill ? 'var(--vidro-fio),var(--vidro-sombra)' : full ? 'var(--vidro-fio)' : 'none',
-      logoBoxH: pill ? '56px' : '64px', logoTop: pill ? '11px' : '19px', logoLeft: pill ? '-8px' : '0px',
-      footPad: pill ? '12px 4px 4px' : full ? '4px 12px 12px' : 'var(--s3)',
+      logoBoxH: pill ? '56px' : '64px', logoTop: pill ? '11px' : '19px', logoLeft: pill ? '-6px' : '0px',
+      footPad: pill ? '12px 6px 4px' : full ? '4px 12px 12px' : 'var(--s3)',
       height: full ? '100%' : (P.height || '100svh'),
       // vidro só aberta e assentada (largura já terminou); trilho, folha e tela cheia ficam sólidos
       ...(() => {
@@ -799,18 +799,18 @@ class Component extends DCLogic {
         return o;
       })(),
       hasPins: pins.length > 0,
-      fixPad: pill ? '0 4px' : '0 12px',
+      fixPad: pill ? '0 6px' : '0 12px',
       sepMargin: '0',
       ctxArea: e => this.openCtx(e, null, 'fix'),
       dragLine, lineTop,
-      navPad: full ? '2px 12px 12px' : pill ? '0 4px 16px' : '0 12px 16px', sbw: expanded ? 'thin' : 'none',
+      navPad: full ? '2px 12px 12px' : pill ? '0 6px 16px' : '0 12px 16px', sbw: expanded ? 'thin' : 'none',
       onNavScroll: this.checkMore, navMask: s.more || s.acima ? 'linear-gradient(to bottom, ' + (s.acima ? 'transparent 0, #000 34px, ' : '') + (s.more ? '#000 calc(100% - 34px), transparent 100%' : '#000 100%') + ')' : 'none',
       showEditToggle: false,   // "Editar menu" saiu da folha do menu (pedido do produto)
       toggleEdit: () => this.setState(st => ({ edit: !st.edit, live: st.edit ? 'Edição do menu concluída.' : 'Editando o menu. Toque no alfinete para fixar ou desafixar.' })),
       editPressed: edit ? 'true' : 'false', editLabel: edit ? 'Concluir' : 'Editar menu',
       editMask: edit ? SOL('circle-check') : LIN('square-pen'), editFg: edit ? 'var(--blue)' : 'var(--muted)', editW: edit ? 600 : 400,
       onLogout: () => P.onLogout && P.onLogout(),
-      tipOn: tipVisible, tipText: tip ? tip.text : '', tipTop: tip ? tip.top + 'px' : '0px', tipLeft: tip ? tip.left : '80px',
+      tipOn: tipVisible, tipText: tip ? tip.text : '', tipTop: tip ? tip.top + 'px' : '0px', tipLeft: tip ? tip.left : '84px',
       ctxOn: !!ctx, ctxX: ctx ? ctx.x + 'px' : '0px', ctxY: ctx ? ctx.y + 'px' : '0px',
       ctxTitle: cItem ? cItem.label : 'Fixados',
       ctxMain: !!ctx && !ctx.confirm, ctxConfirm: !!ctx && !!ctx.confirm,

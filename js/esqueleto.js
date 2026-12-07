@@ -37,7 +37,7 @@
 
   // uma planta por tela, casca e largura: abrir a mesma tela no computador não apaga a do celular (sem isso, a outra largura caía
   // na genérica, com a cara do Dashboard, e parecia o esqueleto de outra tela)
-  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 15;
+  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 16;
   var planta = null;
   try { localStorage.removeItem('kyon-sk:' + tela); } catch (e) {}   // chave antiga, de uma planta só por tela
   try {
@@ -104,8 +104,8 @@
     '<div class="kyon-sk__acoes">' + b('kyon-sk__btn kyon-sk__btn--claro') + b('kyon-sk__btn') + '</div></div>' +
     '<div class="kyon-sk__grade">' + painel(false, 7) + painel(true, 5) + '</div></div>';
   if (querTop && !abas) {
-    // trilho igual ao da Sidebar, o mesmo em todas as telas (a planta não mede a barra): símbolo 28,42 × 20 em (21,92; 20);
-    // itens de 48 × 44 em x 12 com ícone de 20 no meio; fixados em 64 e 110 (2px entre eles e a lista); fio no topo de cada grupo; Sair a 56px da base
+    // trilho igual ao da Sidebar, o mesmo em todas as telas (a planta não mede a barra): símbolo 28,42 × 20 em (23,92; 20);
+    // itens de 48 × 44 em x 14 com ícone de 20 no meio; fixados em 64 e 110 (2px entre eles e a lista); fio no topo de cada grupo; Sair a 56px da base
     var Y = [64, 110, 179, 225, 271, 317, 363, 409, 478, 524, 570, 639, 685, 731, 800, 869, 915, 961, 1007];
     var ITEM = { 'Dashboard Clínica': 1, 'Consultas': 2, 'Pacientes': 3, 'Ficha do Paciente': 3, 'Prontuário': 3, 'Agenda': 4, 'Sala de Espera': 5, 'Telemedicina': 6, 'Telemedicina Sala': 6,
       'Análise de IA': 7, 'WhatsApp': 8, 'CRM WhatsApp': 9, 'Atendimentos': 10, 'Kyon Pay': 11, 'Faturamento': 12, 'Relatórios': 13, 'Formulários': 14, 'Chat da Equipe': 0 };

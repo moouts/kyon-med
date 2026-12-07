@@ -160,7 +160,7 @@ input[type="checkbox"]:disabled{opacity:.5;cursor:default}
 /* topo */
 .kyon-sk__top{flex:none;height:64px;display:flex;align-items:center;gap:var(--s4);padding:0 var(--s6);background:var(--surface);border-bottom:1px solid var(--fio-casca)}
 .kyon-sk__top img{display:block;flex:none}
-.kyon-sk__top--trilho{padding-left:1.5px}
+.kyon-sk__top--trilho{padding-left:5.5px}
 .kyon-sk__busca{height:44px;flex:0 1 420px;min-width:0;border-radius:var(--r-md)}
 .kyon-sk__dir{margin-left:auto;display:flex;align-items:center;gap:var(--s3)}
 .kyon-sk__bola{width:28px;height:28px;border-radius:var(--r-pill)}
@@ -203,14 +203,14 @@ input[type="checkbox"]:disabled{opacity:.5;cursor:default}
 .kyon-sk__c{position:absolute;display:block;box-sizing:border-box}
 .kyon-sk__sino{width:20px;height:20px;border-radius:6px;margin-right:12px}
 .kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;overflow:hidden;background:linear-gradient(var(--surface),var(--surface)) 0 0/100% 63px no-repeat,linear-gradient(var(--fio-casca),var(--fio-casca)) 0 63px/100% 1px no-repeat}
-/* a barra flutua: coluna de 56px com raio 16, a 8px das bordas; as peças de dentro seguem nas mesmas coordenadas do trilho */
-.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:56px;border-radius:16px;background:var(--vidro-bg-barra,var(--surface));box-shadow:var(--vidro-fio),var(--vidro-sombra)}
-.kyon-sk__trilho img{position:absolute;top:20px;left:21.92px;display:block;width:28.416px;height:20px;max-width:none}
-.kyon-sk__item{position:absolute;left:12px;width:48px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}
+/* a barra flutua: coluna de 60px com raio 16, a 8px das bordas; as peças de dentro nas mesmas coordenadas da Sidebar (itens em x 14) */
+.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:60px;border-radius:16px;background:var(--vidro-bg-barra,var(--surface));box-shadow:var(--vidro-fio),var(--vidro-sombra)}
+.kyon-sk__trilho img{position:absolute;top:20px;left:23.92px;display:block;width:28.416px;height:20px;max-width:none}
+.kyon-sk__item{position:absolute;left:14px;width:48px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}
 .kyon-sk__item.is-atual{background:var(--sb-atual,var(--active))}
 .kyon-sk__trilho .kyon-sk__ico{width:20px;height:20px;border-radius:6px}
 .kyon-sk__item.is-atual .kyon-sk__ico{--sk-c:color-mix(in oklab,var(--blue) 28%,var(--surface))}
-.kyon-sk__sep{position:absolute;left:12px;width:48px;height:1px;background:var(--line)}
+.kyon-sk__sep{position:absolute;left:14px;width:48px;height:1px;background:var(--line)}
 @media (max-width:1179px){.kyon-sk__grade{grid-template-columns:minmax(0,1fr)}.kyon-sk__painel--lado{display:none}}
 @media (max-width:767px){
   .kyon-sk__top{padding:0 var(--s3) 0 var(--s5)}
