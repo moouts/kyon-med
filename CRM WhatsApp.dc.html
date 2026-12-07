@@ -334,7 +334,7 @@ class Component extends DCLogic {
     this.markSeen();
     // altura do bloco em vidro da lista (celular): vira o respiro de cima da lista, para a primeira conversa não ficar escondida
     this.cabRO = new ResizeObserver(() => { const c = this._cab; if (c && c.parentElement) c.parentElement.style.setProperty('--crm-cab', c.offsetHeight + 'px'); });
-    this.observaCab = () => { const c = document.querySelector('[data-crm-cab]'); if (c && c !== this._cab) { this._cab && this.cabRO.unobserve(this._cab); this._cab = c; this.cabRO.observe(c); } };
+    this.observaCab = () => { const c = document.querySelector('[data-crm-cab]'); if (c && c !== this._cab) { this._cab && this.cabRO.unobserve(this._cab); this._cab = c; this.cabRO.observe(c); } if (c && c.parentElement && c.offsetHeight) c.parentElement.style.setProperty('--crm-cab', c.offsetHeight + 'px'); };
     this.observaCab();
     import('./motion.js?v=20261122b').then(m => {
       this.m = m;
