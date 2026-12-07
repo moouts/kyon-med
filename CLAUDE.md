@@ -3,7 +3,7 @@
 ## Marca
 Arquivo de marca é conteúdo recebido, não material de trabalho.
 
-- Os arquivos de `marca/` são os originais enviados pela Kyon (15 PNG). Usar como estão.
+- Os arquivos de `marca/` são os originais enviados pela Kyon (15 PNG), mais o `kyon-pay-menu.png` enviado pelo usuário para o menu. Usar como estão.
 - Não vetorizar. Não redesenhar. Não reexportar. Não recomprimir. Não otimizar.
 - Não gerar variação de cor por filtro. Não ajustar contorno, canto, proporção ou espaçamento interno. Não "limpar" o arquivo.
 - Vale mesmo quando o resultado parecer melhor: a marca precisa ser idêntica em todo lugar.
@@ -12,7 +12,7 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 - Limites do raster: símbolo (314 × 221) até ~100px de altura na tela / 18mm em 300 dpi; logos (258 de altura) até ~120px / 21mm.
 - Pendente: vetor original (.ai, .eps ou .svg de quem desenhou a marca). Até chegar, seguir com os PNG.
 - Favicon: `favicon.svg` (raiz) é só uma caixa quadrada com os dois símbolos originais (azul e branco) em base64, bytes intactos, 314 × 221 centrados; escolhe pelo `prefers-color-scheme` do sistema (claro azul, escuro branco). Injetado pelo `js/tema.js`, com `marca/icone-32.png` de reserva para quem não lê favicon SVG. Trocou o símbolo? Refazer o favicon.svg com os bytes novos e subir o `?v=` dele.
-- Kyon Pay no menu (barra lateral, folha do menu, barra de abas): no lugar da carteira, o `kyon-simbolo-azul.png` original (cor intacta, proporção 314 × 221) com "Pay" em texto HTML embaixo, na cor do item. Composição autorizada pelo usuário; não vira arquivo de marca.
+- Kyon Pay no menu (barra lateral, folha do menu, barra de abas): no lugar da carteira, o logo do menu enviado pelo usuário (`marca/kyon-pay-menu.png`, 407 × 483, símbolo com "Pay" embaixo; bytes intactos) usado como máscara, em uma cor só, a do item (cinza, azul no atual), na proporção exata (computador 18,538 × 22, celular 20,224 × 24, barra de abas 21,066 × 25). Cor única pedida pelo usuário; é a única exceção à regra de não recolorir marca.
 - Ao trocar arquivo de marca, mudar o `?v=` em todas as referências (atual: `?v=20261121c`).
 
 ## Cards
@@ -149,7 +149,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Exclusões do WhatsApp: o número em Inter Medium, centrado na foto de perfil em bolinha (ícone de pessoa na tinta fixa, selo do WhatsApp), aviso amarelo com ícone e X, e Adicionar número à esquerda (Molde Lista: `foto`/`fotoWa` na célula do título, `icon`/`close` no banner).
 - Pacientes: tabela com a bolinha de iniciais antes do nome e o convênio em badge (azul com escudo; Particular cinza com carteira, que escurece na linha com hover ou selecionada). Painel: Próxima consulta no vidro da barra lateral (`[data-pac-vidro]`: `--vidro-bg` + blur, `--vidro-fio` e `--vidro-sombra`), com as bolinhas do médico e do paciente; Últimos registros com o tipo em badge cinza com ícone e o médico em badge na tinta dele, sem ícone; Abrir prontuário azul.
 - Kyon Pay, cards de saldo: no computador os rótulos (Saldo disponível, A receber, Recebido hoje) sobem 6px (`rotTop`; a linha do Saldo, alinhada pela base com o Sacar, 8px), todos na mesma altura; no celular 3px.
-- Kyon Pay, Transações: Forma, Estado, Bruto e Taxa centrados (título e conteúdo); Líquido à direita. Taxas por forma de recebimento: Plano Growth no canto superior direito, na linha do título. Recebido em novembro: 32px em cima e embaixo, 4px a mais sob o rótulo e 6px sob o valor.
+- Kyon Pay, Transações: Forma, Estado, Bruto e Taxa centrados (título e conteúdo); Líquido à direita. Taxas por forma de recebimento: Plano Growth no canto superior direito, na linha do título. Recebido em novembro: 32px em cima e embaixo, 4px a mais sob o rótulo (que sobe 3px, `top:-3px`) e 6px sob o valor.
 - APIs: botão de copiar (36px, ícone `copy` que vira check verde por 1,6s) nos IDs de Meus dados e nos blocos de código da Documentação; Últimas entregas com o evento em badge azul com ícone, igual ao da tabela de webhooks. Painel: `circle-check-grande` e `circle-x-grande` (check e X maiores) nos cards de contagem.
 - Filtros do Molde Lista (Período, Chave…): hover na tinta das pílulas (`[data-filtro]` em `css/app-base.css`), a seta escurece.
 - Documentação (artigos): passos com ilustração flat animada de `ilustracoes/docs/` (640 × 280, claro e escuro em `escuro/`, dois `<img data-tema>`; gerador `ilustracoes/docs/gera.py`, mexeu numa cena, rode de novo); números dos passos em círculo azul (`--blue`, número branco, 34px); categoria e tempo de leitura em badges com ícone (categoria na tinta dela, tempo em roxo com `preenchido/clock.svg`); item de artigo com hover na cor do selecionado (`--new-bg`); Voltar ao app azul com hover `--blue-h`.
