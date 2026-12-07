@@ -48,7 +48,7 @@ a:hover{color:var(--blue-h)}
 <link rel="stylesheet" href="css/app-base.css"></link>
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 </helmet>
-<div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
+<div ref="{{ rootRef }}" data-motion-root="" style="min-height:100svh;display:flex;background:var(--ice)">
   <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
     <div style="position:sticky;top:0;height:100svh;flex:none;width:72px;z-index:var(--z-sidebar,30)">
       <dc-import name="Sidebar" active="clinica" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
@@ -56,63 +56,72 @@ a:hover{color:var(--blue-h)}
   </sc-if>
   <div style="flex:1;min-width:0;display:flex;flex-direction:column">
     <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
-      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" clinic="Clínica Bem Viver · Curitiba" user-name="Dr. Fábio Nunes" user-meta="Clínica médica · CRM-PR 42.118" hint-size="100%,64px"></dc-import>
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
         <dc-import name="Sidebar" active="clinica" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
 
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
 
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
-        <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:640px">
-          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
-            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Escolha</span></span>
-            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">um</span></span>
-            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">plano</span></span>
-          </h1>
-          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Seu teste grátis termina em 04/12. Os dados da clínica continuam salvos em qualquer plano.</p>
+      <!-- cabeçalho: título e subtítulo; Mensal/Anual na faixa do título, à direita e centrado no bloco (computador); abaixo no celular -->
+      <div style="{{ cabBox }}">
+        <div style="display:flex;flex-direction:column;gap:var(--s2);min-width:0;max-width:640px">
+          <h1 data-tfa="0" style="margin:0;font-size:{{ h1Fs }};line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Planos</h1>
+          <p data-tfa=".08" style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Escolha como a clínica continua depois do teste grátis. Os dados ficam salvos em qualquer plano.</p>
         </div>
-        <div data-tfa=".45" style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill)">
-          <span style="position:absolute;top:4px;left:4px;width:128px;height:40px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft)"></span>
-          <button onClick="{{ setMonthly }}" style="position:relative;width:128px;height:40px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ mFg }};transition:color var(--t-micro)">Mensal</button>
-          <button onClick="{{ setYearly }}" style="position:relative;width:128px;height:40px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ yFg }};transition:color var(--t-micro)">Anual −17%</button>
+        <div role="radiogroup" aria-label="Ciclo de cobrança" data-tfa=".16" style="position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;padding:4px;background:var(--surface);border-radius:var(--r-pill);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08));{{ cicloW }}">
+          <span aria-hidden="true" style="position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:44px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .26s cubic-bezier(.32,.72,0,1)"></span>
+          <button type="button" role="radio" aria-checked="{{ mOn }}" onClick="{{ setMonthly }}" style="position:relative;height:44px;padding:0 var(--s5);border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;white-space:nowrap;color:{{ mFg }};transition:color var(--t-micro)">Mensal</button>
+          <button type="button" role="radio" aria-checked="{{ yOn }}" onClick="{{ setYearly }}" style="position:relative;height:44px;padding:0 var(--s4) 0 var(--s5);border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;white-space:nowrap;color:{{ yFg }};display:flex;align-items:center;justify-content:center;gap:var(--s2);transition:color var(--t-micro)">Anual<span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font-size:12px;font-weight:600;background:var(--ok-bg);color:var(--ok-text)">−17%</span></button>
         </div>
       </div>
 
-      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:{{ feeCols }};gap:var(--s5);align-items:center;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-        <div style="display:flex;flex-direction:column;gap:var(--s1)">
-          <span style="font-size:13px;color:var(--muted)">Taxa de implementação</span>
-          <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 1.200</span>
-          <span style="font-size:13px;color:var(--muted)">paga uma vez, em até 3 vezes</span>
+      <!-- plano atual: o teste grátis do Growth, com os dias que faltam -->
+      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:{{ trialCols }};gap:var(--s5);align-items:center;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+        <div style="display:flex;align-items:flex-start;gap:var(--s4);min-width:0">
+          <span aria-hidden="true" style="width:48px;height:48px;flex:none;border-radius:var(--r-md);background:var(--new-bg);display:grid;place-items:center"><span style="width:24px;height:24px;background:var(--blue-h);-webkit-mask:url(icones/preenchido/sparkles.svg?v=2) center/24px 24px no-repeat;mask:url(icones/preenchido/sparkles.svg?v=2) center/24px 24px no-repeat"></span></span>
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span style="font-size:13px;color:var(--muted)">Plano atual</span>
+            <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.01em">Teste grátis do Growth</span>
+            <span style="font-size:15px;color:var(--muted);text-wrap:pretty">Termina em 04/12/2026. Depois, a clínica só consulta os dados até escolher um plano.</span>
+          </div>
         </div>
-        <p style="margin:0;font-size:15px;color:var(--text);text-wrap:pretty">Inclui migração de pacientes e agenda do sistema atual, configuração do número de WhatsApp e duas sessões de treinamento com a equipe. No plano Scale, a implementação é por nossa conta.</p>
+        <div style="display:flex;flex-direction:column;gap:var(--s3)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap">
+            <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/16px 16px no-repeat"></span>14 dias restantes</span>
+            <span style="font-size:13px;color:var(--muted);white-space:nowrap">16 de 30 dias usados</span>
+          </div>
+          <div role="progressbar" aria-label="Dias de teste usados" aria-valuemin="0" aria-valuemax="30" aria-valuenow="16" style="height:8px;border-radius:var(--r-pill);background:var(--ice);overflow:hidden"><span style="display:block;width:53.3%;height:100%;border-radius:var(--r-pill);background:var(--blue)"></span></div>
+        </div>
       </section>
 
+      <!-- os três planos: no celular carrossel com o Growth primeiro -->
       <div ref="{{ scRef }}" onScroll="{{ onPlanScroll }}" style="display:grid;grid-template-columns:{{ planCols }};grid-auto-flow:{{ planFlow }};grid-auto-columns:86%;gap:{{ planGap }};align-items:stretch;overflow-x:{{ planOv }};scroll-snap-type:{{ planSnap }};overscroll-behavior-x:contain;scroll-padding-inline:20px;margin:{{ planBleed }};padding:{{ planPad }};scrollbar-width:none">
         <sc-for list="{{ plans }}" as="p" hint-placeholder-count="3">
           <article data-rv="{{ p.delay }}" style="order:{{ p.order }};scroll-snap-align:center;background:var(--surface);border-radius:var(--r-card);padding:28px var(--s6) var(--s6);display:flex;flex-direction:column;gap:var(--s6);box-shadow:{{ p.ring }}">
             <div style="display:flex;flex-direction:column;gap:var(--s2)">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:26px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:28px">
                 <h2 style="margin:0;font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.025em">{{ p.name }}</h2>
-                <sc-if value="{{ p.rec }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;height:26px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">Recomendado</span></sc-if>
+                <sc-if value="{{ p.rec }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/sparkles.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/sparkles.svg?v=2) center/16px 16px no-repeat"></span>Recomendado</span></sc-if>
               </div>
               <span style="font-size:15px;color:var(--muted);text-wrap:pretty">{{ p.desc }}</span>
             </div>
-            <div style="display:flex;flex-direction:column;gap:2px">
-              <div style="display:flex;align-items:baseline;gap:var(--s2)">
+            <div style="display:flex;flex-direction:column;gap:var(--s2)">
+              <div style="display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap">
                 <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ p.price }}</span>
                 <span style="font-size:15px;color:var(--muted)">por mês</span>
               </div>
               <span style="font-size:13px;color:var(--muted)">{{ p.billing }}</span>
+              <sc-if value="{{ p.hasSave }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--ok-bg);color:var(--ok-text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/circle-check.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/circle-check.svg?v=2) center/16px 16px no-repeat"></span>{{ p.save }}</span></sc-if>
             </div>
-            <button onClick="{{ p.go }}" style="height:{{ p.btnH }};padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:{{ p.btnBg }};color:{{ p.btnFg }};font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:{{ p.btnHover }}" style-active="transform:scale(.98)">{{ p.cta }}</button>
+            <button type="button" onClick="{{ p.go }}" style="height:52px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:{{ p.btnBg }};color:{{ p.btnFg }};font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:{{ p.btnHover }}" style-active="transform:scale(.98)">{{ p.cta }}</button>
             <ul style="margin:0;padding:var(--s5) 0 0;border-top:1px solid var(--line);list-style:none;display:flex;flex-direction:column;gap:var(--s3)">
               <sc-for list="{{ p.features }}" as="f" hint-placeholder-count="6">
                 <li style="display:flex;align-items:flex-start;gap:var(--s3);font-size:15px;color:var(--text);line-height:1.45">
-                  <span style="width:18px;height:18px;flex:none;margin-top:1px;background:var(--blue);-webkit-mask:url(icones/check.svg) center/18px 18px no-repeat;mask:url(icones/check.svg) center/18px 18px no-repeat"></span>{{ f }}
+                  <span aria-hidden="true" style="width:18px;height:18px;flex:none;margin-top:1px;background:var(--blue);-webkit-mask:url(icones/check.svg) center/18px 18px no-repeat;mask:url(icones/check.svg) center/18px 18px no-repeat"></span>{{ f }}
                 </li>
               </sc-for>
             </ul>
@@ -123,11 +132,91 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;justify-content:center;gap:var(--s2);margin-top:calc(-1 * var(--s6))">
           <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
-            <button onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.on }}" style="width:48px;height:48px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0"><span style="width:{{ d.w }};height:8px;border-radius:var(--r-pill);background:{{ d.bg }};transition:width .2s var(--e-soft),background .2s"></span></button>
+            <button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.on }}" style="width:48px;height:48px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0"><span style="width:{{ d.w }};height:8px;border-radius:var(--r-pill);background:{{ d.bg }};transition:width .2s var(--e-soft),background .2s"></span></button>
           </sc-for>
         </div>
       </sc-if>
-      <p style="margin:0;font-size:13px;color:var(--muted);text-align:center">Valores por clínica. Slots extras de médico a partir de R$ 189 por mês. Taxas do Kyon Pay à parte.</p>
+
+      <!-- implementação: paga uma vez; no Scale, por nossa conta -->
+      <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:grid;grid-template-columns:{{ feeCols }};gap:var(--s5);align-items:center;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+        <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <span style="font-size:13px;color:var(--muted)">Taxa de implementação</span>
+          <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">R$ 1.200</span>
+          <span style="font-size:13px;color:var(--muted)">paga uma vez, em até 3 vezes</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start">
+          <p style="margin:0;font-size:15px;color:var(--text);text-wrap:pretty">Inclui migração de pacientes e agenda do sistema atual, configuração do número de WhatsApp e duas sessões de treinamento com a equipe.</p>
+          <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--ok-bg);color:var(--ok-text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/circle-check.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/circle-check.svg?v=2) center/16px 16px no-repeat"></span>Incluída no plano Scale</span>
+        </div>
+      </section>
+
+      <!-- comparação: uma linha por recurso, agrupada; marca, traço ou o limite de cada plano -->
+      <section data-rv="" aria-labelledby="cmp-tit" style="background:var(--surface);border-radius:var(--r-card);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08));overflow:hidden">
+        <div style="padding:var(--s6) {{ cmpPadX }} var(--s4);display:flex;flex-direction:column;gap:var(--s1)">
+          <h2 id="cmp-tit" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Compare os planos</h2>
+          <span style="font-size:15px;color:var(--muted)">Tudo o que cada plano inclui, lado a lado.</span>
+        </div>
+        <div role="table" aria-labelledby="cmp-tit">
+          <div role="row" style="display:grid;grid-template-columns:{{ cmpCols }};align-items:center;gap:var(--s2);padding:var(--s3) {{ cmpPadX }};background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+            <span role="columnheader" style="font-size:13px;color:var(--muted)">Recurso</span>
+            <sc-for list="{{ cmpHead }}" as="h" hint-placeholder-count="3">
+              <span role="columnheader" style="text-align:center;font-size:{{ cmpFs }};font-weight:600;color:{{ h.fg }}">{{ h.name }}</span>
+            </sc-for>
+          </div>
+          <sc-for list="{{ grupos }}" as="g" hint-placeholder-count="5">
+            <div role="rowgroup">
+              <div role="row" style="padding:var(--s4) {{ cmpPadX }} var(--s2);border-top:{{ g.fio }}"><span role="rowheader" style="font-size:13px;font-weight:600;color:var(--muted)">{{ g.titulo }}</span></div>
+              <sc-for list="{{ g.linhas }}" as="r" hint-placeholder-count="3">
+                <div role="row" style="display:grid;grid-template-columns:{{ cmpCols }};align-items:center;gap:var(--s2);min-height:48px;padding:var(--s2) {{ cmpPadX }};border-top:1px solid var(--line)">
+                  <span role="rowheader" style="font-size:{{ cmpFs }};color:var(--text);line-height:1.35">{{ r.nome }}</span>
+                  <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="3">
+                    <span role="cell" style="display:flex;justify-content:center;align-items:center;text-align:center;font-size:{{ cmpFs }};font-weight:500;color:var(--ink);line-height:1.3">
+                      <sc-if value="{{ c.check }}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="Incluído" style="width:20px;height:20px;background:var(--blue);-webkit-mask:url(icones/check.svg) center/20px 20px no-repeat;mask:url(icones/check.svg) center/20px 20px no-repeat"></span></sc-if>
+                      <sc-if value="{{ c.dash }}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Não incluído" style="width:12px;height:2px;border-radius:2px;background:var(--hair)"></span></sc-if>
+                      <sc-if value="{{ c.hasTxt }}" hint-placeholder-val="{{ false }}">{{ c.txt }}</sc-if>
+                    </span>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- adicionais: o que dá para somar a qualquer plano -->
+      <section style="display:flex;flex-direction:column;gap:var(--s4)">
+        <div style="display:flex;flex-direction:column;gap:var(--s1)">
+          <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Adicionais</h2>
+          <span style="font-size:15px;color:var(--muted)">Some ao plano quando a clínica crescer. Cobrança junto com a mensalidade.</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--s5)">
+          <sc-for list="{{ extras }}" as="x" hint-placeholder-count="4">
+            <div data-rv="{{ x.delay }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+              <span aria-hidden="true" style="width:44px;height:44px;border-radius:var(--r-md);background:var(--ice);display:grid;place-items:center"><span style="width:22px;height:22px;background:var(--ink);-webkit-mask:{{ x.mask }};mask:{{ x.mask }}"></span></span>
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:16px;font-weight:600;color:var(--ink)">{{ x.nome }}</span>
+                <span style="font-size:15px;color:var(--muted);text-wrap:pretty">{{ x.desc }}</span>
+              </div>
+              <span style="margin-top:auto;font-size:15px;color:var(--ink)"><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ x.preco }}</b> {{ x.unid }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- perguntas frequentes: uma aberta por vez -->
+      <section data-rv="" aria-labelledby="faq-tit" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+        <h2 id="faq-tit" style="margin:0;padding:var(--s5) {{ cmpPadX }} var(--s3);font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Perguntas frequentes</h2>
+        <sc-for list="{{ faq }}" as="q" hint-placeholder-count="5">
+          <div style="border-top:1px solid var(--line)">
+            <button type="button" aria-expanded="{{ q.exp }}" aria-controls="{{ q.id }}" onClick="{{ q.toggle }}" style="width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s3) {{ cmpPadX }};border:0;background:transparent;text-align:left;cursor:pointer;font-size:16px;font-weight:500;color:var(--ink);transition:background var(--t-micro)" style-hover="background:var(--ice)">{{ q.p }}<span aria-hidden="true" style="width:20px;height:20px;flex:none;background:var(--muted);transform:{{ q.rot }};transition:transform .24s var(--e-soft);-webkit-mask:url(icones/chevron-down.svg) center/20px 20px no-repeat;mask:url(icones/chevron-down.svg) center/20px 20px no-repeat"></span></button>
+            <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+              <p id="{{ q.id }}" style="margin:0;padding:0 {{ cmpPadX }} var(--s5);font-size:15px;color:var(--muted);line-height:1.55;text-wrap:pretty;max-width:760px">{{ q.r }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </section>
+
+      <p style="margin:0;font-size:13px;color:var(--muted);text-align:center">Valores por clínica, sem fidelidade. Taxas do Kyon Pay à parte.</p>
     </main>
   </div>
 </div>
@@ -138,11 +227,32 @@ const PLANS = [
   { name: 'Growth', desc: 'Para clínica que atende convênio e precisa de fila e telemedicina.', m: 899, rec: true, features: ['Até 8 médicos e 3 recepções','Tudo do Starter','CRM WhatsApp com IA e fila Quer marcar','Telemedicina com prontuário lateral','Faturamento TISS e repasse por médico','Rede Neural em beta'], cta: 'Contratar Growth', checkout: true },
   { name: 'Scale', desc: 'Para redes e policlínicas com várias unidades.', m: 1890, features: ['Médicos e unidades sem limite','Tudo do Growth','Central do Gestor com contexto por unidade','API e integrações com laboratório','Auditoria e armazenamento estendido','Implementação incluída'], cta: 'Falar com vendas' }
 ];
+// comparação: true = incluído, false = não incluído, texto = limite do plano
+const GRUPOS = [
+  ['Equipe', [['Médicos', '2', '8', 'Sem limite'], ['Recepções', '1', '3', 'Sem limite'], ['Unidades', '1', '1', 'Sem limite']]],
+  ['Atendimento', [['Agenda, prontuário e sala de espera', true, true, true], ['Receita e atestado com certificado digital', true, true, true], ['Telemedicina com prontuário lateral', false, true, true]]],
+  ['WhatsApp e IA', [['Confirmação de consulta pelo WhatsApp', true, true, true], ['CRM WhatsApp com IA e fila Quer marcar', false, true, true], ['Rede Neural (Medical AI)', false, 'Beta', 'Beta']]],
+  ['Financeiro', [['Kyon Pay com Pix, cartão e boleto', true, true, true], ['Faturamento TISS e repasse por médico', false, true, true]]],
+  ['Gestão e suporte', [['Central do Gestor por unidade', false, false, true], ['API e integrações com laboratório', false, false, true], ['Armazenamento de arquivos', '10 GB', '50 GB', '500 GB'], ['Suporte', 'Chat', 'Chat e telefone', 'Gerente de conta'], ['Implementação', 'R$ 1.200', 'R$ 1.200', 'Incluída']]]
+];
+const EXTRAS = [
+  ['Médico extra', 'Mais um slot de médico com agenda, prontuário e repasse próprios.', 'R$ 189', 'por mês', 'url(icones/stethoscope.svg) center/22px 22px no-repeat'],
+  ['Unidade extra', 'Outra unidade no Growth, com agenda e sala de espera separadas.', 'R$ 490', 'por mês', 'url(icones/building-2.svg) center/22px 22px no-repeat'],
+  ['Número de WhatsApp', 'Mais um número conectado ao CRM, com a mesma IA.', 'R$ 99', 'por mês', 'url(icones/whatsapp.png) center/22px 22px no-repeat'],
+  ['Armazenamento', '100 GB a mais para exames, imagens e documentos.', 'R$ 59', 'por mês', 'url(icones/hard-drive.svg) center/22px 22px no-repeat']
+];
+const FAQ = [
+  ['O que acontece quando o teste grátis acaba?', 'A clínica continua com acesso aos dados, só para consulta. Agenda, WhatsApp e cobranças param até um plano ser escolhido. Nada é apagado.'],
+  ['Posso trocar de plano depois?', 'Sim, a qualquer momento. Ao subir de plano, você paga só a diferença dos dias que faltam no ciclo. Ao descer, a mudança vale a partir da próxima cobrança.'],
+  ['Como funciona o plano anual?', 'Você paga 10 meses e usa 12. A cobrança é uma vez por ano, no cartão, Pix ou boleto, e pode ser parcelada em até 12 vezes no cartão.'],
+  ['Tem fidelidade ou multa?', 'Não. No mensal, cancele quando quiser e o acesso vai até o fim do mês pago. No anual, o valor dos meses não usados volta proporcional.'],
+  ['Quais são as formas de pagamento?', 'Cartão de crédito, Pix e boleto. A nota fiscal sai em nome da clínica a cada cobrança.']
+];
 
 class Component extends DCLogic {
   rootRef = React.createRef();
   scRef = React.createRef();
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, yearly: false, slide: 0 };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, yearly: false, slide: 0, faq: 0 };
   // telefone: carrossel com o Growth primeiro (order), 86% de largura, scroll-snap e pontos de 48px
   slideOrder() { return PLANS.map((p, i) => i).sort((a, b) => (PLANS[b].rec ? 1 : 0) - (PLANS[a].rec ? 1 : 0)); }
   goSlide(k) { const el = this.scRef.current; if (!el) return; const kids = [...el.children].sort((a, b) => a.offsetLeft - b.offsetLeft); const c = kids[k]; if (c) el.scrollTo({ left: c.offsetLeft - 20, behavior: 'smooth' }); }
@@ -176,8 +286,9 @@ class Component extends DCLogic {
     this.motion && this.motion.destroy();
   }
   renderVals() {
-    const { w, menuOpen, yearly, slide } = this.state;
+    const { w, menuOpen, yearly, slide, faq } = this.state;
     const isMobile = w < 768;
+    const SOMBRA = 'var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))';
     return {
       rootRef: this.rootRef,
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
@@ -185,11 +296,16 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      segX: yearly ? 'translateX(128px)' : 'translateX(0)',
+      h1Fs: '32px',
+      cabBox: isMobile ? 'display:flex;flex-direction:column;align-items:stretch;gap:var(--s5)' : 'display:flex;align-items:center;justify-content:space-between;gap:var(--s5)',
+      cicloW: isMobile ? 'width:100%' : 'width:auto',
+      segX: yearly ? 'translateX(100%)' : 'translateX(0)',
+      mOn: yearly ? 'false' : 'true', yOn: yearly ? 'true' : 'false',
       mFg: yearly ? 'var(--muted)' : 'var(--blue-h)', yFg: yearly ? 'var(--blue-h)' : 'var(--muted)',
       setMonthly: () => this.setState({ yearly: false }), setYearly: () => this.setState({ yearly: true }),
+      trialCols: w >= 900 ? 'minmax(0,1.4fr) minmax(260px,1fr)' : 'minmax(0,1fr)',
       feeCols: w >= 900 ? '240px minmax(0,1fr)' : 'minmax(0,1fr)',
-      planCols: isMobile ? 'none' : w >= 1180 ? 'repeat(3,minmax(0,1fr))' : 'minmax(0,1fr)',
+      planCols: isMobile ? 'none' : w >= 1000 ? 'repeat(3,minmax(0,1fr))' : 'minmax(0,1fr)',
       planFlow: isMobile ? 'column' : 'row', planOv: isMobile ? 'auto' : 'visible', planSnap: isMobile ? 'x mandatory' : 'none',
       planGap: isMobile ? 'var(--s3)' : 'var(--s5)', planBleed: isMobile ? '0 calc(-1 * var(--s5))' : '0', planPad: isMobile ? '0 var(--s5)' : '0',
       scRef: this.scRef,
@@ -203,12 +319,22 @@ class Component extends DCLogic {
           go: p.checkout ? () => { location.href = 'Checkout.dc.html?plano=growth&ciclo=' + (yearly ? 'anual' : 'mensal'); } : undefined,
           price: 'R$ ' + price.toLocaleString('pt-BR'),
           billing: yearly ? `R$ ${(p.m * 10).toLocaleString('pt-BR')} cobrados uma vez por ano` : 'Cobrança mensal, cancele quando quiser',
-          ring: p.rec ? 'inset 0 0 0 2px var(--blue)' : 'none',
-          btnH: p.rec ? '52px' : '52px',
+          hasSave: yearly, save: `Economia de R$ ${(p.m * 2).toLocaleString('pt-BR')} por ano`,
+          // recomendado: anel azul de 2px no lugar do fio, com a mesma sombra projetada
+          ring: p.rec ? 'inset 0 0 0 2px var(--blue),0 8px 32px rgba(22,34,74,.08)' : SOMBRA,
           btnBg: p.rec ? 'var(--blue)' : 'var(--ice)', btnFg: p.rec ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', btnHover: p.rec ? 'var(--blue-h)' : 'var(--ice-2)',
           delay: String(i * .06), order: isMobile && p.rec ? -1 : 0
         };
-      })
+      }),
+      cmpCols: isMobile ? 'minmax(0,1.3fr) repeat(3,minmax(0,1fr))' : 'minmax(0,2fr) repeat(3,minmax(0,1fr))',
+      cmpFs: isMobile ? '13px' : '15px', cmpPadX: isMobile ? '16px' : '24px',
+      cmpHead: PLANS.map(p => ({ name: p.name, fg: p.rec ? 'var(--blue-h)' : 'var(--ink)' })),
+      grupos: GRUPOS.map(([titulo, linhas], gi) => ({
+        titulo, fio: gi ? '1px solid var(--line)' : '0',
+        linhas: linhas.map(([nome, ...v]) => ({ nome, cells: v.map(x => ({ check: x === true, dash: x === false, hasTxt: typeof x === 'string', txt: typeof x === 'string' ? x : '' })) }))
+      })),
+      extras: EXTRAS.map(([nome, desc, preco, unid, mask], i) => ({ nome, desc, preco, unid, mask, delay: String(i * .05) })),
+      faq: FAQ.map(([pq, r], i) => ({ p: pq, r, id: 'faq-' + i, open: faq === i, exp: faq === i ? 'true' : 'false', rot: faq === i ? 'rotate(180deg)' : 'none', toggle: () => this.setState(s => ({ faq: s.faq === i ? -1 : i })) }))
     };
   }
 }
