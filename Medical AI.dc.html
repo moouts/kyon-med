@@ -48,8 +48,11 @@ a:hover{color:var(--blue-h)}
 </style>
 <style>
 /* conversas do histórico: hover em cinza claro (a atual fica no azul claro) */
-/* conversa some num degradê acima da caixa de mensagem, sem corte seco */
-[data-ia-compositor]::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px;pointer-events:none;background:linear-gradient(to bottom,color-mix(in oklab, var(--ice) 0%, transparent),var(--ice))}
+/* caixa de mensagem e sugestões flutuam por cima da conversa, no vidro da barra de abas; hover em tinta translúcida */
+[data-ia-vidro]{background:var(--vidro-solido)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-ia-vidro]{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}}
+[data-ia-sug]{box-shadow:var(--vidro-fio)}
+@media (hover:hover){[data-ia-sug]:hover{background:var(--sb-hover);color:var(--blue-h)}}
 /* badge cinza na lista do @: no hover da linha fica um pouco mais escuro que o --ice, para não sumir */
 @media (hover:hover){[data-mn]:hover [data-mn-bdg]{background:color-mix(in oklab, var(--ice), var(--ice-2) 45%)!important}}
 @media (hover:hover){[data-hist="0"]:hover{background:var(--ice)!important}[data-hist="1"]:hover{background:var(--new-bg)!important}}
@@ -111,8 +114,8 @@ a:hover{color:var(--blue-h)}
         </aside>
       </sc-if>
 
-      <section style="flex:1;min-width:0;display:flex;flex-direction:column">
-        <div ref="{{ msgRef }}" style="flex:1;min-height:0;overflow-y:auto;padding:16px {{ sidePad }} 24px">
+      <section style="flex:1;min-width:0;display:flex;flex-direction:column;position:relative">
+        <div ref="{{ msgRef }}" style="flex:1;min-height:0;overflow-y:auto;padding:16px {{ sidePad }} {{ msgPadB }}">
           <!-- topo da conversa: rola junto com as mensagens (não fica preso), no celular e no computador -->
           <div style="max-width:980px;margin:0 auto 24px;display:flex;align-items:center;gap:var(--s3);min-height:44px">
             <sc-if value="{{ historyToggle }}" hint-placeholder-val="{{ false }}">
@@ -143,25 +146,25 @@ a:hover{color:var(--blue-h)}
             </sc-if>
             <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3">
               <sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ true }}">
-                <div data-rv="" data-balao="dir" style="align-self:flex-end;max-width:min(640px,88%);padding:var(--s3) var(--s5);background:var(--blue);border-radius:var(--r-fr);font-size:17px;line-height:1.5;color:var(--on-accent,#FFFFFF)">
+                <div data-rv="" data-balao="dir" style="align-self:flex-end;max-width:min(640px,88%);padding:var(--s3) var(--s5);background:var(--surface);border-radius:var(--r-fr);font-size:17px;line-height:1.5;color:var(--text)">
                   <sc-for list="{{ m.tokens }}" as="tk"><span style="background:{{ tk.bg }};color:{{ tk.fg }};border-radius:var(--r-sm);padding:{{ tk.pad }};font-weight:{{ tk.weight }}">{{ tk.text }}</span></sc-for>
                 </div>
               </sc-if>
               <sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ false }}">
-                <article data-rv="" data-balao="esq" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+                <article data-rv="" style="padding:var(--s2) 0;display:flex;flex-direction:column;gap:var(--s4)">
                   <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;font-weight:500;color:var(--muted)">
                     <img data-tema="claro" src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="width:calc(14px * 314 / 221);height:14px;flex:none"></img><img data-tema="escuro" src="marca/kyon-simbolo-branco.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="width:calc(14px * 314 / 221);height:14px;flex:none"></img>{{ m.label }}
                   </span>
                   <div style="font-size:17px;line-height:1.6;color:var(--text);white-space:pre-wrap;text-wrap:pretty">{{ m.text }}<sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span data-loop="blink" style="display:inline-block;width:2px;height:18px;margin-left:2px;vertical-align:-3px;background:var(--blue)"></span></sc-if></div>
                   <sc-if value="{{ m.showDoc }}" hint-placeholder-val="{{ false }}">
-                    <div data-pop="" style="background:var(--ice);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)">
+                    <div data-pop="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card)">
                       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3)">
                         <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:500;color:var(--ink)">
                           <span style="width:18px;height:18px;background:var(--muted);-webkit-mask:url(icones/file-text.svg) center/18px 18px no-repeat;mask:url(icones/file-text.svg) center/18px 18px no-repeat"></span>{{ m.doc.title }}
                         </span>
                         <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ m.docBdgBg }};color:{{ m.docBdgFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ m.docBadge }}</span>
                       </div>
-                      <div style="background:var(--surface);border-radius:var(--r-md);padding:var(--s1) var(--s4)">
+                      <div style="background:var(--ice);border-radius:var(--r-md);padding:var(--s1) var(--s4)">
                         <sc-for list="{{ m.doc.lines }}" as="ln">
                           <div style="display:flex;flex-direction:column;padding:var(--s3) 0;border-top:{{ ln.border }};line-height:1.4">
                             <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ ln.a }}</span>
@@ -172,7 +175,7 @@ a:hover{color:var(--blue-h)}
                       <span style="font-size:13px;color:var(--muted)">{{ m.doc.note }}</span>
                       <sc-if value="{{ m.docOpen }}" hint-placeholder-val="{{ true }}">
                         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)">
-                          <button onClick="{{ m.onReview }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Revisar</button>
+                          <button onClick="{{ m.onReview }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Revisar</button>
                           <button onClick="{{ m.onCreate }}" style="height:42px;padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:4px" style-hover="color:var(--blue-h)">{{ m.doc.create }}<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></button>
                         </div>
                       </sc-if>
@@ -190,8 +193,8 @@ a:hover{color:var(--blue-h)}
           </div>
         </div>
 
-        <div data-ia-compositor="" style="flex:none;position:relative;z-index:1;padding:0 {{ sidePad }} {{ bottomPad }}">
-          <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s3);position:relative">
+        <div data-ia-compositor="" style="position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;padding:0 {{ sidePad }} {{ bottomPad }}">
+          <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s3);position:relative;pointer-events:auto">
             <sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
               <div style="position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:{{ palMaxH }};overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);z-index:10">
                 <sc-for list="{{ palette }}" as="pg" hint-placeholder-count="4">
@@ -223,7 +226,7 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-if>
 
-            <form onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:6px;background:var(--surface);border-radius:var(--r-card);border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
+            <form data-ia-vidro="" onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:6px;border-radius:var(--r-card);border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
               <button type="button" onClick="{{ openMention }}" aria-label="Mencionar paciente" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">@</button>
               <button type="button" onClick="{{ openPalette }}" aria-label="Comandos" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">/</button>
               <input enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ phCaixa }}" style="flex:1;min-width:0;height:42px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
@@ -234,7 +237,7 @@ a:hover{color:var(--blue-h)}
             <!-- sugestões abaixo da caixa: um toque põe o comando na caixa; numa linha, rolando de lado se não couber -->
             <div style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 {{ sugMargem }};padding:0 {{ sugRespiro }}">
               <sc-for list="{{ sugestoes }}" as="sg" hint-placeholder-count="5">
-                <button type="button" onClick="{{ sg.onClick }}" style="flex:none;height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 18px 0 14px;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--text);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:{{ sg.mask }};mask:{{ sg.mask }}"></span>{{ sg.label }}</button>
+                <button type="button" data-ia-vidro="" data-ia-sug="" onClick="{{ sg.onClick }}" style="flex:none;height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 18px 0 14px;border:0;border-radius:var(--r-pill);color:var(--text);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:{{ sg.mask }};mask:{{ sg.mask }}"></span>{{ sg.label }}</button>
               </sc-for>
             </div>
           </div>
@@ -399,7 +402,7 @@ class Component extends DCLogic {
         last = mt.index + mt[0].length;
       }
       if (last < text.length) out.push({ text: text.slice(last), chip: false });
-      return out.map(t => ({ text: t.text, bg: t.chip ? 'color-mix(in oklab, var(--on-accent,#FFFFFF) 22%, transparent)' : 'transparent', fg: 'inherit', pad: t.chip ? '1px 6px' : '0', weight: t.chip ? 500 : 400 }));
+      return out.map(t => ({ text: t.text, bg: t.chip ? 'var(--new-bg)' : 'transparent', fg: t.chip ? 'var(--blue-h)' : 'inherit', pad: t.chip ? '1px 6px' : '0', weight: t.chip ? 500 : 400 }));
     };
     const historyStyle = histDocked
       ? { width: 272, flex: 'none', background: 'var(--surface)', borderRight: '1px solid var(--line)', display: 'flex', flexDirection: 'column', minHeight: 0 }
@@ -418,6 +421,8 @@ class Component extends DCLogic {
       minHistory: () => { try { localStorage.setItem('kyon-ia-hist', 'min'); } catch (e) {} this.setState({ histMin: true }); },
       openHistory: () => { if (histFixo) { try { localStorage.removeItem('kyon-ia-hist'); } catch (e) {} this.setState({ histMin: false }); } else this.setState({ histOpen: true }); }, closeHistory: () => this.setState({ histOpen: false }),
       sidePad: isMobile ? '16px' : '32px', bottomPad: isMobile ? '16px' : '24px',
+      // a conversa rola por baixo da caixa e das sugestões (vidro por cima): folga para a última mensagem sair de baixo delas
+      msgPadB: isMobile ? '146px' : '154px',
       // celular: @ e / mais estreitos e o texto da caixa curto, para caber inteiro (com o "@")
       formGap: isMobile ? '4px' : 'var(--s2)', tokW: isMobile ? '34px' : '40px',
       phCaixa: isMobile ? 'Pergunte ou use @' : 'Pergunte, mencione @paciente ou use /comando',
@@ -467,8 +472,8 @@ class Component extends DCLogic {
       },
       onFocus: () => this.setState({ focused: true }),
       onBlur: () => setTimeout(() => this.setState({ focused: false }), 150),
-      inputBorder: focused ? 'var(--blue)' : 'var(--line)',
-      inputRing: focused ? '0 0 0 3px rgba(0,100,255,.12)' : 'none',
+      inputBorder: focused ? 'var(--blue)' : 'transparent',
+      inputRing: focused ? '0 0 0 3px rgba(0,100,255,.12),var(--vidro-fio)' : 'var(--vidro-fio)',
       sendBg: draft.trim() && !typing ? 'var(--blue)' : 'var(--hair)',
       onSend: e => { e.preventDefault(); const t = this.state.draft.trim(); if (t) this.ask(t); }
     };
