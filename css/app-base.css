@@ -54,20 +54,20 @@
 :root[data-theme="dark"],[data-theme="dark"]{
   --blue:#0064FF; --kyon:#0064FF; --blue-h:#2E7DFF; --blue-2:#2E7DFF; --night:#1B2440;
   --ink:#F4F6FF; --ink-soft:#8089A3; --text:#DCE2F2; --muted:#9AA4C2;
-  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --vidro-bg:rgba(18,24,41,.44); --vidro-bg-barra:rgba(18,24,41,.3); --vidro-bg-barra-aberta:rgba(18,24,41,.22); --vidro-solido:rgba(18,24,41,.96); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.08); --vidro-borda:0 0 0 1px rgba(0,0,0,.35); --vidro-sombra:0 8px 32px rgba(0,0,0,.2); --sb-hover:rgba(255,255,255,.07); --sb-atual:rgba(0,100,255,.24); --fio-casca:rgba(39,47,74,.65); --surface:#121829;
+  --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --vidro-bg:rgba(18,24,41,.44); --vidro-bg-barra:rgba(18,24,41,.3); --vidro-bg-barra-aberta:rgba(18,24,41,.22); --vidro-solido:rgba(18,24,41,.96); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.08); --vidro-borda:0 0 0 1px rgba(0,0,0,.35); --vidro-sombra:0 8px 32px rgba(0,0,0,.15); --sb-hover:rgba(255,255,255,.07); --sb-atual:rgba(0,100,255,.24); --fio-casca:rgba(39,47,74,.65); --surface:#121829;
   --ok:#3DD17A; --ok-text:#5BD08A; --ok-bg:#10301F;
   --warn:#F2B84B; --warn-bg:#33270A;
   --danger:#FF6B6B; --danger-text:#FF8A8A; --danger-bg:#3A1518;
   --info:#6FA6FF; --new-bg:#17254A;
-  --sombra-card:inset 0 0 0 1px #1C2439,0 8px 32px rgba(0,0,0,.2);
+  --sombra-card:inset 0 0 0 1px #1C2439,0 8px 32px rgba(0,0,0,.15);
   --whats-dark:#1E9E52; --whats-bg:#0F2A1B;
   --tinta-azul-bg:#1B2B57; --tinta-azul-fg:#A9C2FF; --tinta-verde-bg:#12331F; --tinta-verde-fg:#7EE2A4;
   --tinta-roxo-bg:#2B2152; --tinta-roxo-fg:#C9B8FF; --tinta-laranja-bg:#3B2512; --tinta-laranja-fg:#FDBA74;
   --tinta-rosa-bg:#3D1832; --tinta-rosa-fg:#F9A8D4; --tinta-ceu-bg:#0F2C40; --tinta-ceu-fg:#8BD5FF;
   --inverse:#DCE2F2; --on-inverse:#111315;
   --ring:0 0 0 3px rgba(0,100,255,.45);
-  --elev-lg:0 12px 32px rgba(0,0,0,.34);
-  --elev-xl:0 28px 64px rgba(0,0,0,.42);
+  --elev-lg:0 12px 32px rgba(0,0,0,.26);
+  --elev-xl:0 28px 64px rgba(0,0,0,.32);
   color-scheme:dark;
 }
 :root[data-theme="dark"] a{color:var(--blue-h)}
