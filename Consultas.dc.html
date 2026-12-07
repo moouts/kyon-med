@@ -124,7 +124,7 @@ class Component extends DCLogic {
         { label: 'Tipo', w: '92px', hideMobile: true, hideBelow: 960, align: 'center' },
         { label: 'Convênio', w: 'minmax(0,.9fr)', hideBelow: 860 },
         { label: 'Valor', w: '96px', align: 'right' },
-        { label: 'Estado', w: '140px', badge: true }
+        { label: 'Estado', w: '156px', badge: true }
       ],
       rows: ROWS.map(([dt, pac, med, crm, esp, tipo, conv, val, st]) => ({ cells: [dt, pac, { text: med, sub: crm }, esp, tipo, conv, val, { text: st, badge: true, tone: ST[st] }], menu: true, href: 'Ficha do Paciente.dc.html' })),
       empty: { title: 'Nenhuma consulta marcada ainda', text: 'Abra a agenda para liberar os primeiros horários. As consultas marcadas por ali, pelo WhatsApp ou pelo agendamento online aparecem nesta lista.', cta: 'Abrir agenda' },
