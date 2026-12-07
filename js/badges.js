@@ -11,7 +11,7 @@
     [/sala de espera|na espera|esperando/i, 'armchair'],
     [/teleconsulta|vídeo|video/i, 'video'],
     [/agendad|marcad/i, 'calendar-check'],
-    [/novo|nova|beta/i, 'sparkles']
+    [/novo|nova|beta/i, 'brilhos']
   ];
   // negação de um estado de sucesso ("Não pago", "Inválido", "Indisponível", "Desativado"): é perigo, não sucesso
   var NEG = /(^|\s)(não|nao)\s|^(in|des)(válid|valid|disponív|disponiv|ativ|abilit|conect)/i;

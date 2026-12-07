@@ -160,7 +160,7 @@ const tourHref = meta => { const m = meta || ''; const p = /^gestor/i.test(m) ? 
 const ABAS = {
   clinica: [['Início','house','Dashboard Clínica'],['Agenda','calendar-days','Agenda'],['Conversas','messages-square','CRM WhatsApp',7,['WhatsApp','Atendimentos']],['Pacientes','users','Pacientes',0,['Ficha do Paciente','Prontuário','Prontuario Modal']],['Menu','menu']],
   gestor: [['Início','house','Gestor Dashboard'],['Clínicas','hospital','Policlínicas',0,['Policlínica']],['Slots','layers','Planos e Slots'],['Agenda','calendar-days','Agenda'],['Menu','menu']],
-  admin: [['Início','house','Painel Administrativo'],['Oncologia','heart-pulse','Oncologia'],['Triagem','list-checks','Oncologia Triagem'],['Agente','sparkles','Agente da Plataforma'],['Menu','menu']]
+  admin: [['Início','house','Painel Administrativo'],['Oncologia','heart-pulse','Oncologia'],['Triagem','list-checks','Oncologia Triagem'],['Agente','brilhos','Agente da Plataforma'],['Menu','menu']]
   // paciente: a própria tela (Paciente.dc.html) desenha a barra dela, que troca de seção sem recarregar
 };
 // alvos do tour guiado que moravam na barra lateral
@@ -170,7 +170,7 @@ const ABAS_MAIS = {
     [1024, ['Rede Neural','brilhos','Medical AI']], [1024, ['Kyon Pay','carteira','Kyon Pay']], [1024, ['Relatórios','chart-column','Relatórios']],
     [1280, ['Faturamento','receipt-text','Faturamento']], [1280, ['Formulários','clipboard-list','Formulários']]],
   gestor: [[768, ['Usuários','users-round','Usuários e Permissões']], [768, ['Portfólio','briefcase-business','Portfólio']],
-    [1024, ['Formulários','clipboard-list','Formulários']], [1024, ['IA','sparkles','Integrações de IA']]],
+    [1024, ['Formulários','clipboard-list','Formulários']], [1024, ['IA','brilhos','Integrações de IA']]],
   admin: [[768, ['Carreiras','briefcase','Carreiras']]]
 };
 const listaAbas = (perfil, w) => {
