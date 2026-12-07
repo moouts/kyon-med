@@ -178,7 +178,7 @@ a:hover{color:var(--blue-h)}
         </div>
       </sc-if>
       <button onClick="{{ onLogout }}" aria-label="Sair" style="width:100%;height:{{ z.itemH }};border:0;background:transparent;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border-radius:var(--r-md);color:var(--muted);font:inherit;font-size:{{ z.fs }};white-space:nowrap;transition:background .16s" style-hover="background:var(--ice)">
-        <span style="width:{{ z.isz }};height:{{ z.isz }};flex:none;background:currentColor;-webkit-mask:url(icones/log-out.svg) center/100% 100% no-repeat;mask:url(icones/log-out.svg) center/100% 100% no-repeat"></span>
+        <span style="width:{{ z.isz }};height:{{ z.isz }};flex:none;background:currentColor;-webkit-mask:{{ sairMask }};mask:{{ sairMask }}"></span>
         <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span>Sair</span></sc-if>
       </button>
     </div>
@@ -242,6 +242,8 @@ const ICON = 'icones/';
 const SEM_IC = 'linear-gradient(transparent,transparent)';
 const LIN = n => `url(${ICON}${n}.svg) center/100% 100% no-repeat`;
 const SOL = n => `url(${ICON}preenchido/${n}.svg?v=2) center/100% 100% no-repeat`;
+// menu em folha no escuro (celular, tablet/iPad, apps do Mac e do Windows): traço de 1,6 em vez de 2, que no fundo escuro parecia grosso
+const FINO = n => `url(${ICON}fino/${n}.svg?v=1) center/100% 100% no-repeat`;
 const E_SOFT = 'cubic-bezier(.2,.7,.2,1)';
 const MAX = 5, OPEN_MS = 60, CLOSE_MS = 240, TIP_MS = 400, EXPAND_MS = 280, FLIP_MS = 300, LONG_MS = 500;
 // Menu real da clínica, na ordem do produto (capturas de 21/11/2026). [id, rótulo, ícone, badge, contador]
@@ -635,6 +637,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, P = this.props;
     const full = !!P.full, demo = P.demo || null, profile = this.profile();
+    const fino = full && this.state.tema === 'escuro', LINE = n => fino ? FINO(n) : LIN(n);
     const touch = demo === 'tablet' || demo === 'tablet-folha' || (demo == null && s.touch);
     const sheetNav = demo === 'tablet-folha' || (demo == null && s.sheetNav);
     const open = demo === 'aberta' || demo === 'transicao' || (demo == null && s.open);
@@ -679,7 +682,7 @@ class Component extends DCLogic {
         padR: expanded ? '44px' : '14px',
         // Kyon Pay: o símbolo original da Kyon (PNG, cor intacta) com "Pay" em texto embaixo no lugar da carteira
         pay: id === 'pay',
-        mask: id === 'pay' ? SEM_IC : c.icon === 'wa' ? 'url(icones/whatsapp.png) center/100% 100% no-repeat' : LIN(c.icon),
+        mask: id === 'pay' ? SEM_IC : c.icon === 'wa' ? 'url(icones/whatsapp.png) center/100% 100% no-repeat' : LINE(c.icon),
         maskF: id === 'pay' ? SEM_IC : c.icon === 'wa' ? 'url(icones/whatsapp.png) center/100% 100% no-repeat' : SOL(c.icon),
         fo: on ? 1 : 0,
         bg: on ? 'var(--new-bg)' : 'transparent', color: on ? 'var(--blue-h)' : 'var(--text)', icon: on ? 'var(--blue-h)' : 'var(--muted)',
@@ -834,6 +837,7 @@ class Component extends DCLogic {
       editPressed: edit ? 'true' : 'false', editLabel: edit ? 'Concluir' : 'Editar menu',
       editMask: edit ? SOL('circle-check') : LIN('square-pen'), editFg: edit ? 'var(--blue)' : 'var(--muted)', editW: edit ? 600 : 400,
       onLogout: () => P.onLogout && P.onLogout(),
+      sairMask: LINE('log-out'),
       // celular (< 768px): o seletor rola com a lista, abaixo de Integrações; tablet e apps: fixo acima do Sair
       temaLista: full && !demo && window.innerWidth < 768, temaSel: full && !demo && window.innerWidth >= 768,
       temaX: this.state.tema === 'escuro' ? 'translateX(calc(100% + 2px))' : 'translateX(0)',
