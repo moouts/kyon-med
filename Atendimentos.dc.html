@@ -64,7 +64,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </sc-if>
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }}">
-      <dc-import name="Molde Lista" illus="whatsapp" title="Atendimentos" contadores-abaixo="{{ true }}" sub="As conversas que precisam de uma pessoa da recepção agora. O resto o agente resolve sozinho no CRM." state="{{ estado }}" counters="{{ counters }}" pills="{{ pills }}" search="Buscar paciente ou telefone" columns="{{ columns }}" rows="{{ rows }}" empty="{{ empty }}" error="{{ error }}" pagination="Mostrando 7 de 7 aguardando" hint-size="100%,640px"></dc-import>
+      <dc-import name="Molde Lista" illus="whatsapp" title="Atendimentos" contadores-abaixo="{{ true }}" sub="As conversas que precisam de uma pessoa da recepção agora. O resto o agente resolve sozinho no CRM." state="{{ estado }}" counters="{{ counters }}" pills="{{ pills }}" search="Buscar paciente ou telefone" busca-larga="{{ true }}" columns="{{ columns }}" rows="{{ rows }}" empty="{{ empty }}" error="{{ error }}" pagination="Mostrando 7 de 7 aguardando" hint-size="100%,640px"></dc-import>
     </main>
   </div>
 </div>
@@ -75,7 +75,7 @@ const iniciais = n => { const p = String(n).trim().split(/\s+/); return ((p[0] |
 // canal de cada conversa num badge com o ícone da rede
 const CANAL = {
   WhatsApp: { text: 'WhatsApp', ic: 'icones/whatsapp.png', bg: 'var(--ok-bg)', fg: 'var(--ok-text)' },
-  Instagram: { text: 'Instagram', ic: 'icones/instagram.svg', bg: 'var(--tinta-rosa-bg)', fg: 'var(--tinta-rosa-fg)' }
+  Instagram: { text: 'Instagram', ic: 'icones/instagram.svg?v=2', bg: 'var(--tinta-rosa-bg)', fg: 'var(--tinta-rosa-fg)' }
 };
 const ROWS = [
   ['Patrícia Gomes','+55 11 98472-3310','WhatsApp','Pediu para falar com alguém sobre o valor do ecocardiograma',23,'Sem responsável','Aguardando','warn'],
@@ -120,7 +120,7 @@ class Component extends DCLogic {
       counters: [{ value: '5', label: 'aguardando', icon: 'messages-square', color: 'warn' }, { value: '41', label: 'em atendimento hoje', icon: 'headset', color: 'info' }, { value: '4 min', label: 'de tempo médio de resposta', icon: 'history', color: 'ok' }],
       pills: [{ label: 'Aguardando', count: 5, on: true }, { label: 'Em atendimento', count: 2 }, { label: 'Resolvidos', count: 34 }, { label: 'Todos' }],
       columns: [
-        { label: 'Paciente', w: 'minmax(0,1.1fr)', title: true, strong: true },
+        { label: 'Paciente', w: 'minmax(190px,1.1fr)', title: true, strong: true },
         { label: 'Canal', w: '100px', hideBelow: 1000 },
         { label: 'Última mensagem', w: 'minmax(0,1.8fr)' },
         { label: 'Espera', w: '80px', align: 'right' },

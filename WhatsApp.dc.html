@@ -95,7 +95,7 @@ a:hover{color:var(--blue-h)}
                 <div style="display:grid;grid-template-columns:minmax(0,1fr) auto 48px;gap:var(--s4);align-items:center;min-height:56px;padding:var(--s2) var(--s4);border-top:{{ d.border }}">
                   <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ d.day }}</span>
                   <span style="font-size:15px;color:{{ d.color }};font-variant-numeric:tabular-nums">{{ d.range }}</span>
-                  <button onClick="{{ d.toggle }}" role="switch" aria-checked="{{ d.on }}" aria-label="Atender {{ d.day }}" style="width:48px;height:28px;border:0;border-radius:var(--r-pill);padding:3px;background:{{ d.track }};cursor:pointer;display:flex;justify-content:{{ d.justify }};transition:background var(--t-micro)"><span style="width:22px;height:22px;border-radius:var(--r-pill);background:var(--surface)"></span></button>
+                  <button data-tg="48" onClick="{{ d.toggle }}" role="switch" aria-checked="{{ d.on }}" aria-label="Atender {{ d.day }}" style="width:48px;height:28px;border:0;border-radius:var(--r-pill);padding:3px;background:{{ d.track }};cursor:pointer;display:flex;justify-content:{{ d.justify }};transition:background var(--t-micro)"><span data-tg-knob="" style="width:22px;height:22px;border-radius:var(--r-pill);background:var(--surface)"></span></button>
                 </div>
               </sc-for>
             </div>

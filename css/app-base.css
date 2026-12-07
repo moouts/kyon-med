@@ -360,3 +360,14 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 [data-busca-recolhe="true"]:is(:focus-within,[data-cheia="true"]) input{opacity:1}
 /* barra lateral do computador no escuro: fio do vidro um pouco mais discreto que o da barra de abas */
 :root[data-theme="dark"] [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 1px rgba(255,255,255,.055)}
+
+/* Toggles (role=switch): uma animação só em todas as telas. Trilho = [data-tg="44"|"48"], bolinha = [data-tg-knob].
+   A bolinha anda com mola (passa um tiquinho e volta), o trilho troca de cor junto, e ao apertar a bolinha estica
+   para o lado em que vai. A posição vem do aria-checked; o transform/justify do molde fica sem efeito. */
+[data-tg]{position:relative!important;--tg-k:20px;--tg-x:18px;transition:background-color .28s cubic-bezier(.32,.72,0,1)!important}
+[data-tg="48"]{--tg-k:22px;--tg-x:20px}
+[data-tg-knob]{position:absolute!important;top:3px!important;left:3px!important;width:var(--tg-k)!important;height:var(--tg-k)!important;--tg-s:0px;transform:translateX(var(--tg-p,0px))!important;box-shadow:0 1px 2px rgba(16,24,40,.12),0 2px 6px rgba(16,24,40,.1);transition:transform .42s cubic-bezier(.34,1.42,.64,1),width .24s cubic-bezier(.32,.72,0,1),box-shadow .2s!important;will-change:transform}
+[role="switch"][aria-checked="true"] [data-tg-knob],[role="switch"][aria-checked="true"][data-tg] > [data-tg-knob]{--tg-p:calc(var(--tg-x) - var(--tg-s))}
+[role="switch"]:not([aria-disabled="true"]):active [data-tg-knob]{--tg-s:5px;width:calc(var(--tg-k) + 5px)!important}
+:root[data-theme="dark"] [data-tg-knob]{box-shadow:0 1px 2px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.22)}
+@media (prefers-reduced-motion:reduce){[data-tg],[data-tg-knob]{transition:none!important}[role="switch"]:active [data-tg-knob]{--tg-s:0px;width:var(--tg-k)!important}}

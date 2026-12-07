@@ -136,8 +136,8 @@ a:hover{color:var(--blue-h)}
                         <sc-if value="{{ f.hasHelp }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:var(--muted);text-wrap:pretty">{{ f.help }}</span></sc-if>
                         <sc-if value="{{ f.locked }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted);text-wrap:pretty"><span style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url(icones/lock.svg) center/14px 14px no-repeat;mask:url(icones/lock.svg) center/14px 14px no-repeat"></span>{{ f.lockNote }}</span></sc-if>
                       </span>
-                      <button onClick="{{ f.toggle }}" role="switch" aria-checked="{{ f.on }}" aria-disabled="{{ f.locked }}" aria-label="{{ f.label }}" style="flex:none;width:48px;height:28px;border:0;border-radius:var(--r-pill);padding:3px;background:{{ f.trackBg }};cursor:{{ f.cursor }};opacity:{{ f.op }};display:flex;justify-content:{{ f.justify }};transition:background var(--t-micro)">
-                        <span style="width:22px;height:22px;border-radius:var(--r-pill);background:var(--surface);display:grid;place-items:center"><sc-if value="{{ f.locked }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:12px;background:var(--blue-h);-webkit-mask:url(icones/lock.svg) center/12px 12px no-repeat;mask:url(icones/lock.svg) center/12px 12px no-repeat"></span></sc-if></span>
+                      <button data-tg="48" onClick="{{ f.toggle }}" role="switch" aria-checked="{{ f.on }}" aria-disabled="{{ f.locked }}" aria-label="{{ f.label }}" style="flex:none;width:48px;height:28px;border:0;border-radius:var(--r-pill);padding:3px;background:{{ f.trackBg }};cursor:{{ f.cursor }};opacity:{{ f.op }};display:flex;justify-content:{{ f.justify }};transition:background var(--t-micro)">
+                        <span data-tg-knob="" style="width:22px;height:22px;border-radius:var(--r-pill);background:var(--surface);display:grid;place-items:center"><sc-if value="{{ f.locked }}" hint-placeholder-val="{{ false }}"><span style="width:12px;height:12px;background:var(--blue-h);-webkit-mask:url(icones/lock.svg) center/12px 12px no-repeat;mask:url(icones/lock.svg) center/12px 12px no-repeat"></span></sc-if></span>
                       </button>
                     </div>
                   </sc-if>
@@ -174,7 +174,7 @@ a:hover{color:var(--blue-h)}
                         <div style="display:grid;grid-template-columns:{{ f.dayCols }};gap:var(--s2) var(--s4);align-items:center;min-height:56px;padding:var(--s2) var(--s4);border-top:{{ d.border }}">
                           <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ d.day }}</span>
                           <span style="font-size:15px;color:{{ d.color }};font-variant-numeric:tabular-nums">{{ d.range }}</span>
-                          <button onClick="{{ d.toggle }}" role="switch" aria-checked="{{ d.on }}" aria-label="Aberto {{ d.day }}" style="justify-self:end;width:48px;height:28px;border:0;border-radius:var(--r-pill);padding:3px;background:{{ d.trackBg }};cursor:pointer;display:flex;justify-content:{{ d.justify }};transition:background var(--t-micro)"><span style="width:22px;height:22px;border-radius:var(--r-pill);background:var(--surface)"></span></button>
+                          <button data-tg="48" onClick="{{ d.toggle }}" role="switch" aria-checked="{{ d.on }}" aria-label="Aberto {{ d.day }}" style="justify-self:end;width:48px;height:28px;border:0;border-radius:var(--r-pill);padding:3px;background:{{ d.trackBg }};cursor:pointer;display:flex;justify-content:{{ d.justify }};transition:background var(--t-micro)"><span data-tg-knob="" style="width:22px;height:22px;border-radius:var(--r-pill);background:var(--surface)"></span></button>
                         </div>
                       </sc-for>
                     </div>

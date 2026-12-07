@@ -72,7 +72,7 @@ a:hover{color:var(--blue-h)}
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Relatórios</span></span>
           </h1>
-          <p data-tfa="" style="{{ cabSub }}margin:0;font-size:17px;color:var(--muted);display:flex;align-items:center;gap:var(--s2);min-width:0"><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ subtitle }}</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;flex:none;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/16px 16px no-repeat;mask:url(icones/calendar-days.svg) center/16px 16px no-repeat"></span>{{ periodo }}</span></p>
+          <p data-tfa="" style="{{ cabSub }}margin:0;font-size:17px;color:var(--muted);display:flex;align-items:center;gap:var(--s2);min-width:0"><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ subtitle }}</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:7px;flex:none;height:32px;padding:0 12px 0 10px;border-radius:var(--r-sm);font-size:14px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/18px 18px no-repeat;mask:url(icones/calendar-days.svg) center/18px 18px no-repeat"></span>{{ periodo }}</span></p>
         </div>
         <button data-tfa=".45" style="{{ cabBtn }}display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:{{ btnPad }};border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>Exportar PDF
@@ -228,8 +228,8 @@ const MIX = [['Convênios',58],['Pix',22],['Cartão',16],['Boleto',4]];
 const TINTA_MED = ['azul', 'verde', 'roxo', 'laranja'];
 const CANAL_COR = {
   WhatsApp: { ic: 'icones/whatsapp.png', bg: 'var(--ok-bg)', fg: 'var(--ok-text)' },
-  Instagram: { ic: 'icones/instagram.svg', bg: 'var(--tinta-rosa-bg)', fg: 'var(--tinta-rosa-fg)' },
-  Google: { ic: 'icones/search.svg', bg: 'var(--tinta-azul-bg)', fg: 'var(--tinta-azul-fg)' },
+  Instagram: { ic: 'icones/instagram.svg?v=2', bg: 'var(--tinta-rosa-bg)', fg: 'var(--tinta-rosa-fg)' },
+  Google: { ic: 'icones/google.svg?v=1', bg: 'var(--tinta-azul-bg)', fg: 'var(--tinta-azul-fg)' },
   'Indicação': { ic: 'icones/heart-handshake.svg', bg: 'var(--tinta-roxo-bg)', fg: 'var(--tinta-roxo-fg)' },
   Site: { ic: 'icones/link.svg', bg: 'var(--tinta-ceu-bg)', fg: 'var(--tinta-ceu-fg)' }
 };
