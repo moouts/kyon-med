@@ -59,6 +59,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Quem já afunda no `:active` (style-active das telas), abas da barra (`data-aba`, `data-on`), arrastáveis, desabilitados e campos ficam de fora. Para excluir outro elemento: `data-no-press`.
 - Toque (celular, iPad, tablet): o aperto espera 60ms (rolagem não pisca); toque rápido ganha um pulso ao soltar. O `style-hover` das telas vira `:active` (`interacao.js`), porque no toque o hover fica preso; app do Mac e do Windows (mouse) não muda. Sem realce cinza do sistema, sem espera do toque duplo (`touch-action:manipulation`) e, no toque, sem menu de toque longo nem seleção de texto em botões e abas.
 - `prefers-reduced-motion` desliga tudo.
+- Abas que rolam de lado (`role=tablist`, todas as telas): degradê nas bordas enquanto há abas escondidas daquele lado (máscara no trilho, em `js/interacao.js`); some na ponta e quando tudo cabe.
 
 ## Cabeçalho das telas
 - Medida da Agenda em todas as telas: a partir de 768px, respiro de 24px entre o topo e o bloco do título (`mainPad` com `24px` em cima) e 32px entre o bloco e o que vem abaixo.

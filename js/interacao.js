@@ -114,3 +114,29 @@
     if (f) el.animate([{ scale: '1' }, { scale: String(f), offset: .35 }, { scale: '1' }], { duration: 300, easing: ENTRA });
   }, true);
 })();
+
+// Abas que rolam de lado (role=tablist): degradê nas bordas enquanto há abas escondidas daquele lado, para mostrar que
+// dá para deslizar. Máscara no próprio trilho (não depende da cor do fundo); some quando tudo cabe ou na ponta.
+(function () {
+  if (window.kyonBordasAbas) return;
+  window.kyonBordasAbas = true;
+  var d = document;
+  function bordas(el) {
+    var max = el.scrollWidth - el.clientWidth, m = '';
+    if (max > 2) {
+      var l = el.scrollLeft > 2, r = el.scrollLeft < max - 2;
+      m = 'linear-gradient(to right,' + (l ? 'transparent 0,#000 40px' : '#000 0') + ',' + (r ? '#000 calc(100% - 48px),transparent 100%' : '#000 100%') + ')';
+    }
+    if (el.__kb === m) return;
+    el.__kb = m;
+    el.style.webkitMaskImage = m; el.style.maskImage = m;
+  }
+  function todas() { var ls = d.querySelectorAll('[role="tablist"]'); for (var i = 0; i < ls.length; i++) bordas(ls[i]); }
+  var pend = 0;
+  function depois() { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; todas(); }); }
+  d.addEventListener('scroll', function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute('role') === 'tablist') bordas(t); }, true);
+  window.addEventListener('resize', depois);
+  function ligar() { todas(); if (window.MutationObserver) new MutationObserver(depois).observe(d.body, { childList: true, subtree: true }); }
+  if (d.body) ligar(); else d.addEventListener('DOMContentLoaded', ligar);
+  setTimeout(todas, 600); setTimeout(todas, 2000);
+})();
