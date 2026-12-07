@@ -154,20 +154,26 @@ a:hover{color:var(--blue-h)}
 const TONE = { ok: ['var(--ok-bg)','var(--ok-text)'], warn: ['var(--warn-bg)','var(--warn)'], danger: ['var(--danger-bg)','var(--danger-text)'], info: ['var(--new-bg)','var(--blue-h)'], neutral: ['var(--ice)','var(--text)'] };
 class Component extends DCLogic {
   rootRef = React.createRef();
-  state = { w: 1100, shown: {}, test: {}, confirm: null, gone: {} };
+  state = { w: typeof window !== 'undefined' ? Math.min(window.innerWidth, 1100) : 1100, shown: {}, test: {}, confirm: null, gone: {} };
   dlgRef = React.createRef();
   // um timer por item: testar a 2ª conexão não pode cancelar o teste da 1ª
   tt = {};
   componentDidMount() {
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
-    const el = this.rootRef.current;
-    if (el && typeof ResizeObserver === 'function') {
-      this.ro = new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); if (w !== this.state.w) this.setState({ w }); });
-      this.ro.observe(el);
-    }
+    this.observar();
     this.sweep();
   }
+  // o elemento raiz pode ser trocado depois da montagem (o runtime refaz a raiz): mede sempre o atual
+  observar() {
+    const el = this.rootRef.current;
+    if (!el || el === this.roEl || typeof ResizeObserver !== 'function') return;
+    if (this.ro) this.ro.disconnect();
+    this.roEl = el;
+    this.ro = new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); if (w && w !== this.state.w) this.setState({ w }); });
+    this.ro.observe(el);
+  }
   componentDidUpdate(pp) {
+    this.observar();
     if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep());
     // confirmação: foco entra (em "Voltar") e volta ao botão que abriu; Esc fecha
     const open = !!this.state.confirm;
