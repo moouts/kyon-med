@@ -115,6 +115,8 @@ a{color:var(--blue);text-decoration:none}
 a:hover{color:var(--blue-h)}
 
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
+/* campo sem borda própria (busca dentro da pílula, campo da conversa): sem o anel, que virava um retângulo azul dentro do invólucro */
+:is(input,textarea)[style*="border: 0"]:focus-visible,:is(input,textarea)[style*="border:0"]:focus-visible{box-shadow:none!important;outline:0!important}
 /* texto selecionado e cursor dos campos no azul da marca; o retorno ao toque dos botões vem de js/interacao.js */
 /* select com a seta do sistema: seta própria, um pouco maior (18px) e mais para dentro (12px da borda), igual no celular e no computador */
 select[data-seta]{-webkit-appearance:none;appearance:none;padding-right:40px!important;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23596079' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:18px 18px!important}
