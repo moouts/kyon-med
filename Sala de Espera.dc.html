@@ -167,14 +167,14 @@ a:hover{color:var(--blue-h)}
                 </span>
               </div>
               <!-- bolinha do médico primeiro, sobrepondo de leve a do paciente (sem fotos no protótipo: iniciais); o médico num badge ao lado do tipo de consulta -->
-              <div style="display:flex;align-items:center;gap:var(--s3);min-width:0">
+              <div style="display:flex;align-items:center;gap:{{ avGap }};min-width:0">
                 <span aria-hidden="true" style="display:flex;flex:none">
                   <span title="{{ p.medico }}" style="position:relative;z-index:1;width:44px;height:44px;flex:none;border-radius:50%;background:{{ p.docBg }};color:{{ p.docFg }};box-shadow:0 0 0 2px var(--surface);display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ p.docIni }}</span>
-                  <span style="width:44px;height:44px;flex:none;margin-left:-12px;border-radius:50%;background:{{ p.avBg }};color:{{ p.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ p.ini }}</span>
+                  <span style="width:44px;height:44px;flex:none;margin-left:{{ avSobre }};border-radius:50%;background:{{ p.avBg }};color:{{ p.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ p.ini }}</span>
                 </span>
                 <div style="display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.4">
                   <span style="font-size:17px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
-                  <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s2)"><span style="font-size:{{ tipoFs }};color:var(--muted);white-space:nowrap">{{ p.tipo }}</span><span style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s2);border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ p.docBg }};color:{{ p.docFg }}">{{ p.medicoCurto }}</span></span>
+                  <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px {{ tipoGap }}"><span style="font-size:{{ tipoFs }};color:var(--muted);white-space:nowrap">{{ p.tipo }}</span><span style="display:inline-flex;align-items:center;height:24px;padding:0 {{ docPad }};border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ p.docBg }};color:{{ p.docFg }}">{{ p.medicoCurto }}</span></span>
                 </div>
               </div>
               <button onClick="{{ p.onCall }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
@@ -311,7 +311,8 @@ class Component extends DCLogic {
       temMedia: all.length > 0, mediaLabel: isMobile ? `Média de ${avg} min` : `Espera média de ${avg} min`,
       // cor da espera média: até 1 min verde, até 5 min azul, acima de 5 min amarelo
       mediaBg: avg <= 1 ? 'var(--ok-bg)' : avg <= 5 ? 'var(--new-bg)' : 'var(--warn-bg)', mediaFg: avg <= 1 ? 'var(--ok-text)' : avg <= 5 ? 'var(--blue-h)' : 'var(--warn)',
-      tipoFs: isMobile ? '14px' : '15px',
+      // celular: folgas um pouco menores para o badge do médico caber ao lado de "Primeira consulta"
+      tipoFs: isMobile ? '14px' : '15px', tipoGap: isMobile ? '6px' : 'var(--s2)', docPad: isMobile ? '6px' : 'var(--s2)', avGap: isMobile ? '10px' : 'var(--s3)', avSobre: isMobile ? '-14px' : '-12px',
       filtCar: isMobile ? '1' : '0',
       filtRow: isMobile ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'display:flex;flex-wrap:nowrap;gap:var(--s2);overflow-x:auto;scrollbar-width:none',
       filtros: (isMobile ? [0, 1, 2] : [1]).flatMap(c => [['todos', 'Todos', 'users']].concat(MODES.slice(1), DOCS.slice(1)).map(([k, label, icon]) => {
