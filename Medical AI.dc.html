@@ -187,6 +187,14 @@ a:hover{color:var(--blue-h)}
                   <sc-if value="{{ m.hasSources }}" hint-placeholder-val="{{ false }}">
                     <span style="font-size:13px;color:var(--muted)">{{ m.sources }}</span>
                   </sc-if>
+                  <!-- feedback da resposta: copiar, útil e não útil (o polegar escolhido fica cheio) -->
+                  <sc-if value="{{ m.showFb }}" hint-placeholder-val="{{ false }}">
+                    <div role="group" aria-label="Avaliar resposta" style="display:flex;align-items:center;gap:2px;margin:-8px 0 0 -9px">
+                      <button type="button" onClick="{{ m.fbCopiar.onClick }}" aria-label="{{ m.fbCopiar.label }}" title="{{ m.fbCopiar.label }}" aria-pressed="{{ m.fbCopiar.on }}" style="width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:{{ m.fbCopiar.cor }};cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--ice-2);color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;background:currentColor;-webkit-mask:url({{ m.fbCopiar.ic }}) center/18px 18px no-repeat;mask:url({{ m.fbCopiar.ic }}) center/18px 18px no-repeat"></span></button>
+                      <button type="button" onClick="{{ m.fbUp.onClick }}" aria-label="{{ m.fbUp.label }}" title="{{ m.fbUp.label }}" aria-pressed="{{ m.fbUp.on }}" style="width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:{{ m.fbUp.cor }};cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--ice-2);color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;background:currentColor;-webkit-mask:url({{ m.fbUp.ic }}) center/18px 18px no-repeat;mask:url({{ m.fbUp.ic }}) center/18px 18px no-repeat"></span></button>
+                      <button type="button" onClick="{{ m.fbDown.onClick }}" aria-label="{{ m.fbDown.label }}" title="{{ m.fbDown.label }}" aria-pressed="{{ m.fbDown.on }}" style="width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:{{ m.fbDown.cor }};cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--ice-2);color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;background:currentColor;-webkit-mask:url({{ m.fbDown.ic }}) center/18px 18px no-repeat;mask:url({{ m.fbDown.ic }}) center/18px 18px no-repeat"></span></button>
+                    </div>
+                  </sc-if>
                 </article>
               </sc-if>
             </sc-for>
@@ -292,7 +300,7 @@ class Component extends DCLogic {
   inputRef = React.createRef();
   state = {
     w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
-    chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, histMin: (() => { try { return localStorage.getItem('kyon-ia-hist') === 'min'; } catch (e) { return false; } })(), popover: null, docs: {}, typing: null,
+    chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, histMin: (() => { try { return localStorage.getItem('kyon-ia-hist') === 'min'; } catch (e) { return false; } })(), popover: null, docs: {}, typing: null, fb: {}, copiado: null,
     // mensagens guardadas por conversa do histórico (só a conversa 1 tem dados neste protótipo)
     byChat: {}
   };
@@ -380,7 +388,7 @@ class Component extends DCLogic {
     this.inputRef.current && this.inputRef.current.focus();
   }
   renderVals() {
-    const { w, menuOpen, chat, msgs, draft, focused, histOpen, histMin, popover, docs, typing } = this.state;
+    const { w, menuOpen, chat, msgs, draft, focused, histOpen, histMin, popover, docs, typing, fb, copiado } = this.state;
     const isMobile = w < 768;
     const histFixo = w >= 1180;
     // no computador o painel fixo pode ser recolhido (fica guardado); o botão do topo da conversa abre de volta
@@ -450,7 +458,18 @@ class Component extends DCLogic {
           docOpen: st !== 'created', docCreated: st === 'created',
           onReview: () => this.setState(s => ({ docs: { ...s.docs, [m.id]: 'review' } })),
           onCreate: () => this.setState(s => ({ docs: { ...s.docs, [m.id]: 'created' } })),
-          hasSources: !!m.sources && !m.typing, sources: m.sources
+          hasSources: !!m.sources && !m.typing, sources: m.sources,
+          ...(() => {
+            const k = chat + '-' + m.key, v = fb[k], cop = copiado === k;
+            const set = val => this.setState(s => ({ fb: { ...s.fb, [k]: s.fb[k] === val ? null : val } }));
+            return {
+              showFb: !m.typing,
+              fbCopiar: { label: cop ? 'Copiado' : 'Copiar resposta', on: 'false', cor: cop ? 'var(--ok-text)' : 'var(--muted)', ic: cop ? 'icones/check.svg' : 'icones/copy.svg',
+                onClick: () => { try { navigator.clipboard && navigator.clipboard.writeText(m.text); } catch (e) {} clearTimeout(this.copT); this.setState({ copiado: k }); this.copT = setTimeout(() => this.setState({ copiado: null }), 1600); } },
+              fbUp: { label: 'Resposta útil', on: v === 'up' ? 'true' : 'false', cor: v === 'up' ? 'var(--blue)' : 'var(--muted)', ic: v === 'up' ? 'icones/preenchido/thumbs-up.svg' : 'icones/thumbs-up.svg', onClick: () => set('up') },
+              fbDown: { label: 'Resposta não útil', on: v === 'down' ? 'true' : 'false', cor: v === 'down' ? 'var(--ink)' : 'var(--muted)', ic: v === 'down' ? 'icones/preenchido/thumbs-down.svg' : 'icones/thumbs-down.svg', onClick: () => set('down') }
+            };
+          })()
         };
       }).map(m => ({ ...m, doc: { ...m.doc, lines: (m.doc.lines || []).map((l, i) => Array.isArray(l) ? { a: l[0], b: l[1], border: i ? '1px solid var(--line)' : '0' } : l) } })),
       // telefone: paleta em lista de uma coluna com linhas de 52px, limitada à altura que sobra acima do teclado
