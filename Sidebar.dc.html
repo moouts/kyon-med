@@ -432,8 +432,8 @@ class Component extends DCLogic {
   }
   checkMore = () => {
     const n = this.navRef.current; if (!n) return;
-    const more = n.scrollTop + n.clientHeight < n.scrollHeight - 4;
-    if (more !== this.state.more) this.setState({ more });
+    const more = n.scrollTop + n.clientHeight < n.scrollHeight - 4, acima = n.scrollTop > 4;
+    if (more !== this.state.more || acima !== !!this.state.acima) this.setState({ more, acima });
   };
 
   // ---------- abrir / recolher ----------
@@ -722,7 +722,7 @@ class Component extends DCLogic {
         items: items.map(([id], ii) => row(cat[id], 'grupo', ii))
       };
     });
-    const footRows = profile === 'clinica' && !pins.includes(NEWS[0]) ? [row(cat[NEWS[0]], 'rodape', 0)] : [];
+    const footRows = [];   // What's New foi para o menu da conta, abaixo de Ajuda e documentação (Topbar)
 
     // linha de destino no arraste
     let dragLine = false, lineTop = '0px';
@@ -803,7 +803,7 @@ class Component extends DCLogic {
       ctxArea: e => this.openCtx(e, null, 'fix'),
       dragLine, lineTop,
       navPad: full ? '8px 12px 24px' : pill ? '0 4px 16px' : '0 12px 16px', sbw: expanded ? 'thin' : 'none',
-      onNavScroll: this.checkMore, navMask: s.more ? 'linear-gradient(to bottom, #000 calc(100% - 64px), transparent calc(100% - 10px))' : 'none',
+      onNavScroll: this.checkMore, navMask: s.more || s.acima ? 'linear-gradient(to bottom, ' + (s.acima ? 'transparent 10px, #000 64px, ' : '') + (s.more ? '#000 calc(100% - 64px), transparent calc(100% - 10px)' : '#000 100%') + ')' : 'none',
       showEditToggle: false,   // "Editar menu" saiu da folha do menu (pedido do produto)
       toggleEdit: () => this.setState(st => ({ edit: !st.edit, live: st.edit ? 'Edição do menu concluída.' : 'Editando o menu. Toque no alfinete para fixar ou desafixar.' })),
       editPressed: edit ? 'true' : 'false', editLabel: edit ? 'Concluir' : 'Editar menu',

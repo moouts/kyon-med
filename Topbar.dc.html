@@ -106,7 +106,7 @@ a:hover{color:var(--blue-h)}
         <sc-if value="{{ acctOpen }}" hint-placeholder-val="{{ false }}">
           <!-- menu da conta encostado na borda de baixo do topo (64px): o wrapper tem 48px centrado em 63px de conteúdo + 1px de fio; sem fio e sem canto em cima -->
           <div ref="{{ acctMenuRef }}" role="menu" aria-label="Conta" data-pop="" style="position:absolute;right:0;top:calc(100% + (63px - 100%) / 2);z-index:50;width:280px;padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-fr);box-shadow:var(--elev-lg);display:flex;flex-direction:column;gap:2px">
-            <sc-for list="{{ acctLinks }}" as="al" hint-placeholder-count="3">
+            <sc-for list="{{ acctLinks }}" as="al" hint-placeholder-count="4">
               <a role="menuitem" href="{{ al.href }}" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3);border-radius:var(--r-md);color:var(--text);font-size:15px;transition:background .16s" style-hover="background:var(--ice);color:var(--ink)"><span style="width:18px;height:18px;background:var(--muted);-webkit-mask:{{ al.mask }};mask:{{ al.mask }}"></span>{{ al.label }}</a>
             </sc-for>
           </div>
@@ -307,7 +307,7 @@ class Component extends DCLogic {
       topoVidro: open ? 'true' : 'false', topoBg: open ? 'transparent' : 'var(--surface)', topoFio: open ? 'transparent' : 'var(--fio-casca, #E0E3EA)',
       // menu aberto: o símbolo vira o logo completo; no topo largo a busca sai para o logo não passar por cima dela
       logoAberto: open ? 'true' : 'false', buscaOp: open && !compact ? '0' : '1', buscaVis: open && !compact ? 'hidden' : 'visible',
-      acctLinks: [['Meu Perfil','Administração.dc.html','user-round'],['Ajuda e documentação','Documentação.dc.html','circle-help'],['Refazer o tour',tourHref(this.props.userMeta),'compass']].map(([label, href, icon]) => ({ label, href, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat' })),
+      acctLinks: [['Meu Perfil','Administração.dc.html','user-round'],['Ajuda e documentação','Documentação.dc.html','circle-help'],["What's New",'Novidades.dc.html','party-popper'],['Refazer o tour',tourHref(this.props.userMeta),'compass']].map(([label, href, icon]) => ({ label, href, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat' })),
       userName: this.props.userName ?? 'Dra. Helena Prado',
       userInitials: (this.props.userName ?? 'Dra. Helena Prado').replace(/^Dra?\.\s/, '').split(/\s+/).filter(Boolean).map((p, i, a) => i === 0 || i === a.length - 1 ? p[0] : '').join('').toUpperCase(),
       avatarId: 'avatar-' + (this.props.userName ?? 'Dra. Helena Prado').normalize('NFD').replace(/[^\w\s-]/g, '').trim().toLowerCase().replace(/\s+/g, '-'),
