@@ -91,9 +91,9 @@ a:hover{color:var(--blue-h)}
           <sc-for list="{{ selects }}" as="sl" hint-placeholder-count="3">
             <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">{{ sl.label }}</span><select value="{{ sl.value }}" onChange="{{ sl.onChange }}" style="height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);font-size:15px;color:var(--ink)"><sc-for list="{{ sl.opts }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
           </sc-for>
-          <button onClick="{{ clear }}" disabled="{{ noFilter }}" style="height:44px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:transparent;color:{{ clearFg }};font-size:15px;font-weight:500;cursor:pointer">Limpar</button>
+          <button onClick="{{ clear }}" disabled="{{ noFilter }}" style="height:44px;padding:0 var(--s5);border:1px solid var(--line);box-sizing:border-box;border-radius:var(--r-pill);background:transparent;color:{{ clearFg }};font-size:15px;font-weight:500;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)">Limpar</button>
         </div>
-        <span aria-live="polite" style="font-size:13px;color:var(--muted)">{{ countLabel }}</span>
+        <span aria-live="polite" style="align-self:{{ countAlign }};display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(icones/video.svg) center/15px 15px no-repeat;mask:url(icones/video.svg) center/15px 15px no-repeat"></span>{{ countLabel }}</span>
       </section>
 
       <sc-if value="{{ hasRooms }}" hint-placeholder-val="{{ true }}">
@@ -231,6 +231,7 @@ class Component extends DCLogic {
       q: s.q, onQ: e => this.setState({ q: e.target.value }),
       selects: [sel('Profissional', s.doc, DOCS, 'doc'), sel('Status', s.st, STATUSES, 'st'), sel('Período', s.per, PERIODS, 'per')],
       noFilter: !filtered, clearFg: filtered ? 'var(--blue)' : 'var(--muted)', clear: () => this.setState({ q: '', doc: 'Todos', st: 'Todos', per: 'Tudo' }),
+      countAlign: isMobile ? 'center' : 'flex-start',
       countLabel: 'Mostrando ' + list.length + ' de ' + all.length + (all.length === 1 ? ' sala' : ' salas'),
       hasRooms: list.length > 0, noRooms: list.length === 0,
       emptyTitle: all.length ? 'Nenhuma sala com estes filtros' : 'Nenhuma sala criada ainda',
