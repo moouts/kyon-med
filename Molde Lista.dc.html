@@ -380,7 +380,8 @@ class Component extends DCLogic {
       color: TXT[c.color] || c.color || (col.strong ? 'var(--ink)' : 'var(--text)'),
       weight: c.weight || (col.strong ? 500 : 400), font: c.mono ? 'ui-monospace,SFMono-Regular,Menlo,monospace' : 'inherit',
       size: c.size || (c.mono ? '14px' : '15px'),
-      align, items: align === 'right' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start'
+      // com foto, o texto fica centrado na altura da bolinha
+      align, items: c.foto ? 'center' : align === 'right' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start'
     };
   }
   // opções de um filtro: as que a tela passou, ou os valores distintos da coluna de mesmo nome

@@ -64,15 +64,17 @@ a:hover{color:var(--blue-h)}
       </div>
     </sc-if>
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
-      <div style="display:flex;flex-direction:column;gap:var(--s2);min-width:0">
+      <!-- cabeçalho: no computador o botão da aba (Conectar número, Adicionar número) fica na faixa do título, à direita e centrado no bloco; no celular desce para baixo do subtítulo, à esquerda -->
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:var(--s5);row-gap:var(--s2);min-width:0">
+      <div style="flex:1 1 {{ cabBase }};display:flex;flex-direction:column;gap:var(--s2);min-width:0">
         <h1 style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">Conexão com o WhatsApp</h1>
         <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Conecte o número da clínica, teste o agente antes de publicar e diga quem ele nunca deve atender.</p>
-        <!-- celular: o Conectar número sai do molde e fica aqui, abaixo do subtítulo, à esquerda -->
+      </div>
         <sc-if value="{{ ctaCab }}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{ openFlow }}" style="align-self:flex-start;margin-top:var(--s2);height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Conectar número</button>
+          <button onClick="{{ openFlow }}" style="flex:none;margin-top:{{ ctaMt }};height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Conectar número</button>
         </sc-if>
         <sc-if value="{{ ctaExcl }}" hint-placeholder-val="{{ false }}">
-          <button onClick="{{ openExcl }}" style="align-self:flex-start;margin-top:var(--s2);height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Adicionar número</button>
+          <button onClick="{{ openExcl }}" style="flex:none;margin-top:{{ ctaMt }};height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Adicionar número</button>
         </sc-if>
       </div>
       <div role="tablist" aria-label="WhatsApp" style="display:flex;gap:var(--s1);border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none;margin-top:calc(-1 * var(--s4))">
@@ -258,7 +260,7 @@ class Component extends DCLogic {
       exclState: excl.length ? 'dados' : 'vazio',
       exclBanner: { text: 'Vale para todos os agentes desta conta. Dá para remover um número a qualquer momento.', tone: 'warn', icon: 'circle-alert', close: true },
       exclCols: [{ label: 'Número', w: 'minmax(0,1fr)', title: true, strong: true }, { label: 'Motivo', w: 'minmax(0,1.4fr)' }, { label: 'Desde', w: '120px', hideBelow: 760 }],
-      exclRows: excl.map(([n, m, d]) => ({ cells: [{ text: n, mono: true, foto: true, fotoWa: true }, m, d], action: 'Remover' })),
+      exclRows: excl.map(([n, m, d]) => ({ cells: [{ text: n, weight: 500, nowrap: true, foto: true, fotoWa: true }, m, d], action: 'Remover' })),
       exclEmpty: { title: 'Nenhum número na lista', text: 'Adicione aqui fornecedores, o fixo da clínica ou quem pediu para não receber mensagens do agente.', cta: 'Adicionar número' },
       openExcl: () => this.setState({ exclModal: true }), closeExcl: () => this.setState({ exclModal: false }), exclModal: !!st.exclModal,
       mL: isMobile ? '0' : '50%', mT: isMobile ? 'auto' : '50%', mR: isMobile ? '0' : 'auto', mB: isMobile ? '0' : 'auto', mX: isMobile ? 'none' : 'translate(-50%,-50%)', mW: isMobile ? '100%' : 'min(520px, calc(100vw - 32px))', mRad: isMobile ? 'var(--r-card) var(--r-card) 0 0' : 'var(--r-card)'
@@ -321,10 +323,10 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado,
-      ctaCab: isMobile && (this.state.wtab ?? (this.props.aba ?? 'conexao')) === 'conexao' && (estado === 'conectado' || estado === 'erro'),
-      moldePrimary: isMobile ? '' : 'Conectar número',
+      ctaCab: (this.state.wtab ?? (this.props.aba ?? 'conexao')) === 'conexao' && (estado === 'conectado' || estado === 'erro'),
+      moldePrimary: '', cabBase: isMobile ? '100%' : '0px', ctaMt: isMobile ? 'var(--s2)' : '0',
       // celular: o Adicionar número das Exclusões também sobe para baixo do subtítulo; sem cabeçalho no molde, o conteúdo fica a 20px das abas (a folga das laterais)
-      ctaExcl: isMobile && (this.state.wtab ?? (this.props.aba ?? 'conexao')) === 'exclusao', exclPrimary: isMobile ? '' : 'Adicionar número', menosTopo: isMobile ? 12 : 0,
+      ctaExcl: (this.state.wtab ?? (this.props.aba ?? 'conexao')) === 'exclusao', exclPrimary: '', menosTopo: isMobile ? 12 : 0,
       txt192: isMobile ? 'A menção ao 192 não pode ser removida.' : 'A menção ao 192 não pode ser removida da mensagem.',
       items: [
         { title: '+55 11 3051-7720', meta: 'Clínica Vitta Cardio', tag: 'Recepção', tagIc: 'headset', foto: 'VC', badge: 'Conectado', tone: 'ok', errorBadge: 'Desconectado', errorTone: 'danger',
