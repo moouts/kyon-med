@@ -254,6 +254,8 @@ html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has(
 @media (prefers-reduced-motion:reduce){[data-kyon-shell="sidebar"] *{animation:none!important}}
 /* barra lateral em vidro: hover e item atual translúcidos, para conversar com o fundo desfocado (não chapados) */
 [data-kyon-shell="sidebar"] [data-sb-vidro="true"]{--ice:var(--sb-hover);--new-bg:var(--sb-atual)}
+/* com barra de abas (--abas no html) a raiz não fica presa a 100%: o respiro do body vem depois do fim do conteúdo, nada some atrás da barra */
+html[style*="--abas"] #dc-root,html[style*="--abas"] #dc-root>.sc-host{height:auto!important;min-height:100%}
 /* folha do Menu: item atual e hover também em tinta translúcida, nunca o azul chapado */
 :is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{--ice:var(--sb-hover);--new-bg:var(--sb-atual)}
 /* celular: a folha é um vidro só, do alto da tela ao rodapé; o topo fica por cima dela, transparente, sem a camada própria e sem fio embaixo */

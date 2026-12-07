@@ -45,7 +45,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Paciente desenha a própria barra (Mais abre o menu), com a mesma regra.
 - Barra de abas: 72px (quadrado da aba atual de 56px centrado, 8px de folga), sem fio cinza nem borda de cima, com o fio branco do vidro (`--vidro-fio`). Troca de aba: quadrado arredondado (`--r-md`, 56px de altura) cobrindo a aba inteira, na tinta do item atual da barra lateral (`--sb-atual`), atrás do ícone aceso (cheio), desliza com mola; o toque acende a aba na hora, o ícone dá um pulo e a tela troca em 220ms. O índice tocado vai para `sessionStorage` (`kyon-aba`) para o esqueleto e a tela nova acenderem a mesma aba.
 - A partir de 768px (tablet/iPad, app do Mac e do Windows) a barra ganha mais destinos entre as abas fixas e o Menu, conforme a largura (`ABAS_MAIS` no Topbar: 768, 1024 e 1280px); a faixa central cresce 110px por aba a mais.
-- Elemento fixo no rodapé ou raiz de altura fixa desconta `var(--abas, 0px)`.
+- Elemento fixo no rodapé ou raiz de altura fixa desconta `var(--abas, 0px)`. Com a barra, `#dc-root` cresce com o conteúdo (regra em `css/app-base.css`), senão o respiro do body fica antes do fim da tela e o rodapé some atrás da barra.
 - Tour guiado: os passos apontam para as abas; com trilho, o campo `trilho` do passo (js/tour-roteiros.js) troca o alvo para o item da barra lateral. Alvo é `data-tour` na tela; passo sem alvo na tela é pulado.
 
 ## Interação
