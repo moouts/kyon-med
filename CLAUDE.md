@@ -34,7 +34,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - No vidro da barra, hover e item atual são tintas translúcidas (`--sb-hover`, `--sb-atual`, via `[data-sb-vidro]` em `css/app-base.css`), nunca o `--ice`/`--new-bg` chapado.
 - Com trilho, a busca do topo fica a 9,5px da borda da barra fechada (64px), a mesma folga de cima e de baixo (`widePadL` no Topbar, `.kyon-sk__top--trilho` no esqueleto).
 - Barra lateral com vidro próprio, mais transparente que o dos cards: fechada `--vidro-bg-barra` (branco 26%, escuro 30%); aberta `--vidro-bg-barra-aberta` (branco 18%, escuro 22%). Fechada, desfoque mais forte (`--vidro-blur-fechado`, 36px); aberta, `--vidro-blur` (20px).
-- Lista da barra lateral: degradê de 44px (some de todo na borda) embaixo quando há mais itens abaixo (por cima do rodapé) e em cima quando ela já rolou (por baixo dos fixados). Entre os fixados (Chat Interno) e a lista, a mesma folga de 2px entre os itens.
+- Lista da barra lateral: degradê de 34px (começa transparente já na borda, para a lista chegar mais perto do Chat Interno e do Sair) embaixo quando há mais itens abaixo (por cima do rodapé) e em cima quando ela já rolou (por baixo dos fixados). Entre os fixados (Chat Interno) e a lista, a mesma folga de 2px entre os itens.
 - Pin da barra lateral: o do fixado é cheio e cinza a 80% (`--muted`, `--ink` no hover), nunca azul; os de contorno ficam a 60% e acendem no hover.
 - What's New fica no menu da conta, abaixo de Ajuda e documentação, não na barra lateral.
 - Área sensível do mouse: a coluna inteira, da borda da tela à borda direita do painel (inclui os 8px fora do vidro); abre 60ms depois de o ponteiro chegar, também quando ele já está parado ali ao carregar.
