@@ -422,6 +422,6 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 }
 :root[data-theme="dark"] [data-ia-nav="true"]{--vidro-fio:inset 0 0 0 1px rgba(255,255,255,.04)}
 
-/* divisórias entre os grupos da barra lateral (e do trilho do esqueleto): o fio comum mais apagado, nos dois temas */
-:root{--sb-divisoria:color-mix(in oklab, var(--line) 55%, transparent)}
+/* divisórias entre os grupos da barra lateral (e do trilho do esqueleto): no claro o --line; no escuro mais apagado (55%) */
+:root{--sb-divisoria:var(--line)}
 :root[data-theme="dark"]{--sb-divisoria:color-mix(in oklab, var(--line) 55%, transparent)}
