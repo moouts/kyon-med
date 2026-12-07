@@ -67,7 +67,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Hover nunca com cor fixa (nada de `#D7DDEB` ou `rgba(0,0,0,…)`): fundo por token (`--ice-2`, `--blue-h`, `--sb-hover`); vermelho escurece com `color-mix(in oklab, var(--danger), #000 14%)` nos dois temas.
 - `style-hover` com valor que muda por item (`{{ x.hover }}`) sai vazio quando o valor tem vírgula (`color-mix`): passar o valor numa variável no `style` (`--hov:{{ x.hover }}`) e usar `style-hover="background:var(--hov)"`.
 - Hover de linha de lista e de linha clicável dentro de card: `--hover-linha` (claro: `--ice` mais leve; escuro: um pouco mais claro que o card, nunca o `--ice` escuro). Pílulas: inativa `color-mix(in oklab, var(--surface), var(--blue) 7%)`, ativa `color-mix(in oklab, var(--new-bg), var(--blue) 12%)`.
-- Textos secundários do Dashboard por token: `--sub` (subtítulo; no escuro `--muted`), `--muted-2` (Todos os profissionais), `--agora` e `--agora-fio` (linha "acontecendo agora"). Link com seta (Ver planos): hover em `--link-h` e a seta anda 3px.
+- Textos secundários do Dashboard por token: `--sub` (subtítulo; no escuro `--muted`), `--muted-2` (Todos os profissionais), `--agora` e `--agora-fio` (linha "acontecendo agora"). Link com seta (Ver planos, Ver tudo na auditoria): hover só em `--link-h`; a seta não se mexe.
 - Botão claro de ação (Abrir agenda, Calcular repasse do Faturamento, seletor de clínica do topo): no hover o texto e o ícone clareiam (`color-mix` com `--muted`).
 - Marca no escuro: só arquivos originais de fundo escuro (`data-tema="claro"`/`"escuro"` em dois `<img>`, sem `display` no style). Kyon Pay no título: `kyon-pay-curta.png` no claro, `kyon-pay-fundo-escuro.png` no escuro.
 
@@ -146,3 +146,4 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - APIs, Documentação: menu das seções com o item atual em azul (`--blue`, texto branco, acompanha a rolagem), medium e 6px entre os itens; botão de copiar em cada endpoint (copia a URL completa); aviso de Segurança com `triangle-alert` cheio.
 - Ficha do Paciente: Condições com o mesmo rótulo de Alergias (cor e ícone `heart-pulse`); alergias e condições em badges retangulares (`--r-sm`, 28px, sem ícone); convênio em badge azul com escudo, como em Pacientes; Última medição em vermelho.
 - Ficha do Paciente, Consultas: bolinha do médico (tinta fixa pelo nome) antes e sobrepondo de leve a do paciente; Financeiro: o tipo antes do " · " (Coparticipação) vira badge roxo sem ícone antes do nome.
+- Ficha do Paciente, Quem acessou esta ficha: bolinha de iniciais de 24px antes do nome (tinta fixa pelo nome); a Rede Neural leva o ícone `brilhos` do menu, azul, sem bolinha.

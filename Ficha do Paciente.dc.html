@@ -187,12 +187,13 @@ a:hover{color:var(--blue-h)}
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Quem acessou esta ficha</h2>
             <span style="font-size:14px;color:var(--muted);padding-bottom:var(--s2)">Registro exigido pela LGPD. Os últimos 30 dias.</span>
             <sc-for list="{{ access }}" as="a" hint-placeholder-count="4">
-              <div style="display:flex;flex-direction:column;gap:2px;padding:var(--s3) 0;border-top:1px solid var(--line)">
+              <div style="display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;row-gap:2px;align-items:start;padding:var(--s3) 0;border-top:1px solid var(--line)">
+                <span title="{{ a.who }}" style="width:24px;height:24px;margin-top:-1px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:600;background:{{ a.avBg }};color:{{ a.avFg }}"><sc-if value="{{ a.ia }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/brilhos.svg) center/20px 20px no-repeat;mask:url(icones/brilhos.svg) center/20px 20px no-repeat"></span></sc-if><sc-if value="{{ a.pessoa }}" hint-placeholder-val="{{ true }}">{{ a.ini }}</sc-if></span>
                 <span style="font-size:15px;color:var(--ink)"><span style="font-weight:500">{{ a.who }}</span> {{ a.what }}</span>
-                <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ a.when }}</span>
+                <span style="grid-column:2;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ a.when }}</span>
               </div>
             </sc-for>
-            <a href="Auditoria.dc.html" style="align-self:flex-start;margin-top:var(--s2);display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;transition:color var(--t-micro)" style-hover="color:var(--link-h);--seta:3px">Ver tudo na auditoria<span aria-hidden="true" style="width:16px;height:16px;flex:none;transform:translateX(var(--seta,0));transition:transform .2s var(--e-soft);background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></a>
+            <a href="Auditoria.dc.html" style="align-self:flex-start;margin-top:var(--s2);display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;transition:color var(--t-micro)" style-hover="color:var(--link-h)">Ver tudo na auditoria<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></a>
           </section>
         </div>
       </sc-if>
@@ -296,7 +297,7 @@ class Component extends DCLogic {
         ['Endereço', 'map-pin', 'Rua Canário, 412, Moema.', '', '', 'São Paulo, SP'],
         ['Contato de emergência', 'phone', 'Marta Ribeiro (esposa)', '+55 11 99871-2204', 'url(icones/whatsapp.png) center/16px 16px no-repeat']
       ].map(([k, ic, v, b = '', bIc = '', v2 = '']) => ({ k, ic: 'url(icones/' + ic + '.svg) center/15px 15px no-repeat', v, temV: !!v, b, bIc, temB: !!b, bBg: /whatsapp/.test(bIc) ? 'var(--ok-bg)' : 'var(--new-bg)', bFg: /whatsapp/.test(bIc) ? 'var(--ok-text)' : 'var(--blue-h)', v2, temV2: !!v2 })),
-      access: [['Dra. Helena Prado','abriu o prontuário','20/11/2026 · 09:16:42'],['Renata Alves','alterou o telefone do cadastro','18/11/2026 · 14:02:10'],['Rede Neural, a pedido da Dra. Helena','leu o prontuário para gerar resumo','12/11/2026 · 10:31:05'],['Carla Menezes','emitiu a cobrança de coparticipação','10/11/2026 · 08:45:51']].map(([who, what, when]) => ({ who, what, when }))
+      access: [['Dra. Helena Prado','abriu o prontuário','20/11/2026 · 09:16:42'],['Renata Alves','alterou o telefone do cadastro','18/11/2026 · 14:02:10'],['Rede Neural, a pedido da Dra. Helena','leu o prontuário para gerar resumo','12/11/2026 · 10:31:05'],['Carla Menezes','emitiu a cobrança de coparticipação','10/11/2026 · 08:45:51']].map(([who, what, when]) => { const ia = /^Rede Neural/.test(who); const nomes = who.replace(/^(Dra?\.)\s+/, '').split(' '); const AV = ['azul', 'verde', 'roxo', 'laranja', 'rosa', 'ceu']; const t = AV[[...who].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length]; return { who, what, when, ia, pessoa: !ia, ini: (nomes[0][0] + nomes[nomes.length - 1][0]).toUpperCase(), avBg: ia ? 'transparent' : 'var(--tinta-' + t + '-bg)', avFg: ia ? 'var(--blue)' : 'var(--tinta-' + t + '-fg)' }; })
     };
   }
 }
