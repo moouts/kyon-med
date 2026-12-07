@@ -64,7 +64,7 @@ a:hover{color:var(--blue-h)}
       </div>
     </sc-if>
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }}">
-      <dc-import name="Molde Lista" illus="consultas" title="Consultas" state="{{ estado }}" primary="Nova consulta" secondary="Exportar" counters="{{ counters }}" pills="{{ pills }}" filters="{{ filters }}" search="Paciente, CPF ou telefone" selectable="{{ true }}" bulk="{{ bulk }}" columns="{{ columns }}" rows="{{ rows }}" empty="{{ empty }}" no-match="{{ noMatch }}" pagination="Mostrando 1 a 8 de 214 em novembro" hint-size="100%,720px"></dc-import>
+      <dc-import name="Molde Lista" illus="consultas" title="Consultas" contadores-abaixo="{{ true }}" pills-baixo="{{ true }}" state="{{ estado }}" primary="Nova consulta" secondary="Exportar" counters="{{ counters }}" pills="{{ pills }}" filters="{{ filters }}" search="Paciente, CPF ou telefone" selectable="{{ true }}" bulk="{{ bulk }}" columns="{{ columns }}" rows="{{ rows }}" empty="{{ empty }}" no-match="{{ noMatch }}" pagination="Mostrando 1 a 8 de 214 em novembro" hint-size="100%,720px"></dc-import>
     </main>
   </div>
 </div>
@@ -122,8 +122,8 @@ class Component extends DCLogic {
         { label: 'Data e hora', w: '112px', strong: true },
         { label: 'Paciente', w: 'minmax(0,1.3fr)', title: true, strong: true, nowrap: true, align: 'center' },
         { label: 'Médico', w: 'minmax(0,1.4fr)', subMobile: false, nowrap: true },
-        { label: 'Especialidade', w: 'minmax(112px,.9fr)', nowrap: true, hideMobile: true, hideBelow: 1240, align: 'center' },
-        { label: 'Tipo', w: '112px', hideMobile: true, hideBelow: 1100, align: 'center' },
+        { label: 'Especialidade', w: 'minmax(112px,.9fr)', nowrap: true, hideMobile: true, hideBelow: 1400, align: 'center' },
+        { label: 'Tipo', w: '112px', hideMobile: true, hideBelow: 1240, align: 'center' },
         { label: 'Convênio', w: 'minmax(140px,.9fr)', hideBelow: 860 },
         { label: 'Valor', w: '96px', align: 'center' },
         { label: 'Estado', w: '156px', badge: true, align: 'center' }
