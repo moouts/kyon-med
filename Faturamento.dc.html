@@ -106,7 +106,7 @@ a:hover{color:var(--blue-h)}
         <dc-import name="Molde Lista" illus="faturamento" state="dados" pills="{{ cPills }}" filters="{{ cFilters }}" search="Paciente ou guia" columns="{{ cCols }}" rows="{{ cRows }}" pagination="Mostrando 1 a 7 de 218 consultas" dense="{{ true }}" hint-size="100%,640px"></dc-import>
       </sc-if>
       <sc-if value="{{ isConvenios }}" hint-placeholder-val="{{ false }}">
-        <dc-import name="Molde Lista" illus="faturamento" state="dados" primary="Cadastrar convênio" on-primary="{{ openConv }}" columns="{{ vCols }}" rows="{{ vRows }}" dense="{{ true }}" hint-size="100%,520px"></dc-import>
+        <dc-import name="Molde Lista" illus="faturamento" state="dados" primary="Cadastrar convênio" on-primary="{{ openConv }}" desce-botao="{{ convDesce }}" columns="{{ vCols }}" rows="{{ vRows }}" dense="{{ true }}" hint-size="100%,520px"></dc-import>
       </sc-if>
       <sc-if value="{{ isRepasses }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
@@ -209,7 +209,7 @@ a:hover{color:var(--blue-h)}
             <span style="grid-column:2">Médico</span><span style="grid-column:4;text-align:center">Atend.</span><span style="grid-column:6;text-align:center">Bruto</span><span style="grid-column:8;text-align:right">Repasse</span>
           </div>
           <sc-for list="{{ repasse }}" as="r" hint-placeholder-count="4">
-            <div style="grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:60px;padding:var(--s2) 0;border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
+            <div style="grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:{{ r.minH }};padding:var(--s2) 0 {{ r.padB }};border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--hover-linha)">
               <span style="grid-column:2;display:flex;align-items:center;gap:var(--s3);min-width:0"><span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ r.avBg }};color:{{ r.avFg }};display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1">{{ r.ini }}</span><span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</span></span></span>
               <span style="grid-column:4;text-align:center;font-variant-numeric:tabular-nums">{{ r.count }}</span>
               <span style="grid-column:6;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap">{{ r.gross }}</span>
@@ -362,7 +362,7 @@ class Component extends DCLogic {
     const repPay = R.map(r => Math.round(r[3] * r[4])), repTotal = repPay.reduce((s, v) => s + v, 0);
     const pctFmt = v => (v * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
     return {
-      glosasMt, repLista: isMobile, repTabela: !isMobile,
+      glosasMt, convDesce: isMobile ? 0 : 10, repLista: isMobile, repTabela: !isMobile,
       ...this.fatTabs(),
       rootRef: this.rootRef,
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
@@ -391,7 +391,7 @@ class Component extends DCLogic {
       glosaGuias: G.reduce((s, g) => s + g[1], 0) + ' guias', glosaValor: brl(gTotal),
       repDate: nov ? 'Pagamento em 05/12' : 'Pago em 05/11',
       glosas: G.map(([reason, n, v], i) => ({ reason, guias: n + (n === 1 ? ' guia' : ' guias'), valor: brl(v), w: Math.round(v / gMax * 100) + '%', op: 1 - i * .15, delay: String(i * .06) })),
-      repasse: R.map(([name, meta, count, gross], i) => { const av = AVATAR_MED[name.split(' ')[1]] || ['', 'var(--ice)', 'var(--ink)']; return { name, meta, count: String(count), gross: brl(gross), pay: brl(repPay[i]), ini: av[0], avBg: av[1], avFg: av[2] }; })
+      repasse: R.map(([name, meta, count, gross], i) => { const av = AVATAR_MED[name.split(' ')[1]] || ['', 'var(--ice)', 'var(--ink)']; return { padB: i === R.length - 1 ? 'calc(var(--s2) + 10px)' : 'var(--s2)', minH: i === R.length - 1 ? '70px' : '60px', name, meta, count: String(count), gross: brl(gross), pay: brl(repPay[i]), ini: av[0], avBg: av[1], avFg: av[2] }; })
     };
   }
 }

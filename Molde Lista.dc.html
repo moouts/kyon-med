@@ -61,7 +61,7 @@ a:hover{color:var(--blue-h)}
         </div>
       </sc-if>
     </div>
-    <div style="display:flex;flex-wrap:{{ btnWrap }};gap:var(--s3);order:{{ btnOrdem }};margin-top:{{ btnMt }}">
+    <div style="display:flex;flex-wrap:{{ btnWrap }};gap:var(--s3);order:{{ btnOrdem }};margin-top:{{ btnMt }};position:relative;top:{{ btnDesce }}">
       <sc-if value="{{ hasSecondary }}" hint-placeholder-val="{{ false }}">
         <button onClick="{{ onSecondary }}" style="flex:{{ btnFlex }};min-width:0;min-height:52px;padding:{{ secPad }};display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:16px;font-weight:500;line-height:1.25;text-align:center;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)"><span aria-hidden="true" style="width:18px;height:18px;margin-left:-3px;flex:none;background:currentColor;-webkit-mask:{{ secondaryMask }};mask:{{ secondaryMask }}"></span>{{ secondary }}</button>
       </sc-if>
@@ -484,7 +484,7 @@ class Component extends DCLogic {
       hasTabs: !!(p.tabs && p.tabs.length),
       tabsV: (p.tabs || []).map(t => ({ label: t.label, on: !!t.on, color: t.on ? 'var(--ink)' : 'var(--muted)', line: t.on ? 'inset 0 -2px 0 var(--blue)' : 'none', onClick: () => t.onClick && t.onClick() })),
       // sem título, contadores nem botões o cabeçalho não existe (não deixa uma faixa vazia acima do conteúdo)
-      temCab: !!p.title || !!(p.counters || []).length || !!p.primary || !!p.secondary, menosTopo: +p.menosTopo || 0,
+      temCab: !!p.title || !!(p.counters || []).length || !!p.primary || !!p.secondary, menosTopo: +p.menosTopo || 0, btnDesce: (+p.desceBotao || 0) + 'px',
       // contadores-abaixo (computador): título e botões na mesma linha (botões centrados na linha do título), contadores embaixo do título
       ...(() => { const ab = !narrow && !!p.contadoresAbaixo && !!(p.counters || []).length; return { cabEsqDir: ab ? 'column' : 'row', cabEsqAl: ab ? 'flex-start' : 'center', cabEsqGap: ab ? 'var(--s3)' : 'var(--s2) var(--s5)', cabEsqFlex: ab || (!narrow && !!(p.primary || p.secondary)) ? '1 1 0' : '1 1 auto', btnMt: ab ? 'calc(clamp(24px,2.4vw,32px) * 1.15 / 2 - 26px)' : '0', cabAlAb: ab }; })(),
       cabJust: p.title || (p.counters || []).length ? 'space-between' : 'flex-start', cabEsqDisp: p.title || (p.counters || []).length ? (cabEmPe ? 'contents' : 'flex') : 'none',
