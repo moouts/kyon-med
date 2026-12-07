@@ -16,7 +16,7 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 - Ao trocar arquivo de marca, mudar o `?v=` em todas as referências (atual: `?v=20261121c`).
 
 ## Cards
-- Card branco (`--surface` + `--r-card`): fio de 1px por dentro e sombra projetada suave, `box-shadow: var(--sombra-card)` (`inset 0 0 0 1px #E7EBF3, 0 8px 32px rgba(22,34,74,.08)`; token em `css/app-base.css`). Modal e card com anel próprio (alerta, seleção) mantêm a sombra deles.
+- Card branco (`--surface` + `--r-card`): fio de 1px por dentro e sombra projetada suave, `box-shadow: var(--sombra-card)` (`inset 0 0 0 1px #E7EBF3, 0 8px 32px rgba(22,34,74,.08)`; token em `css/app-base.css`; no escuro o fio é `#1C2439`, mais discreto que o `--line`). Modal e card com anel próprio (alerta, seleção) mantêm a sombra deles.
 - Badges de status (texto de 13px, 24 a 28px de altura): retângulo de canto `--r-sm` (8px), não pílula. Pílula fica para botões, chips de filtro, contadores e pontos.
 - Estilo dos badges (`data-badge`): fundo tingido claro, texto em semibold e ícone cheio (`icones/preenchido`) na mesma cor. As tintas mais leves valem só dentro do badge (regra `[data-badge]` em `css/app-base.css`).
 
