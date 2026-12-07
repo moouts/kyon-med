@@ -128,7 +128,7 @@ a:hover{color:var(--blue-h)}
           <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="8">
             <sc-if value="{{ a.isNow }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s6)">
-                <span style="font-size:14px;font-weight:500;color:#9A9FB3;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;margin-right:-4px;transform:translateY(-1.5px)">{{ a.time }}</span>
+                <span style="font-size:14.5px;font-weight:500;color:#9A9FB3;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;margin-right:-4px;transform:translate(-3px,-1.5px)">{{ a.time }}</span>
                 <span style="flex:1;height:1.5px;border-radius:var(--r-pill);background:#E0E3E9"></span>
               </div>
             </sc-if>
