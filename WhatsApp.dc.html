@@ -126,7 +126,7 @@ a:hover{color:var(--blue-h)}
           </div>
           <div style="display:flex;flex-direction:column;min-height:0;background:var(--ice)">
             <div style="flex:1;min-height:320px;overflow-y:auto;padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)">
-              <sc-if value="{{ noAgent }}" hint-placeholder-val="{{ true }}"><div style="margin:auto;max-width:320px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s3)"><img src="ilustracoes/agentes.svg" alt="" aria-hidden="true" width="120" height="120" style="display:block;width:120px;height:120px"></img><span style="font-size:15px;color:var(--muted);text-wrap:pretty">Escolha um agente ao lado para começar a conversa de teste.</span></div></sc-if>
+              <sc-if value="{{ noAgent }}" hint-placeholder-val="{{ true }}"><div style="margin:auto;max-width:{{ vazioMax }};text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s3)"><img src="ilustracoes/agentes.svg" alt="" aria-hidden="true" width="120" height="120" style="display:block;width:120px;height:120px"></img><span style="font-size:15px;color:var(--muted);text-wrap:pretty;white-space:{{ vazioWs }}">Escolha um agente ao lado para começar a conversa de teste.</span></div></sc-if>
               <sc-for list="{{ sbMsgs }}" as="m" hint-placeholder-count="0">
                 <div data-pop="" style="align-self:{{ m.align }};max-width:80%;padding:var(--s3) var(--s4);border-radius:var(--r-fr);background:{{ m.bg }};font-size:15px;line-height:1.45;color:var(--text);text-wrap:pretty">{{ m.text }}</div>
               </sc-for>
@@ -250,6 +250,8 @@ class Component extends DCLogic {
       tbFlex: isMobile ? '1 1 auto' : 'none', tbPad: isMobile ? '0 10px' : '0 var(--s4)',
       wtabs: [['conexao','Conexão'],['sandbox','Testar agente'],['exclusao', isMobile ? 'Exclusões' : 'Lista de exclusão']].map(([k, label]) => ({ label, on: k === tab, color: k === tab ? 'var(--ink)' : 'var(--muted)', line: k === tab ? 'inset 0 -2px 0 var(--blue)' : 'none', pick: () => this.setState({ wtab: k }) })),
       isConn: tab === 'conexao', isSandbox: tab === 'sandbox', isExcl: tab === 'exclusao',
+      // vazio do Testar agente: no computador a frase fica numa linha só
+      vazioWs: w >= 900 ? 'nowrap' : 'normal', vazioMax: w >= 900 ? 'none' : '320px',
       sbCols: w >= 900 ? '320px minmax(0,1fr)' : 'minmax(0,1fr)', sbBorder: w >= 900 ? '1px solid var(--line)' : '0', sbBorderB: w >= 900 ? '0' : '1px solid var(--line)',
       agent, hasAgent: !!agent, noAgent: !agent, pickAgent: e => { clearTimeout(this.sbTimer); this.setState({ sbAgent: e.target.value, sb: [] }); },
       sbMsgs: msgs.map(([who, text]) => ({ text, align: who === 'p' ? 'flex-end' : 'flex-start', bg: who === 'p' ? 'var(--new-bg)' : 'var(--surface)' })),
@@ -259,7 +261,7 @@ class Component extends DCLogic {
       send: e => { e.preventDefault(); const d = (this.state.draft || '').trim(); if (!d || !agent) return; const n = (this.state.sb || []).filter(m => m[0] === 'a').length; this.setState(x => ({ draft: '', sb: (x.sb || []).concat([['p', d]]) })); clearTimeout(this.sbTimer); this.sbTimer = setTimeout(() => { if ((this.state.sbAgent || '') !== agent) return; this.setState(x => ({ sb: (x.sb || []).concat([['a', REPLY[Math.min(n, REPLY.length - 1)]]]) })); }, 700); },
       exclState: excl.length ? 'dados' : 'vazio',
       exclBanner: { text: 'Vale para todos os agentes desta conta. Dá para remover um número a qualquer momento.', tone: 'warn', icon: 'circle-alert', close: true },
-      exclCols: [{ label: 'Número', w: 'minmax(0,1fr)', title: true, strong: true }, { label: 'Motivo', w: 'minmax(0,1.4fr)' }, { label: 'Desde', w: '120px', hideBelow: 760 }],
+      exclCols: [{ label: 'Número', w: 'minmax(0,1fr)', title: true, strong: true }, { label: 'Motivo', w: 'minmax(0,1.4fr)', align: 'center' }, { label: 'Desde', w: '120px', hideBelow: 760, align: 'center' }],
       exclRows: excl.map(([n, m, d]) => ({ cells: [{ text: n, weight: 500, nowrap: true, foto: true, fotoWa: true }, m, d], action: 'Remover' })),
       exclEmpty: { title: 'Nenhum número na lista', text: 'Adicione aqui fornecedores, o fixo da clínica ou quem pediu para não receber mensagens do agente.', cta: 'Adicionar número' },
       openExcl: () => this.setState({ exclModal: true }), closeExcl: () => this.setState({ exclModal: false }), exclModal: !!st.exclModal,

@@ -60,7 +60,7 @@ a:hover{color:var(--blue-h)}
     </div>
   </sc-if>
   <div style="flex:1;min-width:0;display:flex;flex-direction:column">
-    <!-- celular: sem o topo (a tela tem o próprio cabeçalho); a barra de abas, que mora no Topbar, continua. Com o menu aberto o topo volta, com o X -->
+    <!-- celular e computador: sem o topo (a tela tem o próprio cabeçalho); a barra de abas, que mora no Topbar, continua. Com o menu aberto o topo volta, com o X -->
     <div data-sem-topo="{{ semTopo }}" style="flex:none;z-index:var(--z-topbar,10)">
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
@@ -393,7 +393,8 @@ class Component extends DCLogic {
     const hasPatient = msgs.some(m => m.role === 'user' && /@Antônio/.test(m.text));
     return {
       rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef,
-      isMobile, semTopo: isMobile && !menuOpen ? "true" : "false", showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
+      // sem o topo no celular (menu fechado) e no computador com trilho
+      isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),

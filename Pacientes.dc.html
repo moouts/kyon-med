@@ -98,14 +98,14 @@ a:hover{color:var(--blue-h)}
           <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
             <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
-                <span>Paciente</span><span style="text-align:right">Idade</span><span>Convênio</span><span>Última consulta</span><span>Próxima</span>
+                <span>Paciente</span><span style="text-align:center">Idade</span><span style="text-align:center">Convênio</span><span style="text-align:center">Última consulta</span><span>Próxima</span>
               </div>
               <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
                 <button data-pac-row="{{ r.idx }}" onClick="{{ r.onClick }}" style="width:100%;display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border:0;border-top:1px solid var(--line);background:{{ r.bg }};font-size:15px;color:var(--text);text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--hover-linha)">
                   <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ r.cpf }}</span></span>
-                  <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.age }}</span>
-                  <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.plan }}</span>
-                  <span style="font-variant-numeric:tabular-nums;color:{{ r.lastFg }}">{{ r.last }}</span>
+                  <span style="text-align:center;font-variant-numeric:tabular-nums">{{ r.age }}</span>
+                  <span style="text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.plan }}</span>
+                  <span style="text-align:center;font-variant-numeric:tabular-nums;color:{{ r.lastFg }}">{{ r.last }}</span>
                   <span style="font-variant-numeric:tabular-nums;color:{{ r.nextFg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.next }}</span>
                 </button>
               </sc-for>

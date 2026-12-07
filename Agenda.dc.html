@@ -217,18 +217,20 @@ a:hover{color:var(--blue-h)}
             </div>
           </sc-if>
 
-          <div style="display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:13px;color:var(--muted)">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);font-size:13px;color:var(--muted)">
             <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--ok)"></span>Confirmada</span>
             <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--warn)"></span>Sem confirmação ou na espera</span>
             <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--blue)"></span>Em atendimento</span>
             <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--hair)"></span>Finalizada</span>
             <span style="display:inline-flex;align-items:center;gap:var(--s2)"><span style="width:3px;height:14px;border-radius:3px;background:var(--danger)"></span>Cancelada</span>
+            <!-- computador: horários livres ao lado da legenda -->
+            <sc-if value="{{ freeLegenda }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:32px;padding:4px var(--s3) 4px 10px;border-radius:var(--r-sm);font-size:14px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat"></span><span><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ freeCount }}</b> {{ freeLabel }}</span></span></sc-if>
           </div>
         </div>
 
         <aside style="display:flex;flex-direction:column;gap:var(--s5);min-width:0">
           <!-- horários livres num badge amarelo com ícone -->
-          <span data-rv=".1" data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:32px;padding:4px var(--s3) 4px 10px;border-radius:var(--r-sm);font-size:14px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat"></span><span><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ freeCount }}</b> {{ freeLabel }}</span></span>
+          <sc-if value="{{ freeAside }}" hint-placeholder-val="{{ false }}"><span data-rv=".1" data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:32px;padding:4px var(--s3) 4px 10px;border-radius:var(--r-sm);font-size:14px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat"></span><span><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ freeCount }}</b> {{ freeLabel }}</span></span></sc-if>
 
           <section data-rv=".14" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
@@ -548,6 +550,8 @@ class Component extends DCLogic {
       month, cellH: isMobile ? '48px' : '104px', cellPad: isMobile ? '8px' : '12px', monthPad: isMobile ? '12px' : '20px', monthGap: isMobile ? '4px' : '8px',
       freeCount: String(free),
       freeLabel: 'horários livres hoje à tarde',
+      // no computador o badge sobe para a linha da legenda, ao lado de Cancelada
+      freeLegenda: w >= 1024, freeAside: w < 1024,
       fitCount: `${pend.length} ${pend.length === 1 ? 'pedido' : 'pedidos'}`,
       fits: pend.map(f => ({ name: f.name, want: f.want, pref: f.pref, slot: f.slot, doc: DOCS[f.doc].name, docBg: AV[f.doc][0], docFg: AV[f.doc][1], docIni: iniciais(DOCS[f.doc].name.replace(/^Dra?\.\s*/, '')), ini: iniciais(f.name), avBg: corAvatar(f.name)[0], avFg: corAvatar(f.name)[1], onFit: () => this.setState(s => ({ fitsDone: s.fitsDone.concat(f.k), added: s.added.concat([[f.doc, f.slot, 1, f.name, f.type, 'ok']]), view: 'dia', dia: HOJE })) })),
       fitsEmpty: pend.length === 0,
