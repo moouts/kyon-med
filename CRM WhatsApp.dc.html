@@ -428,7 +428,7 @@ class Component extends DCLogic {
       // celular: filtros numa linha só, em carrossel sem fim (três cópias) cortado pelas bordas, na altura dos botões azuis (52px)
       chipsBox: 'display:flex;flex-direction:column;gap:var(--s2)',
       rowBox: w < 768 ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'display:flex;flex-wrap:wrap;gap:var(--s2)',
-      chipH: w < 768 ? '42px' : '36px', chipFs: w < 768 ? '15px' : '13px', cntSz: w < 768 ? '24px' : '22px', cntFs: w < 768 ? '12.5px' : '12px',
+      chipH: w < 768 ? '38px' : '36px', chipFs: w < 768 ? '15px' : '13px', cntSz: w < 768 ? '24px' : '22px', cntFs: w < 768 ? '12.5px' : '12px',
       get chipRows() {
         const q = this.queues;
         return w < 768 ? [{ car: '1', items: [0, 1, 2].flatMap(c => q.map(x => ({ ...x, dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1' }))) }] : [{ car: '0', items: q.map(x => ({ ...x, dup: 'false', tab: '0' })) }];

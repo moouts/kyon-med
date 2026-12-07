@@ -71,7 +71,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Símbolo do trilho e logo completo na mesma escala (20/221: símbolo 28,42 × 20, logo 137,28 × 23,35) e no mesmo ponto (21,92 × 20): o símbolo fica sempre aceso e o nome entra por cima ao abrir a barra. Nada se mexe. Trocar tamanho de um exige trocar o outro.
 
 ## Pessoas
-- CRM: filtros com o contador num círculo antes do nome; no celular numa linha só, em carrossel sem fim de 42px cortado pelas bordas.
+- CRM: filtros com o contador num círculo antes do nome; no celular numa linha só, em carrossel sem fim de 38px cortado pelas bordas.
 - Dashboard, Fila do WhatsApp: filas numa linha só; no celular carrossel sem fim (três cópias) cortado pelas bordas do card, chips de 36px com o contador numa bolinha de 22px. As conversas da fila levam a bolinha de iniciais com o selo do WhatsApp, igual ao CRM.
 - Pacientes, filtros no celular: numa linha só, em carrossel sem fim (três cópias) cortado pelas bordas da tela; cada um na largura do texto, com o ícone (21px) antes.
 - Sala de Espera: Todos, Presencial, Teleconsulta e os médicos numa linha só no topo (no celular carrossel sem fim); sem a fileira de médicos no Aguardando. Cards com a bolinha de iniciais do paciente antes do nome e o médico num badge com a bolinha dele (sem o "·"). Espera média num badge com ícone na mesma linha da contagem (no celular "Média de N min"): até 1 min verde, até 5 min azul, acima de 5 min amarelo. Nos cards, a bolinha do médico vem antes e sobrepõe de leve a do paciente; o médico num badge (sem bolinha) ao lado do tipo de consulta, com o nome curto (o completo fica no title da bolinha); cards com pelo menos 340px.
