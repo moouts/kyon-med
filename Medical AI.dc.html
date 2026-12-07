@@ -52,6 +52,9 @@ a:hover{color:var(--blue-h)}
 [data-ia-vidro]{background:var(--vidro-solido)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-ia-vidro]{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}}
 [data-ia-sug]{box-shadow:var(--vidro-fio)}
+/* "Digite / para ver os comandos" na linha de baixo a partir de 768px (tablet e computador) */
+[data-quebra]{display:none}
+@media (min-width:768px){[data-quebra]{display:block}}
 @media (hover:hover){[data-ia-sug]:hover{background:var(--sb-hover);color:var(--blue-h)}}
 /* badge cinza na lista do @: no hover da linha fica um pouco mais escuro que o --ice, para não sumir */
 @media (hover:hover){[data-mn]:hover [data-mn-bdg]{background:color-mix(in oklab, var(--ice), var(--ice-2) 45%)!important}}
@@ -141,7 +144,7 @@ a:hover{color:var(--blue-h)}
             <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
               <div data-rv="" style="padding:var(--s12) 0 0;display:flex;flex-direction:column;gap:var(--s3);max-width:620px">
                 <h2 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">Em que caso você quer ajuda?</h2>
-                <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Mencione um paciente com @ para usar o prontuário dele. Digite / para ver os comandos. A decisão clínica é sempre sua.</p>
+                <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Mencione um paciente com @ para usar o prontuário dele. <span data-quebra=""></span>Digite / para ver os comandos. A decisão clínica é sempre sua.</p>
               </div>
             </sc-if>
             <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3">
@@ -157,7 +160,8 @@ a:hover{color:var(--blue-h)}
                   </span>
                   <div style="font-size:17px;line-height:1.6;color:var(--text);white-space:pre-wrap;text-wrap:pretty">{{ m.text }}<sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span data-loop="blink" style="display:inline-block;width:2px;height:18px;margin-left:2px;vertical-align:-3px;background:var(--blue)"></span></sc-if></div>
                   <sc-if value="{{ m.showDoc }}" hint-placeholder-val="{{ false }}">
-                    <div data-pop="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card)">
+                    <!-- card dentro da conversa: só o fio, sem sombra projetada -->
+                    <div data-pop="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--fio-card)">
                       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3)">
                         <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:500;color:var(--ink)">
                           <span style="width:18px;height:18px;background:var(--muted);-webkit-mask:url(icones/file-text.svg) center/18px 18px no-repeat;mask:url(icones/file-text.svg) center/18px 18px no-repeat"></span>{{ m.doc.title }}
@@ -175,7 +179,7 @@ a:hover{color:var(--blue-h)}
                       <span style="font-size:13px;color:var(--muted)">{{ m.doc.note }}</span>
                       <sc-if value="{{ m.docOpen }}" hint-placeholder-val="{{ true }}">
                         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)">
-                          <button onClick="{{ m.onReview }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Revisar</button>
+                          <button onClick="{{ m.onReview }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro);--hov-bg:color-mix(in oklab, var(--ice-2), var(--ink) 5%);--hov-fg:color-mix(in oklab, var(--ink) 55%, var(--muted))" style-hover="background:var(--hov-bg);color:var(--hov-fg)" style-active="transform:scale(.98)">Revisar</button>
                           <button onClick="{{ m.onCreate }}" style="height:42px;padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:4px" style-hover="color:var(--blue-h)">{{ m.doc.create }}<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></button>
                         </div>
                       </sc-if>
@@ -187,12 +191,13 @@ a:hover{color:var(--blue-h)}
                   <sc-if value="{{ m.hasSources }}" hint-placeholder-val="{{ false }}">
                     <span style="font-size:13px;color:var(--muted)">{{ m.sources }}</span>
                   </sc-if>
-                  <!-- feedback da resposta: copiar, útil e não útil (o polegar escolhido fica cheio) -->
+                  <!-- feedback da resposta: copiar, útil, não útil (o polegar escolhido fica cheio) e tentar novamente (refaz a resposta) -->
                   <sc-if value="{{ m.showFb }}" hint-placeholder-val="{{ false }}">
                     <div role="group" aria-label="Avaliar resposta" style="display:flex;align-items:center;gap:2px;margin:-8px 0 0 -9px">
                       <button type="button" onClick="{{ m.fbCopiar.onClick }}" aria-label="{{ m.fbCopiar.label }}" title="{{ m.fbCopiar.label }}" aria-pressed="{{ m.fbCopiar.on }}" style="width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:{{ m.fbCopiar.cor }};cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--ice-2);color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;background:currentColor;-webkit-mask:url({{ m.fbCopiar.ic }}) center/18px 18px no-repeat;mask:url({{ m.fbCopiar.ic }}) center/18px 18px no-repeat"></span></button>
                       <button type="button" onClick="{{ m.fbUp.onClick }}" aria-label="{{ m.fbUp.label }}" title="{{ m.fbUp.label }}" aria-pressed="{{ m.fbUp.on }}" style="width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:{{ m.fbUp.cor }};cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--ice-2);color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;background:currentColor;-webkit-mask:url({{ m.fbUp.ic }}) center/18px 18px no-repeat;mask:url({{ m.fbUp.ic }}) center/18px 18px no-repeat"></span></button>
                       <button type="button" onClick="{{ m.fbDown.onClick }}" aria-label="{{ m.fbDown.label }}" title="{{ m.fbDown.label }}" aria-pressed="{{ m.fbDown.on }}" style="width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:{{ m.fbDown.cor }};cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--ice-2);color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;background:currentColor;-webkit-mask:url({{ m.fbDown.ic }}) center/18px 18px no-repeat;mask:url({{ m.fbDown.ic }}) center/18px 18px no-repeat"></span></button>
+                      <button type="button" onClick="{{ m.fbRetry.onClick }}" aria-label="Tentar novamente" title="Tentar novamente" style="width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;transition:background .16s,color .16s" style-hover="background:var(--ice-2);color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/rotate-ccw.svg) center/18px 18px no-repeat;mask:url(icones/rotate-ccw.svg) center/18px 18px no-repeat"></span></button>
                     </div>
                   </sc-if>
                 </article>
@@ -234,18 +239,18 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-if>
 
-            <form data-ia-vidro="" onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:4px;border-radius:var(--r-card);border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
-              <button type="button" onClick="{{ openMention }}" aria-label="Mencionar paciente" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">@</button>
-              <button type="button" onClick="{{ openPalette }}" aria-label="Comandos" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">/</button>
+            <form data-ia-vidro="" onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:4px;border-radius:16px;border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
+              <button type="button" onClick="{{ openMention }}" aria-label="Mencionar paciente" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">@</button>
+              <button type="button" onClick="{{ openPalette }}" aria-label="Comandos" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">/</button>
               <input enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ phCaixa }}" style="flex:1;min-width:0;height:40px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
-              <button type="submit" aria-label="Enviar" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
+              <button type="submit" aria-label="Enviar" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
                 <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/arrow-up.svg) center/20px 20px no-repeat;mask:url(icones/arrow-up.svg) center/20px 20px no-repeat"></span>
               </button>
             </form>
             <!-- sugestões abaixo da caixa: um toque põe o comando na caixa; numa linha, rolando de lado se não couber -->
             <div style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 {{ sugMargem }};padding:0 {{ sugRespiro }}">
               <sc-for list="{{ sugestoes }}" as="sg" hint-placeholder-count="5">
-                <button type="button" data-ia-vidro="" data-ia-sug="" onClick="{{ sg.onClick }}" style="flex:none;height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 18px 0 14px;border:0;border-radius:var(--r-pill);color:var(--text);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:{{ sg.mask }};mask:{{ sg.mask }}"></span>{{ sg.label }}</button>
+                <button type="button" data-ia-vidro="" data-ia-sug="" onClick="{{ sg.onClick }}" style="flex:none;height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 18px 0 14px;border:0;border-radius:12px;color:var(--text);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:{{ sg.mask }};mask:{{ sg.mask }}"></span>{{ sg.label }}</button>
               </sc-for>
             </div>
           </div>
@@ -379,6 +384,18 @@ class Component extends DCLogic {
     this.setState({ typing: { text: '' } });
     this.stopType = this.m.typeText(ans.text, t => this.setState({ typing: { text: t } }), 70, finish);
   }
+  // tentar novamente: a resposta (e o que veio depois dela) sai e é digitada de novo
+  retry(idx) {
+    if (this.state.typing) return;
+    const msg = this.state.msgs[idx];
+    if (!msg || msg.role !== 'ai') return;
+    this.setState(s => ({ msgs: s.msgs.slice(0, idx) }));
+    this.pending = { ...msg, id: Date.now() };
+    const finish = () => { const m = this.pending; this.pending = null; if (m) this.setState(s => ({ typing: null, msgs: s.msgs.concat([m]) })); };
+    if (!this.m || this.props.reduceMotion || this.m.prefersReduced()) return finish();
+    this.setState({ typing: { text: '' } });
+    this.stopType = this.m.typeText(msg.text, t => this.setState({ typing: { text: t } }), 70, finish);
+  }
   insert(token) {
     const d = this.state.draft;
     const trigger = token[0];
@@ -467,7 +484,8 @@ class Component extends DCLogic {
               fbCopiar: { label: cop ? 'Copiado' : 'Copiar resposta', on: 'false', cor: cop ? 'var(--ok-text)' : 'var(--muted)', ic: cop ? 'icones/check.svg' : 'icones/copy.svg',
                 onClick: () => { try { navigator.clipboard && navigator.clipboard.writeText(m.text); } catch (e) {} clearTimeout(this.copT); this.setState({ copiado: k }); this.copT = setTimeout(() => this.setState({ copiado: null }), 1600); } },
               fbUp: { label: 'Resposta útil', on: v === 'up' ? 'true' : 'false', cor: v === 'up' ? 'var(--blue)' : 'var(--muted)', ic: v === 'up' ? 'icones/preenchido/thumbs-up.svg' : 'icones/thumbs-up.svg', onClick: () => set('up') },
-              fbDown: { label: 'Resposta não útil', on: v === 'down' ? 'true' : 'false', cor: v === 'down' ? 'var(--ink)' : 'var(--muted)', ic: v === 'down' ? 'icones/preenchido/thumbs-down.svg' : 'icones/thumbs-down.svg', onClick: () => set('down') }
+              fbDown: { label: 'Resposta não útil', on: v === 'down' ? 'true' : 'false', cor: v === 'down' ? 'var(--ink)' : 'var(--muted)', ic: v === 'down' ? 'icones/preenchido/thumbs-down.svg' : 'icones/thumbs-down.svg', onClick: () => set('down') },
+              fbRetry: { onClick: () => this.retry(m.key) }
             };
           })()
         };

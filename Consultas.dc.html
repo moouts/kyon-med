@@ -126,7 +126,7 @@ class Component extends DCLogic {
         { label: 'Tipo', w: '112px', hideMobile: true, hideBelow: 1240, align: 'center' },
         { label: 'Convênio', w: 'minmax(140px,.9fr)', hideBelow: 860, align: 'center' },
         { label: 'Valor', w: '96px', align: 'center' },
-        { label: 'Estado', w: '156px', badge: true }
+        { label: 'Estado', w: '156px', badge: true, align: 'right' }
       ],
       rows: ROWS.map(([dt, pac, med, crm, esp, tipo, conv, val, st]) => ({ cells: [dt, pac, { text: med, sub: crm, foto: AV_MED[med.split(' ')[1]][0], fotoBg: AV_MED[med.split(' ')[1]][1], fotoFg: AV_MED[med.split(' ')[1]][2] }, esp, { text: tipo, chips: [tipo === 'Online' ? { text: 'Online', ic: 'video', bg: 'var(--new-bg)', fg: 'var(--blue-h)' } : { text: tipo, ic: 'armchair', bg: 'color-mix(in srgb, var(--ink) 6%, transparent)', fg: 'var(--ink)' }] }, { text: conv, chips: [{ text: conv, ic: conv === 'Particular' ? 'carteira' : 'building-2', bg: 'color-mix(in srgb, var(--ink) 6%, transparent)', fg: 'var(--ink)' }] }, val, { text: st, badge: true, tone: ST[st] }], menu: true, href: 'Ficha do Paciente.dc.html' })),
       empty: { title: 'Nenhuma consulta marcada ainda', text: 'Abra a agenda para liberar os primeiros horários. As consultas marcadas por ali, pelo WhatsApp ou pelo agendamento online aparecem nesta lista.', cta: 'Abrir agenda' },

@@ -48,6 +48,15 @@ a:hover{color:var(--blue-h)}
 </style>
 <link rel="stylesheet" href="css/app-base.css"></link>
 <link rel="stylesheet" href="css/app-responsive.css"></link>
+<style>
+/* Próxima consulta: o vidro da barra lateral e da barra de abas (fio claro por dentro, sombra suave, sem contorno cinza) */
+[data-pac-vidro]{background:var(--vidro-solido);box-shadow:var(--vidro-fio),var(--vidro-sombra)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  [data-pac-vidro]{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+}
+/* badge cinza (Particular) na linha com hover ou selecionada: um pouco mais escuro que a linha, nunca some */
+[data-pac-row]:hover [data-plano-cinza="1"],[data-pac-row][data-sel="1"] [data-plano-cinza="1"]{background:color-mix(in oklab, var(--ice), var(--ice-2) 45%)!important}
+</style>
 </helmet>
 <div ref="{{ rootRef }}" style="min-height:100svh;display:flex;background:var(--ice)">
   <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
@@ -96,17 +105,20 @@ a:hover{color:var(--blue-h)}
       <div style="display:grid;grid-template-columns:{{ layoutCols }};gap:var(--s5);align-items:start">
         <div style="min-width:0;display:flex;flex-direction:column;gap:var(--s3)">
           <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-            <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-              <div style="display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
-                <span>Paciente</span><span style="text-align:center">Idade</span><span style="text-align:center">Convênio</span><span style="text-align:center">Última consulta</span><span>Próxima</span>
+            <!-- uma grade só (linhas em subgrid): colunas no tamanho do conteúdo e folgas iguais entre elas, como no Molde Lista -->
+            <div data-rv=".06" style="display:grid;grid-template-columns:{{ cols }};background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+              <div style="grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;height:48px;font-size:13px;font-weight:500;color:var(--muted)">
+                <span style="grid-column:2">Paciente</span><span style="grid-column:4;text-align:center">Idade</span><span style="grid-column:6;text-align:center">Convênio</span><span style="grid-column:8;text-align:center">Última consulta</span><span style="grid-column:10;text-align:right">Próxima</span>
               </div>
               <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
-                <button data-pac-row="{{ r.idx }}" onClick="{{ r.onClick }}" style="width:100%;display:grid;grid-template-columns:{{ cols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border:0;border-top:1px solid var(--line);background:{{ r.bg }};font-size:15px;color:var(--text);text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--hover-linha)">
-                  <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ r.cpf }}</span></span>
-                  <span style="text-align:center;font-variant-numeric:tabular-nums">{{ r.age }}</span>
-                  <span style="text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.plan }}</span>
-                  <span style="text-align:center;font-variant-numeric:tabular-nums;color:{{ r.lastFg }}">{{ r.last }}</span>
-                  <span style="font-variant-numeric:tabular-nums;color:{{ r.nextFg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.next }}</span>
+                <button data-pac-row="{{ r.idx }}" data-sel="{{ r.sel }}" onClick="{{ r.onClick }}" style="grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:64px;padding:var(--s2) 0;border:0;border-top:1px solid var(--line);background:{{ r.bg }};font-size:15px;color:var(--text);text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--hover-linha)">
+                  <!-- foto do paciente em bolinha antes do nome (sem fotos no protótipo: iniciais) -->
+                  <span style="grid-column:2;display:flex;align-items:center;gap:var(--s3);min-width:0"><span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;background:{{ r.avBg }};color:{{ r.avFg }};display:grid;place-items:center;font-size:14px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ r.ini }}</span><span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ r.cpf }}</span></span></span>
+                  <span style="grid-column:4;text-align:center;font-variant-numeric:tabular-nums">{{ r.age }}</span>
+                  <!-- convênio em badge azul com escudo, particular em badge cinza com carteira (como nos cards do celular) -->
+                  <span style="grid-column:6;display:flex;justify-content:center;min-width:0"><span data-plano-cinza="{{ r.planCinza }}" style="--bi:url(icones/preenchido/{{ r.planIc }}.svg?v=2);display:inline-flex;align-items:center;gap:6px;max-width:100%;height:26px;padding:0 var(--s3) 0 10px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ r.planBg }};color:{{ r.planFg }};transition:background .16s" style-before="content:'';width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis">{{ r.plan }}</span></span></span>
+                  <span style="grid-column:8;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;color:{{ r.lastFg }}">{{ r.last }}</span>
+                  <span style="grid-column:10;text-align:right;font-variant-numeric:tabular-nums;color:{{ r.nextFg }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.next }}</span>
                 </button>
               </sc-for>
             </div>
@@ -153,10 +165,17 @@ a:hover{color:var(--blue-h)}
                 </sc-for>
               </div>
             </div>
-            <div style="margin:0 var(--s6);padding:var(--s5);background:var(--ice);border-radius:var(--r-fr);display:flex;flex-direction:column;gap:var(--s1)">
-              <span style="font-size:13px;color:var(--muted)">Próxima consulta</span>
-              <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums">{{ p.next }}</span>
-              <span style="font-size:15px;color:var(--text)">{{ p.nextWho }}</span>
+            <div data-pac-vidro="" style="margin:0 var(--s6);padding:var(--s5);border-radius:var(--r-fr);display:flex;align-items:center;gap:var(--s3)">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s1)">
+                <span style="font-size:13px;color:var(--muted)">Próxima consulta</span>
+                <span style="font-size:24px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums">{{ p.next }}</span>
+                <span style="font-size:15px;color:var(--text)">{{ p.nextWho }}</span>
+              </div>
+              <!-- bolinha do médico primeiro, sobrepondo de leve a do paciente (como na Sala de Espera); sem médico marcado, só a do paciente -->
+              <span aria-hidden="true" style="display:flex;flex:none;align-self:flex-start">
+                <sc-if value="{{ p.temDoc }}" hint-placeholder-val="{{ true }}"><span title="{{ p.docNome }}" style="position:relative;z-index:1;width:40px;height:40px;flex:none;border-radius:50%;background:{{ p.docBg }};color:{{ p.docFg }};box-shadow:0 0 0 2px var(--surface);display:grid;place-items:center;font-size:14px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ p.docIni }}</span></sc-if>
+                <span title="{{ p.name }}" style="width:40px;height:40px;flex:none;margin-left:{{ p.avSobre }};border-radius:50%;background:{{ p.avBg }};color:{{ p.avFg }};display:grid;place-items:center;font-size:14px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ p.ini }}</span>
+              </span>
             </div>
             <div style="padding:var(--s5) var(--s6);display:flex;flex-direction:column;gap:var(--s3)">
               <sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="4">
@@ -169,14 +188,15 @@ a:hover{color:var(--blue-h)}
             <div style="padding:var(--s4) var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s3)">
               <span style="font-size:14px;font-weight:500;color:var(--muted)">Últimos registros</span>
               <sc-for list="{{ p.events }}" as="e" hint-placeholder-count="3">
-                <div style="display:flex;flex-direction:column;line-height:1.4">
+                <div style="display:flex;flex-direction:column;gap:4px;line-height:1.4">
                   <span style="font-size:15px;color:var(--ink)">{{ e.title }}</span>
-                  <span style="font-size:13px;color:var(--muted)">{{ e.meta }}</span>
+                  <!-- data e, no lugar do "·", um badge: tipo de registro em cinza com ícone cheio, médico na tinta dele e sem ícone -->
+                  <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s2);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums">{{ e.data }}<sc-if value="{{ e.temBdg }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 var(--s2) 0 {{ e.bPl }};border-radius:var(--r-sm);font-size:13px;font-weight:600;line-height:1;white-space:nowrap;background:{{ e.bBg }};color:{{ e.bFg }}"><sc-if value="{{ e.temIc }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url({{ e.ic }}) center/14px 14px no-repeat;mask:url({{ e.ic }}) center/14px 14px no-repeat"></span></sc-if>{{ e.bTxt }}</span></sc-if></span>
                 </div>
               </sc-for>
             </div>
             <div style="padding:var(--s4) var(--s6) var(--s6);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--s2)">
-              <a href="Prontuário.dc.html" style="display:inline-flex;align-items:center;height:42px;padding:0 var(--s5);border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)">Abrir prontuário</a>
+              <a href="Prontuário.dc.html" style="display:inline-flex;align-items:center;height:42px;padding:0 var(--s5);border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)">Abrir prontuário</a>
               <a href="Agenda.dc.html" style="display:inline-flex;align-items:center;height:42px;padding:0 var(--s5);border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)">Agendar</a>
               <a href="CRM WhatsApp.dc.html" aria-label="Conversar no WhatsApp" style="width:42px;height:42px;display:grid;place-items:center;border-radius:var(--r-pill);background:var(--ice);transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
                 <span style="width:18px;height:18px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/18px 18px no-repeat;mask:url(icones/whatsapp.png) center/18px 18px no-repeat"></span>
@@ -195,6 +215,8 @@ const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n +
 const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
 const AV = [['var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'], ['var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'], ['var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], ['var(--tinta-laranja-bg)', 'var(--tinta-laranja-fg)'], ['var(--tinta-rosa-bg)', 'var(--tinta-rosa-fg)'], ['var(--tinta-ceu-bg)', 'var(--tinta-ceu-fg)']];
 const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
+// bolinha do médico: a mesma tinta fixa por médico da Sala de Espera
+const AVATAR_MED = { helena: ['HP', 'var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'], paulo: ['PA', 'var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'], camila: ['CR', 'var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], ricardo: ['RT', 'var(--tinta-laranja-bg)', 'var(--tinta-laranja-fg)'] };
 const P = [
   { name: 'Antônio Carlos Ribeiro', cpf: '***.482.117-**', age: 62, sex: 'Masculino', plan: 'Unimed Nacional', last: '11/11/2026', next: 'Hoje, 09:15', nextWho: 'Retorno · Dra. Helena Prado', tags: [['Alergia a dipirona','off'],['Hipertenso','warn']], phone: '+55 11 98123-4410', email: 'antonio.ribeiro@uol.com.br', birth: '03/04/1964', events: [['Ecocardiograma transtorácico','11/11/2026 · exame'],['Holter 24 horas','11/11/2026 · exame'],['Primeira consulta','14/10/2026 · Dra. Helena Prado']], f: ['hoje'] },
   { name: 'Ana Beatriz Lopes', cpf: '***.019.554-**', age: 39, sex: 'Feminino', plan: 'Particular', last: 'Hoje', next: 'Nenhuma', nextWho: 'Sem retorno marcado', tags: [], phone: '+55 11 99402-1187', email: 'anabia.lopes@gmail.com', birth: '21/11/1986', events: [['Primeira consulta','20/11/2026 · Dra. Helena Prado']], f: ['aniversario'] },
@@ -312,16 +334,17 @@ class Component extends DCLogic {
       fRow: isMobile ? 'flex:0 0 calc(100% + 40px);min-width:0;display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'flex:0 1 auto;display:flex;flex-wrap:wrap;gap:var(--s2)',
       filters: (isMobile ? [0, 1, 2] : [1]).flatMap(c => FILTERS.map(f => [c, ...f])).map(([c, k, label, icon]) => ({ label, on: String(k === filter), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1', mask: 'url(' + kyonIcone(icon) + ') center/' + (isMobile ? '21px 21px' : '18px 18px') + ' no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
       layoutCols: docked ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
-      cols: 'minmax(0,1.8fr) 56px minmax(0,1.1fr) 132px minmax(0,1.2fr)',
+      // borda de 24px, cinco colunas no tamanho do conteúdo, folgas iguais de 1fr (no mínimo 16px) entre elas, borda de 24px
+      cols: 'var(--s6) minmax(0,max-content) minmax(var(--s4),1fr) max-content minmax(var(--s4),1fr) minmax(0,max-content) minmax(var(--s4),1fr) max-content minmax(var(--s4),1fr) minmax(0,max-content) var(--s6)',
       rows: list.map(({ p, i }) => {
         const on = i === curI && (docked || open);
         return {
           ini: iniciais(p.name), avBg: corAvatar(p.name)[0], avFg: corAvatar(p.name)[1],
-          planIc: p.plan === 'Particular' ? 'carteira' : 'shield-check', planBg: p.plan === 'Particular' ? 'var(--ice)' : 'var(--new-bg)', planFg: p.plan === 'Particular' ? 'var(--text)' : 'var(--blue-h)',
+          planIc: p.plan === 'Particular' ? 'carteira' : 'shield-check', planBg: p.plan === 'Particular' ? 'var(--ice)' : 'var(--new-bg)', planFg: p.plan === 'Particular' ? 'var(--text)' : 'var(--blue-h)', planCinza: p.plan === 'Particular' ? '1' : '0',
           idx: String(i), name: p.name, cpf: p.cpf, age: String(p.age), plan: p.plan, last: p.last, next: p.next,
           lastFg: p.f.includes('sumido') ? 'var(--warn)' : 'var(--text)',
           nextFg: p.next.startsWith('Hoje') ? 'var(--blue-h)' : p.next === 'Nenhuma' ? 'var(--muted)' : p.next === 'A confirmar' ? 'var(--warn)' : 'var(--text)',
-          bg: on ? 'var(--ice)' : 'var(--surface)', ring: on ? 'inset 0 0 0 2px var(--blue)' : 'none',
+          bg: on ? 'var(--ice)' : 'var(--surface)', sel: on ? '1' : '0', ring: on ? 'inset 0 0 0 2px var(--blue)' : 'none',
           onClick: () => this.setState({ sel: i, open: true })
         };
       }),
@@ -333,8 +356,16 @@ class Component extends DCLogic {
         name: cur.name, meta: `${cur.age} anos, ${cur.sex.toLowerCase()} · ${cur.plan}`,
         tags: cur.tags.map(([label, k]) => ({ label, bg: TAG[k][0], fg: TAG[k][1] })),
         next: cur.next, nextWho: cur.nextWho,
+        ini: iniciais(cur.name), avBg: corAvatar(cur.name)[0], avFg: corAvatar(cur.name)[1],
+        ...(() => { const m = /Dra?\. (\S+)/.exec(cur.nextWho), d = m && AVATAR_MED[m[1].toLowerCase()]; return d ? { temDoc: true, docNome: m[0] + ' ' + (cur.nextWho.split(m[0])[1] || '').trim(), docIni: d[0], docBg: d[1], docFg: d[2], avSobre: '-10px' } : { temDoc: false, avSobre: '0' }; })(),
         facts: [['Telefone', cur.phone], ['E-mail', cur.email], ['Nascimento', cur.birth], ['Última consulta', cur.last]].map(([k, v]) => ({ k, v })),
-        events: cur.events.map(([title, meta]) => ({ title, meta }))
+        events: cur.events.map(([title, meta]) => {
+          const [data, rest] = meta.split(' · '), m = rest && /^Dra?\. (\S+)/.exec(rest), d = m && AVATAR_MED[m[1].toLowerCase()];
+          if (!rest) return { title, data, temBdg: false };
+          if (d) return { title, data, temBdg: true, temIc: false, bTxt: rest, bBg: d[1], bFg: d[2], bPl: 'var(--s2)' };
+          const ic = /exame/i.test(rest) ? 'flask-conical' : /receita|prescri/i.test(rest) ? 'pill' : 'file-text';
+          return { title, data, temBdg: true, temIc: true, ic: 'icones/preenchido/' + ic + '.svg?v=2', bTxt: rest.charAt(0).toUpperCase() + rest.slice(1), bBg: 'var(--ice)', bFg: 'var(--muted)', bPl: '7px' };
+        })
       }
     };
   }

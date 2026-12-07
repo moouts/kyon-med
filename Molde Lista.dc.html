@@ -194,19 +194,20 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ showTable }}" hint-placeholder-val="{{ true }}">
-        <div data-rv="" role="table" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0 var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-          <div role="row" style="display:grid;grid-template-columns:{{ gridCols }};gap:var(--s4);align-items:center;min-height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
-            <sc-if value="{{ selectable }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
-            <sc-for list="{{ heads }}" as="h" hint-placeholder-count="5"><span role="columnheader" style="text-align:{{ h.align }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.label }}</span></sc-for>
-            <sc-if value="{{ hasActionCol }}" hint-placeholder-val="{{ false }}"><span></span></sc-if>
+        <!-- uma grade só para a tabela (linhas em subgrid): as colunas medem o conteúdo de todas as linhas e as folgas entre elas são iguais (trilhos de 1fr entre colunas) -->
+        <div data-rv="" role="table" style="display:grid;grid-template-columns:{{ gridCols }};background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0 var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+          <div role="row" style="grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:48px;padding:0;font-size:13px;font-weight:500;color:var(--muted)">
+            <sc-if value="{{ selectable }}" hint-placeholder-val="{{ false }}"><span style="grid-column:2"></span></sc-if>
+            <sc-for list="{{ heads }}" as="h" hint-placeholder-count="5"><span role="columnheader" style="grid-column:{{ h.gc }};text-align:{{ h.align }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.label }}</span></sc-for>
+            <sc-if value="{{ hasActionCol }}" hint-placeholder-val="{{ false }}"><span style="grid-column:-3 / -2"></span></sc-if>
           </div>
           <sc-for list="{{ rowsV }}" as="r" hint-placeholder-count="6">
-            <div role="row" onClick="{{ r.onRow }}" style="cursor:{{ r.cursor }};display:grid;grid-template-columns:{{ gridCols }};gap:var(--s4);align-items:center;min-height:{{ rowH }};padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;background:{{ r.bg }};transition:background .16s;--hov:{{ r.hover }}" style-hover="background:var(--hov)">
+            <div role="row" onClick="{{ r.onRow }}" style="cursor:{{ r.cursor }};grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:{{ rowH }};padding:var(--s2) 0;border-top:1px solid var(--line);font-size:15px;background:{{ r.bg }};transition:background .16s;--hov:{{ r.hover }}" style-hover="background:var(--hov)">
               <sc-if value="{{ selectable }}" hint-placeholder-val="{{ false }}">
-                <button onClick="{{ r.toggle }}" role="checkbox" aria-checked="{{ r.sel }}" aria-label="Selecionar linha" style="width:24px;height:24px;border-radius:var(--r-sm);border:1.5px solid {{ r.boxBorder }};background:{{ r.boxBg }};display:grid;place-items:center;cursor:pointer;padding:0"><span style="width:14px;height:14px;background:var(--on-accent,#FFFFFF);opacity:{{ r.checkOp }};-webkit-mask:url(icones/check.svg) center/14px 14px no-repeat;mask:url(icones/check.svg) center/14px 14px no-repeat"></span></button>
+                <button onClick="{{ r.toggle }}" role="checkbox" aria-checked="{{ r.sel }}" aria-label="Selecionar linha" style="grid-column:2;width:24px;height:24px;border-radius:var(--r-sm);border:1.5px solid {{ r.boxBorder }};background:{{ r.boxBg }};display:grid;place-items:center;cursor:pointer;padding:0"><span style="width:14px;height:14px;background:var(--on-accent,#FFFFFF);opacity:{{ r.checkOp }};-webkit-mask:url(icones/check.svg) center/14px 14px no-repeat;mask:url(icones/check.svg) center/14px 14px no-repeat"></span></button>
               </sc-if>
               <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="5">
-                <span role="cell" style="min-width:0;display:flex;flex-direction:{{ c.dir }};align-items:{{ c.items }};justify-content:{{ c.jc }};gap:{{ c.gap }};line-height:1.3;text-align:{{ c.align }}">
+                <span role="cell" style="grid-column:{{ c.gc }};min-width:0;display:flex;flex-direction:{{ c.dir }};align-items:{{ c.items }};justify-content:{{ c.jc }};gap:{{ c.gap }};line-height:1.3;text-align:{{ c.align }}">
                   <sc-if value="{{ c.hasFoto }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:relative;width:36px;height:36px;flex:none;border-radius:50%;background:{{ c.fotoBg }};color:{{ c.fotoFg }};display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1">{{ c.fotoIni }}<sc-if value="{{ c.fotoIc }}" hint-placeholder-val="{{ true }}"><span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/user-round.svg) center/18px 18px no-repeat;mask:url(icones/user-round.svg) center/18px 18px no-repeat"></span></sc-if><sc-if value="{{ c.fotoWa }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;right:-4px;bottom:-4px;width:19px;height:19px;border-radius:50%;background:var(--surface);display:grid;place-items:center"><span style="width:14px;height:14px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/14px 14px no-repeat;mask:url(icones/whatsapp.png) center/14px 14px no-repeat"></span></span></sc-if></span></sc-if>
                   <sc-if value="{{ c.isBadge }}" hint-placeholder-val="{{ false }}"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:26px;padding:2px var(--s3) 2px var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap;background:{{ c.bg }};color:{{ c.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ c.text }}</span></sc-if>
                   <sc-if value="{{ c.hasChips }}" hint-placeholder-val="{{ false }}"><span style="display:flex;flex-wrap:wrap;gap:6px;min-width:0"><sc-for list="{{ c.chips }}" as="ch" hint-placeholder-count="2"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 7px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ ch.bg }};color:{{ ch.fg }}"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ ch.mask }};mask:{{ ch.mask }}"></span>{{ ch.text }}</span></sc-for></span></sc-if><sc-if value="{{ c.hasNum }}" hint-placeholder-val="{{ false }}"><span style="width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;background:{{ c.numBg }};color:{{ c.numFg }}">{{ c.num }}</span></sc-if><sc-if value="{{ c.isText }}" hint-placeholder-val="{{ true }}"><span style="min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:{{ c.txtAl }}">
@@ -216,7 +217,7 @@ a:hover{color:var(--blue-h)}
                 </span>
               </sc-for>
               <sc-if value="{{ hasActionCol }}" hint-placeholder-val="{{ false }}">
-                <span style="display:flex;justify-content:flex-end;gap:var(--s2)">
+                <span style="grid-column:-3 / -2;display:flex;justify-content:flex-end;gap:var(--s2)">
                   <sc-if value="{{ r.hasAction }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.onAction }}" data-tour="{{ r.tour }}" style="min-height:42px;padding:var(--s2) var(--s5);border:0;border-radius:var(--r-pill);background:{{ r.actBg }};color:{{ r.actFg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s;--hov:{{ r.actHover }}" style-hover="background:var(--hov)">{{ r.action }}</button></sc-if>
                   <sc-if value="{{ r.hasMenu }}" hint-placeholder-val="{{ false }}"><button aria-label="Mais ações" style="width:42px;height:42px;border:0;border-radius:var(--r-pill);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text);--fo:0;transition:background .16s" style-hover="background:var(--ice);--fo:1"><span style="position:relative;width:18px;height:18px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--fo,0));transition:opacity .16s;-webkit-mask:url(icones/ellipsis.svg) center/18px 18px no-repeat;mask:url(icones/ellipsis.svg) center/18px 18px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--fo,0);transition:opacity .16s;-webkit-mask:url(icones/preenchido/ellipsis.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/ellipsis.svg?v=2) center/18px 18px no-repeat"></span></span></button></sc-if>
                 </span>
@@ -385,7 +386,7 @@ class Component extends DCLogic {
       // com foto, nome e linha de baixo alinhados à esquerda entre si, ao lado da bolinha
       txtAl: c.foto || c.num != null ? 'flex-start' : 'inherit',
       // centrada, a bolinha com o texto ao lado fica no meio da coluna
-      jc: (c.foto || c.num != null) && align === 'center' ? 'center' : 'normal',
+      jc: (c.foto || c.num != null) && align === 'center' ? 'center' : (c.foto || c.num != null) && align === 'right' ? 'flex-end' : 'normal',
       align, items: c.foto || c.num != null ? 'center' : align === 'right' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start'
     };
   }
@@ -464,7 +465,13 @@ class Component extends DCLogic {
     const longest = allRows.reduce((m, r) => Math.max(m, r.action ? String(r.action).length : 0), 0);
     const anyMenu = allRows.some(r => r.menu);
     const actW = p.actionW && p.actionW !== 'auto' ? p.actionW : ((longest ? Math.ceil(longest * 8.6 + 40) : 0) + (anyMenu ? (longest ? 50 : 42) : 0)) + 'px';
-    const grid = [selectable ? '32px' : null].concat(vis.map(j => cols[j].w || 'minmax(0,1fr)')).concat(hasActionCol ? [actW] : []).filter(Boolean).join(' ');
+    // trilhos: borda de 24px, seleção (32px + 16px), colunas no tamanho do conteúdo com trilhos iguais de 1fr (no mínimo 16px) entre elas, 16px + ações, borda de 24px.
+    // A largura w da tela vira só o mínimo da coluna (o px do minmax); a coluna cresce até o conteúdo e a sobra vai para as folgas, que ficam iguais.
+    const minDe = w => { const m = /^minmax\(\s*(\d+px)/.exec(w || ''); return m ? m[1] : '0'; };
+    const grid = ['var(--s6)'].concat(selectable ? ['32px', 'var(--s4)'] : []).concat(vis.flatMap((j, k) => (k ? ['minmax(var(--s4),1fr)'] : []).concat('minmax(' + minDe(cols[j].w) + ',max-content)'))).concat(hasActionCol ? ['var(--s4)', actW] : []).concat('var(--s6)').join(' ');
+    const gcBase = selectable ? 4 : 2;
+    // alinhamento igual em todas as tabelas: primeira coluna à esquerda, as do meio centradas, a última à direita (cabeçalho e conteúdo juntos)
+    const posAl = k => k === 0 ? 'left' : k === vis.length - 1 ? 'right' : 'center';
     return {
       rootRef: this.rootRef,
       title: p.title || '', sub: p.sub || '', hasSubText: !!p.sub, hasTitle: !!p.title,
@@ -535,7 +542,7 @@ class Component extends DCLogic {
       clearSel: () => this.setState({ sel: {} }),
       showTable: layout === 'table' && !narrow && st !== 'semresultado' && !localEmpty, showList: layout === 'table' && narrow && st !== 'semresultado' && !localEmpty, showCards: layout === 'cards' && st !== 'semresultado' && !localEmpty,
       selectable, hasActionCol, gridCols: grid, rowH: p.dense ? '52px' : '60px',
-      heads: vis.map(j => ({ label: cols[j].label, align: cols[j].align || 'left' })),
+      heads: vis.map((j, k) => ({ label: cols[j].label, align: posAl(k), gc: String(gcBase + 2 * k) })),
       rowsV: pageRows.map((r, ri) => {
         const i = rowIdx[ri];
         const cells = r.cells || [];
@@ -545,7 +552,7 @@ class Component extends DCLogic {
         const btone = bc && TONE[bc.tone || 'neutral'];
         const act = r.actionTone === 'primary' ? ['var(--blue)', 'var(--on-accent,#FFFFFF)', 'var(--blue-h)'] : ['var(--ice)', 'var(--ink)', 'var(--ice-2)'];
         return {
-          cells: vis.map(j => this.cell(cells[j], cols[j] || {})),
+          cells: vis.map((j, k) => ({ ...this.cell(cells[j], { ...(cols[j] || {}), align: posAl(k) }), gc: String(gcBase + 2 * k) })),
           bg: on ? 'var(--ice)' : 'transparent', hover: 'var(--hover-linha)', cardBg: 'var(--surface)',
           sel: on, boxBg: on ? 'var(--blue)' : 'var(--surface)', boxBorder: on ? 'var(--blue)' : 'var(--hair)', checkOp: on ? 1 : 0,
           toggle: e => { e && e.stopPropagation && e.stopPropagation(); this.setState(s => ({ sel: { ...s.sel, [i]: !s.sel[i] } })); },
