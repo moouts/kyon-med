@@ -124,7 +124,7 @@ a:hover{color:var(--blue-h)}
               <div data-pop="" style="display:grid;grid-template-columns:{{ txCols }};gap:var(--s4);align-items:center;min-height:64px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;color:var(--text);transition:background .16s" style-hover="background:var(--ice)">
                 <span style="font-variant-numeric:tabular-nums;color:var(--muted)">{{ t.date }}</span>
                 <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.patient }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.desc }}</span></span>
-                <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.method }}</span>
+                <span style="min-width:0;display:flex;align-items:center;gap:var(--s2)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:var(--blue);-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.method }}</span></span>
                 <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ t.state }}</span></span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap">{{ t.gross }}</span>
                 <span style="text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)">{{ t.fee }}</span>
@@ -138,8 +138,8 @@ a:hover{color:var(--blue-h)}
             <sc-for list="{{ txs }}" as="t" hint-placeholder-count="6">
               <div data-pop="" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)"><span style="font-size:17px;font-weight:500;color:var(--ink)">{{ t.patient }}</span><span style="font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap">{{ t.net }}</span></div>
-                <span style="font-size:15px;color:var(--muted)">{{ t.method }} · {{ t.date }}</span>
-                <span><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ t.state }}</span></span>
+                <!-- forma (ícone azul) e data à esquerda, estado à direita, na mesma linha -->
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)"><span style="min-width:0;display:flex;align-items:center;gap:var(--s2);font-size:15px;color:var(--muted)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:var(--blue);-webkit-mask:{{ t.mask }};mask:{{ t.mask }}"></span><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.method }} · {{ t.date }}</span></span><span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ t.bg }};color:{{ t.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ t.state }}</span></div>
               </div>
             </sc-for>
           </div>
@@ -272,7 +272,7 @@ class Component extends DCLogic {
         // taxa arredondada em centavos uma vez; líquido = bruto − taxa arredondada
         const fee = Math.round((gross * pct + fix) * 100) / 100;
         const refunded = state === 'Estornado';
-        return { date, patient, desc, method, state, gross: brl(gross), fee: '− ' + brl(fee), net: brl(Math.round((gross - fee) * 100) / 100), strike: refunded ? 'line-through' : 'none', bg: ST[state][0], fg: ST[state][1] };
+        return { date, patient, desc, method, mask: ICF(method), state, gross: brl(gross), fee: '− ' + brl(fee), net: brl(Math.round((gross - fee) * 100) / 100), strike: refunded ? 'line-through' : 'none', bg: ST[state][0], fg: ST[state][1] };
       }),
       // celular: forma numa linha só (colunas de taxa e prazo mais estreitas, 14px)
       feeCols: isMobile ? 'minmax(0,1fr) 64px 52px' : 'minmax(0,1fr) 96px 88px', feeGap: isMobile ? 'var(--s3)' : 'var(--s4)', feePadX: isMobile ? 'var(--s5)' : 'var(--s6)', feeFs: isMobile ? '14px' : '15px', feeWs: isMobile ? 'nowrap' : 'normal',
