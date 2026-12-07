@@ -190,8 +190,8 @@ a:hover{color:var(--blue-h)}
           <sc-if value="{{ repLista }}" hint-placeholder-val="{{ false }}">
           <sc-for list="{{ repasse }}" as="r" hint-placeholder-count="4">
             <div style="display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4) var(--s6);border-top:1px solid var(--line)">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
-                <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</span></span>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)">
+                <span style="display:flex;align-items:center;gap:var(--s3);min-width:0"><span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ r.avBg }};color:{{ r.avFg }};display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1">{{ r.ini }}</span><span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</span></span></span>
                 <span style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.35;flex:none"><span style="font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.pay }}</span><span style="font-size:13px;color:var(--muted)">Repasse</span></span>
               </div>
               <span style="display:flex;flex-wrap:wrap;gap:6px"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--ice);color:var(--text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/users.svg) center/16px 16px no-repeat;mask:url(icones/users.svg) center/16px 16px no-repeat"></span>{{ r.count }} atend.</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--ice);color:var(--text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/wallet.svg) center/16px 16px no-repeat;mask:url(icones/wallet.svg) center/16px 16px no-repeat"></span>Bruto {{ r.gross }}</span></span>
@@ -204,7 +204,7 @@ a:hover{color:var(--blue-h)}
           </div>
           <sc-for list="{{ repasse }}" as="r" hint-placeholder-count="4">
             <div style="display:grid;grid-template-columns:minmax(0,1fr) 56px 108px 108px;gap:var(--s3);align-items:center;min-height:60px;padding:var(--s2) var(--s6);border-top:1px solid var(--line);font-size:15px;transition:background .16s" style-hover="background:var(--ice)">
-              <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</span></span>
+              <span style="display:flex;align-items:center;gap:var(--s3);min-width:0"><span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ r.avBg }};color:{{ r.avFg }};display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1">{{ r.ini }}</span><span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</span></span></span>
               <span style="text-align:right;font-variant-numeric:tabular-nums">{{ r.count }}</span>
               <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)">{{ r.gross }}</span>
               <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ r.pay }}</span>
@@ -258,6 +258,8 @@ const REP = {
   out: [['Dra. Helena Prado','Cardiologia · 60%',172,39100,.6],['Dr. Paulo Arantes','Clínica médica · 55%',171,27400,.55],['Dra. Camila Rocha','Endocrinologia · 60%',124,24900,.6],['Dr. Ricardo Tanaka','Ortopedia · 50%',126,29880,.5]]
 };
 const FILTERS = [['todos','Todos'],['aberto','Em aberto'],['pago','Pagos']];
+// foto do médico: sem fotos no protótipo, iniciais na tinta de cada um (as mesmas da Agenda e da Sala de Espera)
+const AVATAR_MED = { Helena: ['HP', '#E0E7FD', '#0042AD'], Paulo: ['PA', '#DCFCE7', '#15803D'], Camila: ['CR', '#EDE7FE', '#6D28D9'], Ricardo: ['RT', '#FFEDD5', '#C2410C'] };
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 class Component extends DCLogic {
@@ -379,7 +381,7 @@ class Component extends DCLogic {
       glosaGuias: G.reduce((s, g) => s + g[1], 0) + ' guias', glosaValor: brl(gTotal),
       repDate: nov ? 'Pagamento em 05/12' : 'Pago em 05/11',
       glosas: G.map(([reason, n, v], i) => ({ reason, guias: n + (n === 1 ? ' guia' : ' guias'), valor: brl(v), w: Math.round(v / gMax * 100) + '%', op: 1 - i * .15, delay: String(i * .06) })),
-      repasse: R.map(([name, meta, count, gross], i) => ({ name, meta, count: String(count), gross: brl(gross), pay: brl(repPay[i]) }))
+      repasse: R.map(([name, meta, count, gross], i) => { const av = AVATAR_MED[name.split(' ')[1]] || ['', 'var(--ice)', 'var(--ink)']; return { name, meta, count: String(count), gross: brl(gross), pay: brl(repPay[i]), ini: av[0], avBg: av[1], avFg: av[2] }; })
     };
   }
 }
