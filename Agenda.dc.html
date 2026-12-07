@@ -272,7 +272,8 @@ a:hover{color:var(--blue-h)}
                   <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;background:{{ wl.avBg }};color:{{ wl.avFg }};display:grid;place-items:center;font-size:14px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ wl.ini }}</span>
                   <div style="display:flex;flex-direction:column;line-height:1.4;min-width:0">
                     <span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ wl.name }}</span>
-                    <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ wl.meta }}</span>
+                    <!-- especialidade em texto e o convênio (ou Particular) num badge com ícone, como na Consultas -->
+                    <span style="display:flex;align-items:center;gap:var(--s2);min-width:0;margin-top:2px"><span style="font-size:13px;color:var(--muted);white-space:nowrap">{{ wl.esp }}</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:5px;min-width:0;height:24px;padding:0 8px 0 7px;border-radius:var(--r-sm);font-size:12.5px;font-weight:500;white-space:nowrap;background:color-mix(in srgb, var(--ink) 6%, transparent);color:var(--ink)"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ wl.convMask }};mask:{{ wl.convMask }}"></span><span style="overflow:hidden;text-overflow:ellipsis">{{ wl.conv }}</span></span></span>
                   </div>
                 </div>
                 <span style="font-size:13px;color:{{ wl.sinceFg }};white-space:nowrap">{{ wl.since }}</span>
@@ -550,7 +551,7 @@ class Component extends DCLogic {
       fitCount: `${pend.length} ${pend.length === 1 ? 'pedido' : 'pedidos'}`,
       fits: pend.map(f => ({ name: f.name, want: f.want, pref: f.pref, slot: f.slot, doc: DOCS[f.doc].name, docBg: AV[f.doc][0], docFg: AV[f.doc][1], docIni: iniciais(DOCS[f.doc].name.replace(/^Dra?\.\s*/, '')), ini: iniciais(f.name), avBg: corAvatar(f.name)[0], avFg: corAvatar(f.name)[1], onFit: () => this.setState(s => ({ fitsDone: s.fitsDone.concat(f.k), added: s.added.concat([[f.doc, f.slot, 1, f.name, f.type, 'ok']]), view: 'dia', dia: HOJE })) })),
       fitsEmpty: pend.length === 0,
-      waitlist: WAIT.map(([name, meta, since, old]) => ({ name, meta, since, ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], sinceFg: old ? 'var(--warn)' : 'var(--muted)' }))
+      waitlist: WAIT.map(([name, meta, since, old]) => ({ name, meta, since, esp: meta.split(' · ')[0], conv: meta.split(' · ')[1] || '', convMask: 'url(icones/preenchido/' + (meta.split(' · ')[1] === 'Particular' ? 'wallet' : 'building-2') + '.svg?v=2) center/14px 14px no-repeat', ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], sinceFg: old ? 'var(--warn)' : 'var(--muted)' }))
     };
   }
 }
