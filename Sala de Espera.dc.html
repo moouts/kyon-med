@@ -75,7 +75,7 @@ a:hover{color:var(--blue-h)}
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">espera</span></span>
           </h1>
           <!-- contagem e, na mesma linha, a espera média num badge com ícone (como o horário furado da Agenda) -->
-          <p data-tfa="" style="margin:0;font-size:{{ subFs }};color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);white-space:nowrap"><span>{{ subtitle }}</span><sc-if value="{{ temMedia }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="armchair" style="--bi:url(icones/preenchido/armchair.svg?v=2);--bd:block;--bpl:10px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ mediaBg }};color:{{ mediaFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ mediaLabel }}</span></sc-if></p>
+          <p data-tfa="" style="margin:0;font-size:{{ subFs }};color:var(--muted);display:flex;flex-wrap:nowrap;align-items:center;gap:var(--s2);white-space:nowrap"><span>{{ subtitle }}</span><sc-if value="{{ temMedia }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="armchair" style="--bi:url(icones/preenchido/armchair.svg?v=2);--bd:block;--bpl:10px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ mediaBg }};color:{{ mediaFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ mediaLabel }}</span></sc-if></p>
         </div>
         <!-- filtros numa linha: Todos, modo (Presencial, Teleconsulta) e médicos; no celular carrossel sem fim (três cópias) cortado pelas bordas -->
         <div data-tfa=".45" data-carrossel="{{ filtCar }}" style="{{ filtRow }}">
@@ -307,9 +307,10 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       subtitle: all.length ? `${all.length} pacientes aguardando` : 'Ninguém aguardando',
       subFs: isMobile ? 'clamp(14px, 4vw, 17px)' : '17px',
-      temMedia: all.length > 0, mediaLabel: `Espera média de ${avg} min`,
-      // espera longa (15 min+) muda a cor, como nos cards
-      mediaBg: avg >= 15 ? 'var(--warn-bg)' : 'var(--ice)', mediaFg: avg >= 15 ? 'var(--warn)' : 'var(--text)',
+      // na linha da contagem; no celular o texto encurta para caber ao lado
+      temMedia: all.length > 0, mediaLabel: isMobile ? `Média de ${avg} min` : `Espera média de ${avg} min`,
+      // cor da espera média: até 1 min verde, até 5 min azul, acima de 5 min amarelo
+      mediaBg: avg <= 1 ? 'var(--ok-bg)' : avg <= 5 ? 'var(--new-bg)' : 'var(--warn-bg)', mediaFg: avg <= 1 ? 'var(--ok-text)' : avg <= 5 ? 'var(--blue-h)' : 'var(--warn)',
       tipoFs: isMobile ? '14px' : '15px',
       filtCar: isMobile ? '1' : '0',
       filtRow: isMobile ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'display:flex;flex-wrap:nowrap;gap:var(--s2);overflow-x:auto;scrollbar-width:none',
