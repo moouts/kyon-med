@@ -121,9 +121,10 @@ a:hover{color:var(--blue-h)}
 
         <div style="display:{{ clinicaDisp }}">
           <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5)">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s3)">
+            <!-- plano num badge no canto superior direito do cartão (leva aos planos) -->
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s3)">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Dados da clínica</h2>
-              <a href="Planos.dc.html" style="font-size:15px;font-weight:500">Plano Growth · ver planos</a>
+              <a href="Planos.dc.html" title="Ver planos" data-badge="" data-badge-ic="none" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h);transition:background .16s" style-hover="background:var(--sb-atual,var(--new-bg));color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/sparkles.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/sparkles.svg?v=2) center/16px 16px no-repeat"></span>Plano Growth</a>
             </div>
             <div style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5)">
               <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Razão social</span><input defaultValue="Vitta Cardio Serviços Médicos Ltda." style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input></label>
