@@ -57,6 +57,8 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Seletor Modo claro / Modo escuro (sol e lua, pílula deslizante): no menu da conta do topo, abaixo de Refazer o tour, e na folha do Menu: no celular dentro da lista, rolando com ela, logo abaixo de Integrações; no tablet e nos apps fixo acima do Sair. Os dois começam no modo do dispositivo.
 - Azul no escuro: o mesmo azul elétrico da Kyon do claro (`--blue`/`--kyon` `#0064FF`), nunca um azul clareado; hover e links em `--blue-h` `#2E7DFF`.
 - Cores só por token (`css/app-base.css`, bloco `[data-theme="dark"]`). Nada de hex fixo em fundo ou texto. Tintas de pessoa (bolinha de iniciais, badge do médico): `--tinta-{azul,verde,roxo,laranja,rosa,ceu}-{bg,fg}`, com versão escura.
+- Ilustrações do tour: conjunto próprio em `ilustracoes/tour/` (flat, animadas como a do certificado, só claras porque o tour é sempre claro); o passo da Rede Neural usa `rede-neural` (brilhos). As das telas vazias continuam em `ilustracoes/`.
+- IA sem robô: agente, IA e "IA respondendo" usam `sparkles` (ícone e ilustração `agentes.svg`), nunca o `bot`.
 - Tour guiado sempre claro, mesmo com o produto no escuro: o balão e o cartão (`data-kyon-tour`) entram no bloco de tokens do claro (`:root,[data-kyon-tour]` em `css/app-base.css`) e mantêm as ilustrações claras.
 - Hover nunca com cor fixa (nada de `#D7DDEB` ou `rgba(0,0,0,…)`): fundo por token (`--ice-2`, `--blue-h`, `--sb-hover`); vermelho escurece com `color-mix(in oklab, var(--danger), #000 14%)` nos dois temas.
 - `style-hover` com valor que muda por item (`{{ x.hover }}`) sai vazio quando o valor tem vírgula (`color-mix`): passar o valor numa variável no `style` (`--hov:{{ x.hover }}`) e usar `style-hover="background:var(--hov)"`.

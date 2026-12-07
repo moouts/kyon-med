@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" aria-hidden="true"><style>
+.f{animation:flutua 3.6s ease-in-out infinite}
+.f2{animation:flutua 3.6s ease-in-out infinite;animation-delay:-1.8s}
+.b{transform-box:fill-box;transform-origin:center;animation:brilha 2.4s ease-in-out infinite}
+.b2{animation-delay:-1.2s}.b3{animation-delay:-.6s}
+.l{transform-box:fill-box;transform-origin:left center;animation:escreve 3.6s ease-in-out infinite}
+.l2{animation-delay:.3s}.l3{animation-delay:.6s}
+.p{transform-box:fill-box;transform-origin:center;animation:pulsa 3.6s ease-in-out infinite}
+.g{transform-box:fill-box;transform-origin:center;animation:gira 14s linear infinite}
+.s{transform-box:fill-box;transform-origin:bottom;animation:sobe 3.6s ease-in-out infinite}
+.s2{animation-delay:.25s}.s3{animation-delay:.5s}.s4{animation-delay:.75s}
+.d{animation:corre 1.6s linear infinite}
+.tr{stroke-dasharray:120;animation:traca 3.6s ease-in-out infinite}
+.pt{transform-box:fill-box;transform-origin:center;animation:ponto 1.4s ease-in-out infinite}
+.pt2{animation-delay:.2s}.pt3{animation-delay:.4s}
+.pg{transform-origin:118px 108px;animation:ponteiro 6s linear infinite}
+.lu{animation:lupa 4s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-4px)}}
+@keyframes brilha{0%,100%{opacity:.25;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}
+@keyframes escreve{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.72)}}
+@keyframes pulsa{50%{transform:scale(1.06)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes sobe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.82)}}
+@keyframes corre{to{stroke-dashoffset:-16}}
+@keyframes traca{0%{stroke-dashoffset:120}45%,75%{stroke-dashoffset:0}100%{stroke-dashoffset:-120}}
+@keyframes ponto{0%,100%{opacity:.4;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+@keyframes ponteiro{to{transform:rotate(360deg)}}
+@keyframes lupa{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="8" y="8" width="144" height="144" rx="40" fill="#E2E7F2"/>
+<path class="b" d="M128 27q0 7 7 7q-7 0-7 7q0-7-7-7q7 0 7-7z" fill="#0064FF"/><path class="b b2" d="M30 107q0 5 5 5q-5 0-5 5q0-5-5-5q5 0 5-5z" fill="#0064FF"/>
+<g class="f"><rect x="46" y="26" width="64" height="110" rx="16" fill="#FFFFFF"/>
+<rect x="68" y="32" width="20" height="5" rx="2.5" fill="#D8DADE"/>
+<rect x="54" y="48" width="38" height="16" rx="8" fill="#EEF1F6"/>
+<rect x="64" y="70" width="38" height="16" rx="8" fill="#DCF8C6"/><path d="M88 79l3 3 5-6" stroke="#0064FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="54" y="92" width="30" height="16" rx="8" fill="#EEF1F6"/>
+<rect class="l" x="54" y="118" width="48" height="8" rx="4" fill="#EEF1F6"/></g>
+<g class="f2"><g class="p"><circle cx="112" cy="110" r="18" fill="#25D366"/>
+<circle class="pt" cx="104" cy="110" r="3" fill="#FFFFFF"/><circle class="pt pt2" cx="112" cy="110" r="3" fill="#FFFFFF"/><circle class="pt pt3" cx="120" cy="110" r="3" fill="#FFFFFF"/></g></g>
+</svg>

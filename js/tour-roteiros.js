@@ -12,7 +12,7 @@ export const ROTEIROS = {
       { alvo: 'kpis', ilu: 'relatorios', titulo: 'O dia em quatro números', frase: 'Consultas de hoje, ocupação da agenda, pacientes sem resposta e o que está a receber.', lado: 'baixo' },
       { alvo: 'nav-whatsapp', ilu: 'whatsapp', titulo: 'Conecte o WhatsApp da clínica', frase: 'É o que liga o agente de IA. O número continua o mesmo, seus pacientes não precisam mudar nada.', lado: 'cima', trilho: { lado: 'direita' } },
       { alvo: 'nav-agenda', ilu: 'agenda', titulo: 'A agenda que confirma sozinha', frase: 'Lembrete automático, encaixe e lista de espera para o horário que furar.', lado: 'cima', trilho: { lado: 'direita' } },
-      { alvo: 'menu', ilu: 'agentes', titulo: 'A rede neural e o resto, no menu', frase: 'Resumo do paciente, hipóteses e conduta por diretriz, como rascunho para você revisar. Fica no Menu, com as demais áreas.', lado: 'cima',
+      { alvo: 'menu', ilu: 'rede-neural', titulo: 'A rede neural e o resto, no menu', frase: 'Resumo do paciente, hipóteses e conduta por diretriz, como rascunho para você revisar. Fica no Menu, com as demais áreas.', lado: 'cima',
         trilho: { alvo: 'nav-ai', titulo: 'A rede neural durante a consulta', frase: 'Resumo do paciente, hipóteses, conduta por diretriz. Tudo chega como rascunho para você revisar.', lado: 'direita' } },
       { alvo: 'ajuda', ilu: 'busca', titulo: 'Qualquer dúvida, aqui', frase: 'Documentação, novidades e suporte. O tour fica aqui também.', lado: 'baixo' }
     ]

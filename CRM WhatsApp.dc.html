@@ -460,7 +460,7 @@ class Component extends DCLogic {
           ini: iniciais(c.name), avBg: corAvatar(c.name)[0], avFg: corAvatar(c.name)[1],
           last: (last[0] === 'p' ? '' : last[0] === 'ai' ? 'IA: ' : 'Você: ') + last[1],
           mode: m === 'active' ? 'IA respondendo' : m === 'paused' ? 'IA pausada' : 'Com a equipe',
-          modeIc: m === 'active' ? 'bot' : m === 'paused' ? 'pause' : 'headset',
+          modeIc: m === 'active' ? 'sparkles' : m === 'paused' ? 'pause' : 'headset',
           modeBg: m === 'active' ? 'var(--new-bg)' : m === 'paused' ? 'var(--warn-bg)' : 'var(--ice)',
           modeFg: m === 'active' ? 'var(--blue-h)' : m === 'paused' ? 'var(--warn)' : 'var(--text)',
           weight: u ? 600 : 500,

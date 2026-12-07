@@ -12,7 +12,7 @@ const sessao = {};
 export function visto(perfil) { return !!get(localStorage, KEY(perfil)) || !!get(sessionStorage, KEY(perfil)) || sessao[perfil]; }
 export function pulou(perfil) { return get(localStorage, KEY(perfil)) === 'pulado'; }
 export function pendente() { const r = get(sessionStorage, RUN); return r ? JSON.parse(r) : null; }
-const ilu = n => 'ilustracoes/' + n + '.svg';  // tema escuro troca por css/app-base.css, como no resto do produto
+const ilu = n => 'ilustracoes/tour/' + n + '.svg';  // tema escuro troca por css/app-base.css, como no resto do produto
 let ui = null, st = null;
 async function montar() {
  if (ui) return ui;
