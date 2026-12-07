@@ -341,7 +341,7 @@ class Component extends DCLogic {
         : { isNow: false, isSlot: true, time: r[0], patient: r[1], detail: r[2], status: r[3], bg: ST[r[4]][0], fg: ST[r[4]][1], mask: 'url(icones/preenchido/' + (ST_ICON[r[3]] || 'circle-check-badge') + '.svg?v=2) center/16px 16px no-repeat',
           // ícone em círculo ocupa a caixa toda: menos folga à esquerda
           padL: /^circle-/.test(ST_ICON[r[3]] || '') ? '7px' : '10px',
-          hoverBg: r[3] === 'Finalizada' ? 'var(--surface)' : ST[r[4]][0] }),
+          hoverBg: r[3] === 'Finalizada' ? 'color-mix(in oklab, var(--ice), var(--ice-2) 45%)' : ST[r[4]][0] }),
       queueHint: q.hint,
       newAppt: () => this.goNewAppt(),
       openAgenda: () => { location.href = 'Agenda.dc.html'; },

@@ -157,10 +157,10 @@ const ST = {
 const PRICE = { 'Médico': 189, 'Médico + Telemedicina': 249, 'Recepção': 89, 'IA de atendimento WhatsApp': 149 };
 // code, type, clinic, state, who, note
 const SLOTS = [
-  ['S-0412','Médico + Telemedicina','Vitta Cardio · Moema','Em Uso','Dra. Helena Prado · CRM-SP 148.392','Renova em 05/12'],
-  ['S-0413','Médico','Vitta Cardio · Moema','Em Uso','Dr. Paulo Arantes · CRM-SP 98.214','Renova em 05/12'],
-  ['S-0418','IA de atendimento WhatsApp','Vitta Cardio · Moema','Em Uso','Fila "Quer marcar" e confirmações','Renova em 05/12'],
-  ['S-0421','Médico','Vitta Cardio · Moema','Disponível','Sem usuário atribuído','Pago até 05/12'],
+  ['S-0412','Médico + Telemedicina','Vitta Cardio, Moema','Em Uso','Dra. Helena Prado · CRM-SP 148.392','Renova em 05/12'],
+  ['S-0413','Médico','Vitta Cardio, Moema','Em Uso','Dr. Paulo Arantes · CRM-SP 98.214','Renova em 05/12'],
+  ['S-0418','IA de atendimento WhatsApp','Vitta Cardio, Moema','Em Uso','Fila "Quer marcar" e confirmações','Renova em 05/12'],
+  ['S-0421','Médico','Vitta Cardio, Moema','Disponível','Sem usuário atribuído','Pago até 05/12'],
   ['S-0433','Médico + Telemedicina','Vitta Cardio · Campinas','Aguardando Pagamento','Dra. Marina Coelho · CRM-SP 201.477','Boleto vence em 25/11'],
   ['S-0434','Recepção','Vitta Cardio · Campinas','Em Uso','Juliana Martins · recepção','Renova em 05/12'],
   ['S-0451','Médico','Clínica Santa Luzia','Em Uso','Dr. Otávio Rezende · CRM-SP 133.920','Renova em 10/12'],
@@ -172,7 +172,7 @@ const SLOTS = [
   ['S-0481','Recepção','Clínica Bem Viver','Teste Grátis','Roberta Paiva · recepção','Teste até 04/12'],
   ['S-0477','IA de atendimento WhatsApp','Clínica Bem Viver','Teste Expirado','Teste de 14 dias encerrado','Expirou em 18/11']
 ];
-const CLINICS = ['Vitta Cardio · Moema','Vitta Cardio · Campinas','Clínica Santa Luzia','OrtoVida','Instituto Endócrino Paulista','Clínica Bem Viver'];
+const CLINICS = ['Vitta Cardio, Moema','Vitta Cardio · Campinas','Clínica Santa Luzia','OrtoVida','Instituto Endócrino Paulista','Clínica Bem Viver'];
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 class Component extends DCLogic {
