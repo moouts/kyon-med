@@ -240,6 +240,9 @@ html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has(
 [data-crm-cab="vidro"]{background:var(--vidro-solido);box-shadow:var(--vidro-fio)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   [data-crm-cab="vidro"]{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+  /* busca e filtros no vidro: tinta translúcida, como na barra lateral, não o gelo chapado (que fica fosco por cima do desfoque) */
+  [data-crm-cab="vidro"]{--ice:var(--sb-hover);--ice-2:rgba(22,34,74,.1);--new-bg:var(--sb-atual)}
+  :root[data-theme="dark"] [data-crm-cab="vidro"]{--ice-2:rgba(255,255,255,.12)}
 }
 @media (prefers-reduced-motion:reduce){
   :is(#menu-movel,[data-menu-dialog]) [data-sb-vidro],:is(#menu-movel,[data-menu-dialog]) nav > *{animation:none}
