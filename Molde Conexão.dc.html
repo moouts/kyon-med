@@ -127,7 +127,7 @@ a:hover{color:var(--blue-h)}
           </sc-if>
           <div style="display:flex;flex-wrap:wrap;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--line);margin-top:auto">
             <sc-for list="{{ it.actions }}" as="a" hint-placeholder-count="3">
-              <button onClick="{{ a.onClick }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5) 0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ a.bg }};color:{{ a.fg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s" style-hover="background:{{ a.hover }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.icMask }};mask:{{ a.icMask }}"></span>{{ a.label }}</button>
+              <button onClick="{{ a.onClick }}" style="display:inline-flex;align-items:center;gap:{{ actGap }};height:42px;padding:{{ actPad }};border:0;border-radius:var(--r-pill);background:{{ a.bg }};color:{{ a.fg }};font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s" style-hover="background:{{ a.hover }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.icMask }};mask:{{ a.icMask }}"></span>{{ a.label }}</button>
             </sc-for>
           </div>
         </article>
@@ -196,6 +196,8 @@ class Component extends DCLogic {
       rootRef: this.rootRef, title: p.title || '', sub: p.sub || '', primary: p.primary || 'Conectar',
       showHeaderCta: connected && !!p.primary,
       // sem título, subtítulo nem botão o cabeçalho não existe
+      // estreito (celular): botões dos números mais compactos, para Reconectar e Trocar agente caberem numa linha com os ícones
+      actPad: w < 400 ? '0 14px 0 12px' : '0 var(--s5) 0 var(--s4)', actGap: w < 400 ? '6px' : 'var(--s2)', actFs: w < 400 ? '14px' : '15px',
       temCab: !!p.title || !!p.sub || (connected && !!p.primary), menosTopo: +p.menosTopo || 0,
       onConnect: () => p.onConnect && p.onConnect(),
       isError: st === 'erro', errTitle: (p.error && p.error.title) || '', errText: (p.error && p.error.text) || '', errCta: (p.error && p.error.cta) || 'Reconectar',
