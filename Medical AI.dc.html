@@ -217,30 +217,30 @@ a:hover{color:var(--blue-h)}
         <div data-ia-compositor="" style="position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;padding:0 {{ sidePad }} {{ bottomPad }}">
           <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s3);position:relative;pointer-events:auto">
             <sc-if value="{{ paletteOpen }}" hint-placeholder-val="{{ false }}">
-              <div style="position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:{{ palMaxH }};overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);z-index:10">
+              <div data-ia-vidro="" style="position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-height:{{ palMaxH }};overflow-y:auto;overscroll-behavior:contain;border-radius:var(--r-card);box-shadow:var(--vidro-fio),var(--vidro-sombra);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);z-index:10">
                 <sc-for list="{{ palette }}" as="pg" hint-placeholder-count="4">
                   <div style="display:flex;flex-direction:column;gap:2px">
-                    <span style="font-size:13px;font-weight:500;color:var(--muted);padding:var(--s2) var(--s3) var(--s1)">{{ pg.label }}</span>
+                    <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:color-mix(in oklab, var(--muted), var(--ink) 28%);padding:var(--s2) var(--s3) var(--s1)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:{{ pg.ic }};mask:{{ pg.ic }}"></span>{{ pg.label }}</span>
                     <sc-for list="{{ pg.items }}" as="pc" hint-placeholder-count="3">
-                      <button onClick="{{ pc.onClick }}" style="display:grid;grid-template-columns:{{ palCols }};gap:var(--s3);align-items:center;min-height:{{ palRowH }};padding:0 var(--s3);border:0;border-radius:var(--r-md);background:{{ pc.bg }};text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)">
-                        <span style="font-size:15px;font-weight:500;color:var(--blue-h);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{ pc.cmd }}</span>
-                        <span style="font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pc.desc }}</span>
+                      <button onClick="{{ pc.onClick }}" style="display:grid;grid-template-columns:{{ palCols }};gap:var(--s3);align-items:center;min-height:{{ palRowH }};padding:0 var(--s3);border:0;border-radius:var(--r-md);background:{{ pc.bg }};text-align:left;cursor:pointer;transition:background .16s" style-hover="background:var(--sb-hover)">
+                        <span style="font-size:15px;font-weight:600;color:var(--blue);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{ pc.cmd }}</span>
+                        <span style="font-size:15px;color:color-mix(in oklab, var(--muted), var(--ink) 28%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pc.desc }}</span>
                       </button>
                     </sc-for>
                   </div>
                 </sc-for>
-                <sc-if value="{{ paletteEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:var(--s3);font-size:15px;color:var(--muted)">Nenhum comando com esse nome.</p></sc-if>
+                <sc-if value="{{ paletteEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:var(--s3);font-size:15px;color:color-mix(in oklab, var(--muted), var(--ink) 28%)">Nenhum comando com esse nome.</p></sc-if>
               </div>
             </sc-if>
             <sc-if value="{{ mentionOpen }}" hint-placeholder-val="{{ false }}">
-              <div style="position:absolute;left:0;width:min(420px,100%);bottom:calc(100% + 8px);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--elev-xl);padding:var(--s3);display:flex;flex-direction:column;gap:2px;z-index:10">
-                <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);padding:var(--s2) var(--s3) var(--s1)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(icones/users.svg) center/15px 15px no-repeat;mask:url(icones/users.svg) center/15px 15px no-repeat"></span>Pacientes</span>
+              <div data-ia-vidro="" style="position:absolute;left:0;width:min(420px,100%);bottom:calc(100% + 8px);border-radius:var(--r-card);box-shadow:var(--vidro-fio),var(--vidro-sombra);padding:var(--s3);display:flex;flex-direction:column;gap:2px;z-index:10">
+                <span style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:color-mix(in oklab, var(--muted), var(--ink) 28%);padding:var(--s2) var(--s3) var(--s1)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(icones/users.svg) center/15px 15px no-repeat;mask:url(icones/users.svg) center/15px 15px no-repeat"></span>Pacientes</span>
                 <sc-for list="{{ mentions }}" as="mn" hint-placeholder-count="4">
-                  <button data-mn="" onClick="{{ mn.onClick }}" style="display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ mn.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s" style-hover="background:var(--ice)">
+                  <button data-mn="" onClick="{{ mn.onClick }}" style="display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ mn.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s" style-hover="background:var(--sb-hover)">
                     <span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;background:{{ mn.avBg }};color:{{ mn.avFg }};display:grid;place-items:center;font-size:14px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ mn.ini }}</span>
                     <span style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0">
                       <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ mn.name }}</span>
-                      <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--s2);font-size:13px;color:var(--muted)">{{ mn.info }}<sc-if value="{{ mn.hasTag }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 var(--s2) 0 7px;border-radius:var(--r-sm);background:{{ mn.tagBg }};color:{{ mn.tagFg }};font-size:13px;font-weight:600;line-height:1;white-space:nowrap"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ mn.tagIc }};mask:{{ mn.tagIc }}"></span>{{ mn.tag }}</span></sc-if></span>
+                      <span style="display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--s2);font-size:13px;color:color-mix(in oklab, var(--muted), var(--ink) 28%)">{{ mn.info }}<sc-if value="{{ mn.hasTag }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 var(--s2) 0 7px;border-radius:var(--r-sm);background:{{ mn.tagBg }};color:{{ mn.tagFg }};font-size:13px;font-weight:600;line-height:1;white-space:nowrap"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ mn.tagIc }};mask:{{ mn.tagIc }}"></span>{{ mn.tag }}</span></sc-if></span>
                     </span>
                   </button>
                 </sc-for>
@@ -271,6 +271,8 @@ a:hover{color:var(--blue-h)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
 // sugestões abaixo da caixa: atalhos para os comandos mais usados
 const SUGESTOES = [['Prescrição', '/receita', 'pill'], ['Resumo do prontuário', '/resumo', 'clipboard-list'], ['Exames', '/exames', 'flask-conical'], ['Atestado', '/atestado', 'file-text'], ['Interações', '/interacao', 'shield-alert']];
+// ícone cinza antes do nome de cada grupo de comandos
+const GRUPO_IC = { 'Paciente': 'user-round', 'Documentos': 'file-text', 'Exames e escores': 'flask-conical', 'Evidência': 'scroll-text' };
 const CMDS = [
   ['Paciente', [['/resumo','Resumo do prontuário'],['/diagnostico','Hipóteses para revisão'],['/evolucao','Evolução entre consultas'],['/risco','Escores de risco cardiovascular']]],
   ['Documentos', [['/receita','Rascunho de receita'],['/guia','Rascunho de guia SADT'],['/atestado','Rascunho de atestado']]],
@@ -424,7 +426,7 @@ class Component extends DCLogic {
     const histDocked = histFixo && !histMin;
     const tail = draft.split(/\s/).pop();
     const q = popover === 'palette' ? (tail.startsWith('/') ? tail.slice(1).toLowerCase() : '') : '';
-    const palette = CMDS.map(([label, items]) => ({ label, items: items.filter(([c, d]) => !q || c.slice(1).startsWith(q) || d.toLowerCase().includes(q)).map(([cmd, desc]) => ({ cmd, desc, bg: 'transparent', onClick: () => this.insert(cmd) })) })).filter(g => g.items.length);
+    const palette = CMDS.map(([label, items]) => ({ label, ic: 'url(' + kyonIcone(GRUPO_IC[label] || 'sparkles') + ') center/15px 15px no-repeat', items: items.filter(([c, d]) => !q || c.slice(1).startsWith(q) || d.toLowerCase().includes(q)).map(([cmd, desc]) => ({ cmd, desc, bg: 'transparent', onClick: () => this.insert(cmd) })) })).filter(g => g.items.length);
     const mq = popover === 'mention' && tail.startsWith('@') ? tail.slice(1).toLowerCase() : '';
     const mentions = PATIENTS.filter(([n]) => !mq || n.toLowerCase().includes(mq)).map(([name, meta]) => { const [info, tag] = meta.split(' · '); const tg = TAG[tag] || ['calendar-days', 'var(--ice)', 'var(--text)']; return { name, info, tag: tag ? tag[0].toUpperCase() + tag.slice(1) : '', hasTag: !!tag, tagIc: `url(icones/preenchido/${tg[0]}.svg?v=2) center/14px 14px no-repeat`, tagBg: tg[1], tagFg: tg[2], ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], bg: 'transparent', onClick: () => this.insert('@' + name) }; });
     const all = msgs.map((m, i) => ({ ...m, key: i }));
