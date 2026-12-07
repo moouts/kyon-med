@@ -345,7 +345,7 @@ class Component extends DCLogic {
       actBox: isMobile ? '1 1 100%' : '0 1 auto', actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap',
       selFlex: isMobile ? '1 1 0' : '0 0 auto', selW: isMobile ? '100%' : 'auto', selPad: isMobile ? '0 40px 0 var(--s4)' : '0 44px 0 var(--s5)', chevR: isMobile ? '16px' : '18px',
       compNov: isMobile ? 'Novembro 2026' : 'Competência novembro 2026', compOut: isMobile ? 'Outubro 2026' : 'Competência outubro 2026',
-      actPadB: isMobile ? '0 18px' : '0 26px', actFs: isMobile ? '15px' : '16px',
+      actPadB: isMobile ? '0 26px' : '0 26px', // celular: Novo lote um pouco mais largo (a competência cede o espaço) actFs: isMobile ? '15px' : '16px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       comp, onComp: e => this.setState({ comp: e.target.value }),
