@@ -160,7 +160,8 @@ a:hover{color:var(--blue-h)}
         </sc-if>
       </section>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--s5);align-items:start">
+      <!-- celular: Glosas e o card de baixo um pouco mais perto da lista acima -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--s5);align-items:start;margin-top:{{ glosasMt }}">
         <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Glosas por motivo</h2>
@@ -327,6 +328,7 @@ class Component extends DCLogic {
     const { w, menuOpen, kpiT: t, comp, filter } = this.state;
     const isMobile = w < 768;
     const nov = comp === 'nov';
+    const glosasMt = isMobile ? '-12px' : '0px';
     // um formatador só: BRL com centavos (o KPI anima até o valor)
     const money = v => brl(Math.round(v * t));
     const lots = LOTS[comp].filter(l => filter === 'todos' || (filter === 'pago' ? l[5] === 'Pago' : l[5] !== 'Pago'));
@@ -337,6 +339,7 @@ class Component extends DCLogic {
     const repPay = R.map(r => Math.round(r[3] * r[4])), repTotal = repPay.reduce((s, v) => s + v, 0);
     const pctFmt = v => (v * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
     return {
+      glosasMt,
       ...this.fatTabs(),
       rootRef: this.rootRef,
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
