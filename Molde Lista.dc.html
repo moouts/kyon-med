@@ -45,7 +45,8 @@ a:hover{color:var(--blue-h)}
 <link rel="stylesheet" href="css/app-base.css"></link>
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 </helmet>
-<div ref="{{ rootRef }}" style="display:flex;flex-direction:column;gap:var(--s6);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);min-width:0">
+<div ref="{{ rootRef }}" style="display:flex;flex-direction:column;gap:var(--s6);margin-top:calc(-1px * {{ menosTopo }});font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);min-width:0">
+  <sc-if value="{{ temCab }}" hint-placeholder-val="{{ true }}">
   <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:{{ cabJust }};gap:var(--s4) var(--s5)">
     <div style="display:{{ cabEsqDisp }};flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);flex:1 1 auto;min-width:0">
       <sc-if value="{{ hasTitle }}" hint-placeholder-val="{{ true }}">
@@ -71,6 +72,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
     </div>
   </div>
+  </sc-if>
 
   <sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}">
     <div role="status" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:{{ bannerPad }};border-radius:var(--r-fr);background:{{ bannerBg }};color:{{ bannerFg }};font-size:15px;font-weight:500">
@@ -451,6 +453,8 @@ class Component extends DCLogic {
       onPrimary: () => p.onPrimary && p.onPrimary(), onSecondary: () => p.onSecondary && p.onSecondary(),
       hasTabs: !!(p.tabs && p.tabs.length),
       tabsV: (p.tabs || []).map(t => ({ label: t.label, on: !!t.on, color: t.on ? 'var(--ink)' : 'var(--muted)', line: t.on ? 'inset 0 -2px 0 var(--blue)' : 'none', onClick: () => t.onClick && t.onClick() })),
+      // sem título, contadores nem botões o cabeçalho não existe (não deixa uma faixa vazia acima do conteúdo)
+      temCab: !!p.title || !!(p.counters || []).length || !!p.primary || !!p.secondary, menosTopo: +p.menosTopo || 0,
       cabJust: p.title || (p.counters || []).length ? 'space-between' : 'flex-start', cabEsqDisp: p.title || (p.counters || []).length ? 'flex' : 'none',
       hasBannerIc: !!(p.banner && p.banner.icon), bannerIc: p.banner && p.banner.icon ? 'url(icones/' + p.banner.icon + '.svg) center/20px 20px no-repeat' : 'none',
       hasBannerX: !!(p.banner && p.banner.close), fecharBanner: () => this.setState({ bannerOff: true }), bannerPad: p.banner && p.banner.close ? 'var(--s4) var(--s4) var(--s4) var(--s5)' : 'var(--s4) var(--s5)',

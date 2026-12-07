@@ -45,7 +45,8 @@ a:hover{color:var(--blue-h)}
 <link rel="stylesheet" href="css/app-base.css"></link>
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 </helmet>
-<div ref="{{ rootRef }}" style="display:flex;flex-direction:column;gap:var(--s6);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);min-width:0">
+<div ref="{{ rootRef }}" style="display:flex;flex-direction:column;gap:var(--s6);margin-top:calc(-1px * {{ menosTopo }});font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);min-width:0">
+  <sc-if value="{{ temCab }}" hint-placeholder-val="{{ true }}">
   <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4) var(--s5)">
     <div style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px;min-width:0">
       <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ title }}</h1>
@@ -57,6 +58,7 @@ a:hover{color:var(--blue-h)}
       </button>
     </sc-if>
   </div>
+  </sc-if>
 
   <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
     <div role="alert" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);padding:var(--s4) var(--s4) var(--s4) var(--s5);border-radius:var(--r-fr);background:var(--warn-bg);color:var(--warn)">
@@ -125,7 +127,7 @@ a:hover{color:var(--blue-h)}
           </sc-if>
           <div style="display:flex;flex-wrap:wrap;gap:var(--s2);padding-top:var(--s4);border-top:1px solid var(--line);margin-top:auto">
             <sc-for list="{{ it.actions }}" as="a" hint-placeholder-count="3">
-              <button onClick="{{ a.onClick }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:{{ a.bg }};color:{{ a.fg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s" style-hover="background:{{ a.hover }}">{{ a.label }}</button>
+              <button onClick="{{ a.onClick }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5) 0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ a.bg }};color:{{ a.fg }};font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .16s" style-hover="background:{{ a.hover }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ a.icMask }};mask:{{ a.icMask }}"></span>{{ a.label }}</button>
             </sc-for>
           </div>
         </article>
@@ -193,6 +195,8 @@ class Component extends DCLogic {
     return {
       rootRef: this.rootRef, title: p.title || '', sub: p.sub || '', primary: p.primary || 'Conectar',
       showHeaderCta: connected && !!p.primary,
+      // sem título, subtítulo nem botão o cabeçalho não existe
+      temCab: !!p.title || !!p.sub || (connected && !!p.primary), menosTopo: +p.menosTopo || 0,
       onConnect: () => p.onConnect && p.onConnect(),
       isError: st === 'erro', errTitle: (p.error && p.error.title) || '', errText: (p.error && p.error.text) || '', errCta: (p.error && p.error.cta) || 'Reconectar',
       isLoading: st === 'carregando', skeletons: [1, 2],
@@ -220,7 +224,8 @@ class Component extends DCLogic {
           actions: (off ? [{ label: 'Reconectar', tone: 'primary', onClick: () => this.setState(s => { const g = { ...s.gone }; delete g[i]; return { gone: g }; }) }] : (it.actions || [])).map(a => {
             const o = typeof a === 'string' ? { label: a } : a;
             const c = o.tone === 'danger' ? ['var(--danger-bg)', 'var(--danger-text)', 'var(--danger-bg)'] : o.tone === 'primary' ? ['var(--blue)', 'var(--surface)', 'var(--blue-h)'] : ['var(--ice)', 'var(--ink)', 'var(--ice-2)'];
-            return { label: o.label, bg: c[0], fg: c[1], hover: c[2], onClick: () => o.confirm ? ask({ ...o.confirm, bg: o.tone === 'danger' ? 'var(--danger)' : 'var(--blue)', run: () => { o.onConfirm && o.onConfirm(); this.setState(s => ({ gone: { ...s.gone, [i]: o.confirm.done || 'Desconectado' } })); } }) : (o.onClick && o.onClick()) };
+            const ic = o.icon || ({ Reconectar: 'rotate-ccw', 'Trocar agente': 'arrow-left-right', Desconectar: 'unplug' })[o.label] || 'chevron-right';
+            return { label: o.label, icMask: 'url(icones/' + ic + '.svg) center/16px 16px no-repeat', bg: c[0], fg: c[1], hover: c[2], onClick: () => o.confirm ? ask({ ...o.confirm, bg: o.tone === 'danger' ? 'var(--danger)' : 'var(--blue)', run: () => { o.onConfirm && o.onConfirm(); this.setState(s => ({ gone: { ...s.gone, [i]: o.confirm.done || 'Desconectado' } })); } }) : (o.onClick && o.onClick()) };
           })
         };
       }),

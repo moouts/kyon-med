@@ -71,12 +71,15 @@ a:hover{color:var(--blue-h)}
         <sc-if value="{{ ctaCab }}" hint-placeholder-val="{{ false }}">
           <button onClick="{{ openFlow }}" style="align-self:flex-start;margin-top:var(--s2);height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Conectar número</button>
         </sc-if>
+        <sc-if value="{{ ctaExcl }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ openExcl }}" style="align-self:flex-start;margin-top:var(--s2);height:52px;padding:0 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro)" style-hover="background:var(--blue-h);color:var(--on-accent,#FFFFFF)"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Adicionar número</button>
+        </sc-if>
       </div>
       <div role="tablist" aria-label="WhatsApp" style="display:flex;gap:var(--s1);border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none;margin-top:calc(-1 * var(--s4))">
         <sc-for list="{{ wtabs }}" as="tb" hint-placeholder-count="3"><button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.pick }}" style="flex:{{ tbFlex }};height:48px;padding:{{ tbPad }};white-space:nowrap;border:0;background:transparent;cursor:pointer;font-size:16px;font-weight:500;color:{{ tb.color }};box-shadow:{{ tb.line }};transition:color var(--t-micro)">{{ tb.label }}</button></sc-for>
       </div>
       <sc-if value="{{ isConn }}" hint-placeholder-val="{{ true }}">
-      <dc-import name="Molde Conexão" title="" sub="" state="{{ estado }}" primary="{{ moldePrimary }}" items="{{ items }}" empty="{{ empty }}" error="{{ error }}" on-connect="{{ openFlow }}" hint-size="100%,520px"></dc-import>
+      <dc-import name="Molde Conexão" title="" sub="" menos-topo="{{ menosTopo }}" state="{{ estado }}" primary="{{ moldePrimary }}" items="{{ items }}" empty="{{ empty }}" error="{{ error }}" on-connect="{{ openFlow }}" hint-size="100%,520px"></dc-import>
 
       <sc-if value="{{ showHours }}" hint-placeholder-val="{{ true }}">
         <section style="background:var(--surface);border-radius:var(--r-card);display:flex;flex-direction:column;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
@@ -111,7 +114,7 @@ a:hover{color:var(--blue-h)}
         <section style="background:var(--surface);border-radius:var(--r-card);display:grid;grid-template-columns:{{ sbCols }};min-height:520px;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);border-right:{{ sbBorder }};border-bottom:{{ sbBorderB }}">
             <div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Ambiente de teste</h2><span style="font-size:14px;color:var(--muted);text-wrap:pretty">Converse com o agente como se fosse um paciente. Nada sai pelo WhatsApp real.</span></div>
-            <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:15px;font-weight:500;color:var(--ink)">Agente</span><select data-seta="" onChange="{{ pickAgent }}" value="{{ agent }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);font-size:16px;color:var(--ink)"><option value="">Escolha um agente</option><option value="ana">Ana, Vitta Cardio Moema</option><option value="joao">João, Vitta Cardio Campinas</option></select></label>
+            <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:500;color:var(--ink)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:var(--blue);-webkit-mask:url(icones/bot.svg) center/16px 16px no-repeat;mask:url(icones/bot.svg) center/16px 16px no-repeat"></span>Agente</span><select data-seta="" onChange="{{ pickAgent }}" value="{{ agent }}" style="height:48px;padding:0 var(--s4);border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);font-size:16px;color:var(--ink)"><option value="">Escolha um agente</option><option value="ana">Ana, Vitta Cardio Moema</option><option value="joao">João, Vitta Cardio Campinas</option></select></label>
             <sc-if value="{{ hasAgent }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:var(--s2);font-size:14px;color:var(--text)"><span>Tom: formal e profissional</span><span>Marca consulta sozinho, 24 horas por dia</span><span>2 regras e 1 mídia automática</span></div></sc-if>
             <div style="display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:auto">
               <button onClick="{{ clearChat }}" disabled="{{ noMsgs }}" style="height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;opacity:{{ toolOp }}">Limpar conversa</button>
@@ -135,7 +138,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ isExcl }}" hint-placeholder-val="{{ false }}">
-        <dc-import name="Molde Lista" illus="whatsapp" title="" state="{{ exclState }}" primary="Adicionar número" on-primary="{{ openExcl }}" banner="{{ exclBanner }}" columns="{{ exclCols }}" rows="{{ exclRows }}" empty="{{ exclEmpty }}" dense="{{ true }}" hint-size="100%,520px"></dc-import>
+        <dc-import name="Molde Lista" illus="whatsapp" title="" menos-topo="{{ menosTopo }}" state="{{ exclState }}" primary="{{ exclPrimary }}" on-primary="{{ openExcl }}" banner="{{ exclBanner }}" columns="{{ exclCols }}" rows="{{ exclRows }}" empty="{{ exclEmpty }}" dense="{{ true }}" hint-size="100%,520px"></dc-import>
       </sc-if>
     </main>
   </div>
@@ -320,6 +323,8 @@ class Component extends DCLogic {
       estado,
       ctaCab: isMobile && (this.state.wtab ?? (this.props.aba ?? 'conexao')) === 'conexao' && (estado === 'conectado' || estado === 'erro'),
       moldePrimary: isMobile ? '' : 'Conectar número',
+      // celular: o Adicionar número das Exclusões também sobe para baixo do subtítulo; sem cabeçalho no molde, o conteúdo fica a 20px das abas (a folga das laterais)
+      ctaExcl: isMobile && (this.state.wtab ?? (this.props.aba ?? 'conexao')) === 'exclusao', exclPrimary: isMobile ? '' : 'Adicionar número', menosTopo: isMobile ? 12 : 0,
       items: [
         { title: '+55 11 3051-7720', meta: 'Clínica Vitta Cardio', tag: 'Recepção', tagIc: 'headset', foto: 'VC', badge: 'Conectado', tone: 'ok', errorBadge: 'Desconectado', errorTone: 'danger',
           facts: [{ k: 'Agente vinculado', v: 'Lia · agendamento' }, { k: 'Mensagens em 7 dias', v: '1.284' }, { k: 'Conexão', v: 'QR Code' }, { k: 'Conectado desde', v: '02/09/2026' }],
