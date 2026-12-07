@@ -80,7 +80,7 @@ a:hover{color:var(--blue-h)}
           <div data-rv="{{ k.d }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">{{ k.l }}</span>
             <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k.v }}</span>
-            <span style="display:inline-flex;align-items:center;gap:4.5px;font-size:13.5px;color:var(--muted)"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:{{ k.mask }};mask:{{ k.mask }}"></span>{{ k.s }}</span>
+            <span data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;max-width:100%;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:{{ k.bg }};color:{{ k.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ k.mask }};mask:{{ k.mask }}"></span><span style="overflow:hidden;text-overflow:ellipsis">{{ k.s }}</span></span>
           </div>
         </sc-for>
       </div>
@@ -106,7 +106,7 @@ a:hover{color:var(--blue-h)}
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4)">
                 <span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:13px;color:var(--muted)">Agendada para</span><span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ r.when }}</span></span>
-                <span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:13px;color:var(--muted)">Profissional</span><span style="font-size:15px;font-weight:500;color:var(--ink)">{{ r.doc }}</span></span>
+                <span style="display:flex;flex-direction:column;line-height:1.35"><span style="font-size:13px;color:var(--muted)">Profissional</span><span data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;height:26px;margin-top:3px;padding:0 9px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ r.docBg }};color:{{ r.docFg }}">{{ r.doc }}</span></span>
               </div>
               <sc-if value="{{ r.rec }}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:26px;padding:0 var(--s3);border-radius:var(--r-sm);background:var(--danger-bg);color:var(--danger-text);font-size:13px;font-weight:500"><span data-pisca="" style="width:8px;height:8px;border-radius:var(--r-pill);background:currentColor"></span>Gravação ativada</span></sc-if>
               <sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}">
@@ -157,6 +157,10 @@ const ROOMS = [
   ['sala-56445f','Fernanda Moura Lima','18/11/2026, 18:00','Dra. Camila Rocha','Concluída',true],
   ['sala-1a918a','Eduardo Lacerda','17/11/2026, 11:00','Dr. Paulo Arantes','Cancelada',false]
 ];
+// tinta fixa de cada médico (a mesma da Sala de Espera, Agenda, Consultas e Faturamento)
+const MED_COR = { 'Dra. Helena Prado': ['#E0E7FD','#0042AD'], 'Dr. Paulo Arantes': ['#DCFCE7','#15803D'], 'Dra. Camila Rocha': ['#EDE7FE','#6D28D9'], 'Dr. Ricardo Tanaka': ['#FFEDD5','#C2410C'], _: ['color-mix(in srgb, var(--ink) 6%, transparent)','var(--ink)'] };
+// notas dos KPIs em badge, como na home: ativas verde, agendadas azul, concluídas roxo, minutos amarelo
+const KPI_COR = [['var(--ok-bg)','var(--ok-text)'], ['var(--new-bg)','var(--blue-h)'], ['#EDE7FE','#6D28D9'], ['var(--warn-bg)','var(--warn)']];
 const DOCS = ['Todos','Dra. Camila Rocha','Dr. Paulo Arantes','Dra. Helena Prado','Dr. Ricardo Tanaka'];
 const STATUSES = ['Todos','Agendada','Em andamento','Concluída','Cancelada'];
 const PERIODS = ['Próximos 7 dias','Hoje','Últimos 30 dias','Tudo'];
@@ -226,7 +230,7 @@ class Component extends DCLogic {
       cabSub: '', cabBtn: '', btnPad: isMobile ? '0 22px' : '0 26px',
       // celular: título no tamanho das outras telas (32px), com o botão na linha de baixo
       h1Fs: isMobile ? '32px' : 'clamp(24px,2.4vw,32px)', illusSize: isMobile ? '120px' : '160px',
-      kpis: [['Consultas ativas', cnt('Em andamento'), 'Acontecendo agora'], ['Agendadas', cnt('Agendada'), 'Próximos 7 dias'], ['Concluídas', cnt('Concluída') + 41, 'Em novembro'], ['Minutos totais', 1286, 'Em novembro']].map(([l, v, sub], i) => ({ l, v: Math.round(v * t).toLocaleString('pt-BR'), s: sub, d: String(i), mask: 'url(' + kyonIcone(['video', 'fino/calendar-days', 'circle-check-badge', 'history'][i]) + ') center/15px 15px no-repeat' })),
+      kpis: [['Consultas ativas', cnt('Em andamento'), 'Acontecendo agora'], ['Agendadas', cnt('Agendada'), 'Próximos 7 dias'], ['Concluídas', cnt('Concluída') + 41, 'Em novembro'], ['Minutos totais', 1286, 'Em novembro']].map(([l, v, sub], i) => ({ l, v: Math.round(v * t).toLocaleString('pt-BR'), s: sub, d: String(i), bg: KPI_COR[i][0], fg: KPI_COR[i][1], mask: 'url(' + ['icones/preenchido/video.svg?v=2', 'icones/preenchido/calendar-days.svg?v=2', 'icones/preenchido/circle-check.svg?v=2', 'icones/history.svg'][i] + ') center/16px 16px no-repeat' })),
       filterCols: s.w >= 1100 ? 'minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto' : s.w >= 640 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
       q: s.q, onQ: e => this.setState({ q: e.target.value }),
       selects: [sel('Profissional', s.doc, DOCS, 'doc'), sel('Status', s.st, STATUSES, 'st'), sel('Período', s.per, PERIODS, 'per')],
@@ -237,7 +241,7 @@ class Component extends DCLogic {
       emptyTitle: all.length ? 'Nenhuma sala com estes filtros' : 'Nenhuma sala criada ainda',
       emptyText: all.length ? 'Limpe um filtro para ver as outras salas.' : 'Crie a sala ao marcar uma teleconsulta. O link sai pelo WhatsApp e o paciente entra pelo navegador, sem instalar nada.',
       rooms: list.map(([id, patient, when, doc, status, rec], i) => ({
-        id, patient, when, doc, status, rec, d: String(Math.min(i, 3)), bg: ST[status][0], fg: ST[status][1],
+        id, patient, when, doc, status, rec, docBg: (MED_COR[doc] || MED_COR._)[0], docFg: (MED_COR[doc] || MED_COR._)[1], d: String(Math.min(i, 3)), bg: ST[status][0], fg: ST[status][1],
         canEnter: status === 'Agendada' || status === 'Em andamento', confirming: s.confirm === id, idle: s.confirm !== id,
         copyLabel: s.copied === id ? 'Link copiado' : 'Copiar link do paciente', copyMask: 'url(' + kyonIcone((s.copied === id ? 'check' : 'copy')) + ') center/18px 18px no-repeat',
         onCopy: () => { try { navigator.clipboard.writeText('https://kyonmed.com/t/' + id); } catch (e) {} this.setState({ copied: id }); clearTimeout(this.cpT); this.cpT = setTimeout(() => this.setState({ copied: null }), 1200); },
