@@ -68,7 +68,9 @@ a:hover{color:var(--blue-h)}
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
 
       <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
-        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+        <!-- título e, no computador, Recepção / Meu consultório na mesma faixa, encostado na margem direita e centrado no bloco do título -->
+        <div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2);min-width:0">
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Sala</span></span>
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">de</span></span>
@@ -77,6 +79,14 @@ a:hover{color:var(--blue-h)}
           <!-- contagem e, na mesma linha, a espera média num badge com ícone (como o horário furado da Agenda) -->
           <p data-tfa="" style="margin:0;font-size:{{ subFs }};color:var(--muted);display:flex;flex-wrap:nowrap;align-items:center;gap:var(--s2);white-space:nowrap"><span>{{ subtitle }}</span><sc-if value="{{ temMedia }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="armchair" style="--bi:url(icones/preenchido/armchair.svg?v=2);--bd:block;--bpl:10px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ mediaBg }};color:{{ mediaFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ mediaLabel }}</span></sc-if></p>
         </div>
+          <sc-if value="{{ showViews }}" hint-placeholder-val="{{ false }}">
+            <div role="radiogroup" aria-label="Visão" style="flex:none;display:flex;padding:var(--s1);border-radius:var(--r-pill);background:var(--surface)">
+              <sc-for list="{{ views }}" as="v" hint-placeholder-count="2">
+                <button role="radio" aria-checked="{{ v.on }}" onClick="{{ v.pick }}" style="height:52px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5) 0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ v.bg }};color:{{ v.fg }};font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ v.mask }};mask:{{ v.mask }}"></span>{{ v.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
         <!-- filtros numa linha: Todos, modo (Presencial, Teleconsulta) e médicos; no celular carrossel sem fim (três cópias) cortado pelas bordas -->
         <div data-tfa=".45" data-carrossel="{{ filtCar }}" style="{{ filtRow }}">
           <sc-for list="{{ filtros }}" as="md" hint-placeholder-count="8">
@@ -84,14 +94,6 @@ a:hover{color:var(--blue-h)}
           </sc-for>
         </div>
       </div>
-
-      <sc-if value="{{ showViews }}" hint-placeholder-val="{{ false }}">
-        <div role="radiogroup" aria-label="Visão" style="align-self:flex-start;display:flex;padding:var(--s1);border-radius:var(--r-pill);background:var(--surface);margin-top:calc(-1 * var(--s4))">
-          <sc-for list="{{ views }}" as="v" hint-placeholder-count="2">
-            <button role="radio" aria-checked="{{ v.on }}" onClick="{{ v.pick }}" style="height:52px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5) 0 var(--s4);border:0;border-radius:var(--r-pill);background:{{ v.bg }};color:{{ v.fg }};font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ v.mask }};mask:{{ v.mask }}"></span>{{ v.label }}</button>
-          </sc-for>
-        </div>
-      </sc-if>
 
       <sc-if value="{{ isRoom }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-direction:column;gap:var(--s6);max-width:760px">

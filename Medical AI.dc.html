@@ -46,6 +46,10 @@ a{color:var(--blue);text-decoration:none}
 a:hover{color:var(--blue-h)}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:0;box-shadow:var(--ring);transition:box-shadow .16s}
 </style>
+<style>
+/* conversas do histórico: hover em cinza claro (a atual fica no azul claro) */
+@media (hover:hover){[data-hist="0"]:hover{background:var(--ice)!important}[data-hist="1"]:hover{background:var(--new-bg)!important}}
+</style>
 <link rel="stylesheet" href="css/app-base.css"></link>
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 </helmet>
@@ -75,6 +79,11 @@ a:hover{color:var(--blue-h)}
               <button onClick="{{ newChat }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
                 <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/square-pen.svg) center/18px 18px no-repeat;mask:url(icones/square-pen.svg) center/18px 18px no-repeat"></span>Nova conversa
               </button>
+              <sc-if value="{{ historyDocked }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ minHistory }}" aria-label="Recolher conversas" title="Recolher conversas" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.96)">
+                  <span aria-hidden="true" style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/panel-left-close.svg) center/18px 18px no-repeat;mask:url(icones/panel-left-close.svg) center/18px 18px no-repeat"></span>
+                </button>
+              </sc-if>
               <sc-if value="{{ historyFloating }}" hint-placeholder-val="{{ false }}">
                 <button onClick="{{ closeHistory }}" aria-label="Fechar histórico" style="width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer" style-hover="background:var(--ice)">
                   <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span>
@@ -87,7 +96,7 @@ a:hover{color:var(--blue-h)}
               <div style="display:flex;flex-direction:column;gap:2px">
                 <span style="position:sticky;top:0;z-index:1;background:var(--surface);border-bottom:1px solid var(--line);font-size:13px;font-weight:500;color:var(--muted);padding:var(--s1) var(--s3) var(--s2)">{{ hg.label }}</span>
                 <sc-for list="{{ hg.items }}" as="hi" hint-placeholder-count="3">
-                  <button onClick="{{ hi.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ hi.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s" style-hover="background:{{ hi.hover }}">
+                  <button data-hist="{{ hi.on }}" onClick="{{ hi.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ hi.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s">
                     <span style="font-size:15px;color:{{ hi.fg }};font-weight:{{ hi.weight }};max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hi.title }}</span>
                     <span style="font-size:13px;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hi.meta }}</span>
                   </button>
@@ -103,8 +112,8 @@ a:hover{color:var(--blue-h)}
           <!-- topo da conversa: rola junto com as mensagens (não fica preso), no celular e no computador -->
           <div style="max-width:980px;margin:0 auto 24px;display:flex;align-items:center;gap:var(--s3);min-height:44px">
             <sc-if value="{{ historyToggle }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ openHistory }}" aria-label="Histórico" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">
-                <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/history.svg) center/18px 18px no-repeat;mask:url(icones/history.svg) center/18px 18px no-repeat"></span>
+              <button onClick="{{ openHistory }}" aria-label="{{ histBtnLabel }}" title="{{ histBtnLabel }}" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">
+                <span style="width:18px;height:18px;background:currentColor;-webkit-mask:{{ histBtnMask }};mask:{{ histBtnMask }}"></span>
               </button>
             </sc-if>
             <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="24" height="17" style="display:block;width:24px;height:17px;flex:none;margin-right:-8px"></img>
@@ -157,7 +166,7 @@ a:hover{color:var(--blue-h)}
                       <sc-if value="{{ m.docOpen }}" hint-placeholder-val="{{ true }}">
                         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4)">
                           <button onClick="{{ m.onReview }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Revisar</button>
-                          <button onClick="{{ m.onCreate }}" style="height:42px;padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer" style-hover="color:var(--blue-h)">{{ m.doc.create }}</button>
+                          <button onClick="{{ m.onCreate }}" style="height:42px;padding:0 var(--s1);border:0;background:transparent;color:var(--blue);font-size:15px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:4px" style-hover="color:var(--blue-h)">{{ m.doc.create }}<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></button>
                         </div>
                       </sc-if>
                       <sc-if value="{{ m.docCreated }}" hint-placeholder-val="{{ false }}">
@@ -204,25 +213,20 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-if>
 
-            <form onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:var(--s2) var(--s2) var(--s2) var(--s2);background:var(--surface);border-radius:var(--r-card);border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
+            <form onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:6px;background:var(--surface);border-radius:var(--r-card);border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
               <button type="button" onClick="{{ openMention }}" aria-label="Mencionar paciente" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">@</button>
               <button type="button" onClick="{{ openPalette }}" aria-label="Comandos" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500" style-hover="background:var(--ice)">/</button>
-              <input enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ phCaixa }}" style="flex:1;min-width:0;height:44px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
-              <button type="submit" aria-label="Enviar" style="width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
+              <input enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ phCaixa }}" style="flex:1;min-width:0;height:42px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
+              <button type="submit" aria-label="Enviar" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
                 <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/arrow-up.svg) center/20px 20px no-repeat;mask:url(icones/arrow-up.svg) center/20px 20px no-repeat"></span>
               </button>
             </form>
             <!-- sugestões abaixo da caixa: um toque põe o comando na caixa; numa linha, rolando de lado se não couber -->
             <div style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 {{ sugMargem }};padding:0 {{ sugRespiro }}">
               <sc-for list="{{ sugestoes }}" as="sg" hint-placeholder-count="5">
-                <button type="button" onClick="{{ sg.onClick }}" style="flex:none;height:36px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4) 0 var(--s3);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--text);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ sg.mask }};mask:{{ sg.mask }}"></span>{{ sg.label }}</button>
+                <button type="button" onClick="{{ sg.onClick }}" style="flex:none;height:40px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 18px 0 14px;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--text);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:{{ sg.mask }};mask:{{ sg.mask }}"></span>{{ sg.label }}</button>
               </sc-for>
             </div>
-            <!-- aviso da IA numa linha só, abaixo da caixa -->
-            <span style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--muted);line-height:1.4;white-space:nowrap;min-width:0">
-              <span style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url(icones/info.svg) center/14px 14px no-repeat;mask:url(icones/info.svg) center/14px 14px no-repeat"></span>
-              <span style="overflow:hidden;text-overflow:ellipsis">{{ avisoIa }}</span>
-            </span>
           </div>
         </div>
       </section>
@@ -271,7 +275,7 @@ class Component extends DCLogic {
   inputRef = React.createRef();
   state = {
     w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
-    chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, popover: null, docs: {}, typing: null,
+    chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, histMin: (() => { try { return localStorage.getItem('kyon-ia-hist') === 'min'; } catch (e) { return false; } })(), popover: null, docs: {}, typing: null,
     // mensagens guardadas por conversa do histórico (só a conversa 1 tem dados neste protótipo)
     byChat: {}
   };
@@ -359,9 +363,11 @@ class Component extends DCLogic {
     this.inputRef.current && this.inputRef.current.focus();
   }
   renderVals() {
-    const { w, menuOpen, chat, msgs, draft, focused, histOpen, popover, docs, typing } = this.state;
+    const { w, menuOpen, chat, msgs, draft, focused, histOpen, histMin, popover, docs, typing } = this.state;
     const isMobile = w < 768;
-    const histDocked = w >= 1180;
+    const histFixo = w >= 1180;
+    // no computador o painel fixo pode ser recolhido (fica guardado); o botão do topo da conversa abre de volta
+    const histDocked = histFixo && !histMin;
     const tail = draft.split(/\s/).pop();
     const q = popover === 'palette' ? (tail.startsWith('/') ? tail.slice(1).toLowerCase() : '') : '';
     const palette = CMDS.map(([label, items]) => ({ label, items: items.filter(([c, d]) => !q || c.slice(1).startsWith(q) || d.toLowerCase().includes(q)).map(([cmd, desc]) => ({ cmd, desc, bg: 'transparent', onClick: () => this.insert(cmd) })) })).filter(g => g.items.length);
@@ -391,20 +397,22 @@ class Component extends DCLogic {
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      showHistory: histDocked || histOpen, historyStyle, historyFloating: !histDocked, historyToggle: !histDocked,
-      openHistory: () => this.setState({ histOpen: true }), closeHistory: () => this.setState({ histOpen: false }),
+      showHistory: histDocked || (!histFixo && histOpen), historyStyle, historyDocked: histDocked, historyFloating: !histFixo, historyToggle: !histDocked,
+      histBtnLabel: histFixo ? 'Mostrar conversas' : 'Histórico',
+      histBtnMask: 'url(' + kyonIcone(histFixo ? 'panel-left-open' : 'history') + ') center/18px 18px no-repeat',
+      minHistory: () => { try { localStorage.setItem('kyon-ia-hist', 'min'); } catch (e) {} this.setState({ histMin: true }); },
+      openHistory: () => { if (histFixo) { try { localStorage.removeItem('kyon-ia-hist'); } catch (e) {} this.setState({ histMin: false }); } else this.setState({ histOpen: true }); }, closeHistory: () => this.setState({ histOpen: false }),
       sidePad: isMobile ? '16px' : '32px', bottomPad: isMobile ? '16px' : '24px',
       // celular: @ e / mais estreitos e o texto da caixa curto, para caber inteiro (com o "@")
       formGap: isMobile ? '4px' : 'var(--s2)', tokW: isMobile ? '34px' : '40px',
       phCaixa: isMobile ? 'Pergunte ou use @' : 'Pergunte, mencione @paciente ou use /comando',
-      avisoIa: isMobile ? 'IA pode errar. Confira antes de decidir.' : 'Resposta gerada por IA. Pode conter erros. Confira antes de decidir.',
       // sugestões: no celular a fileira vai até as bordas da tela e rola de lado
       sugMargem: isMobile ? '-16px' : '0', sugRespiro: isMobile ? '16px' : '0',
-      sugestoes: SUGESTOES.map(([label, cmd, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/16px 16px no-repeat', onClick: () => this.insert(cmd) })),
+      sugestoes: SUGESTOES.map(([label, cmd, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/17px 17px no-repeat', onClick: () => this.insert(cmd) })),
       newChat: () => this.openChat(0),
       history: HISTORY.map(([label, items]) => ({ label, items: items.map(([id, title, meta]) => {
         const on = id === chat;
-        return { title, meta, bg: on ? 'var(--new-bg)' : 'transparent', hover: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--text)', weight: on ? 500 : 400, onClick: () => this.openChat(id) };
+        return { title, meta, on: on ? '1' : '0', bg: on ? 'var(--new-bg)' : 'transparent', fg: on ? 'var(--blue-h)' : 'var(--text)', weight: on ? 500 : 400, onClick: () => this.openChat(id) };
       }) })),
       hasPatient, patientLabel: 'Antônio Carlos Ribeiro · 62 anos',
       isEmpty: all.length === 0,
