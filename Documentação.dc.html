@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"></link>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
-<script src="./image-slot.js"></script>
 <style data-from="css/app-base.css">
 :root{
   --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
@@ -51,7 +50,7 @@ a:hover{color:var(--blue-h)}
 <div data-motion-root="" style="min-height:100svh;display:flex;flex-direction:column;background:var(--ice)">
   <header style="position:sticky;top:0;z-index:var(--z-topbar,10);height:64px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:0 var(--s4) 0 var(--s5)">
     <span style="display:flex;align-items:center;gap:var(--s3);min-width:0"><a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="display:flex"><img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="Kyon Med" width="153" height="26" loading="eager" fetchpriority="high" style="display:block;width:153px;height:26px"></img></a><span aria-hidden="true" style="display:{{ hdrLabel }};width:1px;height:24px;background:var(--line)"></span><span style="display:{{ hdrLabel }};font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Documentação</span></span>
-    <a href="Dashboard Clínica.dc.html" aria-label="Voltar ao app" style="flex:none;height:42px;min-width:42px;padding:{{ backPad }};display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap"><span aria-hidden="true" style="flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/16px 16px no-repeat;mask:url(icones/arrow-left.svg) center/16px 16px no-repeat"></span><span style="display:{{ backLabel }}">Voltar ao app</span></a>
+    <a href="Dashboard Clínica.dc.html" aria-label="Voltar ao app" style="flex:none;height:42px;min-width:42px;padding:{{ backPad }};display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent);font-size:15px;font-weight:500;white-space:nowrap;transition:background .16s" style-hover="background:var(--blue-h)" style-active="background:var(--blue-h);transform:scale(.97)"><span aria-hidden="true" style="flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/16px 16px no-repeat;mask:url(icones/arrow-left.svg) center/16px 16px no-repeat"></span><span style="display:{{ backLabel }}">Voltar ao app</span></a>
   </header>
   <div style="flex:1;width:100%;max-width:1160px;margin:0 auto;padding:{{ pad }};display:grid;grid-template-columns:{{ cols }};gap:var(--s10);align-items:start">
     <nav aria-label="Artigos" style="position:{{ navPos }};top:96px;display:flex;flex-direction:{{ navDir }};gap:var(--s1);overflow-x:auto;scrollbar-width:none">
@@ -62,27 +61,28 @@ a:hover{color:var(--blue-h)}
     </nav>
     <article style="max-width:720px;width:100%;display:flex;flex-direction:column;gap:var(--s6)">
       <div style="display:flex;flex-direction:column;gap:var(--s2)">
-        <span style="font-size:14px;color:var(--muted)">{{ cur.meta }}</span>
+        <span style="display:flex;flex-wrap:wrap;gap:var(--s2)"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);background:{{ cur.catBg }};color:{{ cur.catFg }};font-size:13px;font-weight:600;white-space:nowrap"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:{{ cur.catIc }};mask:{{ cur.catIc }}"></span>{{ cur.cat }}</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);background:var(--tinta-roxo-bg);color:var(--tinta-roxo-fg);font-size:13px;font-weight:600;white-space:nowrap"><span aria-hidden="true" style="width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/clock.svg?v=2) center/15px 15px no-repeat;mask:url(icones/preenchido/clock.svg?v=2) center/15px 15px no-repeat"></span>{{ cur.tempo }}</span></span>
         <h1 data-tfa="0" style="margin:0;font-size:clamp(28px,3vw,40px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ cur.title }}</h1>
         <p style="margin:0;font-size:19px;line-height:1.6;color:var(--muted);text-wrap:pretty">{{ cur.lead }}</p>
       </div>
       <sc-for list="{{ cur.steps }}" as="s" hint-placeholder-count="4">
-        <section style="display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--s4);align-items:start">
-          <span style="width:40px;height:40px;border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);display:grid;place-items:center;font-size:17px;font-weight:600">{{ s.n }}</span>
-          <div style="display:flex;flex-direction:column;gap:var(--s3);padding-top:var(--s2);min-width:0">
+        <section style="display:grid;grid-template-columns:34px minmax(0,1fr);gap:var(--s4);align-items:start">
+          <span style="width:34px;height:34px;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent);display:grid;place-items:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums">{{ s.n }}</span>
+          <div style="display:flex;flex-direction:column;gap:var(--s3);padding-top:5px;min-width:0">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ s.title }}</h2>
             <p style="margin:0;font-size:17px;line-height:1.7;color:var(--text);text-wrap:pretty">{{ s.text }}</p>
             <sc-if value="{{ s.hasImg }}" hint-placeholder-val="{{ false }}">
               <div style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s3);margin-top:var(--s2)">
-                <div style="height:280px;border-radius:12px;overflow:hidden">
-                  <image-slot id="{{ s.imgId }}" shape="rounded" radius="12" placeholder="{{ s.imgPh }}"></image-slot>
+                <div style="aspect-ratio:16/7;border-radius:12px;overflow:hidden">
+                  <img data-tema="claro" src="{{ s.iluClaro }}" alt="{{ s.imgPh }}" width="640" height="280" loading="lazy" style="width:100%;height:100%;object-fit:cover"></img>
+                  <img data-tema="escuro" src="{{ s.iluEscuro }}" alt="{{ s.imgPh }}" width="640" height="280" loading="lazy" style="width:100%;height:100%;object-fit:cover"></img>
                 </div>
               </div>
             </sc-if>
           </div>
         </section>
       </sc-for>
-      <div style="display:flex;gap:var(--s3);padding:var(--s4) var(--s5);border-radius:var(--r-fr);background:var(--surface);font-size:15px;line-height:1.6;color:var(--text);text-wrap:pretty"><span style="width:18px;height:18px;flex:none;margin-top:3px;background:var(--blue);-webkit-mask:url(icones/info.svg) center/18px 18px no-repeat;mask:url(icones/info.svg) center/18px 18px no-repeat"></span><span>{{ cur.note }}</span></div>
+      <div style="display:flex;gap:var(--s3);padding:var(--s4) var(--s5);border-radius:var(--r-fr);background:var(--surface);font-size:15px;line-height:1.6;color:var(--text);text-wrap:pretty"><span style="width:18px;height:18px;flex:none;margin-top:3px;background:var(--blue);-webkit-mask:url(icones/info.svg) center/18px 18px no-repeat;mask:url(icones/info.svg) center/18px 18px no-repeat"></span><span>{{ cur.note }}<sc-if value="{{ cur.hasNote2 }}" hint-placeholder-val="{{ false }}"><span style="display:block">{{ cur.note2 }}</span></sc-if></span></div>
     </article>
   </div>
 </div>
@@ -100,12 +100,15 @@ const ART = [
     ['Entre na sala', 'O paciente espera na sala virtual até você entrar. O prontuário abre ao lado do vídeo no computador e em folha no telefone.', 'Sala de telemedicina com prontuário lateral'],
     ['Prescreva sem sair', 'A receita é assinada com o certificado digital e enviada ao paciente pelo WhatsApp antes de a chamada terminar.', '']
   ] },
-  { title: 'Gravação de teleconsulta', meta: 'Atendimento · 4 min de leitura', lead: 'Quando gravar, como pedir o consentimento e por quanto tempo a gravação fica guardada.', note: 'Gravações ficam guardadas por 5 anos e contam no espaço do plano. Veja o uso em Armazenamento.', steps: [
+  { title: 'Gravação de teleconsulta', meta: 'Atendimento · 4 min de leitura', lead: 'Quando gravar, como pedir o consentimento e por quanto tempo a gravação fica guardada.', note: 'Gravações ficam guardadas por 5 anos e contam no espaço do plano.', note2: 'Veja o uso em Armazenamento.', steps: [
     ['Ligue a gravação por médico', 'Em Configurações da telemedicina, cada médico decide se grava. Vem desligado.', ''],
     ['Peça o consentimento', 'Antes de gravar, o paciente vê e aceita o termo na tela. Sem aceite, a gravação não começa.', 'Termo de consentimento na tela do paciente'],
     ['Encontre a gravação', 'A gravação aparece na ficha do paciente, aba Documentos, com acesso registrado na auditoria.', '']
   ] }
 ];
+// ilustração de cada passo (ilustracoes/docs, claro e escuro) e badge da categoria: ícone cheio e tinta
+const ILU = { 'Tela de conexão do WhatsApp com o código': 'conexao-whatsapp', 'Configuração do agente, bloco O que ele sabe': 'agente-sabe', 'Fila de Atendimentos': 'fila-atendimentos', 'Agenda com consulta do tipo Teleconsulta': 'agenda-teleconsulta', 'Sala de telemedicina com prontuário lateral': 'sala-telemedicina', 'Termo de consentimento na tela do paciente': 'termo-consentimento' };
+const CAT = { 'Automação e IA': ['brilhos', 'var(--new-bg)', 'var(--blue-h)'], 'Atendimento': ['stethoscope', 'var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'] };
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, art: 0 };
   componentDidMount() {
@@ -120,8 +123,8 @@ class Component extends DCLogic {
       hdrLabel: w < 560 ? 'none' : 'inline-block', backLabel: w < 400 ? 'none' : 'inline', backPad: w < 400 ? '0' : '0 var(--s5)',
       pad: w < 768 ? '24px 20px 64px' : '40px 32px 80px',
       cols: wide ? '240px minmax(0,1fr)' : 'minmax(0,1fr)', navPos: wide ? 'sticky' : 'static', navDir: wide ? 'column' : 'row', navLabelDisplay: wide ? 'block' : 'none',
-      articles: ART.map((x, i) => ({ title: x.title, on: i === art, bg: i === art ? 'var(--new-bg)' : wide ? 'transparent' : 'var(--surface)', fg: i === art ? 'var(--blue-h)' : 'var(--text)', weight: i === art ? 500 : 400, hover: i === art ? 'var(--new-bg)' : 'var(--surface)', ws: wide ? 'normal' : 'nowrap', open: () => { this.setState({ art: i }); window.scrollTo({ top: 0 }); } })),
-      cur: { ...a, steps: a.steps.map(([title, text, img], i) => ({ n: i + 1, title, text, hasImg: !!img, imgPh: img, imgId: `doc-${art}-${i}` })) }
+      articles: ART.map((x, i) => ({ title: x.title, on: i === art, bg: i === art ? 'var(--new-bg)' : wide ? 'transparent' : 'var(--surface)', fg: i === art ? 'var(--blue-h)' : 'var(--text)', weight: i === art ? 500 : 400, hover: 'var(--new-bg)', ws: wide ? 'normal' : 'nowrap', open: () => { this.setState({ art: i }); window.scrollTo({ top: 0 }); } })),
+      cur: { ...a, hasNote2: !!a.note2, note2: a.note2 || '', cat: a.meta.split(' · ')[0], tempo: a.meta.split(' · ')[1], catIc: `url(icones/preenchido/${CAT[a.meta.split(' · ')[0]][0]}.svg?v=2) center/15px 15px no-repeat`, catBg: CAT[a.meta.split(' · ')[0]][1], catFg: CAT[a.meta.split(' · ')[0]][2], steps: a.steps.map(([title, text, img], i) => ({ n: i + 1, title, text, hasImg: !!img, imgPh: img, iluClaro: `ilustracoes/docs/${ILU[img]}.svg?v=1`, iluEscuro: `ilustracoes/docs/escuro/${ILU[img]}.svg?v=1` })) }
     };
   }
 }

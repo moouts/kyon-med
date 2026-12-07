@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 280" fill="none" aria-hidden="true"><style>
+.f{animation:flutua 4s ease-in-out infinite}
+.f2{animation:flutua 4s ease-in-out -2s infinite}
+.b{transform-box:fill-box;transform-origin:center;animation:brilha 2.4s ease-in-out infinite}
+.b2{animation-delay:-1.2s}.b3{animation-delay:-.6s}
+.l{transform-box:fill-box;transform-origin:left center;animation:escreve 3.6s ease-in-out infinite}
+.d1{animation-delay:-.4s}.d2{animation-delay:-.8s}.d3{animation-delay:-1.2s}.d4{animation-delay:-1.6s}.d5{animation-delay:-2s}
+.p{transform-box:fill-box;transform-origin:center;animation:pulsa 2.4s ease-in-out infinite}
+.pisca{animation:pisca 1.2s steps(1) infinite}
+.tr{stroke-dasharray:4 6;animation:tracejado 1.2s linear infinite}
+.scan{animation:scan 2.4s ease-in-out infinite alternate}
+.gira{transform-box:view-box;animation:gira 6s linear infinite}
+.gira2{transform-box:view-box;animation:gira 36s linear infinite}
+.pula{transform-box:fill-box;transform-origin:center;animation:pula 1.2s ease-in-out infinite}
+.onda{transform-box:fill-box;transform-origin:center bottom;animation:onda 1s ease-in-out infinite}
+.acende{animation:acende 2.4s ease-in-out infinite}
+.assina{stroke-dasharray:160;animation:assina 4s ease-in-out infinite}
+.marca{stroke-dasharray:20;animation:marca 4s ease-in-out infinite}
+.caixa{animation:caixa 4s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-5px)}}
+@keyframes brilha{0%,100%{opacity:.25;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}
+@keyframes escreve{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.7)}}
+@keyframes pulsa{50%{transform:scale(1.07)}}
+@keyframes pisca{50%{opacity:.2}}
+@keyframes tracejado{to{stroke-dashoffset:-20}}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(62px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes pula{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+@keyframes onda{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes acende{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes assina{0%{stroke-dashoffset:160}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-160}}
+@keyframes marca{0%,25%{stroke-dashoffset:20}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:20}}
+@keyframes caixa{0%,20%{opacity:0}35%,85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><rect width="640" height="280" fill="#EEF1F8"/><circle cx="70" cy="250" r="96" fill="#E2E7F2"/><circle cx="590" cy="30" r="80" fill="#E2E7F2"/><path class="b" d="M84 66q0 10 10 10q-10 0-10 10q0-10-10-10q10 0 10-10z" fill="#0064FF"/><path class="b b2" d="M600 212q0 8 8 8q-8 0-8 8q0-8-8-8q8 0 8-8z" fill="#0064FF"/><path class="b b3" d="M404 230q0 6 6 6q-6 0-6 6q0-6-6-6q6 0 6-6z" fill="#0064FF"/><path class="tr" d="M270 152C330 152 348 118 404 118" stroke="#0064FF" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/><g class="f"><rect x="110" y="34" width="280" height="214" rx="18" fill="#FFFFFF"/><rect x="132" y="48" width="96" height="10" rx="5" fill="#B9C0CF"/><circle cx="348" cy="53" r="9" fill="#E7EBF3"/><circle cx="370" cy="53" r="9" fill="#E7EBF3"/><path d="M350 49.5l-3.5 3.5 3.5 3.5M368 49.5l3.5 3.5-3.5 3.5" stroke="#B9C0CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="132" y="83" width="18" height="6" rx="3" fill="#D8DADE"/><rect x="160" y="86" width="212" height="1.5" fill="#E7EBF3"/><rect x="132" y="121" width="18" height="6" rx="3" fill="#D8DADE"/><rect x="160" y="124" width="212" height="1.5" fill="#E7EBF3"/><rect x="132" y="159" width="18" height="6" rx="3" fill="#D8DADE"/><rect x="160" y="162" width="212" height="1.5" fill="#E7EBF3"/><rect x="132" y="197" width="18" height="6" rx="3" fill="#D8DADE"/><rect x="160" y="200" width="212" height="1.5" fill="#E7EBF3"/><rect x="132" y="235" width="18" height="6" rx="3" fill="#D8DADE"/><rect x="160" y="238" width="212" height="1.5" fill="#E7EBF3"/><rect x="178" y="68" width="18" height="6" rx="3" fill="#D8DADE"/><rect x="232" y="68" width="18" height="6" rx="3" fill="#D8DADE"/><rect x="286" y="68" width="18" height="6" rx="3" fill="#D8DADE"/><rect x="340" y="68" width="18" height="6" rx="3" fill="#D8DADE"/><rect x="164" y="90" width="48" height="32" rx="8" fill="#DDF5E6"/><rect x="164" y="90" width="4" height="32" rx="2" fill="#1FA855"/><rect x="174" y="99" width="28" height="6" rx="3" fill="#1FA855" fill-opacity=".7"/><rect x="272" y="166" width="48" height="32" rx="8" fill="#EEE9FF"/><rect x="272" y="166" width="4" height="32" rx="2" fill="#7C5CFF"/><rect x="282" y="175" width="28" height="6" rx="3" fill="#7C5CFF" fill-opacity=".7"/><rect x="326" y="94" width="48" height="50" rx="8" fill="#FDF0D5"/><rect x="326" y="94" width="4" height="50" rx="2" fill="#E39A0B"/><rect x="336" y="103" width="28" height="6" rx="3" fill="#E39A0B" fill-opacity=".7"/><rect class="acende" x="214" y="124" width="56" height="62" rx="11" stroke="#0064FF" stroke-width="2"/><rect x="218" y="128" width="48" height="54" rx="8" fill="#0064FF"/><rect x="226" y="140" width="20" height="14" rx="4" fill="#FFFFFF"/><path d="M247 147l9-5.5v11z" fill="#FFFFFF"/><rect x="226" y="162" width="32" height="6" rx="3" fill="#FFFFFF" fill-opacity=".75"/></g><g class="f2"><rect x="410" y="66" width="176" height="104" rx="20" fill="#FFFFFF"/><circle cx="434" cy="90" r="12" fill="#1FA855"/><path d="M429 90.5l3.5 3.5 6.5-7" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="454" y="83" width="84" height="8" rx="4" fill="#B9C0CF"/><rect x="454" y="97" width="58" height="7" rx="3.5" fill="#D8DADE"/><rect x="424" y="116" width="148" height="32" rx="10" fill="#E5EEFF"/><rect x="434" y="125" width="16" height="12" rx="3" fill="#0064FF"/><path d="M451 131l7-4.5v9z" fill="#0064FF"/><rect class="l" x="466" y="128" width="88" height="7" rx="3.5" fill="#0064FF" fill-opacity=".7"/><path d="M548 158l3 3 6-6.5M554 161l1 1 6-6.5" stroke="#0064FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

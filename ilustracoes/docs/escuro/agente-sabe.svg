@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 280" fill="none" aria-hidden="true"><style>
+.f{animation:flutua 4s ease-in-out infinite}
+.f2{animation:flutua 4s ease-in-out -2s infinite}
+.b{transform-box:fill-box;transform-origin:center;animation:brilha 2.4s ease-in-out infinite}
+.b2{animation-delay:-1.2s}.b3{animation-delay:-.6s}
+.l{transform-box:fill-box;transform-origin:left center;animation:escreve 3.6s ease-in-out infinite}
+.d1{animation-delay:-.4s}.d2{animation-delay:-.8s}.d3{animation-delay:-1.2s}.d4{animation-delay:-1.6s}.d5{animation-delay:-2s}
+.p{transform-box:fill-box;transform-origin:center;animation:pulsa 2.4s ease-in-out infinite}
+.pisca{animation:pisca 1.2s steps(1) infinite}
+.tr{stroke-dasharray:4 6;animation:tracejado 1.2s linear infinite}
+.scan{animation:scan 2.4s ease-in-out infinite alternate}
+.gira{transform-box:view-box;animation:gira 6s linear infinite}
+.gira2{transform-box:view-box;animation:gira 36s linear infinite}
+.pula{transform-box:fill-box;transform-origin:center;animation:pula 1.2s ease-in-out infinite}
+.onda{transform-box:fill-box;transform-origin:center bottom;animation:onda 1s ease-in-out infinite}
+.acende{animation:acende 2.4s ease-in-out infinite}
+.assina{stroke-dasharray:160;animation:assina 4s ease-in-out infinite}
+.marca{stroke-dasharray:20;animation:marca 4s ease-in-out infinite}
+.caixa{animation:caixa 4s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-5px)}}
+@keyframes brilha{0%,100%{opacity:.25;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}
+@keyframes escreve{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.7)}}
+@keyframes pulsa{50%{transform:scale(1.07)}}
+@keyframes pisca{50%{opacity:.2}}
+@keyframes tracejado{to{stroke-dashoffset:-20}}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(62px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes pula{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+@keyframes onda{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes acende{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes assina{0%{stroke-dashoffset:160}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-160}}
+@keyframes marca{0%,25%{stroke-dashoffset:20}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:20}}
+@keyframes caixa{0%,20%{opacity:0}35%,85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><rect width="640" height="280" fill="#1B2338"/><circle cx="70" cy="250" r="96" fill="#202A42"/><circle cx="590" cy="30" r="80" fill="#202A42"/><path class="b" d="M94 54q0 10 10 10q-10 0-10 10q0-10-10-10q10 0 10-10z" fill="#3A86FF"/><path class="b b2" d="M572 214q0 8 8 8q-8 0-8 8q0-8-8-8q8 0 8-8z" fill="#3A86FF"/><path class="b b3" d="M612 104q0 6 6 6q-6 0-6 6q0-6-6-6q6 0 6-6z" fill="#3A86FF"/><g class="f" transform="rotate(-8 92 186)"><rect x="62" y="146" width="62" height="80" rx="12" fill="#222B45"/><rect x="74" y="160" width="30" height="7" rx="3.5" fill="#3A86FF"/><rect x="74" y="176" width="38" height="6" rx="3" fill="#34405F"/><rect x="74" y="188" width="30" height="6" rx="3" fill="#34405F"/><rect x="74" y="200" width="34" height="6" rx="3" fill="#34405F"/></g><g class="f"><rect x="150" y="36" width="290" height="210" rx="18" fill="#222B45"/><rect x="170" y="56" width="38" height="38" rx="12" fill="#22345E"/><path class="b" d="M189 64q0 11 11 11q-11 0-11 11q0-11-11-11q11 0 11-11z" fill="#3A86FF"/><rect x="220" y="62" width="112" height="10" rx="5" fill="#46527A"/><rect x="220" y="80" width="72" height="8" rx="4" fill="#2A3452"/><rect x="170" y="112" width="24" height="24" rx="8" fill="#22345E"/><circle cx="182" cy="124" r="5" fill="#3A86FF"/><rect class="l d1" x="206" y="120" width="150" height="8" rx="4" fill="#34405F"/><rect x="170" y="144" width="24" height="24" rx="8" fill="#1C3B2E"/><circle cx="182" cy="156" r="5" fill="#2FBF71"/><rect class="l d2" x="206" y="152" width="120" height="8" rx="4" fill="#34405F"/><rect x="170" y="176" width="24" height="24" rx="8" fill="#3B3220"/><circle cx="182" cy="188" r="5" fill="#F5B13D"/><rect class="l d3" x="206" y="184" width="168" height="8" rx="4" fill="#34405F"/><rect x="170" y="208" width="24" height="24" rx="8" fill="#2C2650"/><circle cx="182" cy="220" r="5" fill="#9B82FF"/><rect class="l d4" x="206" y="216" width="104" height="8" rx="4" fill="#34405F"/><rect class="pisca" x="314" y="208" width="2.5" height="16" rx="1.25" fill="#3A86FF"/></g><g class="f2"><circle cx="492" cy="92" r="34" fill="#3A86FF"/><path class="p" d="M492 76q0 16 16 16q-16 0-16 16q0-16-16-16q16 0 16-16z" fill="#FFFFFF"/><path class="b b2" d="M510 67q0 5 5 5q-5 0-5 5q0-5-5-5q5 0 5-5z" fill="#FFFFFF"/><rect x="440" y="140" width="132" height="48" rx="16" fill="#222B45"/><rect x="456" y="154" width="84" height="7" rx="3.5" fill="#34405F"/><rect x="456" y="168" width="56" height="7" rx="3.5" fill="#2A3452"/></g></svg>
