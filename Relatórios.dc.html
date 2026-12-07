@@ -72,7 +72,7 @@ a:hover{color:var(--blue-h)}
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Relatórios</span></span>
           </h1>
-          <p data-tfa="" style="{{ cabSub }}margin:0;font-size:17px;color:var(--muted)">{{ subtitle }}</p>
+          <p data-tfa="" style="{{ cabSub }}margin:0;font-size:17px;color:var(--muted);display:flex;align-items:center;gap:var(--s2);min-width:0"><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ subtitle }}</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;flex:none;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/16px 16px no-repeat;mask:url(icones/calendar-days.svg) center/16px 16px no-repeat"></span>{{ periodo }}</span></p>
         </div>
         <button data-tfa=".45" style="{{ cabBtn }}display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:{{ btnPad }};border-radius:var(--r-pill);border:0;font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>Exportar PDF
@@ -213,10 +213,10 @@ a:hover{color:var(--blue-h)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
 const PERIODS = [['7d','7 dias'],['30d','30 dias'],['90d','90 dias'],['12m','12 meses']];
 const SERIES = {
-  '7d': { labels: ['Sáb 14','Dom 15','Seg 16','Ter 17','Qua 18','Qui 19','Sex 20'], v: [14,0,36,41,38,40,38], prev: 191, name: 'últimos 7 dias' },
-  '30d': { labels: ['22 a 28/10','29/10 a 4/11','5 a 11/11','12 a 18/11','19 e 20/11'], v: [168,176,190,201,76], prev: 760, name: 'últimos 30 dias' },
-  '90d': { labels: ['S34','S35','S36','S37','S38','S39','S40','S41','S42','S43','S44','S45','S46'], v: [138,142,151,147,155,160,158,163,171,168,176,190,201], prev: 1890, name: 'últimos 90 dias' },
-  '12m': { labels: ['Dez','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov'], v: [520,488,560,590,604,571,598,640,612,655,698,684], prev: 6480, name: 'últimos 12 meses' }
+  '7d': { labels: ['Sáb 14','Dom 15','Seg 16','Ter 17','Qua 18','Qui 19','Sex 20'], v: [14,0,36,41,38,40,38], prev: 191, name: 'Últimos 7 dias' },
+  '30d': { labels: ['22 a 28/10','29/10 a 4/11','5 a 11/11','12 a 18/11','19 e 20/11'], v: [168,176,190,201,76], prev: 760, name: 'Últimos 30 dias' },
+  '90d': { labels: ['S34','S35','S36','S37','S38','S39','S40','S41','S42','S43','S44','S45','S46'], v: [138,142,151,147,155,160,158,163,171,168,176,190,201], prev: 1890, name: 'Últimos 90 dias' },
+  '12m': { labels: ['Dez','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov'], v: [520,488,560,590,604,571,598,640,612,655,698,684], prev: 6480, name: 'Últimos 12 meses' }
 };
 const SCALE = { all: 1, helena: .31, paulo: .28, camila: .22, ricardo: .19 };
 // filtro de convênio: Particular = Pix + Cartão + Boleto do mix de receita (42%);
@@ -289,7 +289,7 @@ class Component extends DCLogic {
       cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;' : '', btnPad: isMobile ? '0 18px' : '0 var(--s6)',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      subtitle: `Clínica Vitta Cardio · ${s.name}`,
+      subtitle: 'Clínica Vitta Cardio', periodo: s.name,
       periods: PERIODS.map(([key, label], i) => ({ label, color: i === pi ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ period: key }) })),
       segX: isMobile ? `translateX(${pi * 100}%)` : `translateX(${pi * 92}px)`,
       filtBox: isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)' : 'display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)',
