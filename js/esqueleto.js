@@ -264,7 +264,8 @@
   };
   var casca = function () {
     var tb = d.querySelector('[data-kyon-shell="topbar"]');
-    return !querTop || (tb && tb.offsetHeight === 72);
+    // topo montado: 64px, ou zerado de propósito nas telas sem topo no celular (CRM, Medical AI)
+    return !querTop || (tb && (tb.offsetHeight === 64 || !!tb.closest('[data-sem-topo="true"]')));
   };
   // componente importado ainda baixando (topo, barra lateral, blocos): o runtime desenha um marcador cinza no lugar; o esqueleto cobre até ele sumir
   var faltando = function () {
