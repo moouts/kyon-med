@@ -341,7 +341,7 @@ function weekAppts(doc, day = DAY) {
 const dayAppts = (di, day = DAY) => di === HOJE ? day : [0, 1, 2, 3].flatMap(doc => weekAppts(doc).filter(a => a[0] === di).map(a => [doc, a[1], a[2], a[3], a[4], a[5]]));
 // chave estável por consulta (dia, médico, horário original, paciente): não depende da posição na lista
 const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
-const AV = [['#E0E7FD', '#0042AD'], ['#DCFCE7', '#15803D'], ['#EDE7FE', '#6D28D9'], ['#FFEDD5', '#C2410C'], ['#FCE7F3', '#BE185D'], ['#E0F2FE', '#0369A1']];
+const AV = [['var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'], ['var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'], ['var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], ['var(--tinta-laranja-bg)', 'var(--tinta-laranja-fg)'], ['var(--tinta-rosa-bg)', 'var(--tinta-rosa-fg)'], ['var(--tinta-ceu-bg)', 'var(--tinta-ceu-fg)']];
 const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
 const apptKey = (di, doc, a) => `${di}-${doc}-${a[1]}-${a[3]}`;
 const noShow = a => a[5] !== 'hole';

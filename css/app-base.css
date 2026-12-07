@@ -19,6 +19,10 @@
   /* card branco: fio de 1px por dentro e sombra projetada suave */
   --sombra-card:inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08);
   --whats:#25D366; --whats-dark:#15803D; --whats-bg:#E3F6E8;
+  /* tintas fixas de pessoa (bolinha de iniciais, badge do médico): uma por nome, com versão escura */
+  --tinta-azul-bg:#E0E7FD; --tinta-azul-fg:#0042AD; --tinta-verde-bg:#DCFCE7; --tinta-verde-fg:#15803D;
+  --tinta-roxo-bg:#EDE7FE; --tinta-roxo-fg:#6D28D9; --tinta-laranja-bg:#FFEDD5; --tinta-laranja-fg:#C2410C;
+  --tinta-rosa-bg:#FCE7F3; --tinta-rosa-fg:#BE185D; --tinta-ceu-bg:#E0F2FE; --tinta-ceu-fg:#0369A1;
   /* raio */
   --r-card:24px; --r-fr:20px; --r-md:14px; --r-sm:8px; --r-pill:999px;
   /* foco e elevação */
@@ -45,8 +49,8 @@
   color-scheme:light;
 }
 
-/* Tema escuro: só para o Kyon Agents. O Kyon Med é sempre claro e não segue a preferência do sistema.
-   Ativa com data-theme="dark" na raiz do Kyon Agents. Só a cor muda; raio, espaço, peso e tamanho são os mesmos. */
+/* Tema escuro do Kyon Med (e do Kyon Agents): js/tema.js põe data-theme="dark" na raiz quando o dispositivo está no modo escuro
+   ou quando a pessoa escolhe Modo escuro no menu da conta. Só a cor muda; raio, espaço, peso e tamanho são os mesmos. */
 :root[data-theme="dark"],[data-theme="dark"]{
   --blue:#3A86FF; --kyon:#3A86FF; --blue-h:#8AB6FF; --blue-2:#5A9BFF; --night:#1B2440;
   --ink:#F4F6FF; --ink-soft:#8089A3; --text:#DCE2F2; --muted:#9AA4C2;
@@ -57,6 +61,9 @@
   --info:#6FA6FF; --new-bg:#17254A;
   --sombra-card:inset 0 0 0 1px var(--line),0 8px 32px rgba(0,0,0,.28);
   --whats-dark:#1E9E52; --whats-bg:#0F2A1B;
+  --tinta-azul-bg:#1B2B57; --tinta-azul-fg:#A9C2FF; --tinta-verde-bg:#12331F; --tinta-verde-fg:#7EE2A4;
+  --tinta-roxo-bg:#2B2152; --tinta-roxo-fg:#C9B8FF; --tinta-laranja-bg:#3B2512; --tinta-laranja-fg:#FDBA74;
+  --tinta-rosa-bg:#3D1832; --tinta-rosa-fg:#F9A8D4; --tinta-ceu-bg:#0F2C40; --tinta-ceu-fg:#8BD5FF;
   --inverse:#DCE2F2; --on-inverse:#111315;
   --ring:0 0 0 3px rgba(58,134,255,.40);
   --elev-lg:0 12px 32px rgba(0,0,0,.45);

@@ -88,8 +88,8 @@ a:hover{color:var(--blue-h)}
         </button>
         <span style="width:1px;height:28px;background:var(--line);flex:none"></span>
         <button data-tour="clinica-seletor" title="{{ clinic }}" style="height:44px;flex:none;min-width:0;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4) 0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);cursor:pointer;font:inherit;color:var(--ink);transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
-          <span style="width:18px;height:18px;flex:none;background:#6B7189;-webkit-mask:url(icones/building-2.svg) center/18px 18px no-repeat;mask:url(icones/building-2.svg) center/18px 18px no-repeat"></span>
-          <sc-if value="{{ clinicLabel }}" hint-placeholder-val="{{ true }}"><span style="font-size:14.5px;font-weight:500;color:#2B3444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:{{ clinicMax }}">{{ clinic }}</span></sc-if>
+          <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/building-2.svg) center/18px 18px no-repeat;mask:url(icones/building-2.svg) center/18px 18px no-repeat"></span>
+          <sc-if value="{{ clinicLabel }}" hint-placeholder-val="{{ true }}"><span style="font-size:14.5px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:{{ clinicMax }}">{{ clinic }}</span></sc-if>
           <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevrons-up-down.svg) center/16px 16px no-repeat;mask:url(icones/chevrons-up-down.svg) center/16px 16px no-repeat"></span>
         </button>
         <div style="position:relative;min-width:0;display:flex;align-items:center;gap:var(--s1)">
@@ -111,6 +111,14 @@ a:hover{color:var(--blue-h)}
             <sc-for list="{{ acctLinks }}" as="al" hint-placeholder-count="4">
               <a role="menuitem" href="{{ al.href }}" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3);border-radius:var(--r-md);color:var(--text);font-size:15px;transition:background .16s" style-hover="background:var(--ice);color:var(--ink)"><span style="width:18px;height:18px;background:var(--muted);-webkit-mask:{{ al.mask }};mask:{{ al.mask }}"></span>{{ al.label }}</a>
             </sc-for>
+            <!-- aparência: começa no modo do dispositivo (prefers-color-scheme) e só fica fixo depois que a pessoa escolhe (js/tema.js) -->
+            <div aria-hidden="true" style="height:1px;margin:var(--s1) var(--s3);background:var(--line)"></div>
+            <div role="group" aria-label="Aparência" data-tema-sel="" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px;padding:4px;border-radius:var(--r-md);background:var(--ice)">
+              <span aria-hidden="true" style="position:absolute;top:4px;left:4px;width:calc(50% - 5px);height:40px;border-radius:10px;background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.08),0 2px 8px rgba(16,24,40,.06);transform:{{ temaX }};transition:transform .26s cubic-bezier(.32,.72,0,1)"></span>
+              <sc-for list="{{ temas }}" as="tm" hint-placeholder-count="2">
+                <button type="button" role="menuitemradio" aria-checked="{{ tm.on }}" onClick="{{ tm.pick }}" style="position:relative;height:40px;border:0;padding:0 var(--s2);background:transparent;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;white-space:nowrap;color:{{ tm.fg }};cursor:pointer;transition:color .16s"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ tm.mask }};mask:{{ tm.mask }}"></span>{{ tm.label }}</button>
+              </sc-for>
+            </div>
           </div>
         </sc-if>
         </div>
@@ -179,7 +187,7 @@ const TELAS_PERFIL = { gestor: ['Gestor Dashboard','Policlínicas','Policlínica
 const telaAtual = () => typeof window === 'undefined' ? '' : decodeURIComponent(window.location.pathname.split('/').pop() || '').normalize('NFC').replace(/\.dc\.html$/, '');
 const perfilDe = (tela, meta) => Object.keys(TELAS_PERFIL).find(k => TELAS_PERFIL[k].includes(tela)) || (/^gestor/i.test(meta || '') ? 'gestor' : /^admin/i.test(meta || '') ? 'admin' : /^paciente/i.test(meta || '') ? 'paciente' : 'clinica');
 class Component extends DCLogic {
-  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, acct: false, toque: null };
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, acct: false, toque: null, tema: typeof window !== 'undefined' && window.kyonTema && window.kyonTema() ? window.kyonTema().modo : 'claro' };
   menuBtnRef = React.createRef(); acctBtnRef = React.createRef(); acctMenuRef = React.createRef(); navRef = React.createRef(); indRef = React.createRef();
   // começa em false: sem abas próprias (Paciente desenha a barra dela e publica --abas), o Topbar não mexe em nada
   _abas = false;
@@ -209,6 +217,9 @@ class Component extends DCLogic {
     };
     document.addEventListener('keydown', this.onDocKey);
     document.addEventListener('pointerdown', this.onDocDown, true);
+    // tema trocado aqui, em outra aba ou pelo sistema (sem escolha manual): o seletor acompanha
+    this.onTema = e => { const m = e && e.detail ? e.detail.modo : (window.kyonTema ? window.kyonTema().modo : 'claro'); if (m !== this.state.tema) this.setState({ tema: m }); };
+    window.addEventListener('kyon-tema', this.onTema); this.onTema();
     // voltar pelo histórico (bfcache) traz a tela como estava no toque: a aba tocada apaga e a da tela volta a acender
     this.onShow = e => { if (e.persisted && this.state.toque != null) this.setState({ toque: null }); };
     window.addEventListener('pageshow', this.onShow);
@@ -223,6 +234,7 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this.onResize); this.ro && this.ro.disconnect();
     document.removeEventListener('keydown', this.onDocKey);
     document.removeEventListener('pointerdown', this.onDocDown, true);
+    window.removeEventListener('kyon-tema', this.onTema);
     if (this._lock) document.documentElement.style.overflow = document.body.style.overflow = '';
     if (this._abas) { document.body.style.paddingBottom = ''; document.documentElement.style.removeProperty('--abas'); }
   }
@@ -304,6 +316,12 @@ class Component extends DCLogic {
       clinicLabel: this.state.w >= 1000,
       searchPh: this.state.w >= 1080 ? 'Buscar paciente, consulta ou documento' : 'Buscar',
       clinic: this.props.clinic ?? 'Clínica Vitta Cardio · Moema',
+      temaX: this.state.tema === 'escuro' ? 'translateX(calc(100% + 2px))' : 'translateX(0)',
+      temas: [['claro','Modo claro','sun'],['escuro','Modo escuro','moon']].map(([k, label, ic]) => {
+        const on = this.state.tema === k;
+        return { label, on: on ? 'true' : 'false', fg: on ? 'var(--ink)' : 'var(--muted)', mask: 'url(icones/' + (on ? 'preenchido/' : '') + ic + '.svg) center/16px 16px no-repeat',
+          pick: () => { if (window.kyonTema) window.kyonTema(k); this.setState({ tema: k }); } };
+      }),
       acctOpen: this.state.acct, acctExpanded: this.state.acct ? 'true' : 'false', toggleAcct: () => this.setState(s => ({ acct: !s.acct })),
       navRef: this.navRef, indRef: this.indRef,
       menuBtnRef: this.menuBtnRef, acctBtnRef: this.acctBtnRef, acctMenuRef: this.acctMenuRef, menuExpanded: open ? 'true' : 'false',

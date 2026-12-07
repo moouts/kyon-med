@@ -71,7 +71,7 @@ a:hover{color:var(--blue-h)}
         <div style="display:flex;flex-direction:column;gap:var(--s2)">
           <!-- celular: o logo Kyon Pay fica no topo (Topbar marca="pay": o símbolo vira o logo) e o título é Financeiro; a partir de 768px o título é o próprio logo, 36px de altura (794 × 258, proporção exata) -->
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
-            <sc-if value="{{ logoPagina }}" hint-placeholder-val="{{ false }}"><img data-tfa="0" src="marca/kyon-pay-curta.png?v=20261121c" alt="Kyon Pay" width="794" height="258" style="display:block;width:calc(36px * 794 / 258);height:36px"></img></sc-if>
+            <sc-if value="{{ logoPagina }}" hint-placeholder-val="{{ false }}"><img data-tfa="0" data-tema="claro" src="marca/kyon-pay-curta.png?v=20261121c" alt="Kyon Pay" width="794" height="258" style="width:calc(36px * 794 / 258);height:36px"></img><img data-tfa="0" data-tema="escuro" src="marca/kyon-pay-fundo-escuro.png?v=20261121c" alt="Kyon Pay" width="1444" height="258" style="width:calc(36px * 1444 / 258);height:36px"></img></sc-if>
             <sc-if value="{{ tituloTexto }}" hint-placeholder-val="{{ true }}"><span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Financeiro</span></span></sc-if>
           </h1>
           <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Recebimentos da clínica por Pix, <span style="white-space:nowrap">cartão e boleto.</span></p>

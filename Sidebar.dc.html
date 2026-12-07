@@ -159,6 +159,15 @@ a:hover{color:var(--blue-h)}
           <span>{{ editLabel }}</span>
         </button>
       </sc-if>
+      <!-- aparência na folha do menu (celular, tablet, apps): a mesma escolha do menu da conta do topo; começa no modo do dispositivo -->
+      <sc-if value="{{ temaSel }}" hint-placeholder-val="{{ false }}">
+        <div role="radiogroup" aria-label="Aparência" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:var(--s1) 0 var(--s2);padding:4px;border-radius:var(--r-md);background:var(--sb-hover,var(--ice))">
+          <span aria-hidden="true" style="position:absolute;top:4px;left:4px;width:calc(50% - 5px);height:44px;border-radius:10px;background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.08),0 2px 8px rgba(16,24,40,.06);transform:{{ temaX }};transition:transform .26s cubic-bezier(.32,.72,0,1)"></span>
+          <sc-for list="{{ temas }}" as="tm" hint-placeholder-count="2">
+            <button type="button" role="radio" aria-checked="{{ tm.on }}" onClick="{{ tm.pick }}" style="position:relative;height:44px;border:0;padding:0 var(--s2);background:transparent;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:var(--s2);font:inherit;font-size:15px;font-weight:500;white-space:nowrap;color:{{ tm.fg }};cursor:pointer;transition:color .16s"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ tm.mask }};mask:{{ tm.mask }}"></span>{{ tm.label }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
       <button onClick="{{ onLogout }}" aria-label="Sair" style="width:100%;height:{{ z.itemH }};border:0;background:transparent;cursor:pointer;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border-radius:var(--r-md);color:var(--muted);font:inherit;font-size:{{ z.fs }};white-space:nowrap;transition:background .16s" style-hover="background:var(--ice)">
         <span style="width:{{ z.isz }};height:{{ z.isz }};flex:none;background:currentColor;-webkit-mask:url(icones/log-out.svg) center/100% 100% no-repeat;mask:url(icones/log-out.svg) center/100% 100% no-repeat"></span>
         <sc-if value="{{ expanded }}" hint-placeholder-val="{{ true }}"><span>Sair</span></sc-if>
@@ -274,7 +283,7 @@ const store = {
 const reduced = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 class Component extends DCLogic {
-  state = { closed: {}, more: false, open: false, settled: false, pins: null, hover: null, focusPin: null, tip: null, ctx: null, drag: null, sheet: null, edit: false, live: '', touch: false, sheetNav: false };
+  state = { closed: {}, more: false, open: false, settled: false, pins: null, hover: null, focusPin: null, tip: null, ctx: null, drag: null, sheet: null, edit: false, live: '', touch: false, sheetNav: false, tema: typeof window !== 'undefined' && window.kyonTema && window.kyonTema() ? window.kyonTema().modo : 'claro' };
   asideRef = React.createRef(); panelRef = React.createRef(); navRef = React.createRef(); fixRef = React.createRef(); ctxRef = React.createRef(); sheetRef = React.createRef();
   T = {};
 
@@ -297,6 +306,8 @@ class Component extends DCLogic {
   later(k, fn, ms) { this.clear(k); this.T[k] = setTimeout(() => { this.T[k] = 0; fn(); }, ms); }
 
   componentDidMount() {
+    this.onTema = e => { const m = e && e.detail ? e.detail.modo : 'claro'; if (m !== this.state.tema) this.setState({ tema: m }); };
+    window.addEventListener('kyon-tema', this.onTema);
     this.syncPush();
     this.rolaFaixa = () => { const f = document.querySelector('[data-sb-faixa]'); if (f) f.style.transform = `translateY(${-Math.min(window.scrollY, 64)}px)`; };
     window.addEventListener('scroll', this.rolaFaixa, { passive: true });
@@ -370,6 +381,7 @@ class Component extends DCLogic {
     }, 120);
   }
   componentWillUnmount() {
+    window.removeEventListener('kyon-tema', this.onTema);
     window.removeEventListener('scroll', this.rolaFaixa);
     Object.keys(this.T).forEach(k => clearTimeout(this.T[k]));
     window.removeEventListener('resize', this.checkMore); this.ro && this.ro.disconnect();
@@ -813,6 +825,13 @@ class Component extends DCLogic {
       editPressed: edit ? 'true' : 'false', editLabel: edit ? 'Concluir' : 'Editar menu',
       editMask: edit ? SOL('circle-check') : LIN('square-pen'), editFg: edit ? 'var(--blue)' : 'var(--muted)', editW: edit ? 600 : 400,
       onLogout: () => P.onLogout && P.onLogout(),
+      temaSel: full && !demo,
+      temaX: this.state.tema === 'escuro' ? 'translateX(calc(100% + 2px))' : 'translateX(0)',
+      temas: [['claro','Modo claro','sun'],['escuro','Modo escuro','moon']].map(([k, label, ic]) => {
+        const on = this.state.tema === k;
+        return { label, on: on ? 'true' : 'false', fg: on ? 'var(--ink)' : 'var(--muted)', mask: 'url(icones/' + (on ? 'preenchido/' : '') + ic + '.svg) center/18px 18px no-repeat',
+          pick: () => { if (window.kyonTema) window.kyonTema(k); this.setState({ tema: k }); } };
+      }),
       tipOn: tipVisible, tipText: tip ? tip.text : '', tipTop: tip ? tip.top + 'px' : '0px', tipLeft: tip ? tip.left : '84px',
       ctxOn: !!ctx, ctxX: ctx ? ctx.x + 'px' : '0px', ctxY: ctx ? ctx.y + 'px' : '0px',
       ctxTitle: cItem ? cItem.label : 'Fixados',

@@ -1,6 +1,33 @@
-// Kyon Med usa sempre o tema claro. O tema escuro existe só no Kyon Agents (data-theme="dark" na raiz dele).
-document.documentElement.setAttribute('data-theme', 'light');
-window.kyonTema = function () {};
+// Tema claro ou escuro: segue o modo do dispositivo (prefers-color-scheme) até a pessoa escolher no menu da conta (Topbar).
+// A escolha fica no localStorage (kyon-tema: 'claro' ou 'escuro'); sem escolha, troca junto com o sistema.
+// kyonTema() devolve { modo: 'claro'|'escuro', escolhido: bool }; kyonTema('claro'|'escuro') fixa; kyonTema(null) volta a seguir o sistema.
+// Cada troca dispara 'kyon-tema' na janela. Roda no <head>, antes de pintar.
+(function () {
+  var KEY = 'kyon-tema', raiz = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var escolha = function () { try { var v = localStorage.getItem(KEY); return v === 'claro' || v === 'escuro' ? v : null; } catch (e) { return null; } };
+  var modo = function () { return escolha() || (mq && mq.matches ? 'escuro' : 'claro'); };
+  var aplicar = function () {
+    var m = modo();
+    raiz.setAttribute('data-theme', m === 'escuro' ? 'dark' : 'light');
+    raiz.style.colorScheme = m === 'escuro' ? 'dark' : 'light';
+    try { window.dispatchEvent(new CustomEvent('kyon-tema', { detail: { modo: m, escolhido: !!escolha() } })); } catch (e) {}
+  };
+  aplicar();
+  window.kyonTema = function (v) {
+    if (v === undefined) return { modo: modo(), escolhido: !!escolha() };
+    try { if (v === 'claro' || v === 'escuro') localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {}
+    // troca sem transições piscando: desliga as transições de cor por um quadro
+    var st = document.createElement('style'); st.textContent = '*,*::before,*::after{transition:none!important}';
+    (document.head || raiz).appendChild(st);
+    aplicar();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { st.remove(); }); });
+    return { modo: modo(), escolhido: !!escolha() };
+  };
+  if (mq) { var seg = function () { if (!escolha()) aplicar(); }; if (mq.addEventListener) mq.addEventListener('change', seg); else if (mq.addListener) mq.addListener(seg); }
+  // outra aba trocou o tema: acompanha
+  window.addEventListener('storage', function (e) { if (e.key === KEY) aplicar(); });
+})();
 
 // Favicon: símbolo da Kyon (o mesmo da barra lateral) azul com o sistema em modo claro e branco com o sistema em modo escuro.
 // favicon.svg traz os dois PNG originais de marca/ e escolhe pelo prefers-color-scheme; ao trocar o modo, a aba recarrega o ícone.

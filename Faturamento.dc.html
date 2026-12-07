@@ -261,7 +261,7 @@ const REP = {
 };
 const FILTERS = [['todos','Todos'],['aberto','Em aberto'],['pago','Pagos']];
 // foto do médico: sem fotos no protótipo, iniciais na tinta de cada um (as mesmas da Agenda e da Sala de Espera)
-const AVATAR_MED = { Helena: ['HP', '#E0E7FD', '#0042AD'], Paulo: ['PA', '#DCFCE7', '#15803D'], Camila: ['CR', '#EDE7FE', '#6D28D9'], Ricardo: ['RT', '#FFEDD5', '#C2410C'] };
+const AVATAR_MED = { Helena: ['HP', 'var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'], Paulo: ['PA', 'var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'], Camila: ['CR', 'var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], Ricardo: ['RT', 'var(--tinta-laranja-bg)', 'var(--tinta-laranja-fg)'] };
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 class Component extends DCLogic {

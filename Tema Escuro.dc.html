@@ -16,9 +16,9 @@
 </helmet>
 <div style="padding:64px;display:flex;flex-direction:column;gap:40px;width:max-content">
   <header style="display:flex;flex-direction:column;gap:8px;max-width:860px">
-    <span style="font-size:14px;font-weight:500;color:#0064FF">Tema escuro · Kyon Agents</span>
+    <span style="font-size:14px;font-weight:500;color:#0064FF">Tema escuro · Kyon Med e Kyon Agents</span>
     <h1 style="margin:0;font-size:44px;line-height:1.1;font-weight:600;color:#111315;letter-spacing:-.025em">Paleta clara e escura</h1>
-    <p style="margin:0;font-size:17px;color:#596079;text-wrap:pretty">O Kyon Med é sempre claro. O tema escuro existe só no Kyon Agents e liga com data-theme="dark" na raiz dele. Só a cor muda: raio, espaço, peso e tamanho são os mesmos.</p>
+    <p style="margin:0;font-size:17px;color:#596079;text-wrap:pretty">O tema escuro liga com data-theme="dark" na raiz: segue o modo do dispositivo até a pessoa escolher Modo claro ou Modo escuro no menu da conta. Só a cor muda: raio, espaço, peso e tamanho são os mesmos.</p>
   </header>
   <div style="display:grid;grid-template-columns:repeat(2,640px);gap:24px">
     <sc-for list="{{ palettes }}" as="p" hint-placeholder-count="2">
@@ -44,7 +44,7 @@ const TOK = ['--ice','--ice-2','--surface','--line','--hair','--ink','--text','-
 class Component extends DCLogic {
   renderVals() {
     return {
-      palettes: [['light', 'Claro (Kyon Med e Kyon Agents)'], ['dark', 'Escuro (só Kyon Agents)']].map(([theme, title]) => ({ theme, title })),
+      palettes: [['light', 'Claro (Kyon Med e Kyon Agents)'], ['dark', 'Escuro (Kyon Med e Kyon Agents)']].map(([theme, title]) => ({ theme, title })),
       tokens: TOK.map(k => ({ k, v: `var(${k})` }))
     };
   }

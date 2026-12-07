@@ -294,7 +294,7 @@ const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n +
 // Molde de lista: cabeçalho, filtros, tabela/lista/cards, paginação e os quatro estados.
 // Cell: string | { text, sub, badge:true, tone, color, weight, mono, size, align }
 // foto de perfil sem foto no protótipo: tinta fixa por texto (mesma paleta do CRM)
-const AV = [['#E0E7FD', '#0042AD'], ['#DCFCE7', '#15803D'], ['#EDE7FE', '#6D28D9'], ['#FFEDD5', '#C2410C'], ['#FCE7F3', '#BE185D'], ['#E0F2FE', '#0369A1']];
+const AV = [['var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'], ['var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'], ['var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], ['var(--tinta-laranja-bg)', 'var(--tinta-laranja-fg)'], ['var(--tinta-rosa-bg)', 'var(--tinta-rosa-fg)'], ['var(--tinta-ceu-bg)', 'var(--tinta-ceu-fg)']];
 const corAvatar = n => AV[[...String(n)].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
 // foto: true (ícone de pessoa) ou as iniciais; fotoWa põe o selo do WhatsApp
 const foto = (c, txt) => { if (!c || !c.foto) return { hasFoto: false, fotoIni: '', fotoIc: false, fotoWa: false, fotoBg: '', fotoFg: '' }; const k = c.fotoBg ? [c.fotoBg, c.fotoFg] : corAvatar(txt); return { hasFoto: true, fotoIni: typeof c.foto === 'string' ? c.foto : '', fotoIc: typeof c.foto !== 'string', fotoWa: !!c.fotoWa, fotoBg: k[0], fotoFg: k[1] }; };

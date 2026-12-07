@@ -158,9 +158,9 @@ const ROOMS = [
   ['sala-1a918a','Eduardo Lacerda','17/11/2026, 11:00','Dr. Paulo Arantes','Cancelada',false]
 ];
 // tinta fixa de cada médico (a mesma da Sala de Espera, Agenda, Consultas e Faturamento)
-const MED_COR = { 'Dra. Helena Prado': ['#E0E7FD','#0042AD'], 'Dr. Paulo Arantes': ['#DCFCE7','#15803D'], 'Dra. Camila Rocha': ['#EDE7FE','#6D28D9'], 'Dr. Ricardo Tanaka': ['#FFEDD5','#C2410C'], _: ['color-mix(in srgb, var(--ink) 6%, transparent)','var(--ink)'] };
+const MED_COR = { 'Dra. Helena Prado': ['var(--tinta-azul-bg)','var(--tinta-azul-fg)'], 'Dr. Paulo Arantes': ['var(--tinta-verde-bg)','var(--tinta-verde-fg)'], 'Dra. Camila Rocha': ['var(--tinta-roxo-bg)','var(--tinta-roxo-fg)'], 'Dr. Ricardo Tanaka': ['var(--tinta-laranja-bg)','var(--tinta-laranja-fg)'], _: ['color-mix(in srgb, var(--ink) 6%, transparent)','var(--ink)'] };
 // notas dos KPIs em badge, como na home: ativas verde, agendadas azul, concluídas roxo, minutos amarelo
-const KPI_COR = [['var(--ok-bg)','var(--ok-text)'], ['var(--new-bg)','var(--blue-h)'], ['#EDE7FE','#6D28D9'], ['var(--warn-bg)','var(--warn)']];
+const KPI_COR = [['var(--ok-bg)','var(--ok-text)'], ['var(--new-bg)','var(--blue-h)'], ['var(--tinta-roxo-bg)','var(--tinta-roxo-fg)'], ['var(--warn-bg)','var(--warn)']];
 const DOCS = ['Todos','Dra. Camila Rocha','Dr. Paulo Arantes','Dra. Helena Prado','Dr. Ricardo Tanaka'];
 const STATUSES = ['Todos','Agendada','Em andamento','Concluída','Cancelada'];
 const PERIODS = ['Próximos 7 dias','Hoje','Últimos 30 dias','Tudo'];

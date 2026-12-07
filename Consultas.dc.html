@@ -72,7 +72,7 @@ a:hover{color:var(--blue-h)}
 <script type="text/x-dc" data-dc-script data-props="{&quot;estado&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dados&quot;,&quot;vazio&quot;,&quot;carregando&quot;,&quot;semresultado&quot;],&quot;default&quot;:&quot;dados&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Estado&quot;}}">
 const ST = { Agendada: 'neutral', Confirmada: 'ok', 'Em atendimento': 'info', 'Concluída': 'ok', Faltou: 'danger', Cancelada: 'danger' };
 // foto do médico: iniciais na tinta de cada um (as mesmas da Agenda, da Sala de Espera e do Faturamento)
-const AV_MED = { Helena: ['HP', '#E0E7FD', '#0042AD'], Paulo: ['PA', '#DCFCE7', '#15803D'], Camila: ['CR', '#EDE7FE', '#6D28D9'], Ricardo: ['RT', '#FFEDD5', '#C2410C'] };
+const AV_MED = { Helena: ['HP', 'var(--tinta-azul-bg)', 'var(--tinta-azul-fg)'], Paulo: ['PA', 'var(--tinta-verde-bg)', 'var(--tinta-verde-fg)'], Camila: ['CR', 'var(--tinta-roxo-bg)', 'var(--tinta-roxo-fg)'], Ricardo: ['RT', 'var(--tinta-laranja-bg)', 'var(--tinta-laranja-fg)'] };
 const ROWS = [
   ['20/11 · 08:00','Rafael Mendes','Dr. Paulo Arantes','CRM-SP 98.214','Cardiologia','Presencial','Unimed Nacional','R$ 280,00','Concluída'],
   ['20/11 · 08:30','Luciana Ferraz','Dra. Helena Prado','CRM-SP 148.392','Cardiologia','Presencial','Particular','R$ 450,00','Em atendimento'],
