@@ -776,7 +776,7 @@ class Component extends DCLogic {
         const blurVal = expanded || !!s.closing ? 'var(--vidro-blur)' : 'var(--vidro-blur-fechado)';
         const ok = this.blurOk ?? (this.blurOk = typeof CSS !== 'undefined' && !!CSS.supports && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
         return {
-          panelBg: full ? (ok ? 'var(--vidro-bg)' : 'var(--vidro-solido)') : !pill ? 'var(--surface)' : ok ? 'var(--vidro-bg-barra)' : 'var(--vidro-solido)',
+          panelBg: full ? (ok ? 'var(--vidro-bg)' : 'var(--vidro-solido)') : !pill ? 'var(--surface)' : ok ? (expanded || !!s.closing ? 'var(--vidro-bg-barra-aberta, var(--vidro-bg-barra))' : 'var(--vidro-bg-barra)') : 'var(--vidro-solido)',
           panelBlur: full ? (ok ? 'var(--vidro-blur)' : 'none') : blurOn && ok ? blurVal : 'none',
           // abre com uma desaceleração longa (280ms) e recolhe mais rápido (200ms)
           panelTr: open ? 'width .28s cubic-bezier(.32,.72,0,1),border-radius .28s cubic-bezier(.32,.72,0,1)' : 'width .2s cubic-bezier(.4,0,.2,1),border-radius .2s cubic-bezier(.4,0,.2,1)',
