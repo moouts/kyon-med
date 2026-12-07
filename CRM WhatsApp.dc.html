@@ -411,7 +411,7 @@ class Component extends DCLogic {
       // celular: filtros numa linha só, em carrossel sem fim (três cópias) cortado pelas bordas, na altura dos botões azuis (52px)
       chipsBox: 'display:flex;flex-direction:column;gap:var(--s2)',
       rowBox: w < 768 ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'display:flex;flex-wrap:wrap;gap:var(--s2)',
-      chipH: w < 768 ? '52px' : '36px', chipFs: w < 768 ? '16px' : '13px', cntSz: w < 768 ? '28px' : '22px', cntFs: w < 768 ? '13px' : '12px',
+      chipH: w < 768 ? '46px' : '36px', chipFs: w < 768 ? '15px' : '13px', cntSz: w < 768 ? '26px' : '22px', cntFs: w < 768 ? '13px' : '12px',
       get chipRows() {
         const q = this.queues;
         return w < 768 ? [{ car: '1', items: [0, 1, 2].flatMap(c => q.map(x => ({ ...x, dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1' }))) }] : [{ car: '0', items: q.map(x => ({ ...x, dup: 'false', tab: '0' })) }];
@@ -421,7 +421,7 @@ class Component extends DCLogic {
         const hi = k === 'marcar';
         const n = count(k);
         const big = w < 768;
-        return { label, count: n, hasCount: n != null, pad: n != null ? (big ? '0 20px 0 12px' : '0 12px 0 7px') : (big ? '0 20px' : '0 12px'),
+        return { label, count: n, hasCount: n != null, pad: n != null ? (big ? '0 16px 0 10px' : '0 12px 0 7px') : (big ? '0 16px' : '0 12px'),
           cntBg: hi ? 'var(--rh,#DC2626)' : on ? 'var(--blue)' : 'var(--surface)', cntFg: hi || on ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)',
           bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on || hi ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on || hi ? 'var(--blue-h)' : 'var(--muted)', ring: hi && !on ? 'inset 0 0 0 1px var(--blue)' : 'none', onClick: () => this.setState({ queue: k }) };
       }),

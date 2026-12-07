@@ -87,7 +87,7 @@ a:hover{color:var(--blue-h)}
         </label>
         <div style="flex:1 1 auto;display:flex;flex-wrap:wrap;gap:var(--s2)">
           <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
-            <button onClick="{{ f.onClick }}" style="flex:1 1 auto;min-width:max-content;height:48px;display:inline-flex;align-items:center;justify-content:{{ fJust }};gap:var(--s2);padding:0 var(--s5);white-space:nowrap;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
+            <button onClick="{{ f.onClick }}" style="flex:1 1 auto;min-width:max-content;height:48px;display:inline-flex;align-items:center;justify-content:{{ fJust }};flex-direction:{{ fDir }};gap:var(--s2);padding:0 var(--s5);white-space:nowrap;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:{{ fIc }};height:{{ fIc }};flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
           </sc-for>
         </div>
       </div>
@@ -279,14 +279,15 @@ class Component extends DCLogic {
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       // celular: filtros empilhados com o ícone na esquerda do botão e o texto na direita
-      fJust: isMobile ? 'space-between' : 'center',
+      // celular: texto à esquerda e ícone (um pouco maior) à direita
+      fJust: isMobile ? 'space-between' : 'center', fDir: isMobile ? 'row-reverse' : 'row', fIc: isMobile ? '21px' : '18px',
       cabBox: isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s3);row-gap:var(--s2)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)',
       cabTit: isMobile ? 'display:contents' : 'display:flex;flex-direction:column;gap:var(--s2)',
       cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;' : '', btnPad: isMobile ? '0 18px' : '0 26px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       query, onQuery: e => this.setState({ query: e.target.value }),
-      filters: FILTERS.map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
+      filters: FILTERS.map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/' + (isMobile ? '21px 21px' : '18px 18px') + ' no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
       layoutCols: docked ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
       cols: 'minmax(0,1.8fr) 56px minmax(0,1.1fr) 132px minmax(0,1.2fr)',
       rows: list.map(({ p, i }) => {

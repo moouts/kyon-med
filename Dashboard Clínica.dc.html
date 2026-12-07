@@ -154,18 +154,20 @@ a:hover{color:var(--blue-h)}
               </div>
               <a href="CRM WhatsApp.dc.html" style="display:inline-flex;align-items:center;gap:var(--s1);margin-top:3px;font-size:15px;font-weight:500;white-space:nowrap">Abrir CRM<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></a>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
+            <!-- filas numa linha; no celular carrossel sem fim (três cópias) cortado pelas bordas do card, chips de 52px como os médicos da Agenda -->
+            <div data-carrossel="{{ qCar }}" style="{{ qRow }}">
               <sc-for list="{{ queues }}" as="q" hint-placeholder-count="3">
-                <button onClick="{{ q.onClick }}" style="height:36px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4) 0 6px;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ q.bg }};color:{{ q.fg }};transition:background .16s,color .16s" style-hover="background:var(--new-bg) !important;color:var(--blue-h) !important;--rh:#B91C1C;--bh2:color-mix(in oklab, var(--blue), var(--blue-h) 50%);--th:color-mix(in oklab, var(--new-bg), var(--blue) 22%);--tf:var(--blue-h)">
-                  <span style="width:{{ q.countSz }};height:{{ q.countSz }};flex:none;display:block;border-radius:50%;background:{{ q.countBg }};transition:background .16s,color .16s;color:{{ q.countFg2 }};font-size:11.5px;font-weight:600;line-height:{{ q.countSz }};text-align:center;font-variant-numeric:tabular-nums">{{ q.count }}</span>
+                <button onClick="{{ q.onClick }}" aria-pressed="{{ q.on }}" aria-hidden="{{ q.dup }}" tabindex="{{ q.tab }}" style="flex:none;height:{{ q.h }};display:inline-flex;align-items:center;gap:{{ q.gap }};padding:{{ q.pad }};border:0;border-radius:var(--r-pill);cursor:pointer;white-space:nowrap;font-size:{{ q.fs }};font-weight:500;background:{{ q.bg }};color:{{ q.fg }};transition:background .16s,color .16s" style-hover="background:var(--new-bg) !important;color:var(--blue-h) !important;--rh:#B91C1C;--bh2:color-mix(in oklab, var(--blue), var(--blue-h) 50%);--th:color-mix(in oklab, var(--new-bg), var(--blue) 22%);--tf:var(--blue-h)">
+                  <span style="width:{{ q.countSz }};height:{{ q.countSz }};flex:none;display:block;border-radius:50%;background:{{ q.countBg }};transition:background .16s,color .16s;color:{{ q.countFg2 }};font-size:{{ q.countFs }};font-weight:600;line-height:{{ q.countSz }};text-align:center;font-variant-numeric:tabular-nums">{{ q.count }}</span>
                   <span>{{ q.label }}</span>
                 </button>
               </sc-for>
             </div>
           </div>
           <sc-for list="{{ chats }}" as="c" hint-placeholder-count="5">
-            <div data-pop="" style="display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:var(--s1) var(--s4);align-items:start;padding:var(--s4) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s" style-hover="background:var(--ice)">
-              <span style="width:20px;height:20px;margin-top:1px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/20px 20px no-repeat;mask:url(icones/whatsapp.png) center/20px 20px no-repeat"></span>
+            <div data-pop="" style="display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:var(--s4) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s" style-hover="background:var(--ice);--selo:var(--ice)">
+              <!-- foto do paciente em bolinha (sem fotos no protótipo: iniciais) e o WhatsApp no canto inferior direito dela, como no CRM -->
+              <span aria-hidden="true" style="position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:{{ c.avBg }};color:{{ c.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ c.ini }}<span style="position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--selo,var(--surface));display:grid;place-items:center;transition:background .16s"><span style="width:16px;height:16px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/16px 16px no-repeat;mask:url(icones/whatsapp.png) center/16px 16px no-repeat"></span></span></span>
               <div style="display:flex;flex-direction:column;min-width:0;line-height:1.4">
                 <span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</span>
                 <span style="font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.msg }}</span>
@@ -233,6 +235,10 @@ QUEUES.todos.items = [...QUEUES.todos.items, ...QUEUES.marcar.items, ...QUEUES.s
   .filter((it, i, a) => a.findIndex(x => x[0] === it[0]) === i)
   .sort((a, b) => waitMin(a[2]) - waitMin(b[2]));
 // contadores e KPI derivados das filas exibidas
+// foto do paciente: sem fotos no protótipo, iniciais (nome e sobrenome) numa tinta fixa por nome, como no CRM WhatsApp
+const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
+const AV = [['#E0E7FD', '#0042AD'], ['#DCFCE7', '#15803D'], ['#EDE7FE', '#6D28D9'], ['#FFEDD5', '#C2410C'], ['#FCE7F3', '#BE185D'], ['#E0F2FE', '#0369A1']];
+const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
 const COUNTS = Object.fromEntries(Object.keys(QUEUES).map(k => [k, QUEUES[k].items.length]));
 
 class Component extends DCLogic {
@@ -247,6 +253,9 @@ class Component extends DCLogic {
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
+    this.onCarrossel = e => { const el = e.target; if (el && el.matches && el.matches('[data-carrossel="1"]')) this.loopCarrossel(el); };
+    document.addEventListener('scroll', this.onCarrossel, true);
+    this.initCarrossel();
     import('./motion.js?v=20261122b').then(m => {
       this.m = m;
       this.motion = m.attach(this.rootRef.current, {
@@ -272,10 +281,27 @@ class Component extends DCLogic {
     }
     this._menuWas = open;
   }
-  componentDidUpdate() { this.syncMenu(); }
+  componentDidUpdate() { this.syncMenu(); this.initCarrossel(); }
+  // carrossel sem fim das filas no celular: três cópias, a rolagem volta para a do meio
+  periodo(el) { const n = el.children.length / 3; return n >= 1 ? el.children[n].offsetLeft - el.children[0].offsetLeft : 0; }
+  initCarrossel() {
+    const el = document.querySelector('[data-carrossel="1"]');
+    if (!el || el.__pronto) return;
+    const p = this.periodo(el);
+    if (!p) return;
+    el.__pronto = true;
+    el.scrollLeft = p - 24;   // a cópia do meio começa alinhada ao conteúdo do card (24px da borda)
+  }
+  loopCarrossel(el) {
+    const p = this.periodo(el);
+    if (!p) return;
+    if (el.scrollLeft < p * .5) el.scrollLeft += p;
+    else if (el.scrollLeft > p * 1.5) el.scrollLeft -= p;
+  }
   componentWillUnmount() {
     document.removeEventListener('keydown', this.onMenuKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     clearTimeout(this.tourT);
+    document.removeEventListener('scroll', this.onCarrossel, true);
     window.removeEventListener('keydown', this.onKey);
     clearTimeout(this.tipT);
     window.removeEventListener('resize', this.onResize);
@@ -324,13 +350,17 @@ class Component extends DCLogic {
       dayDone: !!this.props.dayDone, drawDelay: (() => { if (!this.props.dayDone) return '0'; const k = 'kyon-dia-concluido', d = new Date().toDateString(); let first = true; try { first = localStorage.getItem(k) !== d; localStorage.setItem(k, d); } catch (e) {} this.drawD = this.drawD ?? (first ? '.2' : 'off'); return this.drawD; })(),
       // saudação pelo horário, sem emoji
       ...(() => { const h = new Date().getHours(); return h < 12 ? { greet1: 'Bom', greet2: 'dia,' } : h < 18 ? { greet1: 'Boa', greet2: 'tarde,' } : { greet1: 'Boa', greet2: 'noite,' }; })(),
-      queues: Object.keys(QUEUES).map(k => {
+      qCar: isMobile ? '1' : '0',
+      qRow: isMobile ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 calc(-1 * var(--s6))' : 'display:flex;flex-wrap:nowrap;gap:var(--s2);overflow-x:auto;scrollbar-width:none',
+      queues: (isMobile ? [0, 1, 2] : [1]).flatMap(c => Object.keys(QUEUES).map(k => {
         const on = k === queue;
         // "Todos" é total, não pendência: círculo neutro
         const total = k === 'todos';
-        return { countSz: total ? '24px' : '22px', countBg: k === 'marcar' ? 'var(--rh,#DC2626)' : total ? 'var(--th,var(--hair))' : 'var(--bh2,var(--blue))', countFg2: total ? 'var(--tf,var(--ink))' : 'var(--on-accent,#FFFFFF)', label: QUEUES[k].label, count: empty ? 0 : COUNTS[k], bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: 'var(--new-bg)', countFg: on ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ queue: k }) };
-      }),
-      chats: empty ? [] : q.items.map(([name, msg, wait]) => ({ name, msg, wait, waitFg: /h/.test(wait) || parseInt(wait) >= 30 ? '#D08A1A' : '#7A8099' })),
+        return { on: String(on), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1',
+          h: isMobile ? '52px' : '36px', gap: isMobile ? '10px' : 'var(--s2)', pad: isMobile ? '0 20px 0 6px' : '0 var(--s4) 0 6px', fs: isMobile ? '16px' : '14px',
+          countFs: isMobile ? '15px' : '11.5px', countSz: isMobile ? '40px' : total ? '24px' : '22px', countBg: k === 'marcar' ? 'var(--rh,#DC2626)' : total ? 'var(--th,var(--hair))' : 'var(--bh2,var(--blue))', countFg2: total ? 'var(--tf,var(--ink))' : 'var(--on-accent,#FFFFFF)', label: QUEUES[k].label, count: empty ? 0 : COUNTS[k], bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: 'var(--new-bg)', countFg: on ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ queue: k }) };
+      })),
+      chats: empty ? [] : q.items.map(([name, msg, wait]) => ({ name, msg, wait, ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], waitFg: /h/.test(wait) || parseInt(wait) >= 30 ? '#D08A1A' : '#7A8099' })),
       queueEmpty: empty, illusSize: isMobile ? '120px' : '160px'
     };
   }

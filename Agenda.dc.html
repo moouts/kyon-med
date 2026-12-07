@@ -91,7 +91,7 @@ a:hover{color:var(--blue-h)}
           <button onClick="{{ goToday }}" style="min-height:42px;padding:{{ hojePad }};border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;opacity:{{ todayOp }};transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Hoje</button>
           <!-- celular: Dia/Semana/Mês na mesma linha das setas e do Hoje, logo depois dele -->
           <sc-if value="{{ segAqui }}" hint-placeholder-val="{{ false }}">
-          <div style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill)">
+          <div style="position:relative;display:flex;padding:var(--s1);background:var(--surface);border-radius:var(--r-pill);margin-left:auto">
             <span style="position:absolute;top:4px;left:4px;width:{{ segW }};height:38px;border-radius:var(--r-pill);background:var(--new-bg);transform:{{ segX }};transition:transform .22s var(--e-soft),width .22s var(--e-soft)"></span>
             <sc-for list="{{ views }}" as="v" hint-placeholder-count="3">
               <button onClick="{{ v.onClick }}" style="position:relative;width:{{ v.w }};height:38px;border:0;background:transparent;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;color:{{ v.color }};transition:color var(--t-micro)">{{ v.label }}</button>
@@ -492,7 +492,7 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       cabBox: (isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s3);row-gap:var(--s2)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)') + `;margin-bottom:${isMobile ? '0' : 'var(--s2)'}`,
       cabTit: isMobile ? 'display:contents' : 'display:flex;flex-direction:column;gap:var(--s2)',
-      cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;white-space:nowrap;' : '', btnPad: isMobile ? 'var(--s2) 18px' : 'var(--s2) 26px',
+      cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;justify-content:space-between;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;white-space:nowrap;' : '', btnPad: isMobile ? 'var(--s2) 18px' : 'var(--s2) 26px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       // horário furado vai num badge ao lado, sem o ponto separador, tudo numa linha

@@ -65,13 +65,15 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Símbolo do trilho e logo completo na mesma escala (20/221: símbolo 28,42 × 20, logo 137,28 × 23,35) e no mesmo ponto (21,92 × 20): o símbolo fica sempre aceso e o nome entra por cima ao abrir a barra. Nada se mexe. Trocar tamanho de um exige trocar o outro.
 
 ## Pessoas
-- CRM: filtros com o contador num círculo antes do nome; no celular numa linha só, em carrossel sem fim de 52px cortado pelas bordas. Estado da IA de cada conversa em badge com ícone (IA respondendo, IA pausada, Com a equipe).
+- CRM: filtros com o contador num círculo antes do nome; no celular numa linha só, em carrossel sem fim de 46px cortado pelas bordas.
+- Dashboard, Fila do WhatsApp: filas numa linha só; no celular carrossel sem fim (três cópias) cortado pelas bordas do card, chips de 52px com o contador numa bolinha de 40px, como os médicos da Agenda. As conversas da fila levam a bolinha de iniciais com o selo do WhatsApp, igual ao CRM.
+- Pacientes, filtros no celular: texto à esquerda e ícone (21px) à direita. Estado da IA de cada conversa em badge com ícone (IA respondendo, IA pausada, Com a equipe).
 - Paciente e médico aparecem com a foto em bolinha. Sem fotos no protótipo: iniciais (nome e sobrenome) numa tinta fixa por nome (`iniciais`/`corAvatar` no CRM WhatsApp e em Pacientes). No CRM, o WhatsApp vai num selo no canto inferior direito da bolinha.
 
 ## Agenda no celular
 - Médicos num carrossel sem fim (três cópias da lista, a rolagem volta para a do meio), cortado pelas bordas da tela. Primeiro "Todos" (ícone `users`), depois cada médico com a bolinha de iniciais. Chips de 52px, a altura do botão Novo agendamento.
 - Todos: os quatro médicos na grade do dia, com rolagem lateral; na Semana, a lista junta todos com o nome do médico em cada consulta.
-- Dia/Semana/Mês ficam ao lado do Hoje; a data desce para a linha de baixo.
+- Dia/Semana/Mês ficam ao lado do Hoje; a data desce para a linha de baixo. A linha do subtítulo (contagem à esquerda, badge à direita) e a pílula Dia/Semana/Mês terminam na mesma borda do botão Novo agendamento.
 - Rede Neural (Medical AI) no celular: sem o topo (`data-sem-topo` no invólucro do Topbar, regra em `css/app-base.css`); a barra de abas fica, e o topo volta com o menu aberto.
 - Kyon Pay no celular: o logo `kyon-pay-curta.png` (794 × 258) com 40px de altura faz as vezes do título; o h1 fica só para leitor de tela.
 - Ações do cabeçalho no celular numa linha só, como na home (Kyon Pay, Faturamento).
