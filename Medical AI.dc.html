@@ -80,7 +80,7 @@ a:hover{color:var(--blue-h)}
     <div style="flex:1;min-height:0;display:flex;position:relative">
 
       <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ true }}">
-        <aside style="{{ historyStyle }}">
+        <aside data-ia-nav="{{ navVidro }}" style="{{ historyStyle }}">
           <div style="flex:none;padding:var(--s5) var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s3)">
             <sc-if value="{{ iaNav }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex;align-items:center;gap:10px;height:24px;padding-left:8px;margin-bottom:var(--s2)">
@@ -480,7 +480,7 @@ class Component extends DCLogic {
       return out.map(t => ({ text: t.text, bg: t.chip ? 'var(--new-bg)' : 'transparent', fg: t.chip ? 'var(--blue-h)' : 'inherit', pad: t.chip ? '1px 6px' : '0', weight: t.chip ? 500 : 400 }));
     };
     const historyStyle = histDocked
-      ? { width: 272, flex: 'none', background: 'var(--surface)', borderRight: '1px solid var(--line)', display: 'flex', flexDirection: 'column', minHeight: 0 }
+      ? { width: 272, flex: 'none', margin: 8, borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }
       : { position: 'absolute', top: 0, left: 0, bottom: 0, width: 'min(320px, 88%)', zIndex: 25, background: 'var(--surface)', boxShadow: 'var(--elev-xl)', display: 'flex', flexDirection: 'column', minHeight: 0 };
     const hasPatient = msgs.some(m => m.role === 'user' && /@Antônio/.test(m.text));
     return {
@@ -491,7 +491,7 @@ class Component extends DCLogic {
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      showHistory: histDocked || (!histFixo && histOpen), historyStyle, historyDocked: histDocked, historyFloating: !histFixo, historyToggle: !histDocked,
+      showHistory: histDocked || (!histFixo && histOpen), historyStyle, navVidro: histDocked ? 'true' : 'false', historyDocked: histDocked, historyFloating: !histFixo, historyToggle: !histDocked,
       histBtnLabel: histFixo ? 'Mostrar conversas' : 'Histórico',
       histBtnMask: 'url(' + kyonIcone(histFixo ? 'panel-left-open' : 'history') + ') center/18px 18px no-repeat',
       minHistory: () => { try { localStorage.setItem('kyon-ia-hist', 'min'); } catch (e) {} this.setState({ histMin: true }); },

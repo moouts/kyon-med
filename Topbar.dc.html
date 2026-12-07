@@ -73,8 +73,8 @@ a:hover{color:var(--blue-h)}
       </sc-if>
       <label style="height:44px;max-width:420px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s2) 0 var(--s4);opacity:{{ buscaOp }};visibility:{{ buscaVis }};transition:opacity .2s,visibility .2s,border-color .16s,background .16s;background:var(--ice);border:1px solid transparent;border-radius:var(--r-md);cursor:text;transition:border-color .16s,background .16s" style-hover="background:var(--ice-2)">
         <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
-        <input placeholder="{{ searchPh }}" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--text)"></input>
-        <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}"><span style="flex:none;height:26px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--surface);color:var(--muted);font-size:13px;font-weight:500;line-height:26px">⌘K</span></sc-if>
+        <input data-busca-topo="" placeholder="{{ searchPh }}" aria-keyshortcuts="{{ atalhoAria }}" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--text)"></input>
+        <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}"><span style="flex:none;height:26px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--surface);color:var(--muted);font-size:13px;font-weight:500;line-height:26px;white-space:nowrap">{{ atalho }}</span></sc-if>
       </label>
       <div style="display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);min-width:0">
         <sc-if value="{{ menuAberto }}" hint-placeholder-val="{{ false }}">
@@ -152,6 +152,8 @@ const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n +
 const kyonCheio = n => (window.kyonIconeCheio ? window.kyonIconeCheio(n) : kyonIcone(n));
 const calmo = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOLA = 'cubic-bezier(.3,1.3,.5,1)';
+// Mac (navegador ou app instalado) mostra ⌘K; Windows e o resto, Ctrl K
+const MAC = typeof navigator !== 'undefined' && /mac|iphone|ipad/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '');
 // "Refazer o tour" leva ao roteiro do perfil da tela (js/tour-roteiros.js: tela de início + ?tour=perfil); clínica é o padrão
 const TOUR_INICIO = { clinica: 'Dashboard Clínica.dc.html', gestor: 'Gestor Dashboard.dc.html', paciente: 'Paciente.dc.html', admin: 'Painel Administrativo.dc.html' };
 const tourHref = meta => { const m = meta || ''; const p = /^gestor/i.test(m) ? 'gestor' : /^paciente/i.test(m) ? 'paciente' : /^admin/i.test(m) ? 'admin' : 'clinica'; return TOUR_INICIO[p] + '?tour=' + p; };
@@ -194,6 +196,9 @@ class Component extends DCLogic {
     if (this.props.marca) this._marca = setTimeout(() => this.setState({ marcaOn: true }), 420);
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState({ w }); };
     window.addEventListener('resize', this.onResize);
+    // ⌘K no Mac, Ctrl K no Windows: leva à busca do topo
+    this.onAtalho = e => { if ((e.key === 'k' || e.key === 'K') && (MAC ? e.metaKey : e.ctrlKey) && !e.altKey && !e.shiftKey) { const i = document.querySelector('[data-busca-topo]'); if (i && i.getClientRects().length) { e.preventDefault(); i.focus(); i.select(); } } };
+    window.addEventListener('keydown', this.onAtalho);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
@@ -227,6 +232,7 @@ class Component extends DCLogic {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.pilula());
   }
   componentWillUnmount() {
+    window.removeEventListener('keydown', this.onAtalho);
     clearTimeout(this._marca);
     clearTimeout(this._ir);
     window.removeEventListener('pageshow', this.onShow);
@@ -310,7 +316,7 @@ class Component extends DCLogic {
     const open = !!this.props.menuOpen;
     const roomy = this.state.w >= 1180;
     return {
-      compact, wide: !compact, roomy, tight: !roomy,
+      compact, wide: !compact, roomy, tight: !roomy, atalho: MAC ? '⌘K' : 'Ctrl K', atalhoAria: MAC ? 'Meta+K' : 'Control+K',
       clinicMax: this.state.w >= 1000 ? '280px' : '0px',
       clinicLabel: this.state.w >= 1000,
       searchPh: this.state.w >= 1080 ? 'Buscar paciente, consulta ou documento' : 'Buscar',

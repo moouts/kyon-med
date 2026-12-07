@@ -149,7 +149,7 @@ a:hover{color:var(--blue-h)}
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3);{{ barraLinha }}">
         <!-- celular: a fileira vai de uma borda da tela à outra (cortada pela tela, não pelo conteúdo) -->
         <sc-if value="{{ pillsAqui }}" hint-placeholder-val="{{ true }}">
-        <div style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;{{ pillsBox }}">
+        <div data-pills-linha="{{ pillsLinha }}" style="display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;{{ pillsBox }}">
           <sc-for list="{{ pills }}" as="p" hint-placeholder-count="4">
             <button onClick="{{ p.onClick }}" aria-pressed="{{ p.on }}" style="flex:none;min-height:{{ pillH }};display:inline-flex;align-items:center;gap:var(--s2);padding:{{ p.pad }};border:0;border-radius:var(--r-pill);background:{{ p.bg }};color:{{ p.fg }};font-size:{{ pillFs }};font-weight:500;line-height:1.3;cursor:pointer;transition:background .16s;--hov:{{ p.hover }}" style-hover="background:var(--hov)"><sc-if value="{{ p.hasCount }}" hint-placeholder-val="{{ false }}"><span style="min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;flex:none;border-radius:var(--r-pill);display:grid;place-items:center;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;background:{{ p.cbg }};color:{{ p.cfg }}">{{ p.count }}</span></sc-if>{{ p.label }}</button>
           </sc-for>
@@ -195,7 +195,7 @@ a:hover{color:var(--blue-h)}
 
       <sc-if value="{{ showTable }}" hint-placeholder-val="{{ true }}">
         <!-- uma grade só para a tabela (linhas em subgrid): as colunas medem o conteúdo de todas as linhas e as folgas entre elas são iguais (trilhos de 1fr entre colunas) -->
-        <div data-rv="" role="table" style="display:grid;grid-template-columns:{{ gridCols }};background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0 var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+        <div data-rv="" role="table" data-fim-linha="1" style="--fim:var(--s3);display:grid;grid-template-columns:{{ gridCols }};background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0 var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div role="row" style="grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;min-height:48px;padding:0;font-size:13px;font-weight:500;color:var(--muted)">
             <sc-if value="{{ selectable }}" hint-placeholder-val="{{ false }}"><span style="grid-column:2"></span></sc-if>
             <sc-for list="{{ heads }}" as="h" hint-placeholder-count="5"><span role="columnheader" style="grid-column:{{ h.gc }};text-align:{{ h.align }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ h.label }}</span></sc-for>
@@ -351,13 +351,21 @@ class Component extends DCLogic {
     import('./motion.js?v=20261122b').then(m => { this.m = m; this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
     this.observar();
     this.sweep();
+    this.cabePills();
+    document.fonts && document.fonts.ready.then(() => this.cabePills());
+  }
+  // pílulas na linha dos filtros: se ficam cortadas, sobem a largura mínima dessa linha (a fileira vai para baixo)
+  cabePills() {
+    const el = this.rootRef.current, box = el && el.querySelector('[data-pills-linha="1"]');
+    if (box && box.scrollWidth > box.clientWidth + 1 && (this.state.pillsMinW || 0) <= this.state.w) this.setState({ pillsMinW: this.state.w + 1 });
   }
   componentDidUpdate(pp) {
     this.observar();
+    this.cabePills();
     if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep());
     // outra lista na mesma instância (troca de aba): pill, filtros, busca e página voltam ao início
     const sig = x => (x.pills || []).map(t => t.label).join('|') + '#' + (x.filters || []).map(t => t.label).join('|');
-    if (sig(pp) !== sig(this.props)) this.setState({ pill: null, fsel: {}, q: '', page: 0, sel: {} });
+    if (sig(pp) !== sig(this.props)) this.setState({ pill: null, fsel: {}, q: '', page: 0, sel: {}, pillsMinW: 0 });
   }
   componentWillUnmount() {
     this.motion && this.motion.destroy(); this.ro && this.ro.disconnect(); }
@@ -420,7 +428,8 @@ class Component extends DCLogic {
     const narrow = w < 640;
     // pills-baixo no computador largo (w é a largura do conteúdo): filtros, pílulas e a busca na extrema direita numa linha só;
     // sem espaço para a busca inteira, ela vira a lupa e abre ao clicar; mais estreito, as pílulas voltam para a linha de baixo
-    const linhaUnica = !narrow && !!p.pillsBaixo && !!p.search && !p.pillsTop && w >= 1100;
+    // se as pílulas não cabem inteiras na linha (medido depois de desenhar), voltam para a linha de baixo até a largura passar da medida
+    const linhaUnica = !narrow && !!p.pillsBaixo && !!p.search && !p.pillsTop && w >= Math.max(1100, this.state.pillsMinW || 0);
     const buscaRecolhe = linhaUnica && w < 1320;
     // buscaLarga: com as pílulas na mesma linha, a busca cresce até perto delas (folga de 24px)
     const buscaLarga = !!p.buscaLarga && !narrow && !linhaUnica;
@@ -521,6 +530,7 @@ class Component extends DCLogic {
       pillFs: linhaUnica ? '14px' : '15px', filtPad: linhaUnica ? 'var(--s1) var(--s2) var(--s1) var(--s3)' : 'var(--s1) var(--s3) var(--s1) var(--s4)',
       buscaExtra: linhaUnica ? (buscaRecolhe ? 'order:2;margin-left:auto;flex:none' : 'order:2;margin-left:auto;flex:1 1 220px;min-width:200px;max-width:320px') : '',
       buscaRecolhe: buscaRecolhe ? 'true' : 'false', buscaCheia: this.state.q ? 'true' : 'false',
+      pillsLinha: linhaUnica ? '1' : '0',
       pillsBox: (linhaUnica ? 'order:1;flex:0 1 auto;min-width:0;' : !narrow && p.pillsBaixo ? 'order:2;flex-basis:100%;' : '') + (this.state.sangra ? 'flex:0 0 calc(100% + ' + 2 * this.state.sangra + 'px);max-width:none;margin:0 -' + this.state.sangra + 'px;padding:2px ' + this.state.sangra + 'px;scroll-padding:0 ' + this.state.sangra + 'px' : 'max-width:100%;padding:2px'),
       pills: pillList.map((x, i) => {
         const on = i === activePill;

@@ -207,7 +207,7 @@ a:hover{color:var(--blue-h)}
       <section data-rv="" aria-labelledby="faq-tit" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <h2 id="faq-tit" style="margin:0;padding:var(--s5) {{ cmpPadX }} var(--s3);font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Perguntas frequentes</h2>
         <sc-for list="{{ faq }}" as="q" hint-placeholder-count="5">
-          <div style="border-top:1px solid var(--line)">
+          <div data-fim-linha="{{ q.fim }}" style="--fim:var(--s2);border-top:1px solid var(--line)">
             <button type="button" aria-expanded="{{ q.exp }}" aria-controls="{{ q.id }}" onClick="{{ q.toggle }}" style="width:100%;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s3) {{ cmpPadX }};border:0;background:transparent;text-align:left;cursor:pointer;font-size:16px;font-weight:500;color:var(--ink);transition:background var(--t-micro)" style-hover="background:var(--ice)">{{ q.p }}<span aria-hidden="true" style="width:20px;height:20px;flex:none;background:var(--muted);transform:{{ q.rot }};transition:transform .24s var(--e-soft);-webkit-mask:url(icones/chevron-down.svg) center/20px 20px no-repeat;mask:url(icones/chevron-down.svg) center/20px 20px no-repeat"></span></button>
             <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
               <p id="{{ q.id }}" style="margin:0;padding:0 {{ cmpPadX }} var(--s5);font-size:15px;color:var(--muted);line-height:1.55;text-wrap:pretty;max-width:760px">{{ q.r }}</p>
@@ -334,7 +334,7 @@ class Component extends DCLogic {
         linhas: linhas.map(([nome, ...v]) => ({ nome, cells: v.map(x => ({ check: x === true, dash: x === false, hasTxt: typeof x === 'string', txt: typeof x === 'string' ? x : '' })) }))
       })),
       extras: EXTRAS.map(([nome, desc, preco, unid, mask], i) => ({ nome, desc, preco, unid, mask, delay: String(i * .05) })),
-      faq: FAQ.map(([pq, r], i) => ({ p: pq, r, id: 'faq-' + i, open: faq === i, exp: faq === i ? 'true' : 'false', rot: faq === i ? 'rotate(180deg)' : 'none', toggle: () => this.setState(s => ({ faq: s.faq === i ? -1 : i })) }))
+      faq: FAQ.map(([pq, r], i) => ({ p: pq, r, fim: i === FAQ.length - 1 ? '1' : '0', id: 'faq-' + i, open: faq === i, exp: faq === i ? 'true' : 'false', rot: faq === i ? 'rotate(180deg)' : 'none', toggle: () => this.setState(s => ({ faq: s.faq === i ? -1 : i })) }))
     };
   }
 }

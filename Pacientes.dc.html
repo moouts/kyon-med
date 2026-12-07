@@ -106,7 +106,7 @@ a:hover{color:var(--blue-h)}
         <div style="min-width:0;display:flex;flex-direction:column;gap:var(--s3)">
           <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
             <!-- uma grade só (linhas em subgrid): colunas no tamanho do conteúdo e folgas iguais entre elas, como no Molde Lista -->
-            <div data-rv=".06" style="display:grid;grid-template-columns:{{ cols }};background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+            <div data-rv=".06" data-fim-linha="1" style="--fim:var(--s2);display:grid;grid-template-columns:{{ cols }};background:var(--surface);border-radius:var(--r-card);padding:var(--s2) 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;height:48px;font-size:13px;font-weight:500;color:var(--muted)">
                 <span style="grid-column:2">Paciente</span><span style="grid-column:4;text-align:center">Idade</span><span style="grid-column:6;text-align:center">Convênio</span><span style="grid-column:8;text-align:center">Última consulta</span><span style="grid-column:10;text-align:right">Próxima</span>
               </div>

@@ -406,3 +406,15 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 @keyframes kyon-cursor{0%,45%{opacity:1}55%,100%{opacity:0}}
 [data-cursor]{animation:kyon-cursor 1s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){[data-onda]>span,[data-cursor]{animation:none!important}}
+
+/* card com linhas clicáveis e respiro embaixo: o hover (e a seleção) da última linha desce até a borda arredondada sem mexer no respiro.
+   data-fim-linha="1" no card (ou no item da última pergunta), --fim com o respiro de baixo do card */
+[data-fim-linha="1"]>:last-child{position:relative;clip-path:inset(0 0 calc(-1 * var(--fim,8px)) 0 round 0 0 var(--r-card) var(--r-card))}
+[data-fim-linha="1"]>:last-child::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--fim,8px);background:inherit;transition:inherit;pointer-events:auto}
+
+/* Rede Neural no computador: o painel de conversas fixo no mesmo vidro da barra lateral (fechada), com hover e item atual translúcidos */
+[data-ia-nav="true"]{--ice:var(--sb-hover);--new-bg:var(--sb-atual);background:var(--vidro-solido);box-shadow:var(--vidro-fio),var(--vidro-sombra)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-ia-nav="true"]{background:var(--vidro-bg-barra);-webkit-backdrop-filter:var(--vidro-blur-fechado);backdrop-filter:var(--vidro-blur-fechado)}
+}
+:root[data-theme="dark"] [data-ia-nav="true"]{--vidro-fio:inset 0 0 0 1px rgba(255,255,255,.04)}
