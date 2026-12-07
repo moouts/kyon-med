@@ -227,3 +227,8 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 [data-sem-topo="true"]{height:0}
 [data-sem-topo="true"] [data-kyon-shell="topbar"]{height:0!important;border:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 [data-sem-topo="true"] [data-kyon-shell="topbar"] > :not(nav):not(:has(nav)){display:none!important}
+
+/* bolinha piscando (gravação ativada, ao vivo): data-pisca; prefers-reduced-motion desliga */
+@keyframes kyon-pisca{0%,100%{opacity:1}50%{opacity:.2}}
+[data-pisca]{animation:kyon-pisca 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){[data-pisca]{animation:none}}

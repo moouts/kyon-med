@@ -74,11 +74,13 @@ a:hover{color:var(--blue-h)}
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">de</span></span>
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="2" style="display:inline-block">espera</span></span>
           </h1>
-          <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">{{ subtitle }}</p>
+          <!-- contagem e, na mesma linha, a espera média num badge com ícone (como o horário furado da Agenda) -->
+          <p data-tfa="" style="margin:0;font-size:{{ subFs }};color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);white-space:nowrap"><span>{{ subtitle }}</span><sc-if value="{{ temMedia }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="armchair" style="--bi:url(icones/preenchido/armchair.svg?v=2);--bd:block;--bpl:10px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ mediaBg }};color:{{ mediaFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ mediaLabel }}</span></sc-if></p>
         </div>
-        <div data-tfa=".45" style="display:flex;flex-wrap:wrap;gap:var(--s2)">
-          <sc-for list="{{ modes }}" as="md" hint-placeholder-count="3">
-            <button onClick="{{ md.onClick }}" style="height:42px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5) 0 var(--s4);border:0;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;background:{{ md.bg }};color:{{ md.fg }};transition:background .16s" style-hover="background:{{ md.hover }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ md.mask }};mask:{{ md.mask }}"></span>{{ md.label }}</button>
+        <!-- filtros numa linha: Todos, modo (Presencial, Teleconsulta) e médicos; no celular carrossel sem fim (três cópias) cortado pelas bordas -->
+        <div data-tfa=".45" data-carrossel="{{ filtCar }}" style="{{ filtRow }}">
+          <sc-for list="{{ filtros }}" as="md" hint-placeholder-count="8">
+            <button onClick="{{ md.onClick }}" aria-pressed="{{ md.on }}" aria-hidden="{{ md.dup }}" tabindex="{{ md.tab }}" style="flex:none;height:42px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5) 0 {{ md.padL }};border:0;border-radius:var(--r-pill);cursor:pointer;white-space:nowrap;font-size:15px;font-weight:500;background:{{ md.bg }};color:{{ md.fg }};transition:background .16s" style-hover="background:{{ md.hover }}"><sc-if value="{{ md.temIcone }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ md.mask }};mask:{{ md.mask }}"></span></sc-if><sc-if value="{{ md.temAvatar }}" hint-placeholder-val="{{ false }}"><!-- bolinha do médico: iniciais até chegarem as fotos --><span aria-hidden="true" style="width:28px;height:28px;flex:none;border-radius:50%;background:{{ md.avBg }};color:{{ md.avFg }};display:grid;place-items:center;font-size:11px;font-weight:600;letter-spacing:.02em">{{ md.ini }}</span></sc-if>{{ md.label }}</button>
           </sc-for>
         </div>
       </div>
@@ -151,11 +153,6 @@ a:hover{color:var(--blue-h)}
       <section style="display:flex;flex-direction:column;gap:var(--s4)">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Aguardando</h2>
-          <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
-            <sc-for list="{{ docs }}" as="d" hint-placeholder-count="5">
-              <button onClick="{{ d.onClick }}" style="height:42px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s4) 0 {{ d.padL }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ d.bg }};color:{{ d.fg }};transition:background .16s" style-hover="background:{{ d.hover }}"><sc-if value="{{ d.temIcone }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ d.mask }};mask:{{ d.mask }}"></span></sc-if><sc-if value="{{ d.temAvatar }}" hint-placeholder-val="{{ true }}"><!-- bolinha do médico: iniciais até chegarem as fotos --><span aria-hidden="true" style="width:28px;height:28px;flex:none;border-radius:50%;background:{{ d.avBg }};color:{{ d.avFg }};display:grid;place-items:center;font-size:11px;font-weight:600;letter-spacing:.02em">{{ d.ini }}</span></sc-if>{{ d.label }}</button>
-            </sc-for>
-          </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--s5)">
           <sc-for list="{{ waiting }}" as="p" hint-placeholder-count="6">
@@ -169,10 +166,15 @@ a:hover{color:var(--blue-h)}
                   <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:{{ p.chMask }};mask:{{ p.chMask }};-webkit-mask-size:16px 16px;mask-size:16px 16px"></span>{{ p.channel }}
                 </span>
               </div>
-              <div style="display:flex;flex-direction:column;line-height:1.4">
-                <span style="font-size:17px;font-weight:500;color:var(--ink)">{{ p.name }}</span>
-                <span style="font-size:15px;color:var(--muted)">{{ p.detail }}</span>
+              <!-- foto do paciente em bolinha (sem fotos no protótipo: iniciais) antes do nome; o médico num badge com a bolinha dele -->
+              <div style="display:flex;align-items:center;gap:var(--s3);min-width:0">
+                <span aria-hidden="true" style="width:44px;height:44px;flex:none;border-radius:50%;background:{{ p.avBg }};color:{{ p.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ p.ini }}</span>
+                <div style="display:flex;flex-direction:column;min-width:0;line-height:1.4">
+                  <span style="font-size:17px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.name }}</span>
+                  <span style="font-size:15px;color:var(--muted)">{{ p.tipo }}</span>
+                </div>
               </div>
+              <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--s3) 0 3px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:{{ p.docBg }};color:{{ p.docFg }}"><span aria-hidden="true" style="width:22px;height:22px;flex:none;border-radius:50%;background:var(--surface);color:{{ p.docFg }};display:grid;place-items:center;font-size:9.5px;font-weight:600;letter-spacing:.02em">{{ p.docIni }}</span>{{ p.medico }}</span>
               <button onClick="{{ p.onCall }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
                 <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/bell.svg) center/16px 16px no-repeat;mask:url(icones/bell.svg) center/16px 16px no-repeat"></span>Chamar
               </button>
@@ -207,6 +209,10 @@ const QUEUE = [
 ];
 // médicos com a bolinha de perfil (iniciais e cor de cada um); "Todos" segue com o ícone
 const AVATAR = { helena: ['HP', '#E0E7FD', '#0042AD'], paulo: ['PA', '#DCFCE7', '#15803D'], camila: ['CR', '#EDE7FE', '#6D28D9'], ricardo: ['RT', '#FFEDD5', '#C2410C'] };
+// foto do paciente: sem fotos no protótipo, iniciais (nome e sobrenome) numa tinta fixa por nome, como no CRM WhatsApp
+const iniciais = n => { const p = n.split(' ').filter(x => x.length > 2 || /^[A-ZÀ-Ú]/.test(x)); return ((p[0] || '')[0] + ((p.length > 1 ? p[p.length - 1] : '')[0] || '')).toUpperCase(); };
+const AV = [['#E0E7FD', '#0042AD'], ['#DCFCE7', '#15803D'], ['#EDE7FE', '#6D28D9'], ['#FFEDD5', '#C2410C'], ['#FCE7F3', '#BE185D'], ['#E0F2FE', '#0369A1']];
+const corAvatar = n => AV[[...n].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % AV.length];
 const DOCS = [['todos','Todos','users'],['helena','Dra. Helena','stethoscope'],['paulo','Dr. Paulo','stethoscope'],['camila','Dra. Camila','stethoscope'],['ricardo','Dr. Ricardo','stethoscope']];
 const MODES = [['todos','Todos','users'],['presencial','Presencial','hospital'],['virtual','Teleconsulta','video']];
 const ROOM = { helena: 'Sala 1', paulo: 'Sala 2', camila: 'Sala 3', ricardo: 'Sala 4' };
@@ -227,11 +233,30 @@ class Component extends DCLogic {
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
+    this.onCarrossel = e => { const el = e.target; if (el && el.matches && el.matches('[data-carrossel="1"]')) this.loopCarrossel(el); };
+    document.addEventListener('scroll', this.onCarrossel, true);
+    this.initCarrossel();
     this.clock = setInterval(() => this.setState(s => ({ tick: s.tick + 1 })), 60000);
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
   // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
-  componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
+  componentDidUpdate() { this.syncMenu(this.state.menuOpen); this.initCarrossel(); }
+  // carrossel sem fim dos filtros no celular: três cópias, a rolagem volta para a do meio
+  periodo(el) { const n = el.children.length / 3; return n >= 1 ? el.children[n].offsetLeft - el.children[0].offsetLeft : 0; }
+  initCarrossel() {
+    const el = document.querySelector('[data-carrossel="1"]');
+    if (!el || el.__pronto) return;
+    const p = this.periodo(el);
+    if (!p) return;
+    el.__pronto = true;
+    el.scrollLeft = p - 20;   // a cópia do meio começa alinhada ao conteúdo (20px da borda)
+  }
+  loopCarrossel(el) {
+    const p = this.periodo(el);
+    if (!p) return;
+    if (el.scrollLeft < p * .5) el.scrollLeft += p;
+    else if (el.scrollLeft > p * 1.5) el.scrollLeft -= p;
+  }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
   syncMenu(open) {
@@ -255,6 +280,7 @@ class Component extends DCLogic {
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
     clearInterval(this.clock);
+    document.removeEventListener('scroll', this.onCarrossel, true);
   }
   renderVals() {
     const { w, menuOpen, doc, mode, called, tick } = this.state;
@@ -277,15 +303,27 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      subtitle: all.length ? `${all.length} pacientes aguardando · espera média de ${avg} min` : 'Ninguém aguardando',
-      modes: chip(MODES, mode, 'mode'),
-      docs: chip(DOCS, doc, 'doc'),
+      subtitle: all.length ? `${all.length} pacientes aguardando` : 'Ninguém aguardando',
+      subFs: isMobile ? 'clamp(14px, 4vw, 17px)' : '17px',
+      temMedia: all.length > 0, mediaLabel: `Espera média de ${avg} min`,
+      // espera longa (15 min+) muda a cor, como nos cards
+      mediaBg: avg >= 15 ? 'var(--warn-bg)' : 'var(--ice)', mediaFg: avg >= 15 ? 'var(--warn)' : 'var(--text)',
+      filtCar: isMobile ? '1' : '0',
+      filtRow: isMobile ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'display:flex;flex-wrap:nowrap;gap:var(--s2);overflow-x:auto;scrollbar-width:none',
+      filtros: (isMobile ? [0, 1, 2] : [1]).flatMap(c => [['todos', 'Todos', 'users']].concat(MODES.slice(1), DOCS.slice(1)).map(([k, label, icon]) => {
+        const ehModo = MODES.some(x => x[0] === k && k !== 'todos'), av = AVATAR[k];
+        const on = k === 'todos' ? mode === 'todos' && doc === 'todos' : ehModo ? mode === k : doc === k;
+        const onClick = k === 'todos' ? () => this.setState({ mode: 'todos', doc: 'todos' }) : ehModo ? () => this.setState(s => ({ mode: s.mode === k ? 'todos' : k })) : () => this.setState(s => ({ doc: s.doc === k ? 'todos' : k }));
+        return { label, mask: 'url(' + kyonIcone(icon) + ') center/100% 100% no-repeat', temIcone: !av, temAvatar: !!av, ini: av ? av[0] : '', avBg: av ? av[1] : '', avFg: av ? av[2] : '', padL: av ? '7px' : 'var(--s4)',
+          on: String(on), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1', bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', onClick };
+      })),
       waiting: waiting.map(({ q: [name, detail, d, ch, min, at], i }, j) => {
         const m = min + tick;
         // atrasado = o horário marcado já passou; espera longa (15 min+) só muda a cor
         const late = AGORA_MIN + tick > minDe(at);
         return {
-          name, detail, wait: `${m} min`,
+          name, wait: `${m} min`, tipo: detail.split(' · ')[0], medico: detail.split(' · ')[1] || '',
+          ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], docIni: AVATAR[d][0], docBg: AVATAR[d][1], docFg: AVATAR[d][2],
           waitNote: late ? `Esperando além do horário das ${at}` : `Check-in para as ${at}`,
           waitFg: late || m >= 15 ? 'var(--warn)' : 'var(--muted)',
           channel: ch === 'virtual' ? 'Teleconsulta' : 'Presencial',
