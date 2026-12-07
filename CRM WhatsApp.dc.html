@@ -147,7 +147,7 @@ a:hover{color:var(--blue-h)}
             <span style="align-self:center;font-size:13px;color:var(--muted);padding-bottom:var(--s1)">Hoje</span>
             <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="4">
               <div data-pop="" style="display:flex;flex-direction:column;align-items:{{ m.align }};gap:var(--s1);max-width:{{ bubbleMax }};align-self:{{ m.align }}">
-                <div style="padding:var(--s3) var(--s4);border-radius:{{ m.radius }};background:{{ m.bg }};box-shadow:{{ m.border }};font-size:15px;line-height:1.45;color:var(--text);white-space:pre-wrap;text-wrap:pretty">{{ m.text }}<sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span data-loop="blink" style="display:inline-block;width:2px;height:16px;margin-left:2px;vertical-align:-3px;background:var(--blue)"></span></sc-if></div>
+                <div data-balao="{{ m.lado }}" style="padding:var(--s3) var(--s4);border-radius:20px;background:{{ m.bg }};font-size:15px;line-height:1.45;color:{{ m.fg }};white-space:pre-wrap;text-wrap:pretty">{{ m.text }}<sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span data-loop="blink" style="display:inline-block;width:2px;height:16px;margin-left:2px;vertical-align:-3px;background:currentColor"></span></sc-if></div>
                 <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums"><sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="brilhos" style="--bi:url(icones/preenchido/brilhos.svg?v=2);--bd:block;--bpl:8px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:var(--ice);color:var(--muted);line-height:1" style-before="content:'';display:var(--bd,none);width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/14px 14px no-repeat;mask:var(--bi) center/14px 14px no-repeat">Resposta automática da IA</span></sc-if>{{ m.meta }}<sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display:inline-flex;gap:4px"><span data-loop="dots" data-delay="0" style="width:6px;height:6px;border-radius:var(--r-pill);background:var(--muted)"></span><span data-loop="dots" data-delay="150" style="width:6px;height:6px;border-radius:var(--r-pill);background:var(--muted)"></span><span data-loop="dots" data-delay="300" style="width:6px;height:6px;border-radius:var(--r-pill);background:var(--muted)"></span></span></sc-if></span>
               </div>
             </sc-for>
@@ -475,9 +475,10 @@ class Component extends DCLogic {
       msgs: msgs.map(m => ({
         text: m.text, typing: m.typing, isAi: m.from === 'ai',
         align: m.from === 'p' ? 'flex-start' : 'flex-end',
-        bg: m.from === 'p' ? 'var(--ice)' : 'var(--surface)',
-        border: m.from === 'p' ? 'none' : 'inset 0 0 0 1px var(--line)',
-        radius: m.from === 'p' ? '20px 20px 20px 8px' : '20px 20px 8px 20px',
+        // balões com perninha (data-balao, css/app-base.css): recebida cinza à esquerda, enviada azul à direita
+        lado: m.from === 'p' ? 'esq' : 'dir',
+        bg: m.from === 'p' ? 'var(--ice)' : 'var(--blue)',
+        fg: m.from === 'p' ? 'var(--text)' : 'var(--on-accent,#FFFFFF)',
         meta: m.from === 'c' ? `${m.time} · equipe` : m.time
       })),
       aiOn: mode === 'active', notHuman: mode !== 'human', isHuman: mode === 'human',

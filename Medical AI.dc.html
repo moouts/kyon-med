@@ -55,7 +55,7 @@ a:hover{color:var(--blue-h)}
 </helmet>
 <div ref="{{ rootRef }}" style="height:calc(100svh - var(--abas, 0px));display:flex;background:var(--ice);overflow:hidden">
   <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
-    <div style="height:100svh;position:relative;flex:none;width:72px;z-index:var(--z-sidebar,30)">
+    <div style="height:100svh;position:relative;flex:none;width:72px;z-index:var(--z-sidebar,30);background:{{ railBg }}">
       <dc-import name="Sidebar" active="ai" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
     </div>
   </sc-if>
@@ -136,14 +136,14 @@ a:hover{color:var(--blue-h)}
             </sc-if>
             <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3">
               <sc-if value="{{ m.isUser }}" hint-placeholder-val="{{ true }}">
-                <div data-rv="" style="align-self:flex-end;max-width:min(640px,88%);padding:var(--s3) var(--s5);background:var(--surface);border-radius:var(--r-fr) var(--r-fr) var(--r-sm) var(--r-fr);font-size:17px;line-height:1.5;color:var(--text)">
+                <div data-rv="" data-balao="dir" style="align-self:flex-end;max-width:min(640px,88%);padding:var(--s3) var(--s5);background:var(--blue);border-radius:var(--r-fr);font-size:17px;line-height:1.5;color:var(--on-accent,#FFFFFF)">
                   <sc-for list="{{ m.tokens }}" as="tk"><span style="background:{{ tk.bg }};color:{{ tk.fg }};border-radius:var(--r-sm);padding:{{ tk.pad }};font-weight:{{ tk.weight }}">{{ tk.text }}</span></sc-for>
                 </div>
               </sc-if>
               <sc-if value="{{ m.isAi }}" hint-placeholder-val="{{ false }}">
                 <article data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
                   <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:13px;font-weight:500;color:var(--muted)">
-                    <span style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/sparkles.svg) center/16px 16px no-repeat;mask:url(icones/sparkles.svg) center/16px 16px no-repeat"></span>{{ m.label }}
+                    <img data-tema="claro" src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="width:calc(14px * 314 / 221);height:14px;flex:none"></img><img data-tema="escuro" src="marca/kyon-simbolo-branco.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="width:calc(14px * 314 / 221);height:14px;flex:none"></img>{{ m.label }}
                   </span>
                   <div style="font-size:17px;line-height:1.6;color:var(--text);white-space:pre-wrap;text-wrap:pretty">{{ m.text }}<sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span data-loop="blink" style="display:inline-block;width:2px;height:18px;margin-left:2px;vertical-align:-3px;background:var(--blue)"></span></sc-if></div>
                   <sc-if value="{{ m.showDoc }}" hint-placeholder-val="{{ false }}">
@@ -385,7 +385,7 @@ class Component extends DCLogic {
         last = mt.index + mt[0].length;
       }
       if (last < text.length) out.push({ text: text.slice(last), chip: false });
-      return out.map(t => ({ text: t.text, bg: t.chip ? 'var(--new-bg)' : 'transparent', fg: t.chip ? 'var(--blue-h)' : 'var(--text)', pad: t.chip ? '1px 6px' : '0', weight: t.chip ? 500 : 400 }));
+      return out.map(t => ({ text: t.text, bg: t.chip ? 'color-mix(in oklab, var(--on-accent,#FFFFFF) 22%, transparent)' : 'transparent', fg: 'inherit', pad: t.chip ? '1px 6px' : '0', weight: t.chip ? 500 : 400 }));
     };
     const historyStyle = histDocked
       ? { width: 272, flex: 'none', background: 'var(--surface)', borderRight: '1px solid var(--line)', display: 'flex', flexDirection: 'column', minHeight: 0 }
@@ -398,7 +398,7 @@ class Component extends DCLogic {
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      showHistory: histDocked || (!histFixo && histOpen), historyStyle, historyDocked: histDocked, historyFloating: !histFixo, historyToggle: !histDocked,
+      showHistory: histDocked || (!histFixo && histOpen), historyStyle, historyDocked: histDocked, railBg: histDocked ? 'var(--surface)' : 'transparent', historyFloating: !histFixo, historyToggle: !histDocked,
       histBtnLabel: histFixo ? 'Mostrar conversas' : 'Histórico',
       histBtnMask: 'url(' + kyonIcone(histFixo ? 'panel-left-open' : 'history') + ') center/18px 18px no-repeat',
       minHistory: () => { try { localStorage.setItem('kyon-ia-hist', 'min'); } catch (e) {} this.setState({ histMin: true }); },
