@@ -276,7 +276,7 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 32px' : '24px 32px 64px',
       estado: this.props.estado ?? 'dados',
       locked, lockOp: locked ? .5 : 1, lockPe: locked ? 'none' : 'auto', lockFilter: locked ? 'grayscale(1)' : 'none',
-      docs: { text: 'Endereço base: https://api.kyon.med/v1', tone: 'plain', cta: 'Abrir documentação', boxText: true, ctaBlue: true },
+      docs: { text: 'Endereço base: https://api.kyon.med/v1', label: 'Endereço base', value: 'https://api.kyon.med/v1', tone: 'plain', cta: 'Abrir documentação', boxText: true, ctaBlue: true },
       tabs: ['Chaves de API', 'Webhooks', 'Documentação', 'Painel', 'Registros', 'Meus dados'].map((label, i) => ({ label, on: i === tab, color: i === tab ? 'var(--ink)' : 'var(--muted)', line: i === tab ? 'inset 0 -2px 0 var(--blue)' : 'none', onClick: () => this.setState({ tab: i }) })),
       isKeys: tab === 0, isHooks: tab === 1, isDocs: tab === 2, isDash: tab === 3, isLogs: tab === 4, isMe: tab === 5, isCustom: tab === 2 || tab === 3 || tab === 5,
       docCols: w >= 1100 ? '200px minmax(0,1fr)' : 'minmax(0,1fr)', meCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
