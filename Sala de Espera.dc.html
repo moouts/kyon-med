@@ -154,7 +154,8 @@ a:hover{color:var(--blue-h)}
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
           <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Aguardando</h2>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--s5)">
+        <!-- cards com pelo menos 340px: o badge do médico cabe ao lado do tipo de consulta -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:var(--s5)">
           <sc-for list="{{ waiting }}" as="p" hint-placeholder-count="6">
             <div data-rv="{{ p.delay }}" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4)">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
