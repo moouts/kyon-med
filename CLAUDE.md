@@ -45,6 +45,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 ## Tema claro e escuro
 - `js/tema.js` põe `data-theme` na raiz antes de pintar: segue o modo do dispositivo (`prefers-color-scheme`, e troca junto com ele) até a pessoa escolher; a escolha fica no `localStorage` (`kyon-tema`: `claro`/`escuro`). `kyonTema()` lê, `kyonTema('claro'|'escuro')` fixa, `kyonTema(null)` volta ao sistema; cada troca dispara `kyon-tema` na janela.
 - Seletor Modo claro / Modo escuro (sol e lua, pílula deslizante): no menu da conta do topo, abaixo de Refazer o tour, e na folha do Menu (celular, tablet, apps), acima do Sair. Os dois começam no modo do dispositivo.
+- Azul no escuro: o mesmo azul elétrico da Kyon do claro (`--blue`/`--kyon` `#0064FF`), nunca um azul clareado; hover e links em `--blue-h` `#2E7DFF`.
 - Cores só por token (`css/app-base.css`, bloco `[data-theme="dark"]`). Nada de hex fixo em fundo ou texto. Tintas de pessoa (bolinha de iniciais, badge do médico): `--tinta-{azul,verde,roxo,laranja,rosa,ceu}-{bg,fg}`, com versão escura.
 - Marca no escuro: só arquivos originais de fundo escuro (`data-tema="claro"`/`"escuro"` em dois `<img>`, sem `display` no style). Kyon Pay no título: `kyon-pay-curta.png` no claro, `kyon-pay-fundo-escuro.png` no escuro.
 
