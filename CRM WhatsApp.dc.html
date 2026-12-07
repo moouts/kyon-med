@@ -110,7 +110,7 @@ a:hover{color:var(--blue-h)}
                   <span data-badge="" data-badge-ic="{{ c.modeIc }}" style="--bi:url(icones/preenchido/{{ c.modeIc }}.svg?v=2);--bd:block;--bpl:8px;align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 var(--s2) 0 var(--bpl,var(--s2));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;line-height:1;background:{{ c.modeBg }};color:{{ c.modeFg }}" style-before="content:'';display:var(--bd,none);width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/14px 14px no-repeat;mask:var(--bi) center/14px 14px no-repeat">{{ c.mode }}</span>
                 </span>
                 <span style="display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2)">
-                  <span style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:21px">{{ c.time }}</span>
+                  <span style="display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:21px">{{ c.time }}<span aria-label="{{ c.tickLabel }}" role="img" style="width:16px;height:16px;flex:none;background:{{ c.tickCor }};-webkit-mask:url({{ c.tickIc }}) center/16px 16px no-repeat;mask:url({{ c.tickIc }}) center/16px 16px no-repeat"></span></span>
                   <sc-if value="{{ c.hasUnread }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:20px;text-align:center">{{ c.unread }}</span></sc-if>
                 </span>
               </button>
@@ -130,6 +130,8 @@ a:hover{color:var(--blue-h)}
                 <span style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/20px 20px no-repeat;mask:url(icones/arrow-left.svg) center/20px 20px no-repeat"></span>
               </button>
             </sc-if>
+            <!-- foto de perfil do WhatsApp em bolinha (iniciais na tinta do nome) com o selo do WhatsApp -->
+            <span aria-hidden="true" style="position:relative;width:40px;height:40px;flex:none;border-radius:50%;background:{{ curAvBg }};color:{{ curAvFg }};display:grid;place-items:center;font-size:14px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ curIni }}<span style="position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--surface);display:grid;place-items:center"><span style="width:14px;height:14px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/14px 14px no-repeat;mask:url(icones/whatsapp.png) center/14px 14px no-repeat"></span></span></span>
             <div style="flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35">
               <span style="font-size:17px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cur.name }}</span>
               <span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cur.phone }}</span>
@@ -159,7 +161,7 @@ a:hover{color:var(--blue-h)}
             <sc-if value="{{ aiOn }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4);font-size:14px;color:var(--muted)">
                 <span>A IA está respondendo esta conversa. Assuma para escrever.</span>
-                <sc-if value="{{ panelHidden }}" hint-placeholder-val="{{ false }}"><button onClick="{{ takeOver }}" style="border:0;background:transparent;padding:0;font-size:14px;font-weight:500;color:var(--blue);cursor:pointer" style-hover="color:var(--blue-h)">Assumir conversa</button></sc-if>
+                <sc-if value="{{ panelHidden }}" hint-placeholder-val="{{ false }}"><button onClick="{{ takeOver }}" style="border:0;background:transparent;padding:0;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--blue);cursor:pointer" style-hover="color:var(--blue-h)">Assumir conversa<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></button></sc-if>
               </div>
             </sc-if>
             <form onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:var(--s2)">
@@ -287,7 +289,8 @@ class Component extends DCLogic {
     const p = this.periodo(el);
     if (!p) return;
     el.__pronto = true;
-    el.scrollLeft = p - 20;
+    // celular: cortado pelas duas bordas (mostra a ponta do anterior); computador: começa rente ao texto
+    el.scrollLeft = window.innerWidth < 768 ? p - 20 : p;
   }
   componentDidUpdate() {
     this.observaCab && this.observaCab();
@@ -435,11 +438,12 @@ class Component extends DCLogic {
       // celular: filtros numa linha só, em carrossel sem fim (três cópias) cortado pelas bordas, na altura dos botões azuis (52px)
       chipsBox: 'display:flex;flex-direction:column;gap:var(--s2)',
       // tablet: numa linha só, rolando de lado se não couber, cortada pelas bordas da tela
-      rowBox: w < 768 ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : tab ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -24px;padding:0 24px;scroll-padding:0 24px' : 'display:flex;flex-wrap:wrap;gap:var(--s2)',
+      rowBox: w < 768 ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : tab ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -24px;padding:0 24px;scroll-padding:0 24px' : 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-right:-20px',
       chipH: movel ? '38px' : '36px', chipFs: w < 768 ? '15px' : tab ? '14px' : '13px', cntSz: movel ? '24px' : '22px', cntFs: movel ? '12.5px' : '12px',
       get chipRows() {
         const q = this.queues;
-        return w < 768 ? [{ car: '1', items: [0, 1, 2].flatMap(c => q.map(x => ({ ...x, dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1' }))) }] : [{ car: '0', items: q.map(x => ({ ...x, dup: 'false', tab: '0' })) }];
+        // celular e computador: carrossel sem fim (três cópias); no computador vai até a borda direita do card
+        return w < 768 || !tab ? [{ car: '1', items: [0, 1, 2].flatMap(c => q.map(x => ({ ...x, dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1' }))) }] : [{ car: '0', items: q.map(x => ({ ...x, dup: 'false', tab: '0' })) }];
       },
       queues: QUEUES.map(([k, label]) => {
         const on = k === queue;
@@ -464,12 +468,15 @@ class Component extends DCLogic {
           modeBg: m === 'active' ? 'var(--new-bg)' : m === 'paused' ? 'var(--warn-bg)' : 'var(--ice)',
           modeFg: m === 'active' ? 'var(--blue-h)' : m === 'paused' ? 'var(--warn)' : 'var(--text)',
           weight: u ? 600 : 500,
-          bg: on ? 'var(--ice)' : 'var(--surface)', hover: 'var(--hover-linha)',
+          // selecionada e hover um pouco mais claros que o --ice
+          bg: on ? 'color-mix(in oklab, var(--ice), var(--surface) 35%)' : 'var(--surface)', hover: 'color-mix(in oklab, var(--hover-linha), var(--surface) 35%)',
+          // depois da hora: check cinza (enviada), dois cinza (entregue) ou dois azuis (lida); se o paciente respondeu, a nossa já foi lida
+          ...(() => { const t = last[0] === 'p' ? 2 : c.id % 3; return { tickIc: t ? 'icones/check-check.svg' : 'icones/check.svg', tickCor: t === 2 ? 'var(--blue)' : 'var(--muted)', tickLabel: t === 2 ? 'Lida' : t ? 'Entregue' : 'Enviada' }; })(),
           onClick: () => this.setState(s => ({ sel: c.id, pane: 'chat', read: { ...s.read, [c.id]: true } }))
         };
       }),
       listEmpty: list.length === 0,
-      cur,
+      cur, curIni: iniciais(cur.name), curAvBg: corAvatar(cur.name)[0], curAvFg: corAvatar(cur.name)[1],
       msgs: msgs.map(m => ({
         text: m.text, typing: m.typing, isAi: m.from === 'ai',
         align: m.from === 'p' ? 'flex-start' : 'flex-end',

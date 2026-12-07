@@ -23,6 +23,7 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 - Checkbox: o mesmo do "Manter conectado" do login (kyonmed.com/login) em todas as telas: 20 × 20, canto 6, contorno de 1,5px `#C8CEDB`; marcado, azul com o check branco de 13px centrado. Regra global em `css/app-base.css` para `input[type=checkbox]` e `[role=checkbox]` (o conteúdo do botão some, o check vem do fundo).
 - Botões dos pop-ups (`role=dialog`/`alertdialog`): o cinza ao lado do principal de 52px fica com 52px; hover cinza → `--ice-2`, azul → `--blue-h`, branco → `--ice` (regras em `css/app-base.css`, valem para todos os pop-ups).
 - Molde Lista: `banner.boxText` põe o texto num retângulo cinza (no computador o card fica estreito, até 420px, com o botão embaixo) e `banner.ctaBlue` deixa o botão só em texto azul com seta; com `pillsBaixo` e busca, a partir de 1100px de conteúdo pílulas e filtros ficam numa linha só e a busca vai para a direita (abaixo de 1320px recolhe na lupa e abre ao focar); o botão principal fica à direita do título mesmo com subtítulo longo; a bolinha com número centra o texto ao lado; `pills-top` sobe as pílulas para logo abaixo do subtítulo; célula com `chips` vira badges com ícone e com `num` ganha o número num círculo antes do texto.
+- Carteira: `icones/carteira.svg` (e as cópias em `preenchido/`, `fino/`, `duotom/`), glifo cheio enviado pelo usuário; o `wallet` saiu de uso.
 - Ícone do WhatsApp em máscara: `icones/whatsapp.png` (o `wa.svg` é uma imagem vazia).
 - Campo sem borda própria dentro de um invólucro (busca em pílula, campo da conversa): sem anel de foco (regra em `css/app-base.css` para `input`/`textarea` com `border:0`).
 - Ícones de canal em máscara: Instagram `icones/instagram.svg?v=2` (glifo cheio), Google `icones/google.svg?v=1` (o G), nunca a lupa.
@@ -108,6 +109,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Símbolo do trilho e logo completo na mesma escala (20/221: símbolo 28,42 × 20, logo 137,28 × 23,35) e no mesmo ponto (23,92 × 20): o símbolo fica sempre aceso e o nome entra por cima ao abrir a barra. Nada se mexe. Trocar tamanho de um exige trocar o outro.
 
 ## Pessoas
+- CRM no computador: filtros também em carrossel sem fim numa linha, cortado pela borda direita do card; conversa selecionada e hover um pouco mais claros que o `--ice`; depois da hora, check cinza (enviada), dois cinza (entregue) ou dois azuis (lida, e sempre que o paciente respondeu); cabeçalho da conversa com a foto do WhatsApp em bolinha; "Assumir conversa" com seta.
 - CRM: filtros com o contador num círculo antes do nome; no celular numa linha só, em carrossel sem fim de 38px cortado pelas bordas.
 - Dashboard, Fila do WhatsApp: filas numa linha só; no celular carrossel sem fim (três cópias) cortado pelas bordas do card, chips de 36px com o contador numa bolinha de 22px. As conversas da fila levam a bolinha de iniciais com o selo do WhatsApp, igual ao CRM.
 - Pacientes, filtros no celular: numa linha só, em carrossel sem fim (três cópias) cortado pelas bordas da tela; cada um na largura do texto, com o ícone (21px) antes.

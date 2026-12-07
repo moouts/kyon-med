@@ -317,7 +317,7 @@ class Component extends DCLogic {
         const on = i === curI && (docked || open);
         return {
           ini: iniciais(p.name), avBg: corAvatar(p.name)[0], avFg: corAvatar(p.name)[1],
-          planIc: p.plan === 'Particular' ? 'wallet' : 'shield-check', planBg: p.plan === 'Particular' ? 'var(--ice)' : 'var(--new-bg)', planFg: p.plan === 'Particular' ? 'var(--text)' : 'var(--blue-h)',
+          planIc: p.plan === 'Particular' ? 'carteira' : 'shield-check', planBg: p.plan === 'Particular' ? 'var(--ice)' : 'var(--new-bg)', planFg: p.plan === 'Particular' ? 'var(--text)' : 'var(--blue-h)',
           idx: String(i), name: p.name, cpf: p.cpf, age: String(p.age), plan: p.plan, last: p.last, next: p.next,
           lastFg: p.f.includes('sumido') ? 'var(--warn)' : 'var(--text)',
           nextFg: p.next.startsWith('Hoje') ? 'var(--blue-h)' : p.next === 'Nenhuma' ? 'var(--muted)' : p.next === 'A confirmar' ? 'var(--warn)' : 'var(--text)',

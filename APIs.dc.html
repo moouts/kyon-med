@@ -266,7 +266,7 @@ class Component extends DCLogic {
     const { w, menuOpen, tab, modal, copied, keys } = this.state, isMobile = w < 768;
     const active = keys.filter(k => k[5] === 'Ativa').length;
     // entregas do webhook: mais recente primeiro (a nova tentativa 09:31:49 vem antes da falha 09:31:19)
-    const EV_IC = { 'consulta.criada': 'calendar-plus', 'exame.solicitado': 'flask-conical', 'pagamento.confirmado': 'wallet', 'mensagem.recebida': 'message-square-text' };
+    const EV_IC = { 'consulta.criada': 'calendar-plus', 'exame.solicitado': 'flask-conical', 'pagamento.confirmado': 'carteira', 'mensagem.recebida': 'message-square-text' };
     const DELIV = [['20/11 10:41:07','consulta.criada','200','312 ms'],['20/11 10:12:44','exame.solicitado','200','287 ms'],['20/11 09:58:02','consulta.criada','200','295 ms'],['20/11 09:31:49','exame.solicitado · nova tentativa','200','341 ms'],['20/11 09:31:19','exame.solicitado','500','1.204 ms'],['20/11 08:47:30','consulta.criada','200','301 ms']];
     const locked = (this.props.plano ?? 'scale') !== 'scale';
     const T = { ok: 'ok', off: 'danger' };
