@@ -35,7 +35,7 @@
     if (g && Date.now() - g.t < 5000 && g.tela === tela) { tocou = g.i !== atual; atual = g.i; }
   } catch (e) {}
 
-  var CHAVE = 'kyon-sk:' + tela, VERSAO = 13;
+  var CHAVE = 'kyon-sk:' + tela, VERSAO = 14;
   var planta = null;
   try {
     var p = JSON.parse(localStorage.getItem(CHAVE) || 'null');
@@ -191,6 +191,8 @@
             if (fino) A.c.push([R(vis[0]), R(vis[1]), Math.max(1, R(vis[2])), Math.max(1, R(vis[3])), 0, 3, 0, 0, bg === HAIR ? 1 : 0]);
             // vidro (backdrop-filter: cabeçalho da CRM, barra de abas): vale como superfície, com o que tem dentro desenhado, não como um bloco de tinta
             else if (bg === SF || (cs.backdropFilter && cs.backdropFilter !== 'none' && r.width > 120)) { A.c.push([R(vis[0]), R(vis[1]), R(vis[2]), R(vis[3]), raio(cs, r.width, r.height), 0, mask, 0, hair, /inset/.test(cs.boxShadow) && r.width > 120 ? 1 : 0]); emSf = true; emTinta = false; }
+            // linha selecionada de lista (fundo --ice, larga, com conteúdo): desenha o que tem dentro, como as outras linhas, não um bloco cheio
+            else if (bg === ICE && r.width > 200 && r.height > 56 && e.children.length) { }
             else if (bg !== ICE || emSf) {
               // ícone desenhado por máscara (quadrado pintado de até 28px): canto de ícone, não quadrado seco
               var rr = raio(cs, r.width, r.height); if (r.width <= 28 && r.height <= 28) rr = Math.max(rr, Math.min(6, R(r.width / 2)));

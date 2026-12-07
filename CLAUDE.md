@@ -64,6 +64,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Primeira visita: forma genérica com as medidas do Dashboard (cabeçalho a 24px, coluna de até 1600px com 32px de margem, topo e trilho iguais aos reais). Mudou a casca ou o topo? Ajustar a genérica em `css/app-base.css` (.kyon-sk) e subir `VERSAO` no esqueleto para descartar plantas velhas.
 - Logo depois do esqueleto, a entrada do `motion.js` só acende (opacidade), sem subir (`html.kyon-sk-entrada`).
 - Com trilho (computador), a planta não mede a barra lateral: o esqueleto desenha sempre o trilho genérico (`trilho` em `js/esqueleto.js`, posições da Sidebar real), por cima da planta, igual em todas as telas. Mudou a barra? Ajustar `Y`, os fios e subir `VERSAO`.
+- Linha selecionada de lista (fundo `--ice`, larga e com conteúdo) sai como as outras linhas, com o conteúdo desenhado, não como um bloco cheio.
 - Fios do esqueleto só em `--line`, nunca `--hair`. Carregando: brilho diagonal que atravessa a tela e respiro dos blocos (1 a .7); `prefers-reduced-motion` desliga os dois.
 
 ## Logo da barra lateral
