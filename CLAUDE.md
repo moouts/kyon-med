@@ -21,7 +21,7 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 
 - Checkbox: o mesmo do "Manter conectado" do login (kyonmed.com/login) em todas as telas: 20 × 20, canto 6, contorno de 1,5px `#C8CEDB`; marcado, azul com o check branco de 13px centrado. Regra global em `css/app-base.css` para `input[type=checkbox]` e `[role=checkbox]` (o conteúdo do botão some, o check vem do fundo).
 - Botões dos pop-ups (`role=dialog`/`alertdialog`): o cinza ao lado do principal de 52px fica com 52px; hover cinza → `--ice-2`, azul → `--blue-h`, branco → `--ice` (regras em `css/app-base.css`, valem para todos os pop-ups).
-- Molde Lista: `banner.boxText` põe o texto num retângulo cinza e `banner.ctaBlue` deixa o botão azul com seta; `pills-top` sobe as pílulas para logo abaixo do subtítulo; célula com `chips` vira badges com ícone e com `num` ganha o número num círculo antes do texto.
+- Molde Lista: `banner.boxText` põe o texto num retângulo cinza e `banner.ctaBlue` deixa o botão só em texto azul com seta; `pills-top` sobe as pílulas para logo abaixo do subtítulo; célula com `chips` vira badges com ícone e com `num` ganha o número num círculo antes do texto.
 - Ícone do WhatsApp em máscara: `icones/whatsapp.png` (o `wa.svg` é uma imagem vazia).
 
 ## Vidro
