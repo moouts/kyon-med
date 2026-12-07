@@ -94,7 +94,8 @@ a:hover{color:var(--blue-h)}
           <div data-rv="{{ k.delay }}" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">{{ k.label }}</span>
             <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.value }}</span>
-            <span style="font-size:13px;color:{{ k.noteFg }}">{{ k.note }}</span>
+            <!-- nota de cada KPI num badge com ícone cheio, como na home -->
+            <span data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;max-width:100%;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:{{ k.noteBg }};color:{{ k.noteFg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ k.noteMask }};mask:{{ k.noteMask }}"></span><span style="overflow:hidden;text-overflow:ellipsis">{{ k.note }}</span></span>
           </div>
         </sc-for>
       </div>
@@ -370,11 +371,11 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       comp, onComp: e => this.setState({ comp: e.target.value }),
       kpis: [
-        ['Faturado na competência', money(fat), `${guias} guias em ${LOTS[comp].length} lotes`, 'var(--muted)'],
-        ['Glosado', money(gTotal), `${pctFmt(gTotal / fat)} do faturado`, 'var(--danger)'],
-        ['A receber das operadoras', money(nov ? 51780 : 8950), nov ? 'Previsão até 15/12' : 'Previsão até 15/11', 'var(--muted)'],
-        ['Repasse a médicos', money(repTotal), nov ? 'Pagamento em 05/12' : 'Pago em 05/11', 'var(--muted)']
-      ].map(([label, value, note, noteFg], i) => ({ label, value, note, noteFg, delay: String(i * .06) })),
+        ['Faturado na competência', money(fat), `${guias} guias em ${LOTS[comp].length} lotes`, 'var(--ice)', 'var(--text)', 'file-text'],
+        ['Glosado', money(gTotal), `${pctFmt(gTotal / fat)} do faturado`, 'var(--danger-bg)', 'var(--danger-text)', 'circle-alert'],
+        ['A receber das operadoras', money(nov ? 51780 : 8950), nov ? 'Previsão até 15/12' : 'Previsão até 15/11', 'var(--warn-bg)', 'var(--warn)', 'calendar-days'],
+        ['Repasse a médicos', money(repTotal), nov ? 'Pagamento em 05/12' : 'Pago em 05/11', nov ? 'var(--new-bg)' : 'var(--ok-bg)', nov ? 'var(--blue-h)' : 'var(--ok-text)', nov ? 'wallet' : 'circle-check']
+      ].map(([label, value, note, noteBg, noteFg, ic], i) => ({ label, value, note, noteBg, noteFg, noteMask: 'url(icones/preenchido/' + ic + '.svg?v=2) center/16px 16px no-repeat', delay: String(i * .06) })),
       filters: FILTERS.map(([k, label]) => ({ label, bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
       lotCols: '88px minmax(0,1.4fr) 72px 120px 72px 120px 44px',
       lots: lots.map(([id, op, c, guides, value, state, sent]) => ({ id, op, comp: c, guides: String(guides), value: brl(value), state, sent, bg: ST[state][0], fg: ST[state][1] })),
