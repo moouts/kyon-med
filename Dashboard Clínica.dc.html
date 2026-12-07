@@ -89,22 +89,22 @@ a:hover{color:var(--blue-h)}
         <div data-rv="0" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);container-type:inline-size;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">Consultas hoje</span>
           <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k1 }}</span>
-          <span style="display:inline-flex;align-items:center;gap:var(--s1);font-size:min(13.5px, calc((100cqw - 22px) / 15));white-space:nowrap;color:var(--ok-text)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/trending-up.svg) center/18px 18px no-repeat;mask:url(icones/trending-up.svg) center/18px 18px no-repeat"></span>+6 em relação a sexta passada</span>
+          <span data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:min(13px, calc((100cqw - 40px) / 15));white-space:nowrap;background:var(--ok-bg);color:var(--ok-text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/trending-up.svg) center/16px 16px no-repeat;mask:url(icones/trending-up.svg) center/16px 16px no-repeat"></span>+6 em relação a sexta passada</span>
         </div>
         <div data-rv=".06" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">Taxa de ocupação</span>
           <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k2 }}</span>
-          <span style="display:inline-flex;align-items:center;gap:4.5px;font-size:13.5px;color:#6B7189"><span aria-hidden="true" style="width:15px;height:15px;flex:none;transform:translateY(-1px);background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/15px 15px no-repeat;mask:url(icones/calendar-days.svg) center/15px 15px no-repeat"></span>4 horários livres à tarde</span>
+          <span data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/16px 16px no-repeat"></span>4 horários livres à tarde</span>
         </div>
         <div data-rv=".12" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">Pacientes sem resposta</span>
           <span style="font-size:44px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ k3 }}</span>
-          <span style="display:inline-flex;align-items:center;gap:var(--s1);font-size:13.5px;color:var(--danger-text)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;transform:scaleY(-1);background:currentColor;-webkit-mask:url(icones/trending-up.svg) center/18px 18px no-repeat;mask:url(icones/trending-up.svg) center/18px 18px no-repeat"></span>+3 desde as 9h</span>
+          <span data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:var(--danger-bg);color:var(--danger-text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;transform:scaleY(-1);background:currentColor;-webkit-mask:url(icones/trending-up.svg) center/16px 16px no-repeat;mask:url(icones/trending-up.svg) center/16px 16px no-repeat"></span>+3 desde as 9h</span>
         </div>
         <div data-rv=".18" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 20px;display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13.5px;line-height:1.3;margin-top:-4px;color:var(--muted)">A receber</span>
           <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k4 }}</span>
-          <span style="display:inline-flex;align-items:center;gap:4.5px;font-size:13.5px;color:#6B7189"><span aria-hidden="true" style="width:14px;height:14px;flex:none;transform:translateY(-1px);background:currentColor;-webkit-mask:url(icones/receipt-text.svg) center/14px 14px no-repeat;mask:url(icones/receipt-text.svg) center/14px 14px no-repeat"></span>14 cobranças em aberto</span>
+          <span data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/receipt-text.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/receipt-text.svg?v=2) center/16px 16px no-repeat"></span>14 cobranças em aberto</span>
         </div>
       </div>
 
@@ -133,7 +133,7 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-if>
             <sc-if value="{{ a.isSlot }}" hint-placeholder-val="{{ true }}">
-              <div style="display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:var(--s3) var(--s4);align-items:center;min-height:64px;padding:var(--s3) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s;--bh:{{ a.bg }};--bhh:{{ a.hoverBg }}" style-hover="background:var(--ice) !important;--bh:var(--bhh) !important">
+              <div style="display:grid;grid-template-columns:{{ agCol }} minmax(0,1fr) auto;gap:var(--s3) {{ agGap }};align-items:center;min-height:64px;padding:var(--s3) {{ agPadR }} var(--s3) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s;--bh:{{ a.bg }};--bhh:{{ a.hoverBg }}" style-hover="background:var(--ice) !important;--bh:var(--bhh) !important">
                 <span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ a.time }}</span>
                 <div style="display:flex;flex-direction:column;min-width:0;line-height:1.35">
                   <span style="font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.patient }}</span>
@@ -350,6 +350,8 @@ class Component extends DCLogic {
       dayDone: !!this.props.dayDone, drawDelay: (() => { if (!this.props.dayDone) return '0'; const k = 'kyon-dia-concluido', d = new Date().toDateString(); let first = true; try { first = localStorage.getItem(k) !== d; localStorage.setItem(k, d); } catch (e) {} this.drawD = this.drawD ?? (first ? '.2' : 'off'); return this.drawD; })(),
       // saudação pelo horário, sem emoji
       ...(() => { const h = new Date().getHours(); return h < 12 ? { greet1: 'Bom', greet2: 'dia,' } : h < 18 ? { greet1: 'Boa', greet2: 'tarde,' } : { greet1: 'Boa', greet2: 'noite,' }; })(),
+      // celular: coluna do horário justa ao texto e folgas menores, para o nome do paciente respirar
+      agCol: isMobile ? '42px' : '56px', agGap: isMobile ? '10px' : 'var(--s4)', agPadR: isMobile ? '20px' : 'var(--s6)',
       qCar: isMobile ? '1' : '0',
       qRow: isMobile ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 calc(-1 * var(--s6))' : 'display:flex;flex-wrap:nowrap;gap:var(--s2);overflow-x:auto;scrollbar-width:none',
       queues: (isMobile ? [0, 1, 2] : [1]).flatMap(c => Object.keys(QUEUES).map(k => {
