@@ -182,10 +182,23 @@ a:hover{color:var(--blue-h)}
         </section>
 
         <section data-rv=".08" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
-            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Repasse por médico</h2>
-            <span style="font-size:13px;color:var(--muted)">{{ repDate }}</span>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:0 var(--s6) var(--s4)">
+            <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Repasse por médico</h2>
+            <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/calendar-days.svg) center/16px 16px no-repeat;mask:url(icones/calendar-days.svg) center/16px 16px no-repeat"></span>{{ repDate }}</span>
           </div>
+          <!-- celular: cada médico numa linha de lista (nome e repasse em cima, atendimentos e bruto em badges embaixo); a tabela de 4 colunas só a partir de 768px -->
+          <sc-if value="{{ repLista }}" hint-placeholder-val="{{ false }}">
+          <sc-for list="{{ repasse }}" as="r" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:var(--s2);padding:var(--s4) var(--s6);border-top:1px solid var(--line)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+                <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0"><span style="font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</span><span style="font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.meta }}</span></span>
+                <span style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.35;flex:none"><span style="font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap">{{ r.pay }}</span><span style="font-size:13px;color:var(--muted)">Repasse</span></span>
+              </div>
+              <span style="display:flex;flex-wrap:wrap;gap:6px"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--ice);color:var(--text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/users.svg) center/16px 16px no-repeat;mask:url(icones/users.svg) center/16px 16px no-repeat"></span>{{ r.count }} atend.</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--ice);color:var(--text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/wallet.svg) center/16px 16px no-repeat;mask:url(icones/wallet.svg) center/16px 16px no-repeat"></span>Bruto {{ r.gross }}</span></span>
+            </div>
+          </sc-for>
+          </sc-if>
+          <sc-if value="{{ repTabela }}" hint-placeholder-val="{{ true }}">
           <div style="display:grid;grid-template-columns:minmax(0,1fr) 56px 108px 108px;gap:var(--s3);align-items:center;height:40px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted);border-top:1px solid var(--line)">
             <span>Médico</span><span style="text-align:right">Atend.</span><span style="text-align:right">Bruto</span><span style="text-align:right">Repasse</span>
           </div>
@@ -197,6 +210,7 @@ a:hover{color:var(--blue-h)}
               <span style="text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500">{{ r.pay }}</span>
             </div>
           </sc-for>
+          </sc-if>
         </section>
       </div>
     
@@ -339,7 +353,7 @@ class Component extends DCLogic {
     const repPay = R.map(r => Math.round(r[3] * r[4])), repTotal = repPay.reduce((s, v) => s + v, 0);
     const pctFmt = v => (v * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
     return {
-      glosasMt,
+      glosasMt, repLista: isMobile, repTabela: !isMobile,
       ...this.fatTabs(),
       rootRef: this.rootRef,
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
