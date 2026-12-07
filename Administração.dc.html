@@ -164,14 +164,19 @@ a:hover{color:var(--blue-h)}
         <div style="display:{{ certDisp }}">
           <div style="padding:var(--s6);display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5);align-items:stretch">
             <div style="background:var(--ice);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
-              <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">267 dias</span>
-              <span style="font-size:15px;color:var(--text)">até o vencimento, em 14/08/2027</span>
+              <div style="display:flex;align-items:center;gap:var(--s4)">
+                <span aria-hidden="true" style="width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:var(--r-md);background:var(--surface)"><span style="width:28px;height:28px;background:var(--blue);-webkit-mask:url(icones/preenchido/file-badge.svg?v=2) center/28px 28px no-repeat;mask:url(icones/preenchido/file-badge.svg?v=2) center/28px 28px no-repeat"></span></span>
+                <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                  <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">267 dias</span>
+                  <span style="font-size:15px;line-height:1.4;color:var(--text)">até o vencimento, em 14/08/2027</span>
+                </div>
+              </div>
               <span style="margin-top:var(--s2)"><span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ok-bg);color:var(--ok-text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">Válido e em uso</span></span>
             </div>
-            <div style="display:flex;flex-direction:column;gap:var(--s3)">
+            <div style="display:flex;flex-direction:column;justify-content:center">
               <sc-for list="{{ certFacts }}" as="f" hint-placeholder-count="4">
-                <div style="display:flex;justify-content:space-between;gap:var(--s4);font-size:15px;line-height:1.4;padding:var(--s2) 0;border-top:{{ f.border }}">
-                  <span style="color:var(--muted);flex:none">{{ f.k }}</span><span style="color:var(--ink);text-align:right">{{ f.v }}</span>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:48px;font-size:15px;line-height:1.4;padding:var(--s3) 0;border-top:{{ f.border }}">
+                  <span style="color:var(--muted);flex:none">{{ f.k }}</span><span style="color:var(--ink);text-align:right;display:inline-flex;align-items:center;gap:var(--s2)">{{ f.v }}<sc-if value="{{ f.badge }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 6px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:var(--ice);color:var(--text)"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/file-key-2.svg?v=2) center/14px 14px no-repeat;mask:url(icones/preenchido/file-key-2.svg?v=2) center/14px 14px no-repeat"></span>{{ f.badge }}</span></sc-if></span>
                 </div>
               </sc-for>
             </div>
@@ -179,12 +184,12 @@ a:hover{color:var(--blue-h)}
           <div style="padding:var(--s6);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:var(--s5)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Substituir certificado</h2>
             <label style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s6);border-radius:var(--r-fr);background:var(--ice);border:1px dashed var(--hair);cursor:pointer;transition:background .16s" style-hover="background:var(--ice-2)">
-              <span style="display:inline-flex;align-items:center;gap:var(--s3);font-size:15px;font-weight:500;color:var(--ink)"><span style="width:20px;height:20px;background:var(--muted);-webkit-mask:url(icones/file-key-2.svg) center/20px 20px no-repeat;mask:url(icones/file-key-2.svg) center/20px 20px no-repeat"></span>{{ certFile }}</span>
+              <span style="display:inline-flex;align-items:center;gap:var(--s3);font-size:15px;font-weight:500;color:var(--ink)"><span style="width:20px;height:20px;flex:none;background:var(--muted);-webkit-mask:url(icones/file-key-2.svg) center/20px 20px no-repeat;mask:url(icones/file-key-2.svg) center/20px 20px no-repeat"></span>{{ certFile }}</span>
               <span style="font-size:13px;color:var(--muted)">Certificado A1 em arquivo .pfx ou .p12, até 10 MB</span>
               <input type="file" accept=".pfx,.p12" onChange="{{ onCertFile }}" style="position:absolute;width:1px;height:1px;opacity:0"></input>
             </label>
             <div style="display:grid;grid-template-columns:{{ cols2 }};gap:var(--s5)">
-              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Senha do certificado</span><input type="password" placeholder="Senha definida na emissão" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><span style="font-size:13px;color:var(--muted)">A senha fica cifrada e só é usada para assinar</span></label>
+              <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Senha do certificado</span><input type="password" placeholder="Senha definida na emissão" style="width:100%;height:48px;padding:0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;transition:border-color .16s,box-shadow .16s" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><span data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;max-width:100%;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:{{ senhaFs }};font-weight:500;white-space:nowrap;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/lock.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/lock.svg?v=2) center/16px 16px no-repeat"></span>{{ senhaTxt }}</span></label>
               <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Ou certificado em nuvem</span>
                 <span style="position:relative;display:block"><select defaultValue="none" style="width:100%;height:48px;padding:0 44px 0 var(--s4);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--text);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer"><option value="none">Não usar</option><option value="bird">BirdID</option><option value="vidaas">VIDaaS</option><option value="safeid">SafeID</option></select><span style="position:absolute;right:16px;top:16px;width:16px;height:16px;pointer-events:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span></span>
               </label>
@@ -204,18 +209,19 @@ a:hover{color:var(--blue-h)}
             <span style="font-size:15px;color:var(--muted)">Vale para todas as pessoas com a mesma função nesta clínica.</span>
             <span role="status" aria-live="polite" style="font-size:14px;font-weight:500;color:var(--warn);min-height:0">{{ permMsg }}</span>
           </div>
-          <div style="overflow-x:auto">
-            <div style="min-width:620px">
-              <div style="display:grid;grid-template-columns:minmax(220px,1fr) repeat(4,96px);gap:var(--s2);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
+          <div style="position:relative">
+          <div onScroll="{{ onPermScroll }}" style="overflow-x:auto;overscroll-behavior-x:contain">
+            <div style="min-width:{{ permMin }}">
+              <div style="display:grid;grid-template-columns:{{ permCols }};gap:var(--s2);align-items:center;height:48px;padding:0 var(--s6);font-size:13px;font-weight:500;color:var(--muted)">
                 <span>Permissão</span>
-                <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><span style="text-align:center">{{ r }}</span></sc-for>
+                <sc-for list="{{ roles }}" as="r" hint-placeholder-count="4"><span style="display:flex;justify-content:center"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 7px;border-radius:var(--r-sm);font-size:13px;font-weight:600;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url({{ r.ic }}) center/14px 14px no-repeat;mask:url({{ r.ic }}) center/14px 14px no-repeat"></span>{{ r.nome }}</span></span></sc-for>
               </div>
               <sc-for list="{{ perms }}" as="p" hint-placeholder-count="10">
                 <sc-if value="{{ p.isGroup }}" hint-placeholder-val="{{ false }}">
-                  <div style="padding:var(--s4) var(--s6) var(--s2);border-top:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink)">{{ p.label }}</div>
+                  <div style="display:flex;align-items:center;gap:var(--s2);padding:var(--s4) var(--s6) var(--s2);border-top:1px solid var(--line);font-size:14px;font-weight:500;color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:var(--blue);-webkit-mask:url({{ p.ic }}) center/18px 18px no-repeat;mask:url({{ p.ic }}) center/18px 18px no-repeat"></span>{{ p.label }}</div>
                 </sc-if>
                 <sc-if value="{{ p.isRow }}" hint-placeholder-val="{{ true }}">
-                  <div style="display:grid;grid-template-columns:minmax(220px,1fr) repeat(4,96px);gap:var(--s2);align-items:center;min-height:48px;padding:0 var(--s6);transition:background .16s" style-hover="background:var(--ice)">
+                  <div style="display:grid;grid-template-columns:{{ permCols }};gap:var(--s2);align-items:center;min-height:48px;padding:0 var(--s6);transition:background .16s" style-hover="background:var(--ice)">
                     <span style="font-size:15px;color:var(--text)">{{ p.label }}</span>
                     <sc-for list="{{ p.cells }}" as="c" hint-placeholder-count="4">
                       <span style="display:flex;justify-content:center">
@@ -229,6 +235,9 @@ a:hover{color:var(--blue-h)}
               </sc-for>
             </div>
           </div>
+          <span aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:40px;pointer-events:none;background:linear-gradient(to right,var(--surface),transparent);opacity:{{ permFadeL }};transition:opacity .2s"></span>
+          <span aria-hidden="true" style="position:absolute;top:0;bottom:0;right:0;width:56px;pointer-events:none;background:linear-gradient(to left,var(--surface),transparent);opacity:{{ permFadeR }};transition:opacity .2s"></span>
+          </div>
         </div>
 
         <sc-if value="{{ isInteg }}" hint-placeholder-val="{{ false }}">
@@ -238,7 +247,8 @@ a:hover{color:var(--blue-h)}
                 <span style="width:44px;height:44px;flex:none;border-radius:var(--r-md);background:var(--ice);display:grid;place-items:center"><span style="width:20px;height:20px;background:{{ it.iconColor }};-webkit-mask:{{ it.mask }};mask:{{ it.mask }}"></span></span>
                 <div style="flex:1 1 260px;display:flex;flex-direction:column;line-height:1.4;min-width:0">
                   <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ it.name }}</span>
-                  <span style="font-size:13px;color:{{ it.metaFg }}">{{ it.meta }}</span>
+                  <span style="font-size:13px;color:{{ it.metaFg }};white-space:{{ it.metaWs }}">{{ it.meta }}</span>
+                  <sc-if value="{{ it.chip }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:6px;max-width:100%;height:26px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/messages-square.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/messages-square.svg?v=2) center/16px 16px no-repeat"></span>{{ it.chip }}</span></sc-if>
                 </div>
                 <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ it.bg }};color:{{ it.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ it.state }}</span>
                 <button type="button" onClick="{{ it.onClick }}" style="height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">{{ it.action }}</button>
@@ -263,7 +273,7 @@ a:hover{color:var(--blue-h)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;section&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;clinica&quot;,&quot;perfil&quot;,&quot;certificado&quot;,&quot;permissoes&quot;,&quot;integracoes&quot;],&quot;default&quot;:&quot;clinica&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Tela&quot;},&quot;collapsed&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Navegação&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
 const kyonIcone = n => (window.kyonIcone ? window.kyonIcone(n) : 'icones/' + n + '.svg');
-const I = n => `url(${n === 'wa' ? 'icones/wa.svg' : kyonIcone(n)}) center/20px 20px no-repeat`;
+const I = n => `url(${n === 'wa' ? 'icones/whatsapp.png' : kyonIcone(n)}) center/20px 20px no-repeat`;
 const SECTIONS = {
   perfil: ['Meu perfil', 'Seus dados pessoais e o registro que aparece nos documentos.'],
   clinica: ['Minha clínica', 'Dados cadastrais, endereço e horário usados na agenda e no WhatsApp.'],
@@ -274,6 +284,8 @@ const SECTIONS = {
 const TABS = [['clinica','Minha clínica'],['perfil','Meu perfil'],['certificado','Certificado digital'],['permissoes','Permissões'],['integracoes','Integrações']];
 const DAYS = [['Segunda',true,'07:00','19:00'],['Terça',true,'07:00','19:00'],['Quarta',true,'07:00','19:00'],['Quinta',true,'07:00','19:00'],['Sexta',true,'07:00','18:00'],['Sábado',true,'08:00','12:00'],['Domingo',false,'','']];
 const ROLES = ['Médico','Recepção','Financeiro','Gestor'];
+const ROLE_IC = ['stethoscope','headset','wallet','briefcase-business'];
+const GRUPO_IC = { 'Prontuário': 'clipboard-list', 'Agenda': 'calendar-days', 'WhatsApp': 'wa', 'Financeiro': 'wallet', 'Administração': 'settings' };
 const PERMS = [
   ['g','Prontuário'],['pr-ver','Ver prontuário completo',[1,0,0,1]],['pr-ed','Escrever evolução e prescrever',[1,0,0,0]],
   ['g','Agenda'],['ag-ver','Ver agenda de todos os profissionais',[1,1,0,1]],['ag-ed','Marcar, remarcar e encaixar',[1,1,0,1]],
@@ -282,7 +294,7 @@ const PERMS = [
   ['g','Administração'],['ad-perm','Alterar permissões e usuários',[0,0,0,1]]
 ];
 const INTEG = [
-  ['whatsapp','WhatsApp Business','Número (11) 3051-8820 · 1.204 conversas em novembro','ok','wa','var(--whats)'],
+  ['whatsapp','WhatsApp Business','Número (11) 3051-8820','ok','wa','var(--whats)','1.204 conversas em novembro'],
   ['gcal','Google Agenda','Sincroniza a agenda de 4 profissionais','ok','calendar-sync','var(--muted)'],
   ['tiss','Operadoras via TISS 4.01','Unimed, Bradesco, SulAmérica e Amil','ok','receipt-text','var(--muted)'],
   ['lab','Laboratório de análises','Recebe resultados direto no prontuário','err','flask-conical','var(--muted)'],
@@ -410,17 +422,21 @@ class Component extends DCLogic {
       saveBg: dirty ? 'var(--blue)' : 'var(--blue)', saveHover: 'var(--blue-h)',
       perfilToggles: [['twofa','Verificação em duas etapas','Código pelo WhatsApp a cada novo aparelho'],['alerts','Avisar sobre acessos novos','E-mail quando alguém entrar com sua conta']].map(([k, label, help], i) => ({ label, help, border: i ? '1px solid var(--line)' : '0', ...this.sw(toggles[k]), onClick: () => this.flip(k) })),
       hours: DAYS.map(([day, , from, to], i) => ({ day, from, to, aria: `Aberto ${day}`, ...this.sw(days[day]), off: !days[day], border: i ? '1px solid var(--line)' : '0', onClick: () => this.setState(s => ({ days: { ...s.days, [day]: !s.days[day] }, dirty: true })) })),
-      certFacts: [['Tipo','A1 · arquivo'],['Titular','Helena Prado Vasconcelos'],['CPF','***.214.508-**'],['Emissor','AC Certisign RFB G5']].map(([k, v], i) => ({ k, v, border: i ? '1px solid var(--line)' : '0' })),
+      certFacts: [['Tipo','A1','Arquivo'],['Titular','Helena Prado Vasconcelos'],['CPF','***.214.508-**'],['Emissor','AC Certisign RFB G5']].map(([k, v, badge], i) => ({ k, v, badge: badge || '', border: i ? '1px solid var(--line)' : '0' })),
       certFile: certFile || 'Arraste o novo certificado ou clique para escolher',
       onCertFile: e => { const f = e.target.files && e.target.files[0]; if (f) this.setState({ certFile: f.name, dirty: true }); },
       certToggles: [['autosign','Assinar ao finalizar a consulta','Receitas e atestados saem assinados sem pedir senha de novo por 8 horas']].map(([k, label, help]) => ({ label, help, ...this.sw(toggles[k]), onClick: () => this.flip(k) })),
-      roles: ROLES,
+      roles: ROLES.map((nome, i) => ({ nome, ic: `icones/preenchido/${ROLE_IC[i]}.svg?v=2` })),
+      permFadeL: isMobile && this.state.permL ? 1 : 0, permFadeR: isMobile && !this.state.permEnd ? 1 : 0,
+      onPermScroll: e => { const el = e.currentTarget, l = el.scrollLeft > 4, end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4; if (l !== !!this.state.permL || end !== !!this.state.permEnd) this.setState({ permL: l, permEnd: end }); },
+      permCols: isMobile ? 'minmax(196px,1fr) repeat(4,112px)' : 'minmax(220px,1fr) repeat(4,112px)', permMin: isMobile ? '700px' : '740px',
+      senhaTxt: isMobile ? 'Senha cifrada, usada só para assinar' : 'A senha fica cifrada e só é usada para assinar', senhaFs: '13px',
       perms: PERMS.map(p => p[0] === 'g'
-        ? { isGroup: true, isRow: false, label: p[1], cells: [] }
+        ? { isGroup: true, isRow: false, label: p[1], ic: GRUPO_IC[p[1]] === 'wa' ? 'icones/whatsapp.png' : `icones/preenchido/${GRUPO_IC[p[1]]}.svg?v=2`, cells: [] }
         : { isGroup: false, isRow: true, label: p[1], cells: perms[p[0]].map((v, ri) => ({ on: !!v, aria: `${p[1]} · ${ROLES[ri]}`, bg: v ? 'var(--blue)' : 'var(--surface)', ring: v ? 'none' : 'inset 0 0 0 1.5px var(--hair)', op: v ? 1 : 0, onClick: () => this.togglePerm(p[0], ri) })) }),
-      integrations: INTEG.map(([k, name, meta, , icon, color], i) => {
+      integrations: INTEG.map(([k, name, meta, , icon, color, chip], i) => {
         const st = IST[integ[k]];
-        return { name, meta: integ[k] === 'err' ? 'Credencial expirou em 17/11. Resultados novos não estão chegando.' : meta, metaFg: integ[k] === 'err' ? 'var(--danger-text)' : 'var(--muted)', state: st[0], bg: st[1], fg: st[2], action: st[3], mask: I(icon), iconColor: color, border: i ? '1px solid var(--line)' : '0', onClick: () => integ[k] !== 'ok' && this.setState(s => ({ integ: { ...s.integ, [k]: 'ok' } })) };
+        return { name, chip: chip || '', meta: integ[k] === 'err' ? 'Credencial expirou em 17/11.\nResultados novos não estão chegando.' : meta, metaWs: isMobile ? 'pre-line' : 'normal', metaFg: integ[k] === 'err' ? 'var(--danger-text)' : 'var(--muted)', state: st[0], bg: st[1], fg: st[2], action: st[3], mask: I(icon), iconColor: color, border: i ? '1px solid var(--line)' : '0', onClick: () => integ[k] !== 'ok' && this.setState(s => ({ integ: { ...s.integ, [k]: 'ok' } })) };
       })
     };
   }
