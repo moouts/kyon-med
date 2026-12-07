@@ -16,7 +16,7 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 - Ao trocar arquivo de marca, mudar o `?v=` em todas as referências (atual: `?v=20261121c`).
 
 ## Cards
-- Card branco (`--surface` + `--r-card`): fio de 1px por dentro e sombra projetada suave, `box-shadow: var(--sombra-card)` (`inset 0 0 0 1px #E7EBF3, 0 8px 32px rgba(22,34,74,.08)`; token em `css/app-base.css`; no escuro o fio é `#1C2439`, mais discreto que o `--line`). Modal e card com anel próprio (alerta, seleção) mantêm a sombra deles.
+- Card branco (`--surface` + `--r-card`): fio de 1px por dentro e sombra projetada suave, `box-shadow: var(--sombra-card)` (`inset 0 0 0 1px #E7EBF3, 0 8px 32px rgba(22,34,74,.08)`; token em `css/app-base.css`; no escuro o fio é `#192035`, bem mais discreto que o `--line`). Modal e card com anel próprio (alerta, seleção) mantêm a sombra deles.
 - Badges de status (texto de 13px, 24 a 28px de altura): retângulo de canto `--r-sm` (8px), não pílula. Pílula fica para botões, chips de filtro, contadores e pontos.
 - Estilo dos badges (`data-badge`): fundo tingido claro, texto em semibold e ícone cheio (`icones/preenchido`) na mesma cor. As tintas mais leves valem só dentro do badge (regra `[data-badge]` em `css/app-base.css`).
 
@@ -42,7 +42,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Barra lateral com vidro próprio, mais transparente que o dos cards: fechada `--vidro-bg-barra` (branco 26%, escuro 30%); aberta `--vidro-bg-barra-aberta` (branco 18%, escuro 22%). Fechada, desfoque mais forte (`--vidro-blur-fechado`, 36px); aberta, `--vidro-blur` (20px).
 - Lista da barra lateral: degradê de 34px (começa transparente já na borda, para a lista chegar mais perto do Chat Interno e do Sair) embaixo quando há mais itens abaixo (por cima do rodapé) e em cima quando ela já rolou (por baixo dos fixados). Entre os fixados (Chat Interno) e a lista, a mesma folga de 2px entre os itens.
 - Pin da barra lateral: o do fixado é cheio e cinza a 80% (66% no escuro, `--pin-fixo-op`; `--muted`, `--ink` no hover), nunca azul; os de contorno ficam a 60% e acendem no hover.
-- No escuro, o fio do vidro da barra lateral do computador fica mais discreto que o da barra de abas (`rgba(255,255,255,.055)`).
+- No escuro, o fio do vidro da barra lateral do computador fica mais discreto que o da barra de abas (`rgba(255,255,255,.04)`).
 - Conta no topo: a especialidade em texto e o CRM num badge cinza (`--ice`, `--muted`, 20px, 12px semibold) com o caduceu (`icones/preenchido/caduceu.svg`); o Topbar separa o `userMeta` em " · CRM". No hover da conta o badge escurece para `--ice-2` (`--crm-bg`), para não sumir no fundo `--ice`.
 - Badge "Novo" do menu (Faturamento): texto centrado (`line-height:1`) e opacidade .8, nos dois temas.
 - Badge cinza dentro de linha com hover (Agenda de hoje, "Finalizada"): no hover fica um pouco mais escuro que a linha (`color-mix(in oklab, var(--ice), var(--ice-2) 45%)`), nunca some no `--hover-linha`.
@@ -72,7 +72,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - As telas fazem `showSidebar: !kyonAbas(w)`; o Topbar só desenha a barra (e publica `--abas`) quando `kyonAbas` diz sim. `js/esqueleto.js` repete a regra (pode rodar antes do tema.js) e desenha trilho ou barra.
 - `?shell=abas` ou `?shell=trilho` força um dos dois na aba do navegador (fica no `sessionStorage`), para conferir o app sem instalar.
 - Sem hambúrguer. O Menu da barra abre a `Sidebar` completa: folha inteira no celular, painel de 380px à esquerda a partir de 768px, indo até o rodapé (a barra de abas sai enquanto o menu está aberto).
-- Fio de baixo do topo (e da faixa branca atrás da barra lateral): `--fio-casca`, a 65% (`rgba(224,227,234,.65)`; escuro `rgba(39,47,74,.65)`).
+- Fio de baixo do topo (e da faixa branca atrás da barra lateral): `--fio-casca`, a 65% no claro (`rgba(224,227,234,.65)`) e 45% no escuro (`rgba(39,47,74,.45)`).
 - Topo largo (busca, clínica, conta) a partir de 768px; abaixo disso, topo compacto. Nos dois, o topo rola junto com a tela (não fica preso; regra em `css/app-base.css`), menos com o menu do celular aberto. Com barra de abas (app, tablet) o topo largo abre com o símbolo da Kyon antes da busca.
 - Paciente desenha a própria barra (Mais abre o menu), com a mesma regra.
 - Barra de abas: 72px (quadrado da aba atual de 56px centrado, 8px de folga), sem fio cinza nem borda de cima, com o fio branco do vidro (`--vidro-fio`). Troca de aba: quadrado arredondado (`--r-md`, 56px de altura) cobrindo a aba inteira, na tinta do item atual da barra lateral (`--sb-atual`), atrás do ícone aceso (cheio), desliza com mola; o toque acende a aba na hora, o ícone dá um pulo e a tela troca em 220ms. O índice tocado vai para `sessionStorage` (`kyon-aba`) para o esqueleto e a tela nova acenderem a mesma aba.
