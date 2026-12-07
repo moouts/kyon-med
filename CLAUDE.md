@@ -60,7 +60,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - No celular fica como está.
 
 ## Esqueleto de carregamento
-- `js/esqueleto.js` mede a tela pronta ao sair (caixas, ícones, imagens, linhas de texto; em três camadas: fluxo, sticky e fixo) e guarda a planta no `localStorage` (`kyon-sk:<tela>`). Na próxima carga, com a mesma largura, altura e casca, desenha essa planta no lugar exato: a troca para a tela não tem degrau.
+- `js/esqueleto.js` mede a tela pronta ao sair (caixas, ícones, imagens, linhas de texto; em três camadas: fluxo, sticky e fixo) e guarda a planta no `localStorage` (`kyon-sk:<tela>|<casca>|<largura>`: uma por largura, para o computador não apagar a do celular). Na próxima carga, com a mesma largura, altura e casca, desenha essa planta no lugar exato: a troca para a tela não tem degrau.
 - Primeira visita: forma genérica com as medidas do Dashboard (cabeçalho a 24px, coluna de até 1600px com 32px de margem, topo e trilho iguais aos reais). Mudou a casca ou o topo? Ajustar a genérica em `css/app-base.css` (.kyon-sk) e subir `VERSAO` no esqueleto para descartar plantas velhas.
 - Logo depois do esqueleto, a entrada do `motion.js` só acende (opacidade), sem subir (`html.kyon-sk-entrada`).
 - Com trilho (computador), a planta não mede a barra lateral: o esqueleto desenha sempre o trilho genérico (`trilho` em `js/esqueleto.js`, posições da Sidebar real), por cima da planta, igual em todas as telas. Mudou a barra? Ajustar `Y`, os fios e subir `VERSAO`.

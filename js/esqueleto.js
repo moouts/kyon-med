@@ -1,7 +1,7 @@
 // Esqueleto de carregamento. A forma vive em css/app-base.css (.kyon-sk); aqui só o HTML e o tempo.
 // Duas formas:
 // - Planta da tela (a partir da segunda visita): ao sair, o esqueleto mede a tela pronta (caixas com fundo ou borda, ícones,
-//   imagens, linhas de texto) e guarda no localStorage (kyon-sk:<tela>). Na próxima carga desenha exatamente essa planta, no
+//   imagens, linhas de texto) e guarda no localStorage (kyon-sk:<tela>|<casca>|<largura>). Na próxima carga desenha exatamente essa planta, no
 //   mesmo lugar e tamanho, e a troca para a tela pronta não tem degrau. Só vale com a mesma largura, altura e casca (trilho/abas).
 // - Genérica (primeira visita ou janela de outro tamanho): topo de 64px, trilho de 72px no navegador do computador ou barra de
 //   abas no celular, tablet/iPad e app instalado; cabeçalho a 24px do topo e coluna de até 1600px com 32px de margem, como as telas.
@@ -35,8 +35,11 @@
     if (g && Date.now() - g.t < 5000 && g.tela === tela) { tocou = g.i !== atual; atual = g.i; }
   } catch (e) {}
 
-  var CHAVE = 'kyon-sk:' + tela, VERSAO = 14;
+  // uma planta por tela, casca e largura: abrir a mesma tela no computador não apaga a do celular (sem isso, a outra largura caía
+  // na genérica, com a cara do Dashboard, e parecia o esqueleto de outra tela)
+  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 15;
   var planta = null;
+  try { localStorage.removeItem('kyon-sk:' + tela); } catch (e) {}   // chave antiga, de uma planta só por tela
   try {
     var p = JSON.parse(localStorage.getItem(CHAVE) || 'null');
     if (p && p.v === VERSAO && p.W === W && (p.H === H || abas) && p.abas === abas && p.top === querTop) planta = p;
@@ -230,7 +233,13 @@
       };
       andar(d.body, [0, 0, W, H], 0, 0, false, false, B);
       if (!B.c.length && !B.t.length) return;
-      localStorage.setItem(CHAVE, JSON.stringify({ v: VERSAO, W: W, H: H, abas: abas, top: querTop, c: B.c, m: B.m, i: B.i, t: B.t, s: S, f: F, b: FB }));
+      var json = JSON.stringify({ v: VERSAO, W: W, H: H, abas: abas, top: querTop, c: B.c, m: B.m, i: B.i, t: B.t, s: S, f: F, b: FB });
+      try { localStorage.setItem(CHAVE, json); }
+      catch (x) {
+        // armazenamento cheio: descarta as outras plantas e guarda esta
+        for (var k = localStorage.length - 1; k >= 0; k--) { var nk = localStorage.key(k); if (nk && nk.indexOf('kyon-sk:') === 0 && nk !== CHAVE) localStorage.removeItem(nk); }
+        localStorage.setItem(CHAVE, json);
+      }
     } catch (e) {}
   };
 
