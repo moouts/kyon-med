@@ -85,9 +85,10 @@ a:hover{color:var(--blue-h)}
           <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
           <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Nome, CPF ou telefone" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:16px;color:var(--text)"></input>
         </label>
-        <div style="flex:1 1 auto;display:flex;flex-wrap:wrap;gap:var(--s2)">
+        <!-- celular: filtros numa linha, carrossel sem fim (três cópias) arrastável, cortado pelas bordas da tela -->
+        <div data-carrossel="{{ fCar }}" style="{{ fRow }}">
           <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
-            <button onClick="{{ f.onClick }}" style="flex:{{ fFlex }};min-width:max-content;height:48px;display:inline-flex;align-items:center;justify-content:{{ fJust }};flex-direction:{{ fDir }};gap:var(--s2);padding:0 var(--s5);white-space:nowrap;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:{{ fIc }};height:{{ fIc }};flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
+            <button onClick="{{ f.onClick }}" aria-pressed="{{ f.on }}" aria-hidden="{{ f.dup }}" tabindex="{{ f.tab }}" style="flex:{{ fFlex }};min-width:max-content;height:48px;display:inline-flex;align-items:center;justify-content:{{ fJust }};flex-direction:{{ fDir }};gap:var(--s2);padding:0 var(--s5);white-space:nowrap;border:0;border-radius:var(--r-pill);cursor:pointer;font-size:14px;font-weight:500;background:{{ f.bg }};color:{{ f.fg }};transition:background .16s" style-hover="background:{{ f.hover }}"><span aria-hidden="true" style="width:{{ fIc }};height:{{ fIc }};flex:none;background:currentColor;-webkit-mask:{{ f.mask }};mask:{{ f.mask }}"></span>{{ f.label }}</button>
           </sc-for>
         </div>
       </div>
@@ -222,10 +223,30 @@ class Component extends DCLogic {
     // painel flutuante (<1320px): Esc fecha e devolve o foco à linha do paciente
     this.onPanelKey = e => { if (e.key === 'Escape' && this.state.open && this.state.w < 1320 && !this.state.menuOpen) this.setState({ open: false }); };
     document.addEventListener('keydown', this.onPanelKey);
+    this.onCarrossel = e => { const el = e.target; if (el && el.matches && el.matches('[data-carrossel="1"]')) this.loopCarrossel(el); };
+    document.addEventListener('scroll', this.onCarrossel, true);
+    this.initCarrossel();
+  }
+  // carrossel sem fim dos filtros no celular: três cópias, a rolagem volta para a do meio
+  periodo(el) { const n = el.children.length / 3; return n >= 1 ? el.children[n].offsetLeft - el.children[0].offsetLeft : 0; }
+  initCarrossel() {
+    const el = document.querySelector('[data-carrossel="1"]');
+    if (!el || el.__pronto) return;
+    const p = this.periodo(el);
+    if (!p) return;
+    el.__pronto = true;
+    el.scrollLeft = p - 20;   // a cópia do meio começa alinhada ao conteúdo (20px da borda)
+  }
+  loopCarrossel(el) {
+    const p = this.periodo(el);
+    if (!p) return;
+    if (el.scrollLeft < p * .5) el.scrollLeft += p;
+    else if (el.scrollLeft > p * 1.5) el.scrollLeft -= p;
   }
   // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
   componentDidUpdate() {
     this.syncMenu(this.state.menuOpen);
+    this.initCarrossel();
     const floating = this.state.open && this.state.w < 1320;
     if (floating !== !!this._panelWas) {
       this._panelWas = floating;
@@ -251,7 +272,7 @@ class Component extends DCLogic {
       btn && btn.focus();
     }
   }
-  componentWillUnmount() { document.removeEventListener('keydown', this.onMenuKey); document.removeEventListener('keydown', this.onPanelKey); document.documentElement.style.overflow = document.body.style.overflow = '';
+  componentWillUnmount() { document.removeEventListener('scroll', this.onCarrossel, true); document.removeEventListener('keydown', this.onMenuKey); document.removeEventListener('keydown', this.onPanelKey); document.documentElement.style.overflow = document.body.style.overflow = '';
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
@@ -287,7 +308,9 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       query, onQuery: e => this.setState({ query: e.target.value }),
-      filters: FILTERS.map(([k, label, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/' + (isMobile ? '21px 21px' : '18px 18px') + ' no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
+      fCar: isMobile ? '1' : '0',
+      fRow: isMobile ? 'flex:0 0 calc(100% + 40px);min-width:0;display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'flex:1 1 auto;display:flex;flex-wrap:wrap;gap:var(--s2)',
+      filters: (isMobile ? [0, 1, 2] : [1]).flatMap(c => FILTERS.map(f => [c, ...f])).map(([c, k, label, icon]) => ({ label, on: String(k === filter), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1', mask: 'url(' + kyonIcone(icon) + ') center/' + (isMobile ? '21px 21px' : '18px 18px') + ' no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
       layoutCols: docked ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
       cols: 'minmax(0,1.8fr) 56px minmax(0,1.1fr) 132px minmax(0,1.2fr)',
       rows: list.map(({ p, i }) => {

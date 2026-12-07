@@ -763,7 +763,7 @@ class Component extends DCLogic {
       // folha do menu (celular/tablet): vidro da barra de abas por cima da tela, com o fio branco por dentro
       panelRing: pill ? 'var(--vidro-fio),var(--vidro-sombra)' : full ? 'var(--vidro-fio)' : 'none',
       logoBoxH: pill ? '56px' : '64px', logoTop: pill ? '11px' : '19px', logoLeft: pill ? '-8px' : '0px',
-      footPad: pill ? '12px 4px 4px' : 'var(--s3)',
+      footPad: pill ? '12px 4px 4px' : full ? '4px 12px 12px' : 'var(--s3)',
       height: full ? '100%' : (P.height || '100svh'),
       // vidro só aberta e assentada (largura já terminou); trilho, folha e tela cheia ficam sólidos
       ...(() => {
@@ -802,7 +802,7 @@ class Component extends DCLogic {
       sepMargin: '0',
       ctxArea: e => this.openCtx(e, null, 'fix'),
       dragLine, lineTop,
-      navPad: full ? '8px 12px 24px' : pill ? '0 4px 16px' : '0 12px 16px', sbw: expanded ? 'thin' : 'none',
+      navPad: full ? '2px 12px 12px' : pill ? '0 4px 16px' : '0 12px 16px', sbw: expanded ? 'thin' : 'none',
       onNavScroll: this.checkMore, navMask: s.more || s.acima ? 'linear-gradient(to bottom, ' + (s.acima ? 'transparent 6px, #000 44px, ' : '') + (s.more ? '#000 calc(100% - 44px), transparent calc(100% - 6px)' : '#000 100%') + ')' : 'none',
       showEditToggle: false,   // "Editar menu" saiu da folha do menu (pedido do produto)
       toggleEdit: () => this.setState(st => ({ edit: !st.edit, live: st.edit ? 'Edição do menu concluída.' : 'Editando o menu. Toque no alfinete para fixar ou desafixar.' })),
