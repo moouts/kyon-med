@@ -325,17 +325,21 @@ function pillTest(x) {
 class Component extends DCLogic {
   rootRef = React.createRef();
   state = { w: 1100, pill: null, sel: {}, q: '', fsel: {}, page: 0, bannerOff: false, sangra: 0 };
+  // mede a largura (e a folga até a borda da tela) assim que a raiz existe: numa troca de aba ela pode surgir depois da montagem
+  observar() {
+    const el = this.rootRef.current;
+    if (this.ro || !el || typeof ResizeObserver !== 'function') return;
+    // celular: quanto falta até a borda da tela (a margem da página), para a fileira de pílulas sangrar até ela
+    this.ro = new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); const L = window.innerWidth < 768 ? Math.max(0, Math.round(el.getBoundingClientRect().left)) : 0; if (w !== this.state.w || L !== this.state.sangra) this.setState({ w, sangra: L }); });
+    this.ro.observe(el);
+  }
   componentDidMount() {
     import('./motion.js?v=20261122b').then(m => { this.m = m; this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
-    const el = this.rootRef.current;
-    if (el && typeof ResizeObserver === 'function') {
-      // celular: quanto falta até a borda da tela (a margem da página), para a fileira de pílulas sangrar até ela
-      this.ro = new ResizeObserver(es => { const w = Math.round(es[0].contentRect.width); const L = window.innerWidth < 768 ? Math.max(0, Math.round(el.getBoundingClientRect().left)) : 0; if (w !== this.state.w || L !== this.state.sangra) this.setState({ w, sangra: L }); });
-      this.ro.observe(el);
-    }
+    this.observar();
     this.sweep();
   }
   componentDidUpdate(pp) {
+    this.observar();
     if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep());
     // outra lista na mesma instância (troca de aba): pill, filtros, busca e página voltam ao início
     const sig = x => (x.pills || []).map(t => t.label).join('|') + '#' + (x.filters || []).map(t => t.label).join('|');
