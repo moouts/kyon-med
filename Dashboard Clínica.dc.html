@@ -357,8 +357,8 @@ class Component extends DCLogic {
         // "Todos" é total, não pendência: círculo neutro
         const total = k === 'todos';
         return { on: String(on), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1',
-          h: isMobile ? '52px' : '36px', gap: isMobile ? '10px' : 'var(--s2)', pad: isMobile ? '0 20px 0 6px' : '0 var(--s4) 0 6px', fs: isMobile ? '16px' : '14px',
-          countFs: isMobile ? '15px' : '11.5px', countSz: isMobile ? '40px' : total ? '24px' : '22px', countBg: k === 'marcar' ? 'var(--rh,#DC2626)' : total ? 'var(--th,var(--hair))' : 'var(--bh2,var(--blue))', countFg2: total ? 'var(--tf,var(--ink))' : 'var(--on-accent,#FFFFFF)', label: QUEUES[k].label, count: empty ? 0 : COUNTS[k], bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: 'var(--new-bg)', countFg: on ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ queue: k }) };
+          h: '36px', gap: 'var(--s2)', pad: '0 var(--s4) 0 6px', fs: '14px',
+          countFs: '11.5px', countSz: total ? '24px' : '22px', countBg: k === 'marcar' ? 'var(--rh,#DC2626)' : total ? 'var(--th,var(--hair))' : 'var(--bh2,var(--blue))', countFg2: total ? 'var(--tf,var(--ink))' : 'var(--on-accent,#FFFFFF)', label: QUEUES[k].label, count: empty ? 0 : COUNTS[k], bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on ? 'var(--blue-h)' : 'var(--text)', hover: 'var(--new-bg)', countFg: on ? 'var(--blue-h)' : 'var(--muted)', onClick: () => this.setState({ queue: k }) };
       })),
       chats: empty ? [] : q.items.map(([name, msg, wait]) => ({ name, msg, wait, ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], waitFg: /h/.test(wait) || parseInt(wait) >= 30 ? '#D08A1A' : '#7A8099' })),
       queueEmpty: empty, illusSize: isMobile ? '120px' : '160px'

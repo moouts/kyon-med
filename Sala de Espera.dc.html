@@ -328,7 +328,7 @@ class Component extends DCLogic {
         // atrasado = o horário marcado já passou; espera longa (15 min+) só muda a cor
         const late = AGORA_MIN + tick > minDe(at);
         return {
-          name, wait: `${m} min`, tipo: detail.split(' · ')[0], medico: detail.split(' · ')[1] || '', medicoCurto: isMobile ? (DOCS.find(x => x[0] === d) || [, ''])[1] : (detail.split(' · ')[1] || ''),
+          name, wait: `${m} min`, tipo: detail.split(' · ')[0], medico: detail.split(' · ')[1] || '', medicoCurto: (DOCS.find(x => x[0] === d) || [, ''])[1],
           ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], docIni: AVATAR[d][0], docBg: AVATAR[d][1], docFg: AVATAR[d][2],
           waitNote: late ? `Esperando além do horário das ${at}` : `Check-in para as ${at}`,
           waitFg: late || m >= 15 ? 'var(--warn)' : 'var(--muted)',

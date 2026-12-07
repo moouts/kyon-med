@@ -128,9 +128,9 @@ a:hover{color:var(--blue-h)}
             <!-- médicos num carrossel sem fim: três cópias da lista, a rolagem volta para a do meio sem salto; corta nas bordas da tela -->
             <div data-carrossel="" style="display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px">
               <sc-for list="{{ docChips }}" as="dc" hint-placeholder-count="15">
-                <button onClick="{{ dc.onClick }}" aria-pressed="{{ dc.on }}" aria-hidden="{{ dc.dup }}" tabindex="{{ dc.tab }}" style="flex:none;height:52px;display:inline-flex;align-items:center;gap:10px;padding:{{ dc.pad }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:16px;font-weight:500;white-space:nowrap;background:{{ dc.bg }};color:{{ dc.fg }};transition:background .16s">
+                <button onClick="{{ dc.onClick }}" aria-pressed="{{ dc.on }}" aria-hidden="{{ dc.dup }}" tabindex="{{ dc.tab }}" style="flex:none;height:46px;display:inline-flex;align-items:center;gap:8px;padding:{{ dc.pad }};border:0;border-radius:var(--r-pill);cursor:pointer;font-size:15px;font-weight:500;white-space:nowrap;background:{{ dc.bg }};color:{{ dc.fg }};transition:background .16s">
                   <sc-if value="{{ dc.isAll }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/users.svg) center/20px 20px no-repeat;mask:url(icones/users.svg) center/20px 20px no-repeat"></span></sc-if>
-                  <sc-if value="{{ dc.isDoc }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;letter-spacing:.02em;background:{{ dc.avBg }};color:{{ dc.avFg }}">{{ dc.ini }}</span></sc-if>
+                  <sc-if value="{{ dc.isDoc }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;background:{{ dc.avBg }};color:{{ dc.avFg }}">{{ dc.ini }}</span></sc-if>
                   {{ dc.label }}
                 </button>
               </sc-for>
@@ -500,7 +500,7 @@ class Component extends DCLogic {
       subtitle: view === 'dia' ? `${nAppts} consultas em 4 salas` : view === 'semana' ? `${todosOn ? 'Todos os médicos' : DOCS[doc].name} · ${wa.length} consultas na semana` : `Novembro de 2026 · ${monthTotal.toLocaleString('pt-BR')} consultas marcadas`,
       // celular: a data desce para a linha de baixo, inteira e sem recuo (antes passava da borda e era cortada)
       segAqui: isMobile, segLa: !isMobile, navGap: isMobile ? '4px' : 'var(--s2)', hojePad: isMobile ? 'var(--s2) 10px' : 'var(--s2) var(--s5)',
-      dataML: isMobile ? '0' : 'var(--s2)', dataLinha: isMobile ? 'flex-basis:100%;margin-top:var(--s1)' : '',
+      dataML: isMobile ? '0' : 'var(--s2)', dataLinha: isMobile ? 'flex-basis:100%;margin-top:var(--s3)' : '',
       rangeLabel: view === 'dia' ? `${WEEK_LONG[dia]}, ${WEEK[dia][1]} de novembro` : view === 'semana' ? '16 a 21 de novembro' : 'Novembro de 2026',
       prevOff: !canPrev, nextOff: !canNext, prevOp: canPrev ? '1' : '.4', nextOp: canNext ? '1' : '.4', prevCur: canPrev ? 'pointer' : 'default', nextCur: canNext ? 'pointer' : 'default',
       todayOp: view === 'dia' && dia === HOJE ? '.4' : '1',
@@ -517,7 +517,7 @@ class Component extends DCLogic {
       mobileDocs: isMobile && view !== 'mes',
       docChips: [0, 1, 2].flatMap(c => [{ all: true }].concat(DOCS.map((d, i) => ({ i, d }))).map(o => {
         const on = o.all ? todosOn : !todosOn && o.i === doc, nome = o.all ? 'Todos' : o.d.name.replace(/^Dra?\. /, ''), [avBg, avFg] = o.all ? ['', ''] : corAvatar(nome);
-        return { label: nome, isAll: !!o.all, isDoc: !o.all, ini: o.all ? '' : iniciais(nome), avBg: on ? 'var(--surface)' : avBg, avFg, pad: o.all ? '0 20px 0 18px' : '0 20px 0 6px', on: String(on), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1',
+        return { label: nome, isAll: !!o.all, isDoc: !o.all, ini: o.all ? '' : iniciais(nome), avBg: on ? 'var(--surface)' : avBg, avFg, pad: o.all ? '0 18px 0 16px' : '0 18px 0 6px', on: String(on), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1',
           bg: on ? 'var(--new-bg)' : 'var(--surface)', fg: on ? 'var(--blue-h)' : 'var(--text)', onClick: () => this.setState(o.all ? { todos: true } : { todos: false, doc: o.i }) };
       })),
       layoutCols: sideRight ? 'minmax(0,1fr) 340px' : 'minmax(0,1fr)',
