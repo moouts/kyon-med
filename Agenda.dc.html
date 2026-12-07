@@ -223,10 +223,8 @@ a:hover{color:var(--blue-h)}
         </div>
 
         <aside style="display:flex;flex-direction:column;gap:var(--s5);min-width:0">
-          <div data-rv=".1" style="background:var(--surface);border-radius:var(--r-fr);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s2)">
-            <span style="font-size:32px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums">{{ freeCount }}</span>
-            <span style="font-size:15px;color:var(--text)">{{ freeLabel }}</span>
-          </div>
+          <!-- horários livres num badge amarelo com ícone -->
+          <span data-rv=".1" data-badge="" data-badge-ic="none" style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:32px;padding:4px var(--s3) 4px 10px;border-radius:var(--r-sm);font-size:14px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat"></span><span><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ freeCount }}</b> {{ freeLabel }}</span></span>
 
           <section data-rv=".14" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
@@ -241,7 +239,7 @@ a:hover{color:var(--blue-h)}
                   <span style="font-size:13px;color:var(--muted)">{{ f.pref }}</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:var(--s3)">
-                  <button onClick="{{ f.onFit }}" style="min-height:36px;padding:var(--s1) var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">Encaixar às {{ f.slot }}</button>
+                  <button onClick="{{ f.onFit }}" style="min-height:36px;padding:var(--s1) var(--s4);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:14px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Encaixar às {{ f.slot }}</button>
                   <span style="font-size:13px;color:var(--muted)">{{ f.doc }}</span>
                 </div>
               </div>
