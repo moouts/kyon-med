@@ -263,7 +263,7 @@ a:hover{color:var(--blue-h)}
           <section data-rv=".18" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:0 var(--s6) var(--s3)">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Lista de espera</h2>
-              <span style="font-size:13px;color:var(--muted)">4 pacientes</span>
+              <span style="font-size:14px;color:var(--muted)">4 pacientes</span>
             </div>
             <sc-for list="{{ waitlist }}" as="wl" hint-placeholder-count="4">
               <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:center;padding:var(--s3) var(--s6);border-top:1px solid var(--line)">
@@ -276,7 +276,7 @@ a:hover{color:var(--blue-h)}
                     <span style="display:flex;align-items:center;gap:var(--s2);min-width:0;margin-top:2px"><span style="font-size:13px;color:var(--muted);white-space:nowrap">{{ wl.esp }}</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:5px;min-width:0;height:24px;padding:0 8px 0 7px;border-radius:var(--r-sm);font-size:12.5px;font-weight:500;white-space:nowrap;background:color-mix(in srgb, var(--ink) 6%, transparent);color:var(--ink)"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ wl.convMask }};mask:{{ wl.convMask }}"></span><span style="overflow:hidden;text-overflow:ellipsis">{{ wl.conv }}</span></span></span>
                   </div>
                 </div>
-                <span style="font-size:13px;color:{{ wl.sinceFg }};white-space:nowrap">{{ wl.since }}</span>
+                <span style="font-size:14px;color:{{ wl.sinceFg }};white-space:nowrap">{{ wl.since }}</span>
               </div>
             </sc-for>
           </section>
