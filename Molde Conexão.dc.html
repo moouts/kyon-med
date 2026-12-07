@@ -92,9 +92,18 @@ a:hover{color:var(--blue-h)}
     <div style="display:grid;grid-template-columns:{{ cardCols }};gap:var(--s5)">
       <sc-for list="{{ itemsV }}" as="it" hint-placeholder-count="2">
         <article style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s5);min-width:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
-            <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums">{{ it.title }}</span><span style="font-size:14px;color:var(--muted)">{{ it.meta }}</span></span>
+          <!-- foto de perfil do WhatsApp do número (sem fotos no protótipo: iniciais, com o selo do WhatsApp) e o número numa linha só; o status passa para baixo quando não cabe -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3)">
+            <span style="display:flex;align-items:center;gap:var(--s3);min-width:0">
+              <sc-if value="{{ it.temFoto }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:var(--new-bg);color:var(--blue-h);display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ it.foto }}<span style="position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:var(--surface);display:grid;place-items:center"><span style="width:16px;height:16px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/16px 16px no-repeat;mask:url(icones/whatsapp.png) center/16px 16px no-repeat"></span></span></span></sc-if>
+              <span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ it.title }}</span>
+            </span>
             <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ it.badgeBg }};color:{{ it.badgeFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ it.badge }}</span>
+          </div>
+          <!-- quem é o número numa linha: o nome e o setor num badge com ícone -->
+          <div style="display:flex;align-items:center;gap:var(--s2);min-width:0;white-space:nowrap;margin-top:calc(-1 * var(--s2))">
+            <span style="font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis">{{ it.meta }}</span>
+            <sc-if value="{{ it.temTag }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="{{ it.tagIc }}" style="--bi:{{ it.tagBi }};--bd:block;--bpl:10px;flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--ice);color:var(--text)" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ it.tag }}</span></sc-if>
           </div>
           <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4)">
             <sc-for list="{{ it.facts }}" as="f" hint-placeholder-count="4">
@@ -196,7 +205,8 @@ class Component extends DCLogic {
         const tone = TONE[off ? 'neutral' : (st === 'erro' && it.errorTone) || it.tone || 'neutral'];
         const t = test[i];
         return {
-          title: it.title, meta: it.meta || '', badge: off || (st === 'erro' && it.errorBadge) || it.badge, badgeBg: tone[0], badgeFg: tone[1],
+          title: it.title, meta: it.meta || '', temFoto: !!it.foto, foto: it.foto || '',
+          temTag: !!it.tag, tag: it.tag || '', tagIc: it.tagIc || 'none', tagBi: it.tagIc ? 'url(icones/preenchido/' + it.tagIc + '.svg?v=2)' : 'none', badge: off || (st === 'erro' && it.errorBadge) || it.badge, badgeBg: tone[0], badgeFg: tone[1],
           facts: it.facts || [],
           hasSecret: !!it.secret && !off, secretLabel: it.secret ? it.secret.label : '',
           secretShown: it.secret ? (shown[i] ? it.secret.full : it.secret.masked) : '',

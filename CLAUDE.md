@@ -77,6 +77,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Todos: os quatro médicos na grade do dia, com rolagem lateral; na Semana, a lista junta todos com o nome do médico em cada consulta.
 - Dia/Semana/Mês ficam ao lado do Hoje; a data desce para a linha de baixo. A linha do subtítulo (contagem à esquerda, badge à direita) e a pílula Dia/Semana/Mês terminam na mesma borda do botão Novo agendamento.
 - Rede Neural (Medical AI) no celular: sem o topo (`data-sem-topo` no invólucro do Topbar, regra em `css/app-base.css`); a barra de abas fica, e o topo volta com o menu aberto. O cabeçalho da conversa (Kyon Algoritmo Clínico, BETA, paciente) rola junto com as mensagens, no celular e no computador. Abaixo da caixa: sugestões (Prescrição, Resumo do prontuário, Exames, Atestado, Interações) que põem o comando na caixa, e o aviso da IA numa linha só.
+- Card do número (Molde Conexão): foto de perfil do WhatsApp (iniciais com o selo) antes do número, numa linha só; abaixo, o nome e o setor num badge com ícone (`tag`/`tagIc`), também numa linha.
 - WhatsApp no celular: Conectar número abaixo do subtítulo, à esquerda (o molde recebe `primary` vazio); abas dividem a largura, com "Exclusões" no lugar de "Lista de exclusão".
 - Kyon Pay no celular: o logo `kyon-pay-curta.png` (794 × 258) com 40px de altura faz as vezes do título; o h1 fica só para leitor de tela.
 - Ações do cabeçalho no celular numa linha só, como na home (Kyon Pay, Faturamento).

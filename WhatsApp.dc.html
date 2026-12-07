@@ -321,10 +321,10 @@ class Component extends DCLogic {
       ctaCab: isMobile && (this.state.wtab ?? (this.props.aba ?? 'conexao')) === 'conexao' && (estado === 'conectado' || estado === 'erro'),
       moldePrimary: isMobile ? '' : 'Conectar número',
       items: [
-        { title: '+55 11 3051-7720', meta: 'Clínica Vitta Cardio · recepção', badge: 'Conectado', tone: 'ok', errorBadge: 'Desconectado', errorTone: 'danger',
+        { title: '+55 11 3051-7720', meta: 'Clínica Vitta Cardio', tag: 'Recepção', tagIc: 'headset', foto: 'VC', badge: 'Conectado', tone: 'ok', errorBadge: 'Desconectado', errorTone: 'danger',
           facts: [{ k: 'Agente vinculado', v: 'Lia · agendamento' }, { k: 'Mensagens em 7 dias', v: '1.284' }, { k: 'Conexão', v: 'QR Code' }, { k: 'Conectado desde', v: '02/09/2026' }],
           actions: ['Reconectar', 'Trocar agente', { label: 'Desconectar', tone: 'danger', confirm: desc }] },
-        { title: '+55 11 98742-1100', meta: 'Clínica Vitta Cardio · financeiro', badge: 'Sincronizando', tone: 'warn',
+        { title: '+55 11 98742-1100', meta: 'Clínica Vitta Cardio', tag: 'Financeiro', tagIc: 'wallet', foto: 'VC', badge: 'Sincronizando', tone: 'warn',
           facts: [{ k: 'Agente vinculado', v: 'Lia Financeiro' }, { k: 'Mensagens em 7 dias', v: '212' }, { k: 'Conexão', v: 'API oficial' }, { k: 'Conectado desde', v: '18/11/2026' }],
           actions: ['Reconectar', 'Trocar agente', { label: 'Desconectar', tone: 'danger', confirm: desc }] }
       ],
