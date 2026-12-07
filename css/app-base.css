@@ -264,10 +264,15 @@ html[style*="--abas"] body,html[style*="--abas"] #dc-root,html[style*="--abas"] 
 /* folha do Menu: item atual e hover também em tinta translúcida, nunca o azul chapado */
 :is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{--ice:var(--sb-hover);--new-bg:var(--sb-atual)}
 /* celular: a folha é um vidro só, do alto da tela ao rodapé; o topo fica por cima dela, transparente, sem a camada própria e sem fio embaixo */
+/* tablet/iPad e apps (a partir de 768px): o painel de 380px também sobe por baixo do topo até o alto da tela, como no celular;
+   o vidro próprio do topo só cobre o que fica à direita do painel (sobre o painel vale o vidro dele, um só) */
+:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{margin-top:-64px;padding-top:64px}
+html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has([data-menu-dialog]) div:has(> .sc-host > [data-kyon-shell="topbar"]){z-index:calc(var(--z-sheet,50) + 1)!important}
 @media (max-width:767px){
-  :is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{margin-top:-64px;padding-top:64px}
   [data-topo-vidro="true"]::before{opacity:0!important}
-  html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has([data-menu-dialog]) div:has(> .sc-host > [data-kyon-shell="topbar"]){z-index:calc(var(--z-sheet,50) + 1)!important}
+}
+@media (min-width:768px){
+  [data-topo-vidro="true"]::before{left:380px}
 }
 html.kyon-sk-entrada.motion-ok :is([data-rv],[data-tfa],[data-tx]):not(.is-on){translate:none!important}
 /* Marcador do runtime (support.js) para componente importado que ainda não chegou: sem a caixa cinza de borda escura,

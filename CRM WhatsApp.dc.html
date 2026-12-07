@@ -71,16 +71,16 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ showList }}" hint-placeholder-val="{{ true }}">
         <section data-rv="0" style="position:relative;background:var(--surface);border-radius:{{ cardR }};min-height:0;display:flex;flex-direction:column;overflow:hidden">
           <!-- celular: título, busca e filtros por cima da lista no vidro da barra de abas; a lista rola por baixo (respiro = altura do bloco, --crm-cab) -->
-          <div data-crm-cab="{{ cabVidro }}" style="{{ cabPos }}padding:var(--s5) var(--s5) var(--s3);display:flex;flex-direction:column;gap:var(--s4)">
+          <div data-crm-cab="{{ cabVidro }}" style="{{ cabPos }}padding:{{ cabPad }};display:flex;flex-direction:column;gap:var(--s4)">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s3)">
               <div style="display:flex;align-items:center;gap:10px;min-width:0">
                 <!-- celular, sem o topo: o símbolo da Kyon no tamanho do topo (34,1 × 24) antes do título -->
                 <sc-if value="{{ semTopoCab }}" hint-placeholder-val="{{ false }}"><a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" style="display:block;flex:none;width:34.1px;height:24px"><img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" width="34" height="24" loading="eager" style="display:block;width:34.1px;height:24px;max-width:none"></img></a></sc-if>
-                <h1 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">CRM WhatsApp</h1>
+                <h1 style="margin:0;font-size:{{ tituloFs }};font-weight:600;color:var(--ink);letter-spacing:-.02em">CRM WhatsApp</h1>
               </div>
               <span style="font-size:13px;color:var(--muted)">{{ listCount }}</span>
             </div>
-            <label style="min-height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--ice);border-radius:var(--r-md);cursor:text">
+            <label style="min-height:{{ buscaH }};display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--ice);border-radius:var(--r-md);cursor:text">
               <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
               <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Buscar nome ou telefone" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:15px;color:var(--text)"></input>
             </label>
@@ -101,7 +101,7 @@ a:hover{color:var(--blue-h)}
           </div>
           <div style="flex:1;min-height:0;overflow-y:auto;padding-top:{{ listaTopo }}">
             <sc-for list="{{ convs }}" as="c" hint-placeholder-count="7">
-              <button data-flip="{{ c.name }}" onClick="{{ c.onClick }}" style="width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:var(--s4) var(--s5);border:0;border-top:1px solid var(--line);background:{{ c.bg }};text-align:left;cursor:pointer;transition:background .16s" style-hover="background:{{ c.hover }}">
+              <button data-flip="{{ c.name }}" onClick="{{ c.onClick }}" style="width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px var(--s3);align-items:start;padding:{{ linhaPad }};border:0;border-top:1px solid var(--line);background:{{ c.bg }};text-align:left;cursor:pointer;transition:background .16s" style-hover="background:{{ c.hover }}">
                 <!-- foto do paciente em bolinha (sem fotos no protótipo: iniciais) e o WhatsApp no canto inferior direito dela -->
                 <span aria-hidden="true" style="position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:{{ c.avBg }};color:{{ c.avFg }};display:grid;place-items:center;font-size:15px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ c.ini }}<span style="position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:{{ c.bg }};display:grid;place-items:center;transition:background .16s"><span style="width:16px;height:16px;background:var(--whats);-webkit-mask:url(icones/whatsapp.png) center/16px 16px no-repeat;mask:url(icones/whatsapp.png) center/16px 16px no-repeat"></span></span></span>
                 <span style="display:flex;flex-direction:column;min-width:0;line-height:1.4">
@@ -393,7 +393,10 @@ class Component extends DCLogic {
     const msgs = cur.msgs.concat(extra[sel] || []).map(([from, text, time]) => ({ from, text, time, typing: false }));
     if (typing && typing.id === sel) msgs.push({ from: 'ai', text: typing.text, time: 'digitando', typing: true });
     const modeTxt = { active: ['IA ativa','var(--new-bg)','var(--blue-h)','Ativa'], paused: ['IA pausada','var(--warn-bg)','var(--warn)','Pausada'], human: ['Você assumiu','var(--ok-bg)','var(--ok-text)','Desligada'] }[mode];
-    const base = { background: 'var(--surface)', minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: w < 768 ? 0 : 24 };
+    // tablet/iPad com barra de abas (768 a 1179px, uma coluna): o jeito do celular, sem cartão e com o bloco da lista em vidro, em medidas de tablet
+    const abas = window.kyonAbas ? window.kyonAbas(w) : w < 1024;
+    const tab = w >= 768 && isMobile && abas, movel = w < 768 || tab;
+    const base = { background: 'var(--surface)', minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: movel ? 0 : 24 };
     const panelStyle = panelHidden
       ? { ...base, position: 'absolute', top: 12, right: 12, bottom: 12, width: 'min(360px, calc(100% - 24px))', zIndex: 25, boxShadow: '0 28px 64px rgba(16,24,40,.14)' }
       : base;
@@ -402,16 +405,19 @@ class Component extends DCLogic {
       // celular (abaixo de 768px): sem o topo e com o bloco da lista em vidro por cima das conversas
       semTopo: w < 768 && !menuOpen ? 'true' : 'false',
       semTopoCab: w < 768,
-      cabVidro: w < 768 ? 'vidro' : '', cabPos: w < 768 ? 'position:absolute;top:0;left:0;right:0;z-index:2;' : 'flex:none;',
-      listaTopo: w < 768 ? 'var(--crm-cab, 180px)' : '0',
+      cabVidro: movel ? 'vidro' : '', cabPos: movel ? 'position:absolute;top:0;left:0;right:0;z-index:2;' : 'flex:none;',
+      listaTopo: movel ? 'var(--crm-cab, 180px)' : '0',
+      cabPad: tab ? 'var(--s6) var(--s6) var(--s4)' : 'var(--s5) var(--s5) var(--s3)',
+      tituloFs: tab ? '24px' : '19px', buscaH: tab ? '48px' : '44px',
+      linhaPad: tab ? 'var(--s4) var(--s6)' : 'var(--s4) var(--s5)',
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), compactTop: w < 768, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       cols: isMobile ? 'minmax(0,1fr)' : three ? '340px minmax(0,1fr) 340px' : '320px minmax(0,1fr)',
       gap: isMobile ? '0' : '20px',
-      mainPad: w < 768 ? '0' : isMobile ? '20px' : '20px',
-      cardR: w < 768 ? '0' : '24px',
+      mainPad: movel ? '0' : '20px',
+      cardR: movel ? '0' : '24px',
       headPad: isMobile ? '12px' : '24px',
       bubbleMax: isMobile ? '88%' : '72%',
       showList: !isMobile || pane === 'list',
@@ -427,8 +433,9 @@ class Component extends DCLogic {
       // celular: filtros numa grade de 3 colunas, sempre em duas linhas
       // celular: filtros numa linha só, em carrossel sem fim (três cópias) cortado pelas bordas, na altura dos botões azuis (52px)
       chipsBox: 'display:flex;flex-direction:column;gap:var(--s2)',
-      rowBox: w < 768 ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'display:flex;flex-wrap:wrap;gap:var(--s2)',
-      chipH: w < 768 ? '38px' : '36px', chipFs: w < 768 ? '15px' : '13px', cntSz: w < 768 ? '24px' : '22px', cntFs: w < 768 ? '12.5px' : '12px',
+      // tablet: numa linha só, rolando de lado se não couber, cortada pelas bordas da tela
+      rowBox: w < 768 ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : tab ? 'display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -24px;padding:0 24px;scroll-padding:0 24px' : 'display:flex;flex-wrap:wrap;gap:var(--s2)',
+      chipH: movel ? '38px' : '36px', chipFs: w < 768 ? '15px' : tab ? '14px' : '13px', cntSz: movel ? '24px' : '22px', cntFs: movel ? '12.5px' : '12px',
       get chipRows() {
         const q = this.queues;
         return w < 768 ? [{ car: '1', items: [0, 1, 2].flatMap(c => q.map(x => ({ ...x, dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1' }))) }] : [{ car: '0', items: q.map(x => ({ ...x, dup: 'false', tab: '0' })) }];
@@ -437,7 +444,7 @@ class Component extends DCLogic {
         const on = k === queue;
         const hi = k === 'marcar';
         const n = count(k);
-        const big = w < 768;
+        const big = movel;
         return { label, count: n, hasCount: n != null, pad: n != null ? (big ? '0 14px 0 9px' : '0 12px 0 7px') : (big ? '0 14px' : '0 12px'),
           cntBg: hi ? 'var(--rh,#DC2626)' : on ? 'var(--blue)' : 'var(--surface)', cntFg: hi || on ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)',
           bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on || hi ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on || hi ? 'var(--blue-h)' : 'var(--muted)', ring: hi && !on ? 'inset 0 0 0 1px var(--blue)' : 'none', onClick: () => this.setState({ queue: k }) };
