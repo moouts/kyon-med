@@ -55,7 +55,7 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ hasCounters }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
           <sc-for list="{{ counters }}" as="c" hint-placeholder-count="3">
-            <span style="display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px var(--s3) 2px {{ c.padL }};border-radius:var(--r-sm);font-size:13px;font-weight:500;line-height:1.3;background:{{ c.bg }};color:{{ c.fg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:{{ c.mask }};mask:{{ c.mask }}"></span><span style="font-variant-numeric:tabular-nums">{{ c.value }}</span>{{ c.label }}</span>
+            <span style="display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px var(--s3) 3px {{ c.padL }};border-radius:var(--r-sm);font-size:14px;font-weight:500;line-height:1.3;background:{{ c.bg }};color:{{ c.fg }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ c.mask }};mask:{{ c.mask }}"></span><span style="font-variant-numeric:tabular-nums">{{ c.value }}</span>{{ c.label }}</span>
           </sc-for>
         </div>
       </sc-if>
@@ -420,7 +420,7 @@ class Component extends DCLogic {
       rootRef: this.rootRef,
       title: p.title || '', sub: p.sub || '', hasSubText: !!p.sub, hasTitle: !!p.title,
       // contador como chip do dashboard: número num círculo; sem tom = círculo neutro
-      counters: (p.counters || []).map(c => { const t = TONE[c.color] || TONE.neutral; const ic = c.icon || (c.color === 'ok' ? 'circle-check-badge' : c.color === 'warn' || c.color === 'danger' ? 'circle-alert-badge' : 'dot'); return { label: c.label, value: c.value, bg: TONE[c.color] ? t[0] : 'var(--surface)', fg: t[1], mask: 'url(' + kyonIcone(ic) + ') center/16px 16px no-repeat', padL: /^circle-/.test(ic) ? '7px' : '10px' }; }), hasCounters: !!(p.counters && p.counters.length),
+      counters: (p.counters || []).map(c => { const t = TONE[c.color] || TONE.neutral; const ic = c.icon || (c.color === 'ok' ? 'circle-check-badge' : c.color === 'warn' || c.color === 'danger' ? 'circle-alert-badge' : 'dot'); return { label: c.label, value: c.value, bg: TONE[c.color] ? t[0] : 'var(--surface)', fg: t[1], mask: 'url(' + kyonIcone(ic) + ') center/18px 18px no-repeat', padL: /^circle-/.test(ic) ? '8px' : '10px' }; }), hasCounters: !!(p.counters && p.counters.length),
       primary: p.primary || '', hasPrimary: !!p.primary, secondary: p.secondary || '', secondaryMask: 'url(' + kyonIcone((p.secondaryIcon || (/export/i.test(p.secondary || '') ? 'download' : /import/i.test(p.secondary || '') ? 'upload' : 'download'))) + ') center/18px 18px no-repeat', hasSecondary: !!p.secondary,
       onPrimary: () => p.onPrimary && p.onPrimary(), onSecondary: () => p.onSecondary && p.onSecondary(),
       hasTabs: !!(p.tabs && p.tabs.length),

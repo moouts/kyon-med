@@ -110,7 +110,7 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado: this.props.estado ?? 'dados',
-      counters: [{ value: '5', label: 'aguardando' }, { value: '41', label: 'em atendimento hoje' }, { value: '4 min', label: 'de tempo médio de resposta' }],
+      counters: [{ value: '5', label: 'aguardando', icon: 'messages-square' }, { value: '41', label: 'em atendimento hoje', icon: 'headset' }, { value: '4 min', label: 'de tempo médio de resposta', icon: 'history' }],
       pills: [{ label: 'Aguardando', count: 5, on: true }, { label: 'Em atendimento', count: 2 }, { label: 'Resolvidos', count: 34 }, { label: 'Todos' }],
       columns: [
         { label: 'Paciente', w: 'minmax(0,1.1fr)', title: true, strong: true },
