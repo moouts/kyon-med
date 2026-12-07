@@ -93,6 +93,8 @@ a:hover{color:var(--blue-h)}
           <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevrons-up-down.svg) center/16px 16px no-repeat;mask:url(icones/chevrons-up-down.svg) center/16px 16px no-repeat"></span>
         </button>
         <div style="position:relative;min-width:0;display:flex;align-items:center;gap:var(--s1)">
+        <!-- ícones do menu da conta: já carregados e decodificados com a página (uma camada de máscara por ícone num ponto invisível), para não piscarem ao abrir o menu -->
+        <span aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;-webkit-mask:{{ preIcones }};mask:{{ preIcones }};background:currentColor"></span>
         <button data-tour="ajuda" ref="{{ acctBtnRef }}" onClick="{{ toggleAcct }}" aria-label="{{ userName }}" aria-haspopup="menu" aria-expanded="{{ acctExpanded }}" style="height:48px;display:flex;align-items:center;gap:var(--s3);padding:4px var(--s3) 4px 4px;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;font:inherit;text-align:left;min-width:0;transition:background .16s" style-hover="background:var(--ice)">
           <span title="Arraste uma foto de perfil" style="position:relative;width:40px;height:40px;flex:none;border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);display:grid;place-items:center;font-size:14px;font-weight:600">{{ userInitials }}<image-slot id="{{ avatarId }}" shape="circle" placeholder="Foto" style="position:absolute;inset:0;display:block;width:40px;height:40px;color:transparent"></image-slot></span>
           <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}">
@@ -189,6 +191,8 @@ class Component extends DCLogic {
     this.ro.observe(document.documentElement);
     this.onResize();
     // o logo completo fica invisível até o menu abrir: decodifica já, para a revelação não esperar a imagem
+    // os ícones do menu da conta também: a máscara só busca a imagem quando o menu aparece, então busca e decodifica já
+    ['user-round','circle-help','party-popper','compass'].forEach(n => { const i = new Image(); i.src = kyonIcone(n); if (i.decode) i.decode().catch(() => {}); });
     setTimeout(() => { document.querySelectorAll('[data-logo-nome]').forEach(i => { if (i.decode) i.decode().catch(() => {}); }); }, 300);
     // Esc fecha o menu da conta (foco volta ao botão) e o menu do telefone; clique fora fecha o menu da conta
     this.onDocKey = e => {
@@ -315,6 +319,7 @@ class Component extends DCLogic {
       // com o menu aberto o logo é o da Kyon Med
       temPay: this.props.marca === 'pay', logoMarca: open || this.props.marca !== 'pay' ? 'med' : 'pay',
       logoAbertoC: open || (this.props.marca === 'pay' && this.state.marcaOn) ? 'true' : 'false', buscaOp: open && !compact ? '0' : '1', buscaVis: open && !compact ? 'hidden' : 'visible',
+      preIcones: ['user-round','circle-help','party-popper','compass'].map(n => 'url(' + kyonIcone(n) + ') 0 0/1px 1px no-repeat').join(','),
       acctLinks: [['Meu Perfil','Administração.dc.html','user-round'],['Ajuda e documentação','Documentação.dc.html','circle-help'],["What's New",'Novidades.dc.html','party-popper'],['Refazer o tour',tourHref(this.props.userMeta),'compass']].map(([label, href, icon]) => ({ label, href, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat' })),
       userName: this.props.userName ?? 'Dra. Helena Prado',
       userInitials: (this.props.userName ?? 'Dra. Helena Prado').replace(/^Dra?\.\s/, '').split(/\s+/).filter(Boolean).map((p, i, a) => i === 0 || i === a.length - 1 ? p[0] : '').join('').toUpperCase(),
