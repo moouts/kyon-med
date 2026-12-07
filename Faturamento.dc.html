@@ -163,9 +163,9 @@ a:hover{color:var(--blue-h)}
       <!-- celular: Glosas e o card de baixo um pouco mais perto da lista acima -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:var(--s5);align-items:start;margin-top:{{ glosasMt }}">
         <section data-rv="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6) 0 0;overflow:hidden;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px var(--s3);padding:0 var(--s6) var(--s3)">
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:0 var(--s6) var(--s4)">
             <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Glosas por motivo</h2>
-            <span style="font-size:13px;color:var(--muted)">{{ glosaTotal }}</span>
+            <span style="display:flex;flex-wrap:nowrap;gap:var(--s2)"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--ice);color:var(--text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/file-text.svg) center/16px 16px no-repeat;mask:url(icones/file-text.svg) center/16px 16px no-repeat"></span>{{ glosaGuias }}</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:var(--danger-bg);color:var(--danger-text)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/wallet.svg) center/16px 16px no-repeat;mask:url(icones/wallet.svg) center/16px 16px no-repeat"></span>{{ glosaValor }}</span></span>
           </div>
           <sc-for list="{{ glosas }}" as="g" hint-placeholder-count="5">
             <div style="display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4) var(--s6);border-top:1px solid var(--line)">
@@ -362,7 +362,7 @@ class Component extends DCLogic {
       lotCols: '88px minmax(0,1.4fr) 72px 120px 72px 120px 44px',
       lots: lots.map(([id, op, c, guides, value, state, sent]) => ({ id, op, comp: c, guides: String(guides), value: brl(value), state, sent, bg: ST[state][0], fg: ST[state][1] })),
       lotsEmpty: lots.length === 0,
-      glosaTotal: `${G.reduce((s, g) => s + g[1], 0)} guias · ${brl(gTotal)}`,
+      glosaGuias: G.reduce((s, g) => s + g[1], 0) + ' guias', glosaValor: brl(gTotal),
       repDate: nov ? 'Pagamento em 05/12' : 'Pago em 05/11',
       glosas: G.map(([reason, n, v], i) => ({ reason, guias: n + (n === 1 ? ' guia' : ' guias'), valor: brl(v), w: Math.round(v / gMax * 100) + '%', op: 1 - i * .15, delay: String(i * .06) })),
       repasse: R.map(([name, meta, count, gross], i) => ({ name, meta, count: String(count), gross: brl(gross), pay: brl(repPay[i]) }))
