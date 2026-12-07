@@ -150,12 +150,12 @@ a:hover{color:var(--blue-h)}
                 <span style="font-size:15px;color:var(--ink)">{{ h.day }}</span>
                 <button type="button" role="switch" aria-checked="{{ h.on }}" aria-label="{{ h.aria }}" onClick="{{ h.onClick }}" style="position:relative;width:44px;height:26px;border:0;border-radius:var(--r-pill);background:{{ h.track }};cursor:pointer;transition:background var(--t-micro)"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:var(--r-pill);background:var(--surface);transform:{{ h.knob }};transition:transform .2s var(--e-soft)"></span></button>
                 <sc-if value="{{ h.on }}" hint-placeholder-val="{{ true }}">
-                  <span style="display:flex;align-items:center;gap:var(--s2);font-size:15px;color:var(--muted)">
-                    <input defaultValue="{{ h.from }}" aria-label="Abre às" style="width:88px;height:42px;padding:0 var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>até
-                    <input defaultValue="{{ h.to }}" aria-label="Fecha às" style="width:88px;height:42px;padding:0 var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>
+                  <span style="grid-column:{{ hourSpan }};display:flex;align-items:center;gap:var(--s2);font-size:15px;color:var(--muted)">
+                    <input defaultValue="{{ h.from }}" aria-label="Abre às" style="width:{{ hourInW }};flex:{{ hourInFlex }};min-width:0;height:42px;padding:0 var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>até
+                    <input defaultValue="{{ h.to }}" aria-label="Fecha às" style="width:{{ hourInW }};flex:{{ hourInFlex }};min-width:0;height:42px;padding:0 var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);font-size:15px;color:var(--text);outline:0;font-variant-numeric:tabular-nums" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input>
                   </span>
                 </sc-if>
-                <sc-if value="{{ h.off }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px;color:var(--muted)">Fechado</span></sc-if>
+                <sc-if value="{{ h.off }}" hint-placeholder-val="{{ false }}"><span style="grid-column:{{ hourSpan }};font-size:15px;color:var(--muted)">Fechado</span></sc-if>
               </div>
             </sc-for>
           </div>
@@ -393,7 +393,8 @@ class Component extends DCLogic {
       cols2: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
       cols3: narrow ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
       colsAddr: narrow ? 'minmax(0,1fr)' : '160px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)',
-      hourCols: isMobile ? '88px 44px minmax(0,1fr)' : '120px 44px minmax(0,1fr)',
+      // celular: dia e chave na mesma linha (chave à direita), os horários embaixo dividindo a largura
+      hourCols: isMobile ? 'minmax(0,1fr) 44px' : '120px 44px minmax(0,1fr)', hourSpan: isMobile ? '1 / -1' : 'auto', hourInW: isMobile ? 'auto' : '88px', hourInFlex: isMobile ? '1 1 0' : 'none',
       markDirty: e => { if (e.target && e.target.type !== 'submit') this.setState({ dirty: true }); },
       onSave: e => {
         e.preventDefault(); const d = new Date();
