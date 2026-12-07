@@ -50,7 +50,7 @@ a:hover{color:var(--blue-h)}
     <div style="height:100%;display:flex;align-items:center;gap:var(--s1);padding:0 var(--s3) 0 var(--s5)">
       <div style="display:flex;align-items:center;gap:var(--s3);flex:1;min-width:0">
         <!-- símbolo; com o menu aberto o logo completo entra por cima, no mesmo ponto e na mesma escala, revelado por uma janela que desliza (só transform, regra [data-logo-troca] em css/app-base.css) -->
-        <a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" data-logo-troca="{{ logoAberto }}" style="position:relative;display:block;flex:none;width:34.1px;height:24px"><img data-logo-simb="" src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="34" height="24" loading="eager" fetchpriority="high" style="position:absolute;top:0;left:0;display:block;width:34.1px;height:24px;max-width:none"></img><span data-logo-caixa="" aria-hidden="true"><span data-logo-mov=""><img data-logo-nome="claro" src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="" aria-hidden="true" width="165" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:164.74px;height:28.018px;max-width:none"></img><img data-logo-nome="escuro" src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="" aria-hidden="true" width="165" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:164.74px;height:28.018px;max-width:none"></img></span></span></a>
+        <a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" data-logo-troca="{{ logoAbertoC }}" data-logo-marca="{{ logoMarca }}" style="position:relative;display:block;flex:none;width:34.1px;height:24px"><img data-logo-simb="" src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="34" height="24" loading="eager" fetchpriority="high" style="position:absolute;top:0;left:0;display:block;width:34.1px;height:24px;max-width:none"></img><span data-logo-caixa="" aria-hidden="true"><span data-logo-mov=""><sc-if value="{{ temPay }}" hint-placeholder-val="{{ false }}"><img data-logo-nome="claro" data-logo-qual="pay" src="marca/kyon-pay-fundo-claro.png?v=20261121c" alt="" aria-hidden="true" width="157" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:156.814px;height:28.018px;max-width:none"></img><img data-logo-nome="escuro" data-logo-qual="pay" src="marca/kyon-pay-fundo-escuro.png?v=20261121c" alt="" aria-hidden="true" width="157" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:156.814px;height:28.018px;max-width:none"></img></sc-if><img data-logo-nome="claro" data-logo-qual="med" src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="" aria-hidden="true" width="165" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:164.74px;height:28.018px;max-width:none"></img><img data-logo-nome="escuro" data-logo-qual="med" src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="" aria-hidden="true" width="165" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:164.74px;height:28.018px;max-width:none"></img></span></span></a>
       </div>
       <button aria-label="Buscar" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);transition:background .16s" style-hover="background:var(--ice)">
         <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/search.svg) center/20px 20px no-repeat;mask:url(icones/search.svg) center/20px 20px no-repeat"></span>
@@ -182,6 +182,7 @@ class Component extends DCLogic {
   // começa em false: sem abas próprias (Paciente desenha a barra dela e publica --abas), o Topbar não mexe em nada
   _abas = false;
   componentDidMount() {
+    if (this.props.marca) this._marca = setTimeout(() => this.setState({ marcaOn: true }), 420);
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState({ w }); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -212,6 +213,7 @@ class Component extends DCLogic {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.pilula());
   }
   componentWillUnmount() {
+    clearTimeout(this._marca);
     clearTimeout(this._ir);
     window.removeEventListener('pageshow', this.onShow);
     window.removeEventListener('resize', this.onResize); this.ro && this.ro.disconnect();
@@ -308,7 +310,11 @@ class Component extends DCLogic {
       // faria dele o bloco de contenção da barra de abas fixa que mora dentro dele
       topoVidro: open ? 'true' : 'false', topoBg: open ? 'transparent' : 'var(--surface)', topoFio: open ? 'transparent' : 'var(--fio-casca, #E0E3EA)',
       // menu aberto: o símbolo vira o logo completo; no topo largo a busca sai para o logo não passar por cima dela
-      logoAberto: open ? 'true' : 'false', buscaOp: open && !compact ? '0' : '1', buscaVis: open && !compact ? 'hidden' : 'visible',
+      logoAberto: open ? 'true' : 'false',
+      // topo compacto com marca="pay" (Kyon Pay): o símbolo vira o logo Kyon Pay logo depois de a tela abrir, com a mesma revelação do menu;
+      // com o menu aberto o logo é o da Kyon Med
+      temPay: this.props.marca === 'pay', logoMarca: open || this.props.marca !== 'pay' ? 'med' : 'pay',
+      logoAbertoC: open || (this.props.marca === 'pay' && this.state.marcaOn) ? 'true' : 'false', buscaOp: open && !compact ? '0' : '1', buscaVis: open && !compact ? 'hidden' : 'visible',
       acctLinks: [['Meu Perfil','Administração.dc.html','user-round'],['Ajuda e documentação','Documentação.dc.html','circle-help'],["What's New",'Novidades.dc.html','party-popper'],['Refazer o tour',tourHref(this.props.userMeta),'compass']].map(([label, href, icon]) => ({ label, href, mask: 'url(' + kyonIcone(icon) + ') center/18px 18px no-repeat' })),
       userName: this.props.userName ?? 'Dra. Helena Prado',
       userInitials: (this.props.userName ?? 'Dra. Helena Prado').replace(/^Dra?\.\s/, '').split(/\s+/).filter(Boolean).map((p, i, a) => i === 0 || i === a.length - 1 ? p[0] : '').join('').toUpperCase(),

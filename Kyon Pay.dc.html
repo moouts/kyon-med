@@ -57,7 +57,7 @@ a:hover{color:var(--blue-h)}
   </sc-if>
   <div style="flex:1;min-width:0;display:flex;flex-direction:column">
     <div style="position:sticky;top:0;z-index:var(--z-topbar,10)">
-      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+      <dc-import name="Topbar" marca="pay" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
       <div id="menu-movel" role="dialog" aria-modal="true" aria-label="Menu" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
@@ -69,17 +69,19 @@ a:hover{color:var(--blue-h)}
 
       <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
         <div style="display:flex;flex-direction:column;gap:var(--s2)">
-          <!-- celular: o logo (símbolo + Pay) maior faz as vezes do título; o h1 fica só para leitor de tela. 794 × 258, proporção exata -->
-          <img src="marca/kyon-pay-curta.png?v=20261121c" alt="" aria-hidden="true" width="794" height="258" style="display:block;width:{{ payW }};height:{{ payH }};margin-bottom:{{ payMB }}"></img>
-          <h1 style="{{ h1Oculto }}margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
-            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Kyon</span></span>
-            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">Pay</span></span>
+          <!-- celular: o logo Kyon Pay fica no topo (Topbar marca="pay": o símbolo vira o logo) e o título é Financeiro; a partir de 768px, o logo pequeno acima do título. 794 × 258, proporção exata -->
+          <sc-if value="{{ logoPagina }}" hint-placeholder-val="{{ false }}">
+            <img src="marca/kyon-pay-curta.png?v=20261121c" alt="" aria-hidden="true" width="794" height="258" style="display:block;width:calc(24px * 794 / 258);height:24px;margin-bottom:var(--s3)"></img>
+          </sc-if>
+          <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
+            <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">{{ tituloA }}</span></span>
+            <sc-if value="{{ logoPagina }}" hint-placeholder-val="{{ false }}"><span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="1" style="display:inline-block">Pay</span></span></sc-if>
           </h1>
           <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Recebimentos da clínica por Pix, cartão <span style="white-space:nowrap">e boleto.</span></p>
         </div>
         <!-- celular: os dois botões numa linha, meio a meio, como na home -->
         <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;gap:var(--s3)">
-          <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadA }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
+          <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlexA }};min-width:0;justify-content:center;height:52px;padding:{{ actPadA }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
             <span style="width:18px;height:18px;flex:none;margin-left:-5px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>{{ txtExtrato }}
           </button>
           <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlex }};min-width:0;justify-content:center;height:52px;padding:{{ actPadB }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--blue);color:var(--on-accent,#FFFFFF);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
@@ -90,14 +92,14 @@ a:hover{color:var(--blue-h)}
 
       <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s5)">
         <div data-rv="0" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)"><span style="font-size:13px;color:var(--muted)">Saldo disponível</span><button style="border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer" style-hover="color:var(--blue-h)">Sacar</button></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3)"><span style="font-size:13px;color:var(--muted)">Saldo disponível</span><button style="display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;padding:0;font-size:15px;font-weight:500;color:var(--blue);cursor:pointer" style-hover="color:var(--blue-h)">Sacar<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></button></div>
           <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k1 }}</span>
           <span data-badge="" data-badge-ic="none" style="align-self:flex-start;max-width:100%;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/16px 16px no-repeat"></span>Saque automático na segunda, 23/11</span>
         </div>
         <div data-rv=".06" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13px;color:var(--muted)">A receber</span>
           <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k2 }}</span>
-          <div style="display:flex;flex-wrap:wrap;gap:var(--s2)"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/receipt-text.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/receipt-text.svg?v=2) center/16px 16px no-repeat"></span>14 cobranças em aberto</span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/circle-alert-badge.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/circle-alert-badge.svg?v=2) center/16px 16px no-repeat"></span>3 vencem hoje</span></div>
+          <div style="display:flex;flex-wrap:nowrap;gap:var(--s2);min-width:0"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;min-width:0;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;white-space:nowrap;background:var(--new-bg);color:var(--blue-h)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/receipt-text.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/receipt-text.svg?v=2) center/16px 16px no-repeat"></span><span style="overflow:hidden;text-overflow:ellipsis">{{ txtAberto }}</span></span><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;flex:none;white-space:nowrap;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/circle-alert-badge.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/circle-alert-badge.svg?v=2) center/16px 16px no-repeat"></span>3 vencem hoje</span></div>
         </div>
         <div data-rv=".12" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span style="font-size:13px;color:var(--muted)">Recebido hoje</span>
@@ -257,10 +259,10 @@ class Component extends DCLogic {
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
-      payW: isMobile ? 'calc(40px * 794 / 258)' : 'calc(24px * 794 / 258)', payH: isMobile ? '40px' : '24px', payMB: isMobile ? 'var(--s1)' : 'var(--s3)',
-      h1Oculto: isMobile ? 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;' : '',
+      logoPagina: !isMobile, tituloA: isMobile ? 'Financeiro' : 'Kyon',
+      txtAberto: isMobile ? '14 em aberto' : '14 cobranças em aberto',
       actBox: isMobile ? '1 1 100%' : '0 1 auto',
-      actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap', actFlex: isMobile && w >= 350 ? '1 1 0' : '0 0 auto',
+      actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap', actFlex: isMobile && w >= 350 ? '1 1 0' : '0 0 auto', actFlexA: isMobile && w >= 350 ? '.8 1 0' : '0 0 auto',
       actPadA: isMobile ? '0 var(--s3) 0 15px' : '0 var(--s6) 0 29px', actPadB: isMobile ? '0 var(--s3)' : '0 26px',
       actFs: isMobile ? '15px' : '16px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),

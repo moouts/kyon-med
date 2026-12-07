@@ -275,6 +275,12 @@ html:has(#menu-movel) body,html:has([data-menu-dialog]) body{overflow:visible!im
 [data-logo-troca="true"] [data-logo-caixa]{opacity:1;transform:translate3d(0,0,0);transition:transform .56s cubic-bezier(.22,1,.36,1),opacity 0s}
 [data-logo-troca="true"] [data-logo-mov]{transform:translate3d(0,0,0);transition:transform .56s cubic-bezier(.22,1,.36,1)}
 [data-logo-troca="true"] [data-logo-simb]{opacity:0;transition:opacity 0s linear .12s}
+/* Kyon Pay (Topbar marca="pay"): mesma revelação, com a janela na largura do logo Kyon Pay (1444 × 258 a 24/221 = 156,814) */
+[data-logo-troca] [data-logo-qual="pay"],[data-logo-marca="pay"] [data-logo-qual="med"]{visibility:hidden}
+[data-logo-marca="pay"] [data-logo-qual="pay"]{visibility:visible}
+[data-logo-marca="pay"] [data-logo-caixa]{width:172.814px;transform:translate3d(-122.714px,0,0);-webkit-mask-image:linear-gradient(90deg,#000 156.814px,transparent);mask-image:linear-gradient(90deg,#000 156.814px,transparent)}
+[data-logo-marca="pay"] [data-logo-mov]{width:156.814px;transform:translate3d(122.714px,0,0)}
+[data-logo-troca="true"][data-logo-marca="pay"] [data-logo-caixa],[data-logo-troca="true"][data-logo-marca="pay"] [data-logo-mov]{transform:translate3d(0,0,0)}
 /* CRM no celular: título, busca e filtros por cima da lista, no vidro da barra de abas (a lista passa por baixo) */
 [data-crm-cab="vidro"]{background:var(--vidro-solido);box-shadow:var(--vidro-fio)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){

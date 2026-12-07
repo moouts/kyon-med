@@ -94,7 +94,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Card do número (Molde Conexão): foto de perfil do WhatsApp (iniciais com o selo) antes do número, numa linha só; abaixo, o nome e o setor num badge com ícone (`tag`/`tagIc`), também numa linha.
 - WhatsApp no celular: Conectar número abaixo do subtítulo, à esquerda (o molde recebe `primary` vazio); abas dividem a largura, com "Exclusões" no lugar de "Lista de exclusão".
 - CRM no tablet/iPad e nos apps (768 a 1179px, com barra de abas): o jeito do celular, sem cartão (lista de ponta a ponta) e com título, busca e filtros no vidro por cima da lista, mas com o topo e em medidas de tablet (folga de 24px, título 24px, busca 48px, filtros de 38px numa linha só, rolando de lado).
-- Kyon Pay no celular: o logo `kyon-pay-curta.png` (794 × 258) com 40px de altura faz as vezes do título; o h1 fica só para leitor de tela.
+- Kyon Pay no celular: o título é "Financeiro" e o logo Kyon Pay fica no topo compacto (`marca="pay"` no Topbar): logo depois de a tela abrir o símbolo vira o logo `kyon-pay-fundo-claro/escuro.png` (156,814 × 28,018, escala 24/221) com a mesma revelação do menu; com o menu aberto volta o logo Kyon Med. A partir de 768px, o `kyon-pay-curta.png` de 24px acima do título "Kyon Pay".
 - Ações do cabeçalho no celular numa linha só, como na home (Kyon Pay, Faturamento).
 - Cabeçalho no celular (Agenda, Pacientes e Relatórios): o botão principal fica na linha do título, à direita; o subtítulo vai embaixo, numa linha só.
 - Telemedicina no celular: título em 32px, subtítulo embaixo e o Nova sala virtual abaixo dele, alinhado à esquerda.
