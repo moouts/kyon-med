@@ -112,7 +112,7 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       estado: this.props.estado ?? 'dados',
-      counters: [{ value: '38', label: 'hoje', icon: 'calendar-days' }, { value: '29', label: 'confirmadas', color: 'ok' }, { value: '9', label: 'aguardando confirmação', color: 'warn' }, { value: '26', label: 'faltas no mês', icon: 'circle-x' }],
+      counters: [{ value: '38', label: 'hoje', icon: 'calendar-days', color: 'info' }, { value: '29', label: 'confirmadas', color: 'ok' }, { value: '9', label: 'aguardando confirmação', color: 'warn' }, { value: '26', label: 'faltas no mês', icon: 'circle-x', color: 'danger' }],
       pills: [{ label: 'Todas', on: true }, { label: 'Agendadas', count: 9 }, { label: 'Confirmadas', count: 29 }, { label: 'Faltas', count: 26 }, { label: 'Canceladas', count: 11 }],
       filters: [{ label: 'Período', value: 'Novembro' }, { label: 'Médico', value: 'Todos' }, { label: 'Convênio', value: 'Todos' }],
       bulk: ['Confirmar', 'Remarcar', 'Cancelar'],

@@ -47,11 +47,11 @@ a:hover{color:var(--blue-h)}
 </helmet>
 <div ref="{{ rootRef }}" style="display:flex;flex-direction:column;gap:var(--s6);margin-top:calc(-1px * {{ menosTopo }});font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--text);min-width:0">
   <sc-if value="{{ temCab }}" hint-placeholder-val="{{ true }}">
-  <div data-cab="8" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:{{ cabJust }};gap:var(--s4) var(--s5)">
+  <div data-cab="8" style="display:flex;flex-wrap:wrap;flex-direction:{{ cabDir }};align-items:{{ cabAl }};justify-content:{{ cabJust }};gap:{{ cabGap }}">
     <div style="display:{{ cabEsqDisp }};flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);flex:1 1 auto;min-width:0">
       <sc-if value="{{ hasTitle }}" hint-placeholder-val="{{ true }}">
         <h1 data-tfa="0" style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ title }}</h1>
-        <sc-if value="{{ hasSubText }}" hint-placeholder-val="{{ true }}"><p style="margin:0;flex-basis:100%;order:3;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">{{ sub }}</p></sc-if>
+        <sc-if value="{{ hasSubText }}" hint-placeholder-val="{{ true }}"><p style="margin:0;flex-basis:100%;order:{{ subOrdem }};font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">{{ sub }}</p></sc-if>
       </sc-if>
       <sc-if value="{{ hasCounters }}" hint-placeholder-val="{{ false }}">
         <div style="display:flex;flex-wrap:wrap;gap:var(--s2);order:{{ cntOrdem }}">
@@ -61,12 +61,12 @@ a:hover{color:var(--blue-h)}
         </div>
       </sc-if>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:var(--s3)">
+    <div style="display:flex;flex-wrap:{{ btnWrap }};gap:var(--s3);order:{{ btnOrdem }}">
       <sc-if value="{{ hasSecondary }}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{ onSecondary }}" style="min-height:52px;padding:var(--s2) var(--s6) var(--s2) 27px;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:16px;font-weight:500;line-height:1.25;text-align:center;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)"><span aria-hidden="true" style="width:18px;height:18px;margin-left:-3px;flex:none;background:currentColor;-webkit-mask:{{ secondaryMask }};mask:{{ secondaryMask }}"></span>{{ secondary }}</button>
+        <button onClick="{{ onSecondary }}" style="flex:{{ btnFlex }};min-width:0;min-height:52px;padding:{{ secPad }};display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font-size:16px;font-weight:500;line-height:1.25;text-align:center;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)"><span aria-hidden="true" style="width:18px;height:18px;margin-left:-3px;flex:none;background:currentColor;-webkit-mask:{{ secondaryMask }};mask:{{ secondaryMask }}"></span>{{ secondary }}</button>
       </sc-if>
       <sc-if value="{{ hasPrimary }}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{ onPrimary }}" style="min-height:52px;padding:var(--s2) 26px;display:inline-flex;align-items:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;line-height:1.25;text-align:center;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
+        <button onClick="{{ onPrimary }}" style="flex:{{ btnFlex }};min-width:0;min-height:52px;padding:{{ primPad }};display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;line-height:1.25;text-align:center;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">
           <span style="width:20px;height:20px;flex:none;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>{{ primary }}
         </button>
       </sc-if>
@@ -402,6 +402,8 @@ class Component extends DCLogic {
     const vis = allCols.map((c, j) => !(c.hideBelow && this.state.w < c.hideBelow) ? j : -1).filter(j => j >= 0);
     const cols = allCols;
     const narrow = w < 640;
+    const cabEmPe = narrow && !!(p.counters || []).length && !!(p.primary || p.secondary);
+    const doisBtn = narrow && !!p.primary && !!p.secondary;
     const layout = p.layout || 'table';
     const pillList = p.pills || [];
     const activePill = this.state.pill ?? pillList.findIndex(x => x.on);
@@ -455,7 +457,12 @@ class Component extends DCLogic {
       tabsV: (p.tabs || []).map(t => ({ label: t.label, on: !!t.on, color: t.on ? 'var(--ink)' : 'var(--muted)', line: t.on ? 'inset 0 -2px 0 var(--blue)' : 'none', onClick: () => t.onClick && t.onClick() })),
       // sem título, contadores nem botões o cabeçalho não existe (não deixa uma faixa vazia acima do conteúdo)
       temCab: !!p.title || !!(p.counters || []).length || !!p.primary || !!p.secondary, menosTopo: +p.menosTopo || 0,
-      cabJust: p.title || (p.counters || []).length ? 'space-between' : 'flex-start', cabEsqDisp: p.title || (p.counters || []).length ? 'flex' : 'none',
+      cabJust: p.title || (p.counters || []).length ? 'space-between' : 'flex-start', cabEsqDisp: p.title || (p.counters || []).length ? (cabEmPe ? 'contents' : 'flex') : 'none',
+      // celular com contadores: título (e subtítulo), depois os botões, depois os contadores; com dois botões, os dois numa linha, meio a meio (como na home)
+      cabDir: cabEmPe ? 'column' : 'row', cabAl: cabEmPe ? 'stretch' : 'center', cabGap: cabEmPe ? 'var(--s3)' : 'var(--s4) var(--s5)',
+      subOrdem: cabEmPe ? 1 : 3, btnOrdem: cabEmPe ? 2 : 0,
+      btnWrap: doisBtn ? 'nowrap' : 'wrap', btnFlex: doisBtn ? '1 1 0' : '0 0 auto',
+      secPad: doisBtn ? 'var(--s2) var(--s3) var(--s2) 15px' : 'var(--s2) var(--s6) var(--s2) 27px', primPad: doisBtn ? 'var(--s2) var(--s3)' : 'var(--s2) 26px',
       hasBannerIc: !!(p.banner && p.banner.icon), bannerIc: p.banner && p.banner.icon ? 'url(icones/' + p.banner.icon + '.svg) center/20px 20px no-repeat' : 'none',
       hasBannerX: !!(p.banner && p.banner.close), fecharBanner: () => this.setState({ bannerOff: true }), bannerPad: p.banner && p.banner.close ? (narrow ? '14px 12px 14px 16px' : 'var(--s4) var(--s4) var(--s4) var(--s5)') : 'var(--s4) var(--s5)',
       hasBanner: !!p.banner && !this.state.bannerOff,
