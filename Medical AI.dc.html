@@ -53,6 +53,8 @@ a:hover{color:var(--blue-h)}
 /* vidro mais forte (72%, o dos cards do site): sobre o cinza chapado da tela a caixa e as sugestões ficam mais claras que o fundo */
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-ia-vidro]{background:var(--vidro-bg-forte);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}}
 [data-ia-sug]{box-shadow:var(--vidro-fio)}
+/* lista de conversas: em vez do fio acima de Voltar e Sair, um degradê de 34px embaixo enquanto há conversas abaixo (como a lista da barra lateral) */
+[data-hist-lista][data-baixo="1"]{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
 /* "Digite / para ver os comandos" na linha de baixo a partir de 768px (tablet e computador) */
 [data-quebra]{display:none}
 @media (min-width:768px){[data-quebra]{display:block}}
@@ -106,7 +108,7 @@ a:hover{color:var(--blue-h)}
               </sc-if>
             </div>
           </div>
-          <div style="flex:1;min-height:0;overflow-y:auto;padding:0 var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s4)">
+          <div ref="{{ histRef }}" data-hist-lista="" style="flex:1;min-height:0;overflow-y:auto;padding:0 var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s4)">
             <sc-for list="{{ history }}" as="hg" hint-placeholder-count="3">
               <div style="display:flex;flex-direction:column;gap:2px">
                 <span style="position:sticky;top:0;z-index:1;background:var(--surface);border-bottom:1px solid var(--line);font-size:13px;font-weight:500;color:var(--muted);padding:var(--s1) var(--s3) var(--s2)">{{ hg.label }}</span>
@@ -120,7 +122,7 @@ a:hover{color:var(--blue-h)}
             </sc-for>
           </div>
           <sc-if value="{{ iaNav }}" hint-placeholder-val="{{ true }}">
-            <div style="flex:none;padding:var(--s2) var(--s3) var(--s4);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px">
+            <div style="flex:none;padding:var(--s2) var(--s3) var(--s4);display:flex;flex-direction:column;gap:2px">
               <a href="Dashboard Clínica.dc.html" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border-radius:var(--r-md);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap;transition:background .16s" style-hover="background:var(--ice);color:var(--ink)"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/20px 20px no-repeat;mask:url(icones/arrow-left.svg) center/20px 20px no-repeat"></span>Voltar para a Kyon Med</a>
               <button type="button" aria-label="Sair" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border:0;border-radius:var(--r-md);background:transparent;color:var(--muted);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/log-out.svg) center/20px 20px no-repeat;mask:url(icones/log-out.svg) center/20px 20px no-repeat"></span>Sair</button>
             </div>
@@ -131,7 +133,7 @@ a:hover{color:var(--blue-h)}
       <section style="flex:1;min-width:0;display:flex;flex-direction:column;position:relative">
         <div ref="{{ msgRef }}" style="flex:1;min-height:0;overflow-y:auto;padding:{{ msgPadT }} {{ sidePad }} calc({{ msgPadB }} + var(--abas, 0px))">
           <!-- topo da conversa: rola junto com as mensagens (não fica preso), no celular e no computador -->
-          <div style="max-width:980px;margin:0 auto 24px;display:flex;align-items:center;gap:var(--s3);min-height:44px">
+          <div style="max-width:980px;margin:0 auto 16px;display:flex;align-items:center;gap:var(--s3);min-height:44px">
             <sc-if value="{{ historyToggle }}" hint-placeholder-val="{{ false }}">
               <button onClick="{{ openHistory }}" aria-label="{{ histBtnLabel }}" title="{{ histBtnLabel }}" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">
                 <span style="width:18px;height:18px;background:currentColor;-webkit-mask:{{ histBtnMask }};mask:{{ histBtnMask }}"></span>
@@ -142,7 +144,7 @@ a:hover{color:var(--blue-h)}
             <span data-tfa=".1" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
             <span style="flex:1"></span>
             <sc-if value="{{ hasPatient }}" hint-placeholder-val="{{ true }}">
-              <span data-tfa=".2" style="display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 var(--s5) 0 6px;border-radius:var(--r-pill);background:var(--surface);min-width:0">
+              <span data-tfa=".2" style="display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 var(--s5) 0 9px;border-radius:var(--r-md);background:var(--surface);min-width:0">
                 <span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ patientAvBg }};color:{{ patientAvFg }};display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ patientIni }}</span>
                 <span style="display:flex;flex-direction:column;min-width:0;line-height:1.25">
                   <span style="font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ patientName }}</span>
@@ -250,7 +252,7 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-if>
 
-            <form data-ia-vidro="" onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:4px;border-radius:16px;border:1px solid {{ inputBorder }};box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
+            <form data-ia-vidro="" onSubmit="{{ onSend }}" style="display:flex;align-items:center;gap:{{ formGap }};padding:5px;border-radius:20px;border:0;box-shadow:{{ inputRing }};transition:border-color .16s,box-shadow .16s">
 <span style="display:flex;flex:none"><button type="button" onClick="{{ openMention }}" aria-label="Mencionar paciente" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;padding:0 0 4px;border:0;border-radius:14px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500;line-height:1;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)">@</button>
               <button type="button" onClick="{{ openPalette }}" aria-label="Comandos" style="width:{{ barraW }};height:40px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:14px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500;line-height:1;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)">/</button></span>
               <input data-ia-campo="" enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ phCaixa }}" style="flex:1;min-width:0;height:40px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
@@ -353,6 +355,7 @@ class Component extends DCLogic {
   rootRef = React.createRef();
   msgRef = React.createRef();
   inputRef = React.createRef();
+  histRef = React.createRef();
   state = {
     w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
     saudK: Math.floor(Math.random() * 4), chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, histMin: (() => { try { return localStorage.getItem('kyon-ia-hist') === 'min'; } catch (e) { return false; } })(), popover: null, docs: {}, typing: null, fb: {}, copiado: null,
@@ -370,12 +373,23 @@ class Component extends DCLogic {
     this.onResize();
     this._msgEl = this.msgRef.current;
     this._msgEl && this._msgEl.addEventListener('scroll', this.syncTopo, { passive: true });
+    this.syncHist();
     import('./motion.js?v=20261122b').then(m => {
       this.m = m;
       this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion });
       this.t = setTimeout(() => this.ask('/receita ajustar losartana para 100 mg'), 700);
     }).catch(() => {});
   }
+  // lista de conversas: degradê embaixo só enquanto há conversas abaixo (data-baixo); a lista pode montar e desmontar com o painel
+  syncHist = () => {
+    const el = this.histRef.current;
+    if (el !== this._histEl) {
+      this._histEl && this._histEl.removeEventListener('scroll', this.syncHist);
+      this._histEl = el;
+      el && el.addEventListener('scroll', this.syncHist, { passive: true });
+    }
+    if (el) { const b = el.scrollHeight - el.scrollTop - el.clientHeight > 1 ? '1' : '0'; if (el.dataset.baixo !== b) el.dataset.baixo = b; }
+  };
   // topo que rola junto (tablet/iPad e apps): sobe com a conversa até sair; com o menu aberto fica no alto
   syncTopo = () => {
     const el = this.msgRef.current, { w, menuOpen } = this.state;
@@ -391,6 +405,7 @@ class Component extends DCLogic {
     this._prevMsgs = msgs; this._prevTyping = typing;
     this.syncMenu(this.state.menuOpen);
     this.syncTopo();
+    this.syncHist();
   }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
@@ -413,6 +428,7 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this.onResize);
     document.documentElement.style.removeProperty('--ia-topo-y');
     this._msgEl && this._msgEl.removeEventListener('scroll', this.syncTopo);
+    this._histEl && this._histEl.removeEventListener('scroll', this.syncHist);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
     this.stopType && this.stopType();
@@ -500,7 +516,7 @@ class Component extends DCLogic {
       : { position: 'absolute', top: 0, left: 0, bottom: 'var(--abas, 0px)', width: 'min(320px, 88%)', zIndex: 25, background: 'var(--surface)', boxShadow: 'var(--elev-xl)', display: 'flex', flexDirection: 'column', minHeight: 0 };
     const hasPatient = msgs.some(m => m.role === 'user' && /@Antônio/.test(m.text));
     return {
-      rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef,
+      rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef, histRef: this.histRef,
       saudacao: saudacao(new Date().getHours(), this.state.saudK),
       // sem o topo no celular (menu fechado) e no computador com trilho
       isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", iaNav: trilho && histDocked, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
@@ -582,7 +598,6 @@ class Component extends DCLogic {
       onFocus: () => this.setState({ focused: true }),
       onBlur: () => setTimeout(() => this.setState({ focused: false }), 150),
       // ao focar a caixa não ganha contorno azul nem anel: fica igual, só com o fio do vidro
-      inputBorder: 'transparent',
       inputRing: 'var(--vidro-fio)',
       sendBg: draft.trim() && !typing ? 'var(--blue)' : 'var(--hair)',
       onSend: e => { e.preventDefault(); const t = this.state.draft.trim(); if (t) this.ask(t); }

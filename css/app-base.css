@@ -238,8 +238,10 @@ input[type="checkbox"]:disabled{opacity:.5;cursor:default}
 .kyon-sk__sino{width:20px;height:20px;border-radius:6px;margin-right:12px}
 .kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;overflow:hidden;background:linear-gradient(var(--surface),var(--surface)) 0 0/100% 63px no-repeat,linear-gradient(var(--fio-casca),var(--fio-casca)) 0 63px/100% 1px no-repeat}
 /* a barra flutua: coluna de 60px com raio 16, a 8px das bordas; as peças de dentro nas mesmas coordenadas da Sidebar (itens em x 14) */
-.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:60px;border-radius:16px;background:var(--vidro-bg-barra,var(--surface));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.65),var(--vidro-sombra-barra)}
-:root[data-theme="dark"] .kyon-sk__trilho::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.04),var(--vidro-sombra-barra)}
+/* esqueleto da barra: flat, uma cor só e opaca (o tom do vidro sobre o fundo), sem sombra; a faixa branca do topo e o fio dela não aparecem por trás */
+.kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:60px;border-radius:16px;background:color-mix(in srgb, var(--ice), var(--surface) 28%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.65)}
+:root[data-theme="dark"] .kyon-sk__trilho::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.04)}
+.kyon-sk__trilho .kyon-sk__b{background-image:none}
 .kyon-sk__trilho img{position:absolute;top:20px;left:23.92px;display:block;width:28.416px;height:20px;max-width:none}
 .kyon-sk__item{position:absolute;left:14px;width:48px;height:44px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}
 .kyon-sk__item.is-atual{background:var(--sb-atual,var(--active))}
@@ -379,6 +381,8 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 /* sombra projetada da barra lateral do computador um pouco mais leve que a do vidro (--vidro-sombra-barra: .05 no claro, .07 no escuro) */
 [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.65);--vidro-sombra:var(--vidro-sombra-barra)}
 :root[data-theme="dark"] [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.04)}
+/* escuro: desfoque sem saturate na barra lateral e no painel da Rede Neural; com zoom no navegador o saturate tingia o vidro de azul */
+:root[data-theme="dark"] :is([data-kyon-shell="sidebar"] [data-sb-vidro],[data-ia-nav="true"]){--vidro-blur:blur(20px);--vidro-blur-fechado:blur(36px)}
 
 /* Toggles (role=switch): uma animação só em todas as telas. Trilho = [data-tg="44"|"48"], bolinha = [data-tg-knob].
    A bolinha anda com mola (passa um tiquinho e volta), o trilho troca de cor junto, e ao apertar a bolinha estica
@@ -427,3 +431,5 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 :root[data-theme="dark"]{--sb-divisoria:color-mix(in oklab, var(--line) 55%, transparent)}
 /* busca do topo no escuro: o texto de exemplo na mesma cor da especialidade da conta ("Cardiologia", --muted) */
 :root[data-theme="dark"] [data-busca-topo]::placeholder{color:var(--muted);opacity:1}
+/* menu da conta do topo, no claro: sem o fio e com a sombra um pouco mais forte (--elev-xl) */
+:root:not([data-theme="dark"]) [role="menu"][aria-label="Conta"][data-pop]{border-color:transparent!important;box-shadow:var(--elev-xl)!important}
