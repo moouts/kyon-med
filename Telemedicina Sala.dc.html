@@ -77,11 +77,10 @@ a:hover{color:var(--blue-h)}
           </div>
 
           <div style="position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:{{ ovLeft }};right:{{ ovRight }};display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
-            <!-- foto de perfil da paciente em bolinha antes do nome (sem fotos no protótipo: iniciais na tinta fixa do nome, a mesma da Sala de Espera) -->
-            <div data-tele-vidro="" style="display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4) var(--s3) var(--s3);border-radius:var(--r-fr);pointer-events:auto">
-              <span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:var(--r-pill);background:var(--tinta-rosa-bg);color:var(--tinta-rosa-fg);display:grid;place-items:center;font-size:13px;font-weight:600">BN</span>
+            <!-- foto de perfil da paciente em bolinha de 26px na linha do nome, antes dele (sem fotos no protótipo: iniciais na tinta fixa do nome, a mesma da Sala de Espera) -->
+            <div data-tele-vidro="" style="display:flex;align-items:center;padding:var(--s3) var(--s4) var(--s3) var(--s3);border-radius:var(--r-fr);pointer-events:auto">
               <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0">
-                <span style="font-size:15px;font-weight:500;color:var(--ink)">Beatriz Nogueira</span>
+                <span style="display:flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:500;color:var(--ink)"><span aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:var(--r-pill);background:var(--tinta-rosa-bg);color:var(--tinta-rosa-fg);display:grid;place-items:center;font-size:11px;font-weight:600;line-height:1">BN</span>Beatriz Nogueira</span>
                 <span style="display:flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;color:var(--vidro-video-muted);white-space:nowrap">Teleconsulta<span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-sm);background:var(--tinta-roxo-bg);color:var(--tinta-roxo-fg);font-size:13px;font-weight:600;line-height:1">Dra. Camila Rocha</span></span>
               </span>
             </div>
@@ -107,7 +106,7 @@ a:hover{color:var(--blue-h)}
             <span data-tele-vidro="" style="position:absolute;left:8px;bottom:8px;height:24px;padding:0 var(--s3);border-radius:var(--r-pill);color:var(--ink);font-size:13px;font-weight:500;line-height:24px;pointer-events:none">Você</span>
           </div>
 
-          <div onClick="{{ stopProp }}" data-tele-vidro="" style="position:absolute;left:{{ ctrlLeft }};bottom:calc(max(var(--abas, 0px), env(safe-area-inset-bottom)) + 20px);transform:{{ ctrlT }};opacity:{{ ctrlOp }};pointer-events:{{ ctrlPe }};transition:opacity .2s,transform .2s var(--e-soft);display:flex;align-items:center;gap:var(--s2);padding:var(--s2);border-radius:var(--r-pill);max-width:calc(100% - 24px)">
+          <div onClick="{{ stopProp }}" data-tele-vidro="" style="position:absolute;left:{{ ctrlLeft }};bottom:{{ ctrlBottom }};transform:{{ ctrlT }};opacity:{{ ctrlOp }};pointer-events:{{ ctrlPe }};transition:opacity .2s,transform .2s var(--e-soft);display:flex;align-items:center;gap:var(--s2);padding:var(--s2);border-radius:var(--r-pill);max-width:calc(100% - 24px)">
             <sc-for list="{{ controls }}" as="c" hint-placeholder-count="4">
               <button onClick="{{ c.onClick }}" aria-label="{{ c.label }}" title="{{ c.label }}" style="width:{{ ctlSize }};height:{{ ctlSize }};flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro);--hov:{{ c.hover }}" style-hover="background:var(--hov)" style-active="transform:scale(.98)">
                 <span style="width:20px;height:20px;background:currentColor;-webkit-mask:{{ c.mask }};mask:{{ c.mask }}"></span>
@@ -298,7 +297,8 @@ class Component extends DCLogic {
       : floating
       ? { ...base, position: 'absolute', top: isMobile ? 0 : 20, right: isMobile ? 0 : 20, bottom: isMobile ? 0 : 20, width: isMobile ? '100%' : 'min(400px, calc(100% - 40px))', borderRadius: isMobile ? 0 : 24, zIndex: 25 }
       : dockOver
-      ? { ...base, position: 'absolute', top: 36, right: 36, bottom: 36, width: 380, zIndex: 25 }
+      // a 8px das bordas da tela, como a barra lateral
+      ? { ...base, position: 'absolute', top: 8, right: 8, bottom: 8, width: 380, zIndex: 25 }
       : base;
     const ctl = (label, icon, on, onClick, offIcon, danger) => ({
       label, mask: I(on ? icon : offIcon || icon), onClick,
@@ -308,6 +308,11 @@ class Component extends DCLogic {
     });
     const plain = (c) => ({ ...c, bg: 'var(--vidro-video-btn)', fg: 'var(--ink)', hover: 'var(--vidro-video-btn-h)' });
     const trilhoS = !(window.kyonAbas ? window.kyonAbas(w) : w < 1024);
+    // controles centrados no vão entre o trilho e o que fica à direita (com o trilho, o vídeo "Você" desce para a mesma linha deles)
+    const selfWpx = isMobile ? 120 : 260;
+    const ovRpx = dockOver ? 404 : 16;
+    const ctrlL = trilhoS ? '72px' : '0px';
+    const ctrlR = trilhoS ? (ovRpx + selfWpx + 16) + 'px' : (dockOver ? '388px' : '0px');
     return {
       rootRef: this.rootRef, semTopo: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? 'false' : 'true',
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
@@ -315,15 +320,18 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       cols: dock && showPanel && ended ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
-      ovRight: dockOver ? '412px' : '16px', ovLeft: trilhoS ? '88px' : '16px', ctrlLeft: 'calc(' + (trilhoS ? '72px + ' : '') + '(100% - ' + (trilhoS ? '72px' : '0px') + (dockOver ? ' - 396px' : '') + ') / 2)',
+      ovRight: ovRpx + 'px', ovLeft: trilhoS ? '88px' : '16px', ctrlLeft: 'calc(' + ctrlL + ' + (100% - ' + ctrlL + ' - ' + ctrlR + ') / 2)',
+      // com o trilho, a barra de controles fica a 8px do rodapé, na mesma linha de baixo da barra lateral
+      ctrlBottom: trilhoS ? '8px' : 'calc(max(var(--abas, 0px), env(safe-area-inset-bottom)) + 20px)',
       mainPad: isMobile ? '0' : '20px',
       stageR: isMobile ? '0' : '24px',
       inCall: !ended, ended,
       elapsed: `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`,
       sharing: share,
       camOn: cam, camOff: !cam,
-      selfW: isMobile ? '120px' : '220px',
-      selfBottom: 'calc(var(--abas, 0px) + ' + (isMobile ? '96px' : '100px') + ')',
+      selfW: selfWpx + 'px',
+      // com o trilho, a 8px do rodapé, na linha de baixo da barra lateral, do prontuário e dos controles
+      selfBottom: trilhoS ? '8px' : 'calc(var(--abas, 0px) + ' + (isMobile ? '96px' : '100px') + ')',
       ctlSize: isMobile ? '48px' : '52px',
       endLabel: !isMobile,
       controls: [
