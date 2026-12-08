@@ -73,9 +73,10 @@ a:hover{color:var(--blue-h)}
       </div>
 
       <sc-if value="{{ abasPilula }}" hint-placeholder-val="{{ true }}">
-      <div style="display:flex;flex-wrap:wrap;gap:var(--s2)">
-          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
-            <button onClick="{{ t.onClick }}" style="display:inline-flex;align-items:center;gap:var(--s2);height:{{ tabH }};padding:{{ tabPad }};border:0;border-radius:var(--r-pill);cursor:pointer;white-space:nowrap;font-size:{{ tabFs }};font-weight:500;background:{{ t.bg }};color:{{ t.fg }};--hov:{{ t.hover }};--hovfg:{{ t.hoverFg }};transition:background .16s,color .16s" style-hover="background:var(--hov);color:var(--hovfg)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ t.ic }};mask:{{ t.ic }}"></span>{{ t.label }}</button>
+      <!-- não cabem numa linha (medido em cabeAbas): carrossel sem fim (três cópias), rolando de lado e cortado pelas bordas do conteúdo -->
+      <div data-abas-pil="1" data-carrossel="{{ abCar }}" onPointerDown="{{ arrastaIni }}" onClickCapture="{{ arrastaClique }}" style="{{ abRow }}">
+          <sc-for list="{{ tabsPil }}" as="t" hint-placeholder-count="5">
+            <button onClick="{{ t.onClick }}" aria-hidden="{{ t.dup }}" tabindex="{{ t.tab }}" style="flex:none;display:inline-flex;align-items:center;gap:var(--s2);height:{{ tabH }};padding:{{ tabPad }};border:0;border-radius:var(--r-pill);cursor:pointer;white-space:nowrap;font-size:{{ tabFs }};font-weight:500;background:{{ t.bg }};color:{{ t.fg }};--hov:{{ t.hover }};--hovfg:{{ t.hoverFg }};transition:background .16s,color .16s" style-hover="background:var(--hov);color:var(--hovfg)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ t.ic }};mask:{{ t.ic }}"></span>{{ t.label }}</button>
           </sc-for>
         </div>
       </sc-if>
@@ -357,12 +358,53 @@ class Component extends DCLogic {
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
     this.onResize();
+    this.onCarrossel = e => { const el = e.target; if (el && el.matches && el.matches('[data-abas-pil="1"][data-carrossel="1"]')) this.loopCarrossel(el); };
+    document.addEventListener('scroll', this.onCarrossel, true);
+    this.cabeAbas();
+    document.fonts && document.fonts.ready.then(() => this.cabeAbas());
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
   componentDidUpdate(prev) {
     if (prev.section !== this.props.section && this.props.section) this.setState({ section: this.props.section, dirty: false, savedAt: null });
     this.syncMenu(this.state.menuOpen);
+    this.cabeAbas();
   }
+  // abas em pílula: se quebram em duas linhas, viram carrossel sem fim até a janela passar da largura medida
+  cabeAbas() {
+    const el = document.querySelector('[data-abas-pil="1"]');
+    if (!el) return;
+    if (el.getAttribute('data-carrossel') === '1') { this.initCarrossel(el); return; }
+    el.__pronto = false;
+    const k = el.children;
+    if (this.state.w >= 768 && k.length > 1 && k[k.length - 1].offsetTop > k[0].offsetTop + 2) this.setState({ abasCarW: this.state.w + 1 });
+  }
+  // três cópias: a rolagem começa na do meio e volta para ela ao passar da metade de uma cópia
+  periodo(el) { const n = el.children.length / 3; return n >= 1 ? el.children[n].offsetLeft - el.children[0].offsetLeft : 0; }
+  initCarrossel(el) {
+    if (el.__pronto) return;
+    const p = this.periodo(el);
+    if (!p) return;
+    el.__pronto = true;
+    el.scrollLeft = p;
+  }
+  loopCarrossel(el) {
+    const p = this.periodo(el);
+    if (!p) return;
+    if (el.scrollLeft < p * .5) el.scrollLeft += p;
+    else if (el.scrollLeft > p * 1.5) el.scrollLeft -= p;
+  }
+  // mouse: arrastar rola o carrossel (no toque a rolagem já é nativa); um arrasto não vira clique na aba
+  arrastaIni = e => {
+    const el = e.currentTarget;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || el.getAttribute('data-carrossel') !== '1') return;
+    const x0 = e.clientX, s0 = el.scrollLeft;
+    this._arrastou = false;
+    const mv = ev => { const dx = ev.clientX - x0; if (Math.abs(dx) > 4) this._arrastou = true; if (this._arrastou) el.scrollLeft = s0 - dx; };
+    const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', mv);
+    window.addEventListener('pointerup', up);
+  };
+  arrastaClique = e => { if (this._arrastou) { e.stopPropagation(); e.preventDefault(); this._arrastou = false; } };
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   // (o runtime chama componentDidUpdate só com prevProps: o estado anterior do menu fica em this._menuWas)
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
@@ -383,6 +425,7 @@ class Component extends DCLogic {
     }
   }
   componentWillUnmount() {
+    document.removeEventListener('scroll', this.onCarrossel, true);
     document.removeEventListener('keydown', this.onMenuKey); if (this._menuWas) document.documentElement.style.overflow = document.body.style.overflow = ''; 
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
@@ -396,7 +439,7 @@ class Component extends DCLogic {
     const narrow = w < 1000;
     // trocar de aba não apaga nada: as seções ficam montadas (só escondidas) e a pendência continua valendo
     const go = k => k === 'planos' ? (location.href = 'Planos.dc.html') : SECTIONS[k] && this.setState({ section: k, menuOpen: false, permMsg: '' });
-    return {
+    const out = {
       rootRef: this.rootRef,
       // dicas dos campos (Nome nos documentos, CRM, senha do certificado): no computador o badge vai ao lado do rótulo; abaixo de 1024px, embaixo do campo
       rotuloBadge: w >= 1024, rotuloBaixo: w < 1024,
@@ -457,6 +500,12 @@ class Component extends DCLogic {
         return { name, actBg: erro ? 'var(--blue)' : 'var(--ice)', actFg: erro ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)', actHov: erro ? 'var(--blue-h)' : 'var(--ice-2)', chip: chip || '', chipMask: `url(${chipIc === 'zap' ? 'icones/zap.svg' : `icones/preenchido/${chipIc}.svg?v=2`}) center/16px 16px no-repeat`, meta: integ[k] === 'err' ? 'Credencial expirou em 17/11.\nResultados novos não estão chegando.' : meta, metaWs: isMobile ? 'pre-line' : 'normal', metaFg: integ[k] === 'err' ? 'var(--danger-text)' : 'var(--muted)', state: st[0], bg: st[1], fg: st[2], action: st[3], mask: I(icon), iconColor: color, border: i ? '1px solid var(--line)' : '0', onClick: () => integ[k] !== 'ok' && this.setState(s => ({ integ: { ...s.integ, [k]: 'ok' } })) };
       })
     };
+    // abas em pílula que não cabem numa linha: carrossel sem fim, três cópias (as cópias ficam fora do leitor de tela e do Tab)
+    const car = !isMobile && w < (this.state.abasCarW || 0);
+    out.abCar = car ? '1' : '0';
+    out.abRow = car ? 'display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;margin:0 -32px;padding:0 32px;cursor:grab' : 'display:flex;flex-wrap:wrap;gap:var(--s2)';
+    out.tabsPil = car ? [0, 1, 2].flatMap(c => out.tabs.map(t => ({ ...t, dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1' }))) : out.tabs.map(t => ({ ...t, dup: 'false', tab: '0' }));
+    return out;
   }
 }
 </script>
