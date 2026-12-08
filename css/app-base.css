@@ -519,3 +519,8 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 :root[data-theme="dark"] [data-ia-folha="true"]{--ice-2:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 [data-ia-folha="true"]>*{animation:kyon-folha-esq-item .46s cubic-bezier(.32,.72,0,1) .06s both}
 @media (prefers-reduced-motion:reduce){[data-ia-folha="true"],[data-ia-folha="true"]>*{animation:none}}
+
+/* texto de badge que encolhe com o card: dentro de um container (container-type:inline-size), abaixo de 320px de conteúdo
+   o [data-txt-longo] dá lugar ao [data-txt-curto] (Kyon Pay, cards de saldo) */
+[data-txt-curto]{display:none}
+@container (max-width:319px){[data-txt-longo]{display:none}[data-txt-curto]{display:inline}}
