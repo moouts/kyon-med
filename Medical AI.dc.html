@@ -525,10 +525,11 @@ class Component extends DCLogic {
       if (last < text.length) out.push({ text: text.slice(last), chip: false });
       return out.map(t => ({ text: t.text, bg: t.chip ? 'var(--new-bg)' : 'transparent', fg: t.chip ? 'var(--blue-h)' : 'inherit', pad: t.chip ? '1px 6px' : '0', weight: t.chip ? 500 : 400 }));
     };
+    // painel fixo por cima da coluna da conversa (z 11, acima do topo flutuante): sem isso o cabeçalho preso, opaco, cortava a sombra do painel numa linha reta
     // painel fixo: fica montado e recolhe/abre animando a largura (o conteúdo mantém 272px e é cortado), com fade; recolhido some da leitura de tela
     const ease = 'cubic-bezier(.32,.72,0,1)';
     const historyStyle = histFixo
-      ? { width: histMin ? 0 : 272, flex: 'none', margin: histMin ? '8px 0 calc(8px + var(--abas, 0px)) 0' : '8px 8px calc(8px + var(--abas, 0px))', borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden', opacity: histMin ? 0 : 1, visibility: histMin ? 'hidden' : 'visible', transition: `width .36s ${ease}, margin-right .36s ${ease}, opacity ${histMin ? '.2s' : '.3s .06s'}, visibility 0s linear ${histMin ? '.36s' : '0s'}` }
+      ? { width: histMin ? 0 : 272, flex: 'none', position: 'relative', zIndex: 11, margin: histMin ? '8px 0 calc(8px + var(--abas, 0px)) 0' : '8px 8px calc(8px + var(--abas, 0px))', borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden', opacity: histMin ? 0 : 1, visibility: histMin ? 'hidden' : 'visible', transition: `width .36s ${ease}, margin-right .36s ${ease}, opacity ${histMin ? '.2s' : '.3s .06s'}, visibility 0s linear ${histMin ? '.36s' : '0s'}` }
       : { position: 'absolute', top: 0, left: 0, bottom: 'var(--abas, 0px)', width: 'min(320px, 88%)', zIndex: 25, background: 'var(--surface)', boxShadow: 'var(--elev-xl)', display: 'flex', flexDirection: 'column', minHeight: 0 };
     return {
       rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef, histRef: this.histRef, cabRef: this.cabRef,
