@@ -78,7 +78,7 @@ a:hover{color:var(--blue-h)}
 
           <div style="position:absolute;top:{{ ovTop }};left:{{ ovLeft }};right:{{ ovRight }};transition:right .46s cubic-bezier(.32,.72,0,1);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
             <!-- foto de perfil da paciente em bolinha de 26px na linha do nome, antes dele (sem fotos no protótipo: iniciais na tinta fixa do nome, a mesma da Sala de Espera) -->
-            <div data-tele-vidro="selo" data-tele-paciente="" style="display:flex;align-items:center;padding:var(--s3) var(--s4) var(--s3) var(--s3);border-radius:var(--r-fr);pointer-events:auto">
+            <div data-tele-vidro="selo" data-tele-paciente="" style="opacity:{{ pacOp }};visibility:{{ pacVis }};display:flex;align-items:center;padding:var(--s3) var(--s4) var(--s3) var(--s3);border-radius:var(--r-fr);pointer-events:auto">
               <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0">
                 <span style="display:flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:500;color:var(--ink)"><span aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:var(--r-pill);background:var(--tinta-rosa-bg);color:var(--tinta-rosa-fg);display:grid;place-items:center;font-size:11px;font-weight:600;line-height:1">BN</span>Beatriz Nogueira</span>
                 <span style="display:flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;color:var(--vidro-video-muted);white-space:nowrap">Teleconsulta<span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-sm);background:var(--tinta-roxo-bg);color:var(--tinta-roxo-fg);font-size:13px;font-weight:600;line-height:1">Dra. Camila Rocha</span></span>
@@ -306,7 +306,8 @@ class Component extends DCLogic {
     const base = { borderRadius: 20, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' };
     const panelStyle = floating && touch
       // telefone deitado: prontuário em folha de 60% da altura, dentro das áreas seguras
-      ? { ...base, position: 'absolute', left: 'max(16px, env(safe-area-inset-left))', right: 'max(16px, env(safe-area-inset-right))', bottom: 0, height: '60%', borderRadius: '20px 20px 0 0', zIndex: 25 }
+      // celular e telefone deitado: card flutuante a 8px da barra de abas (ou do rodapé), cantos arredondados nos quatro lados
+      ? { ...base, position: 'absolute', left: 'max(8px, env(safe-area-inset-left))', right: 'max(8px, env(safe-area-inset-right))', bottom: 8, height: landscape ? 'calc(100% - 16px)' : 'calc(72% - 8px)', borderRadius: 20, zIndex: 25 }
       : floating
       ? { ...base, position: 'absolute', top: isMobile ? 0 : 20, right: isMobile ? 0 : 20, bottom: isMobile ? 0 : 20, width: isMobile ? '100%' : 'min(400px, calc(100% - 40px))', borderRadius: isMobile ? 0 : 20, zIndex: 25 }
       : dockVis
@@ -358,7 +359,7 @@ class Component extends DCLogic {
       ].map((c, i) => i < 2 && !(i === 0 ? mic : cam) ? { ...c, bg: 'var(--danger-bg)', fg: 'var(--danger-text)', hover: 'var(--danger-bg)' } : c),
       endCall: () => this.setState({ ended: true }),
       resume: () => this.setState({ ended: false }),
-      showPanel: vis, panelStyle, conOp: showPanel ? '0' : '1', conDisp: isMobile ? 'none' : 'inline-flex', conVis: showPanel ? 'hidden' : 'visible',
+      showPanel: vis, panelStyle, conOp: showPanel ? '0' : '1', pacOp: touch && showPanel ? '0' : '1', pacVis: touch && showPanel ? 'hidden' : 'visible', conDisp: isMobile ? 'none' : 'inline-flex', conVis: showPanel ? 'hidden' : 'visible',
       prontAnim: panel ? 'entra' : 'sai', prontLado: floating && touch ? 'baixo' : 'dir',
       wake: () => { if (this.state.idle) this.setState({ idle: false }); this.armIdle(); },
       stopProp: e => { e.stopPropagation(); this.armIdle(); },
