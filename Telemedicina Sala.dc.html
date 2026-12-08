@@ -346,8 +346,8 @@ class Component extends DCLogic {
       sharing: share,
       camOn: cam, camOff: !cam,
       selfW: selfWpx + 'px',
-      // com o trilho, a 8px do rodapé, na linha de baixo da barra lateral, do prontuário e dos controles
-      selfBottom: trilhoS ? '8px' : 'calc(var(--abas, 0px) + ' + (isMobile ? '96px' : '100px') + ')',
+      // com o trilho, a 20px do rodapé (um pouco acima da linha de baixo da barra lateral e dos controles, pedido do usuário)
+      selfBottom: trilhoS ? '20px' : 'calc(var(--abas, 0px) + ' + (isMobile ? '96px' : '100px') + ')',
       ctlSize: isMobile ? '48px' : '52px',
       endLabel: !isMobile,
       controls: [
