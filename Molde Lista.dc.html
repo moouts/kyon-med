@@ -54,7 +54,7 @@ a:hover{color:var(--blue-h)}
         <sc-if value="{{ hasSubText }}" hint-placeholder-val="{{ true }}"><p style="margin:0;flex-basis:100%;order:{{ subOrdem }};font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">{{ sub }}</p></sc-if>
       </sc-if>
       <sc-if value="{{ hasCounters }}" hint-placeholder-val="{{ false }}">
-        <div style="display:flex;flex-wrap:wrap;gap:var(--s2);order:{{ cntOrdem }}">
+        <div data-cnt="1" style="display:flex;flex-wrap:wrap;gap:var(--s2);order:{{ cntOrdem }};flex-basis:{{ cntBasis }}">
           <sc-for list="{{ counters }}" as="c" hint-placeholder-count="3">
             <span style="display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px var(--s3) 3px {{ c.padL }};border-radius:var(--r-sm);font-size:14px;font-weight:500;line-height:1.3;background:{{ c.bg }};color:{{ c.fg }}"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ c.mask }};mask:{{ c.mask }}"></span><span style="font-variant-numeric:tabular-nums">{{ c.value }}</span>{{ c.label }}</span>
           </sc-for>
@@ -357,8 +357,16 @@ class Component extends DCLogic {
     this.cabePills();
     document.fonts && document.fonts.ready.then(() => this.cabePills());
   }
+  // contadores abaixo do título: se quebram em duas linhas ao lado dos botões, descem para uma linha inteira abaixo do título e dos botões
+  cabeCnt() {
+    const el = this.rootRef.current, box = el && el.querySelector('[data-cnt="1"]');
+    if (!box || !this.props.contadoresAbaixo || this.state.w < 768 || this.state.w < (this.state.cntMinW || 0)) return;
+    const k = box.children;
+    if (k.length > 1 && k[k.length - 1].offsetTop > k[0].offsetTop + 2) this.setState({ cntMinW: this.state.w + 1 });
+  }
   // pílulas na linha dos filtros: se ficam cortadas, sobem a largura mínima dessa linha (a fileira vai para baixo)
   cabePills() {
+    this.cabeCnt();
     const el = this.rootRef.current, box = el && el.querySelector('[data-pills-linha="1"]');
     if (box && box.scrollWidth > box.clientWidth + 1 && (this.state.pillsMinW || 0) <= this.state.w) this.setState({ pillsMinW: this.state.w + 1 });
   }
@@ -368,7 +376,7 @@ class Component extends DCLogic {
     if (pp.state !== this.props.state) requestAnimationFrame(() => this.sweep());
     // outra lista na mesma instância (troca de aba): pill, filtros, busca e página voltam ao início
     const sig = x => (x.pills || []).map(t => t.label).join('|') + '#' + (x.filters || []).map(t => t.label).join('|');
-    if (sig(pp) !== sig(this.props)) this.setState({ pill: null, fsel: {}, q: '', page: 0, sel: {}, pillsMinW: 0 });
+    if (sig(pp) !== sig(this.props)) this.setState({ pill: null, fsel: {}, q: '', page: 0, sel: {}, pillsMinW: 0, cntMinW: 0 });
   }
   componentWillUnmount() {
     this.motion && this.motion.destroy(); this.ro && this.ro.disconnect(); }
@@ -437,6 +445,8 @@ class Component extends DCLogic {
     // buscaLarga: com as pílulas na mesma linha, a busca cresce até perto delas (folga de 24px)
     const buscaLarga = !!p.buscaLarga && !narrow && !linhaUnica;
     const cabEmPe = narrow && !!(p.counters || []).length && !!(p.primary || p.secondary);
+    // contadores abaixo que não cabem numa linha ao lado dos botões: linha inteira embaixo (medido em cabeCnt)
+    const cntSolta = !narrow && !!p.contadoresAbaixo && !!(p.counters || []).length && !!(p.primary || p.secondary) && w < (this.state.cntMinW || 0);
     const doisBtn = narrow && !!p.primary && !!p.secondary;
     const layout = p.layout || 'table';
     const pillList = p.pills || [];
@@ -490,7 +500,7 @@ class Component extends DCLogic {
       rootRef: this.rootRef,
       title: p.title || '', sub: p.sub || '', hasSubText: !!p.sub, hasTitle: !!p.title,
       // contador como chip do dashboard: número num círculo; sem tom = círculo neutro
-      counters: (p.counters || []).map(c => { const t = TONE[c.color] || TONE.neutral; const ic = c.icon || (c.color === 'ok' ? 'circle-check-badge' : c.color === 'warn' || c.color === 'danger' ? 'circle-alert-badge' : 'dot'); return { label: c.label, value: c.value, bg: TONE[c.color] ? t[0] : 'var(--surface)', fg: t[1], mask: 'url(' + kyonIcone(ic) + ') center/18px 18px no-repeat', padL: /^circle-/.test(ic) ? '8px' : '10px' }; }), hasCounters: !!(p.counters && p.counters.length), cntOrdem: narrow ? 4 : 0,
+      counters: (p.counters || []).map(c => { const t = TONE[c.color] || TONE.neutral; const ic = c.icon || (c.color === 'ok' ? 'circle-check-badge' : c.color === 'warn' || c.color === 'danger' ? 'circle-alert-badge' : 'dot'); return { label: c.label, value: c.value, bg: TONE[c.color] ? t[0] : 'var(--surface)', fg: t[1], mask: 'url(' + kyonIcone(ic) + ') center/18px 18px no-repeat', padL: /^circle-/.test(ic) ? '8px' : '10px' }; }), hasCounters: !!(p.counters && p.counters.length), cntOrdem: narrow || cntSolta ? 4 : 0, cntBasis: cntSolta ? '100%' : 'auto',
       primary: p.primary || '', hasPrimary: !!p.primary, secondary: p.secondary || '', secondaryMask: 'url(' + kyonIcone((p.secondaryIcon || (/export/i.test(p.secondary || '') ? 'download' : /import/i.test(p.secondary || '') ? 'upload' : 'download'))) + ') center/18px 18px no-repeat', hasSecondary: !!p.secondary,
       onPrimary: () => p.onPrimary && p.onPrimary(), onSecondary: () => p.onSecondary && p.onSecondary(),
       hasTabs: !!(p.tabs && p.tabs.length),
@@ -499,7 +509,7 @@ class Component extends DCLogic {
       temCab: !!p.title || !!(p.counters || []).length || !!p.primary || !!p.secondary, menosTopo: +p.menosTopo || 0, btnDesce: (+p.desceBotao || 0) + 'px',
       // contadores-abaixo (computador): título e botões na mesma linha (botões centrados na linha do título), contadores embaixo do título
       ...(() => { const ab = !narrow && !!p.contadoresAbaixo && !!(p.counters || []).length; return { cabEsqDir: ab ? 'column' : 'row', cabEsqAl: ab ? 'flex-start' : 'center', cabEsqGap: ab ? 'var(--s3)' : 'var(--s2) var(--s5)', cabEsqFlex: ab || (!narrow && !!(p.primary || p.secondary)) ? '1 1 0' : '1 1 auto', btnMt: ab ? 'calc(clamp(24px,2.4vw,32px) * 1.15 / 2 - 26px)' : '0', cabAlAb: ab }; })(),
-      cabJust: p.title || (p.counters || []).length ? 'space-between' : 'flex-start', cabEsqDisp: p.title || (p.counters || []).length ? (cabEmPe ? 'contents' : 'flex') : 'none',
+      cabJust: p.title || (p.counters || []).length ? 'space-between' : 'flex-start', cabEsqDisp: p.title || (p.counters || []).length ? (cabEmPe || cntSolta ? 'contents' : 'flex') : 'none',
       // celular com contadores: título (e subtítulo), depois os botões, depois os contadores; com dois botões, os dois numa linha, meio a meio (como na home)
       paginFs: narrow ? '13px' : '14px', cabDir: cabEmPe ? 'column' : 'row', cabAl: cabEmPe ? 'stretch' : (!narrow && !!p.contadoresAbaixo && !!(p.counters || []).length) ? 'flex-start' : 'center', cabGap: cabEmPe ? 'var(--s3)' : 'var(--s4) var(--s5)',
       subOrdem: cabEmPe ? 1 : 3, btnOrdem: cabEmPe ? 2 : 0,

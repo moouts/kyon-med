@@ -75,7 +75,7 @@ a:hover{color:var(--blue-h)}
         <button data-nova-sala-btn="" onClick="{{ openNew }}" style="{{ cabBtn }}display:inline-flex;align-items:center;gap:var(--s2);height:52px;padding:{{ btnPad }};white-space:nowrap;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)"><span style="width:20px;height:20px;margin-left:-4px;background:currentColor;-webkit-mask:url(icones/plus.svg) center/20px 20px no-repeat;mask:url(icones/plus.svg) center/20px 20px no-repeat"></span>Nova sala virtual</button>
       </div>
 
-      <div data-count="" data-grade4="" style="--g4:var(--s5);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--s5)">
+      <div data-count="" data-grade4="" style="--g4:var(--s5);--g4min:236px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--s5)">
         <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
           <div data-rv="{{ k.d }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
             <span style="font-size:13px;color:var(--muted)">{{ k.l }}</span>
