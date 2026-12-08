@@ -77,11 +77,6 @@ a:hover{color:var(--blue-h)}
         <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}"><span style="flex:none;height:26px;padding:0 var(--s2);border-radius:var(--r-sm);background:var(--surface);color:var(--muted);font-size:13px;font-weight:500;line-height:26px;white-space:nowrap">{{ atalho }}</span></sc-if>
       </label>
       <div style="display:flex;align-items:center;justify-content:flex-end;gap:var(--s3);min-width:0">
-        <sc-if value="{{ menuAberto }}" hint-placeholder-val="{{ false }}">
-          <button aria-label="Fechar menu" onClick="{{ onMenu }}" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);transition:background .16s" style-hover="background:var(--ice)">
-            <span style="width:22px;height:22px;background:currentColor;-webkit-mask:url(icones/x.svg) center/22px 22px no-repeat;mask:url(icones/x.svg) center/22px 22px no-repeat"></span>
-          </button>
-        </sc-if>
         <button aria-label="Notificações" style="position:relative;width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);--bf:0" style-hover="--bf:1;--nb:color-mix(in oklab, var(--blue), var(--blue-h) 50%)">
           <span style="position:relative;width:20px;height:20px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--bf,0));transition:opacity .16s;-webkit-mask:url(icones/bell.svg) center/20px 20px no-repeat;mask:url(icones/bell.svg) center/20px 20px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--bf);transition:opacity .16s;-webkit-mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat;mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat"></span></span>
           <span style="position:absolute;top:5px;right:4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--nb,var(--blue));transition:background .16s;color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:18px;text-align:center">3</span>
@@ -121,6 +116,12 @@ a:hover{color:var(--blue-h)}
           </div>
         </sc-if>
         </div>
+        <!-- menu aberto: o X fecha, no canto direito, depois da conta, num círculo -->
+        <sc-if value="{{ menuAberto }}" hint-placeholder-val="{{ false }}">
+          <button aria-label="Fechar menu" onClick="{{ onMenu }}" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:var(--ice);cursor:pointer;display:grid;place-items:center;color:var(--text);transition:background .16s" style-hover="background:var(--ice-2)">
+            <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/x.svg) center/20px 20px no-repeat;mask:url(icones/x.svg) center/20px 20px no-repeat"></span>
+          </button>
+        </sc-if>
       </div>
     </div>
   </sc-if>
