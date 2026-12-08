@@ -74,7 +74,7 @@ a:hover{color:var(--blue-h)}
 @media (hover:hover){[data-hist-item]:hover [data-hist="0"]{background:var(--ice)!important}[data-hist="1"]:hover{background:var(--new-bg)!important}}
 /* pin das conversas (como o da barra lateral): o da fixada cheio e cinza; os de contorno a 60%, só no hover da linha */
 [data-hist-pin]{opacity:0;transition:opacity .16s,background .16s,color .16s}
-[data-hist-pin="1"]{opacity:var(--pin-fixo-op,.8)}
+[data-hist-pin="1"]{opacity:var(--pin-fixo-op,.64)}
 [data-hist-item]:hover [data-hist-pin="0"],[data-hist-pin]:focus-visible{opacity:.6}
 @media (hover:hover){[data-hist-pin]:hover{opacity:1;color:var(--ink)!important}}
 </style>
@@ -88,7 +88,7 @@ a:hover{color:var(--blue-h)}
     <!-- celular e computador: sem o topo (a tela tem o próprio cabeçalho); a barra de abas, que mora no Topbar, continua. Com o menu aberto o topo volta, com o X -->
     <!-- tablet/iPad e apps (barra de abas, topo largo): o topo flutua por cima da conversa e sobe junto quando ela rola (--ia-topo-y), não fica preso -->
     <div data-sem-topo="{{ semTopo }}" data-topo-rola="{{ topoRolaAttr }}" style="{{ topoStyle }}">
-      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
+      <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" abas-fora="{{ histFolha }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
       <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
@@ -99,7 +99,7 @@ a:hover{color:var(--blue-h)}
     <div style="flex:1;min-height:0;display:flex;position:relative">
 
       <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ true }}">
-        <aside data-ia-nav="{{ navVidro }}" data-ia-hist="{{ histFixoAttr }}" style="{{ historyStyle }}">
+        <aside data-ia-nav="{{ navVidro }}" data-ia-hist="{{ histFixoAttr }}" data-ia-folha="{{ histFolhaAttr }}" style="{{ historyStyle }}">
           <div style="flex:none;padding:var(--s5) var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s3)">
             <sc-if value="{{ iaNav }}" hint-placeholder-val="{{ true }}">
               <!-- "Rede Neural" no tamanho e estilo do "Kyon Med" do logo da barra lateral (mesma escala 20/221: letra de 16,8px de altura, a 6px do símbolo; primeira palavra em --ink, segunda em --blue) -->
@@ -601,7 +601,8 @@ class Component extends DCLogic {
     const ease = 'cubic-bezier(.32,.72,0,1)';
     const historyStyle = histFixo
       ? { width: histMin ? 0 : 272, flex: 'none', position: 'relative', zIndex: 11, margin: histMin ? '8px 0 calc(8px + var(--abas, 0px)) 0' : '8px 8px calc(8px + var(--abas, 0px))', borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden', opacity: histMin ? 0 : 1, visibility: histMin ? 'hidden' : 'visible', transition: `width .36s ${ease}, margin-right .36s ${ease}, opacity ${histMin ? '.2s' : '.3s .06s'}, visibility 0s linear ${histMin ? '.36s' : '0s'}` }
-      : { position: 'absolute', top: 0, left: 0, bottom: 'var(--abas, 0px)', width: 'min(320px, 88%)', zIndex: 25, background: 'var(--surface)', boxShadow: 'var(--elev-xl)', display: 'flex', flexDirection: 'column', minHeight: 0 };
+      // celular: folha de tela inteira no vidro da folha do Menu ([data-ia-folha] em css/app-base.css), entrando da esquerda; a barra de abas sai enquanto ela está aberta
+      : { position: 'fixed', inset: 0, zIndex: 60, display: 'flex', flexDirection: 'column', minHeight: 0, paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' };
     return {
       rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef, histRef: this.histRef, cabRef: this.cabRef,
       // a partir de 768px a saudação quebra depois do nome ("Boa noite, Dra. Helena." / "Em qual caso…")
@@ -611,7 +612,7 @@ class Component extends DCLogic {
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      showHistory: histFixo || histOpen, historyStyle, navVidro: histFixo ? 'true' : 'false', historyDocked: histFixo, historyFloating: !histFixo, histFixoAttr: histFixo ? 'true' : 'false', historyToggle: !histDocked,
+      showHistory: histFixo || histOpen, historyStyle, navVidro: histFixo ? 'true' : 'false', historyDocked: histFixo, historyFloating: !histFixo, histFolha: !histFixo && histOpen, histFolhaAttr: !histFixo ? 'true' : 'false', histFixoAttr: histFixo ? 'true' : 'false', historyToggle: !histDocked,
       histBtnLabel: histFixo ? 'Mostrar conversas' : 'Histórico',
       histBtnMask: 'url(' + kyonIcone('panel-left-open') + ') center/18px 18px no-repeat',
       minHistory: () => { try { localStorage.setItem('kyon-ia-hist', 'min'); } catch (e) {} this.setState({ histMin: true }); },

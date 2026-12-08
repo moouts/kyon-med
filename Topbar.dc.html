@@ -339,8 +339,8 @@ class Component extends DCLogic {
       acctOpen: this.state.acct, acctExpanded: this.state.acct ? 'true' : 'false', toggleAcct: () => this.setState(s => ({ acct: !s.acct })),
       navRef: this.navRef, indRef: this.indRef,
       menuBtnRef: this.menuBtnRef, headRef: this.headRef, acctBtnRef: this.acctBtnRef, acctMenuRef: this.acctMenuRef, menuExpanded: open ? 'true' : 'false',
-      // menu aberto: a barra de abas desce e sai; o X do topo fecha o menu
-      menuAberto: open, abasY: open ? 'translateY(100%)' : 'none',
+      // menu aberto (ou abasFora, folha de outra tela por cima, como o histórico da Rede Neural no celular): a barra de abas desce e sai; o X do topo fecha o menu
+      menuAberto: open, abasY: open || this.props.abasFora ? 'translateY(100%)' : 'none',
       // menu aberto: o topo fica no mesmo vidro da folha do menu e sem o fio de baixo (os dois viram uma peça só)
       // o vidro fica numa camada ::before do topo (regra [data-topo-vidro] em css/app-base.css): backdrop-filter no próprio header
       // faria dele o bloco de contenção da barra de abas fixa que mora dentro dele

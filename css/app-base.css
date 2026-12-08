@@ -5,7 +5,7 @@
    Tema: js/tema.js no <head> aplica data-theme antes de pintar. */
 
 :root,[data-kyon-tour],[data-sempre-claro]{
-  --sub:#6B7189; --muted-2:#6B7189; --agora:#9A9FB3; --agora-fio:#E0E3E9; --hover-linha:color-mix(in oklab, var(--ice) 62%, var(--surface)); --link-h:var(--blue-h);
+  --sub:#6B7189; --muted-2:#6B7189; --agora:#9A9FB3; --agora-fio:#E0E3E9; --hover-linha:color-mix(in oklab, var(--ice) 62%, var(--surface)); --link-h:var(--blue-h); --pin-fixo-op:.64;
   /* marca */
   --kyon:#0064FF; --blue:#0064FF; --blue-h:#0042AD; --blue-2:#2E7DFF; --kyon-sym:#1A72FF;
   --night:#16224A;
@@ -53,7 +53,7 @@
 /* Tema escuro do Kyon Med (e do Kyon Agents): js/tema.js põe data-theme="dark" na raiz quando o dispositivo está no modo escuro
    ou quando a pessoa escolhe Modo escuro no menu da conta. Só a cor muda; raio, espaço, peso e tamanho são os mesmos. */
 :root[data-theme="dark"],[data-theme="dark"]{
-  --sub:var(--muted); --muted-2:#6B7189; --agora:#6B7189; --agora-fio:#6B7189; --hover-linha:color-mix(in oklab, var(--surface), #fff 3.5%); --pin-fixo-op:.66; --link-h:#6FA5FF;
+  --sub:var(--muted); --muted-2:#6B7189; --agora:#6B7189; --agora-fio:#6B7189; --hover-linha:color-mix(in oklab, var(--surface), #fff 3.5%); --pin-fixo-op:.52; --link-h:#6FA5FF;
   --blue:#0064FF; --kyon:#0064FF; --blue-h:#2E7DFF; --blue-2:#2E7DFF; --night:#1B2440;
   --ink:#F4F6FF; --ink-soft:#8089A3; --text:#DCE2F2; --muted:#9AA4C2;
   --ice:#0B1020; --ice-2:#1B2338; --line:#222B45; --hair:#2B344F; --vidro-bg:rgba(18,24,41,.44); --vidro-bg-barra:rgba(18,24,41,.3); --vidro-bg-barra-aberta:rgba(18,24,41,.22); --vidro-bg-forte:rgba(26,33,54,.72); --vidro-video-bg:rgba(18,24,41,.58); --vidro-video-in:rgba(255,255,255,.06); --vidro-video-btn:rgba(255,255,255,.1); --vidro-video-btn-h:rgba(255,255,255,.17); --vidro-video-fio:rgba(255,255,255,.09); --vidro-video-muted:#A3ABC2; --vidro-video-ativo-bg:rgba(0,100,255,.5); --vidro-video-ativo-fg:#FFFFFF; --vidro-solido:rgba(18,24,41,.96); --vidro-fio:inset 0 0 0 1px rgba(255,255,255,.08); --vidro-fio-topo:inset 0 .5px 0 rgba(255,255,255,.08); --vidro-borda:0 0 0 1px rgba(0,0,0,.35); --vidro-sombra:0 8px 32px rgba(0,0,0,.09); --vidro-sombra-barra:0 8px 32px rgba(0,0,0,.07); --sb-hover:rgba(255,255,255,.07); --sb-atual:rgba(0,100,255,.24); --fio-casca:rgba(39,47,74,.3); --surface:#121829;
@@ -316,10 +316,11 @@ html [data-topo-rola="true"][data-sem-topo]:has(> .sc-host > [data-kyon-shell="t
 html:has(#menu-movel) body,html:has([data-menu-dialog]) body{overflow:visible!important}
 /* entrada da folha: o painel de vidro desce e acende (em todas as larguras), e os grupos do menu entram em cascata.
    A animação vai no próprio painel de vidro ([data-sb-vidro]): opacidade num ancestral cortaria o desfoque durante a entrada. */
-@keyframes kyon-folha-desce{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-@keyframes kyon-folha-item{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{animation:kyon-folha-desce .36s cubic-bezier(.32,.72,0,1) both}
-:is(#menu-movel,[data-menu-dialog]) nav > *{animation:kyon-folha-item .42s cubic-bezier(.32,.72,0,1) both}
+/* folha do Menu: entra da direita para a esquerda (o Menu fica na ponta direita da barra de abas); os grupos chegam em cascata */
+@keyframes kyon-folha-desce{from{transform:translateX(100%)}to{transform:none}}
+@keyframes kyon-folha-item{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{animation:kyon-folha-desce .42s cubic-bezier(.32,.72,0,1) both}
+:is(#menu-movel,[data-menu-dialog]) nav > *{animation:kyon-folha-item .46s cubic-bezier(.32,.72,0,1) both}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(1){animation-delay:.04s}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(2){animation-delay:.08s}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(3){animation-delay:.12s}
@@ -498,3 +499,16 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 [style*="var(--sombra-card"]:not([style^="position"]):not([style*=" position:"]){position:relative}
 [style*="var(--sombra-card"]::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--fio-card);pointer-events:none;z-index:1}
 [style*="var(--sombra-card"][style*="position: static"]::after{display:none}
+
+/* Rede Neural no celular: o histórico de conversas abre numa folha de tela inteira no vidro da folha do Menu
+   (--vidro-bg + --vidro-blur, fio branco por dentro, hover e item atual translúcidos) e entra da esquerda para a direita;
+   a barra de abas sai enquanto ela está aberta (abasFora no Topbar) */
+@keyframes kyon-folha-esq{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes kyon-folha-esq-item{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+[data-ia-folha="true"]{--ice:var(--sb-hover);--ice-2:rgba(22,34,74,.11);--new-bg:var(--sb-atual);background:var(--vidro-solido);box-shadow:var(--vidro-fio);animation:kyon-folha-esq .42s cubic-bezier(.32,.72,0,1) both}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-ia-folha="true"]{background:var(--vidro-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+}
+:root[data-theme="dark"] [data-ia-folha="true"]{--ice-2:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+[data-ia-folha="true"]>*{animation:kyon-folha-esq-item .46s cubic-bezier(.32,.72,0,1) .06s both}
+@media (prefers-reduced-motion:reduce){[data-ia-folha="true"],[data-ia-folha="true"]>*{animation:none}}
