@@ -134,7 +134,10 @@ a:hover{color:var(--blue-h)}
           </div>
           <sc-if value="{{ iaNav }}" hint-placeholder-val="{{ true }}">
             <div style="flex:none;padding:var(--s2) var(--s3) var(--s4);display:flex;flex-direction:column;gap:2px">
+              <!-- Voltar para a Kyon Med só no computador: com a barra de abas (tablet, iPad, apps) a volta é pela própria barra -->
+              <sc-if value="{{ voltarKyon }}" hint-placeholder-val="{{ true }}">
               <a href="Dashboard Clínica.dc.html" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border-radius:var(--r-md);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap;transition:background .16s" style-hover="background:var(--ice);color:var(--ink)"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/20px 20px no-repeat;mask:url(icones/arrow-left.svg) center/20px 20px no-repeat"></span>Voltar para a Kyon Med</a>
+              </sc-if>
               <button type="button" aria-label="Sair" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border:0;border-radius:var(--r-md);background:transparent;color:var(--muted);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/log-out.svg) center/20px 20px no-repeat;mask:url(icones/log-out.svg) center/20px 20px no-repeat"></span>Sair</button>
             </div>
           </sc-if>
@@ -156,16 +159,6 @@ a:hover{color:var(--blue-h)}
             <h1 data-tfa="0" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Kyon Algoritmo Clínico</h1>
             <span data-tfa=".1" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
             <span style="flex:1"></span>
-            <sc-if value="{{ hasPatient }}" hint-placeholder-val="{{ true }}">
-              <!-- o paciente não fica preso com o cabeçalho: sobe junto com a conversa (--ia-cab-y, a rolagem) até sair -->
-              <span data-tfa=".2" style="display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 var(--s5) 0 9px;border-radius:var(--r-md);background:var(--surface);min-width:0;transform:translateY(calc(-1 * var(--ia-cab-y, 0px)))">
-                <span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ patientAvBg }};color:{{ patientAvFg }};display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ patientIni }}</span>
-                <span style="display:flex;flex-direction:column;min-width:0;line-height:1.25">
-                  <span style="font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ patientName }}</span>
-                  <span style="font-size:13px;color:var(--muted);white-space:nowrap">{{ patientAge }}</span>
-                </span>
-              </span>
-            </sc-if>
           </div>
           <sc-if value="{{ temTitulo }}" hint-placeholder-val="{{ true }}">
             <p style="max-width:980px;margin:6px auto 0;font-size:16px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tituloConversa }}</p>
@@ -415,8 +408,6 @@ class Component extends DCLogic {
     const rola = w >= 768 && !!(window.kyonAbas && window.kyonAbas(w)) && !menuOpen;
     const y = rola && el ? Math.min(el.scrollTop, 72) : 0;
     const cab = this.cabRef.current; if (cab && el) { const v = el.scrollTop > 2 ? '1' : '0'; if (cab.dataset.rolou !== v) cab.dataset.rolou = v; }
-    const cy = el && w >= 768 ? Math.min(el.scrollTop, 240) : 0;
-    if (cy !== this._cabY) { this._cabY = cy; document.documentElement.style.setProperty('--ia-cab-y', cy + 'px'); }
     if (y !== this._topoY) { this._topoY = y; document.documentElement.style.setProperty('--ia-topo-y', y + 'px'); }
   };
   // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior fica guardado aqui
@@ -449,7 +440,6 @@ class Component extends DCLogic {
     window.visualViewport && window.visualViewport.removeEventListener('resize', this.onVV);
     window.removeEventListener('resize', this.onResize);
     document.documentElement.style.removeProperty('--ia-topo-y');
-    document.documentElement.style.removeProperty('--ia-cab-y');
     this._msgEl && this._msgEl.removeEventListener('scroll', this.syncTopo);
     this._histEl && this._histEl.removeEventListener('scroll', this.syncHist);
     this.ro && this.ro.disconnect();
@@ -508,9 +498,10 @@ class Component extends DCLogic {
   renderVals() {
     const { w, menuOpen, chat, msgs, draft, focused, histOpen, histMin, popover, docs, typing, fb, copiado } = this.state;
     const isMobile = w < 768;
-    // trilho (navegador do computador): o painel de conversas substitui a barra lateral e fica sempre ao lado
+    // trilho (navegador do computador): o painel de conversas substitui a barra lateral e fica sempre ao lado;
+    // tablet/iPad e apps do Mac e do Windows: o mesmo painel ao lado, junto com a barra de abas (só o celular fica com o histórico em gaveta)
     const trilho = !(window.kyonAbas ? window.kyonAbas(w) : w < 1024);
-    const histFixo = w >= 1180 || trilho;
+    const histFixo = !isMobile;
     // no computador o painel fixo pode ser recolhido (fica guardado); o botão do topo da conversa abre de volta
     const histDocked = histFixo && !histMin;
     // barra de abas com topo largo (tablet/iPad, apps do Mac e do Windows): o topo rola junto com a conversa
@@ -537,14 +528,13 @@ class Component extends DCLogic {
     // painel fixo: fica montado e recolhe/abre animando a largura (o conteúdo mantém 272px e é cortado), com fade; recolhido some da leitura de tela
     const ease = 'cubic-bezier(.32,.72,0,1)';
     const historyStyle = histFixo
-      ? { width: histMin ? 0 : 272, flex: 'none', margin: histMin ? '8px 0 calc(8px + var(--abas, 0px)) 0' : '8px 8px calc(8px + var(--abas, 0px))', borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden', opacity: histMin ? 0 : 1, visibility: histMin ? 'hidden' : 'visible', transition: `width .36s ${ease}, margin .36s ${ease}, opacity ${histMin ? '.2s' : '.3s .06s'}, visibility 0s linear ${histMin ? '.36s' : '0s'}` }
+      ? { width: histMin ? 0 : 272, flex: 'none', margin: histMin ? '8px 0 calc(8px + var(--abas, 0px)) 0' : '8px 8px calc(8px + var(--abas, 0px))', borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden', opacity: histMin ? 0 : 1, visibility: histMin ? 'hidden' : 'visible', transition: `width .36s ${ease}, margin-right .36s ${ease}, opacity ${histMin ? '.2s' : '.3s .06s'}, visibility 0s linear ${histMin ? '.36s' : '0s'}` }
       : { position: 'absolute', top: 0, left: 0, bottom: 'var(--abas, 0px)', width: 'min(320px, 88%)', zIndex: 25, background: 'var(--surface)', boxShadow: 'var(--elev-xl)', display: 'flex', flexDirection: 'column', minHeight: 0 };
-    const hasPatient = msgs.some(m => m.role === 'user' && /@Antônio/.test(m.text));
     return {
       rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef, histRef: this.histRef, cabRef: this.cabRef,
       saudacao: saudacao(new Date().getHours(), this.state.saudK),
       // sem o topo no celular (menu fechado) e no computador com trilho
-      isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", iaNav: trilho && histFixo, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
+      isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", iaNav: histFixo, voltarKyon: trilho, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
@@ -565,15 +555,14 @@ class Component extends DCLogic {
       phCaixa: isMobile ? 'Pergunte ou use @' : 'Pergunte, mencione @paciente ou use /comando',
       // sugestões: no celular a fileira vai até as bordas da tela e rola de lado
       sugMargem: isMobile ? '-16px' : '0', sugRespiro: isMobile ? '16px' : '0',
-      // tablet/iPad e apps: as cinco numa linha só, da borda esquerda à direita da caixa (crescem juntas, sem cortar)
-      sugFlex: topoRola ? '1 1 auto' : 'none', sugGap: topoRola ? '6px' : 'var(--s2)', sugPad: topoRola ? '0 12px 0 10px' : '0 18px 0 14px', sugIcGap: topoRola ? '6px' : 'var(--s2)', sugFs: topoRola ? '14px' : '15px',
+      // tablet/iPad e apps: as cinco numa linha só, da borda esquerda à direita da caixa (crescem juntas, sem cortar); com o painel de conversas aberto e a coluna estreita, rolam de lado
+      sugFlex: topoRola && w - (histDocked ? 288 : 0) - 64 >= 700 ? '1 1 auto' : 'none', sugGap: topoRola ? '6px' : 'var(--s2)', sugPad: topoRola ? '0 12px 0 10px' : '0 18px 0 14px', sugIcGap: topoRola ? '6px' : 'var(--s2)', sugFs: topoRola ? '14px' : '15px',
       sugestoes: SUGESTOES.map(([label, cmd, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/17px 17px no-repeat', onClick: () => this.insert(cmd) })),
       newChat: () => this.openChat(0),
       history: HISTORY.map(([label, items]) => ({ label, items: items.map(([id, title, meta]) => {
         const on = id === chat;
         return { title, meta, on: on ? '1' : '0', bg: on ? 'var(--new-bg)' : 'transparent', fg: on ? 'var(--blue-h)' : 'var(--text)', weight: on ? 500 : 400, onClick: () => this.openChat(id) };
       }) })),
-      hasPatient, patientName: 'Antônio Carlos Ribeiro', patientAge: '62 anos', patientIni: iniciais('Antônio Carlos Ribeiro'), patientAvBg: corAvatar('Antônio Carlos Ribeiro')[0], patientAvFg: corAvatar('Antônio Carlos Ribeiro')[1],
       isEmpty: all.length === 0,
       msgs: all.map(m => {
         const st = m.id ? docs[m.id] : null;

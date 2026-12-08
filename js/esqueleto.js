@@ -39,7 +39,7 @@
 
   // uma planta por tela, casca e largura: abrir a mesma tela no computador não apaga a do celular (sem isso, a outra largura caía
   // na genérica, com a cara do Dashboard, e parecia o esqueleto de outra tela)
-  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 19;
+  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 20;
   var planta = null;
   try { localStorage.removeItem('kyon-sk:' + tela); } catch (e) {}   // chave antiga, de uma planta só por tela
   try {
@@ -110,11 +110,11 @@
   if (tela === 'Medical AI') {
     // símbolo azul no claro e branco no escuro, os dois arquivos originais
     var simb = '<img data-tema="claro" src="' + LOGO + '" alt="" width="314" height="221"><img data-tema="escuro" src="marca/kyon-simbolo-branco.png?v=20261121c" alt="" width="314" height="221">';
-    var iaFixo = W >= 1180 || !abas, l2 = function (a, c) { return '<span class="kyon-sk__iaitem">' + b('kyon-sk__l', 'width:' + a + '%;height:11px') + b('kyon-sk__l', 'width:' + c + '%;height:9px') + '</span>'; };
+    var iaFixo = !mobile, l2 = function (a, c) { return '<span class="kyon-sk__iaitem">' + b('kyon-sk__l', 'width:' + a + '%;height:11px') + b('kyon-sk__l', 'width:' + c + '%;height:9px') + '</span>'; };
     var iaNav = !iaFixo ? '' : '<div class="kyon-sk__ianav"><span class="kyon-sk__iamarca">' + simb + '' + b('kyon-sk__l', 'width:104px;height:13px') + '</span>' +
       '<span class="kyon-sk__iabtns">' + b('kyon-sk__ianova') + b('kyon-sk__iaq') + '</span><span class="kyon-sk__ialista">' +
       b('kyon-sk__iagrupo') + l2(86, 44) + l2(78, 30) + b('kyon-sk__iagrupo', 'width:72px') + l2(82, 34) + l2(74, 22) + l2(80, 30) + b('kyon-sk__iagrupo', 'width:52px') + l2(84, 20) + l2(70, 36) +
-      '</span><span class="kyon-sk__iape">' + '<span class="kyon-sk__iarow">' + b('kyon-sk__ico') + b('kyon-sk__l', 'width:150px;height:11px') + '</span><span class="kyon-sk__iarow">' + b('kyon-sk__ico') + b('kyon-sk__l', 'width:40px;height:11px') + '</span></span></div>';
+      '</span><span class="kyon-sk__iape">' + (abas ? '' : '<span class="kyon-sk__iarow">' + b('kyon-sk__ico') + b('kyon-sk__l', 'width:150px;height:11px') + '</span>') + '<span class="kyon-sk__iarow">' + b('kyon-sk__ico') + b('kyon-sk__l', 'width:40px;height:11px') + '</span></span></div>';
     var sug = '';
     [133, 170, 106, 124, 113].forEach(function (x) { sug += b('kyon-sk__iasug', 'width:' + x + 'px'); });
     corpo = '<div class="kyon-sk__ia">' + iaNav + '<div class="kyon-sk__iacol">' + (abas && !mobile ? topo : '') +
