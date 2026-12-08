@@ -312,22 +312,26 @@ div:has(> .sc-host > [data-kyon-shell="topbar"]){position:relative!important;top
 html:has(#menu-movel) div:has(> .sc-host > [data-kyon-shell="topbar"]),html:has([data-menu-dialog]) div:has(> .sc-host > [data-kyon-shell="topbar"]){position:sticky!important;top:0!important}
 /* Rede Neural no tablet/iPad e nos apps: o topo flutua por cima da conversa e sobe com ela (--ia-topo-y, no Medical AI); com o menu aberto volta a 0 */
 html [data-topo-rola="true"][data-sem-topo]:has(> .sc-host > [data-kyon-shell="topbar"]){position:absolute!important;top:calc(-1 * var(--ia-topo-y, 0px))!important}
+/* Rede Neural no tablet e nos apps: o topo que flutua sobre a conversa fica sem faixa branca e sem fio embaixo (nada de corte); busca e clínica em --surface para não sumirem no cinza */
+[data-topo-rola="true"] > .sc-host > header[data-kyon-shell="topbar"]:not([data-topo-vidro="true"]){background:transparent!important;border-bottom-color:transparent!important;--ice:var(--surface)}
+/* Rede Neural: com a folha entrando de lado, o topo perde o fundo na hora (sem a transição de .2s), para o vidro não aparecer cortado embaixo dele */
+html:has([data-folha-lado]) header[data-kyon-shell="topbar"]{transition:none!important}
 /* a trava de rolagem do menu vale só no html: overflow no body também faria dele um contêiner de rolagem e o topo (sticky) não grudaria com a página rolada */
 html:has(#menu-movel) body,html:has([data-menu-dialog]) body{overflow:visible!important}
 /* entrada da folha: o painel de vidro desce e acende (em todas as larguras), e os grupos do menu entram em cascata.
    A animação vai no próprio painel de vidro ([data-sb-vidro]): opacidade num ancestral cortaria o desfoque durante a entrada. */
-/* folha do Menu: entra da direita para a esquerda (o Menu fica na ponta direita da barra de abas); os grupos chegam em cascata */
-@keyframes kyon-folha-desce{from{transform:translateX(100%)}to{transform:none}}
-@keyframes kyon-folha-item{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
-:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{animation:kyon-folha-desce .42s cubic-bezier(.32,.72,0,1) both}
-:is(#menu-movel,[data-menu-dialog]) nav > *{animation:kyon-folha-item .46s cubic-bezier(.32,.72,0,1) both}
-/* Rede Neural: a folha do Menu mantém a entrada antiga (o vidro desce 14px e acende; os grupos sobem em cascata), pedido do usuário */
+/* folha do Menu: o vidro desce 14px e acende; os grupos sobem em cascata */
 @keyframes kyon-folha-desce-y{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @keyframes kyon-folha-item-y{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+:is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{animation:kyon-folha-desce-y .36s cubic-bezier(.32,.72,0,1) both}
+:is(#menu-movel,[data-menu-dialog]) nav > *{animation:kyon-folha-item-y .42s cubic-bezier(.32,.72,0,1) both}
+/* Rede Neural (pedido do usuário): a folha entra da direita para a esquerda e os grupos chegam em cascata vindo da direita */
+@keyframes kyon-folha-lado{from{transform:translateX(100%)}to{transform:none}}
+@keyframes kyon-folha-item-x{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 /* :is(#kyon-x,…) iguala a especificidade de :is(#menu-movel,[data-menu-dialog]) para esta regra ganhar */
-:is(#kyon-x,[data-folha-desce]) [data-sb-vidro]{animation:kyon-folha-desce-y .36s cubic-bezier(.32,.72,0,1) both}
-:is(#kyon-x,[data-folha-desce]) nav > *{animation-name:kyon-folha-item-y;animation-duration:.42s}
-@media (prefers-reduced-motion:reduce){:is(#kyon-x,[data-folha-desce]) [data-sb-vidro],:is(#kyon-x,[data-folha-desce]) nav > *{animation:none}}
+:is(#kyon-x,[data-folha-lado]) [data-sb-vidro]{animation:kyon-folha-lado .42s cubic-bezier(.32,.72,0,1) both}
+:is(#kyon-x,[data-folha-lado]) nav > *{animation-name:kyon-folha-item-x;animation-duration:.46s}
+@media (prefers-reduced-motion:reduce){:is(#kyon-x,[data-folha-lado]) [data-sb-vidro],:is(#kyon-x,[data-folha-lado]) nav > *{animation:none}}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(1){animation-delay:.04s}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(2){animation-delay:.08s}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(3){animation-delay:.12s}

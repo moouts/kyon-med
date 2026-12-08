@@ -58,8 +58,8 @@ a:hover{color:var(--blue-h)}
 /* painel de conversas fixo: o conteúdo mantém a largura enquanto o painel recolhe ou abre (é cortado, não espremido) */
 [data-ia-hist="true"] > *{width:272px;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){[data-ia-hist="true"]{transition:none!important}}
-/* topo da conversa preso: degradê de 34px embaixo (a conversa some por baixo dele, como a lista acima do Sair na barra lateral), só depois de rolar */
-[data-ia-cab]::after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;background:linear-gradient(var(--ice),transparent);pointer-events:none;opacity:0;transition:opacity .16s}
+/* topo da conversa preso: degradê de 52px embaixo, suave (curva com paradas), a conversa some por baixo dele, só depois de rolar */
+[data-ia-cab]::after{content:"";position:absolute;left:0;right:0;top:100%;height:52px;background:linear-gradient(var(--ice),color-mix(in srgb, var(--ice) 74%, transparent) 22%,color-mix(in srgb, var(--ice) 42%, transparent) 50%,color-mix(in srgb, var(--ice) 14%, transparent) 78%,transparent);pointer-events:none;opacity:0;transition:opacity .16s}
 [data-ia-cab][data-rolou="1"]::after{opacity:1}
 /* lista de conversas: em vez do fio acima de Voltar e Sair, um degradê de 34px embaixo enquanto há conversas abaixo (como a lista da barra lateral) */
 [data-hist-lista]{--hc:#000;--hb:#000}
@@ -93,7 +93,7 @@ a:hover{color:var(--blue-h)}
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" abas-fora="{{ histFolha }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" data-folha-desce="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
+      <div role="dialog" aria-modal="true" aria-label="Menu" data-menu-dialog="" data-folha-lado="" style="position:fixed;top:64px;left:0;right:clamp(0px, (100vw - 767px) * 999, 100vw - 380px);bottom:var(--abas, 0px);z-index:var(--z-sheet,50);background:var(--surface);border-right:1px solid var(--line)">
         <dc-import name="Sidebar" active="ai" full="{{ true }}" on-navigate="{{ closeMenu }}" style="height:100%" hint-size="100%,100%"></dc-import>
       </div>
     </sc-if>
@@ -111,7 +111,7 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-if>
             <div style="display:flex;gap:var(--s2)">
-              <button onClick="{{ newChat }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
+              <button onClick="{{ newChat }}" style="flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);height:42px;padding:0 var(--s5);border:0;border-radius:var(--r-pill);background:var(--ice);color:color-mix(in oklab, var(--ink), var(--muted) 30%);font-size:15px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
                 <span style="width:18px;height:18px;background:currentColor;-webkit-mask:url(icones/square-pen.svg) center/18px 18px no-repeat;mask:url(icones/square-pen.svg) center/18px 18px no-repeat"></span>Nova conversa
               </button>
               <sc-if value="{{ historyDocked }}" hint-placeholder-val="{{ true }}">
@@ -195,7 +195,7 @@ a:hover{color:var(--blue-h)}
             </sc-if>
             <!-- no celular, com conversa aberta, o título dela fica no lugar da marca (Kyon Algoritmo Clínico sai do cabeçalho) -->
             <sc-if value="{{ marcaCab }}" hint-placeholder-val="{{ true }}">
-            <span style="display:flex;align-items:center;gap:var(--s3);flex:none;min-width:0;--marca-cab:color-mix(in oklab, var(--ink), var(--muted) 55%)">
+            <span style="display:flex;align-items:center;gap:var(--s3);flex:none;min-width:0;--marca-cab:color-mix(in oklab, var(--muted), var(--surface) 22%)">
               <!-- símbolo na cor do texto ao lado (pedido do usuário): o PNG original, bytes intactos, como máscara pintada em --ink; proporção exata 314 × 221 -->
               <span aria-hidden="true" data-simbolo-ink="" style="display:block;width:calc(15px * 314 / 221);height:15px;flex:none;margin-right:-7px;background:var(--marca-cab);-webkit-mask:url(marca/kyon-simbolo-azul.png?v=20261121c) center/100% 100% no-repeat;mask:url(marca/kyon-simbolo-azul.png?v=20261121c) center/100% 100% no-repeat"></span>
               <h1 data-tfa="0" style="margin:0;font-size:16px;font-weight:600;color:var(--marca-cab);letter-spacing:-.02em;white-space:nowrap">Kyon Algoritmo Clínico</h1>
