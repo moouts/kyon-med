@@ -565,3 +565,8 @@ html:not([data-theme="dark"]):has([data-tele-sala]) [data-kyon-shell="sidebar"] 
 
 /* Sala de Telemedicina: com o menu aberto sobre o vídeo, o X do topo em tinta translúcida (os botões do vídeo), não o --ice chapado */
 html:has([data-tele-sala]) header[data-kyon-shell="topbar"] button[aria-label="Fechar menu"]{--ice:var(--vidro-video-btn);--ice-2:var(--vidro-video-btn-h);color:var(--ink)!important}
+
+/* Sala de Telemedicina: quando a barra lateral do computador abre (288px), o card da paciente desliza para o lado e fica à mesma folga da borda dela (20px); mesmos tempos da barra (abre .28s, recolhe .2s) */
+[data-tele-paciente]{transition:transform .2s cubic-bezier(.32,.72,0,1)}
+html:has([data-kyon-shell="sidebar"] [data-sb-aberta="true"]) [data-tele-paciente]{transform:translateX(228px);transition-duration:.28s}
+@media (prefers-reduced-motion:reduce){[data-tele-paciente]{transition:none}}
