@@ -52,6 +52,8 @@ a:hover{color:var(--blue-h)}
 [data-ia-vidro]{background:var(--vidro-solido)}
 /* vidro mais forte (72%, o dos cards do site): sobre o cinza chapado da tela a caixa e as sugestões ficam mais claras que o fundo */
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-ia-vidro]{background:var(--vidro-bg-forte);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}}
+/* celular: a caixa de mensagem e as sugestões num vidro um pouco mais transparente (82% do vidro forte) */
+@media (max-width:767px){@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:is(form,[data-ia-sug])[data-ia-vidro]{background:color-mix(in srgb, var(--vidro-bg-forte) 82%, transparent)}}}
 [data-ia-sug]{box-shadow:var(--vidro-fio)}
 /* painel de conversas fixo: o conteúdo mantém a largura enquanto o painel recolhe ou abre (é cortado, não espremido) */
 [data-ia-hist="true"] > *{width:272px;box-sizing:border-box}
