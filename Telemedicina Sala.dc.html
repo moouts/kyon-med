@@ -50,14 +50,15 @@ a:hover{color:var(--blue-h)}
 <link rel="stylesheet" href="css/app-base.css"></link>
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 </helmet>
-<div ref="{{ rootRef }}" style="height:calc(100svh - var(--abas, 0px));display:flex;background:var(--ice);overflow:hidden">
+<!-- sem o topo (data-sem-topo; volta só com o menu aberto) e sem a faixa branca atrás da barra lateral (data-sem-faixa): o vídeo vai até o alto -->
+<div ref="{{ rootRef }}" data-sem-faixa="" style="height:calc(100svh - var(--abas, 0px));display:flex;background:var(--ice);overflow:hidden">
   <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
     <div style="height:100svh;position:sticky;top:0;flex:none;width:72px;z-index:var(--z-sidebar,30)">
       <dc-import name="Sidebar" active="telemedicina" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
     </div>
   </sc-if>
   <div style="flex:1;min-width:0;display:flex;flex-direction:column">
-    <div style="flex:none;z-index:var(--z-topbar,10)">
+    <div data-sem-topo="{{ semTopo }}" style="flex:none;z-index:var(--z-topbar,10)">
       <dc-import name="Topbar" compact="{{ isMobile }}" menu-open="{{ menuOpen }}" on-menu="{{ toggleMenu }}" hint-size="100%,64px"></dc-import>
     </div>
     <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
@@ -70,12 +71,12 @@ a:hover{color:var(--blue-h)}
 
       <sc-if value="{{ inCall }}" hint-placeholder-val="{{ true }}">
         <!-- em chamada: o vídeo vai de ponta a ponta, abaixo do topo, por baixo da barra lateral e da barra de abas (que ficam por cima dele) -->
-        <section data-rv="0" onClick="{{ wake }}" style="position:fixed;top:64px;left:0;right:0;bottom:0;z-index:0;min-height:0;min-width:0;border-radius:0;background:var(--night);overflow:hidden">
+        <section data-rv="0" onClick="{{ wake }}" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;min-height:0;min-width:0;border-radius:0;background:var(--night);overflow:hidden">
           <div style="position:absolute;inset:0">
             <video ref="{{ videoRef }}" src="midia/tele-paciente.mp4" preload="auto" aria-label="Câmera da paciente" style="width:100%;height:100%;object-fit:cover;display:block"></video>
           </div>
 
-          <div style="position:absolute;top:16px;left:{{ ovLeft }};right:{{ ovRight }};display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
+          <div style="position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:{{ ovLeft }};right:{{ ovRight }};display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
             <!-- foto de perfil da paciente em bolinha antes do nome (sem fotos no protótipo: iniciais na tinta fixa do nome, a mesma da Sala de Espera) -->
             <div data-tele-vidro="" style="display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4) var(--s3) var(--s3);border-radius:var(--r-fr);pointer-events:auto">
               <span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:var(--r-pill);background:var(--tinta-rosa-bg);color:var(--tinta-rosa-fg);display:grid;place-items:center;font-size:13px;font-weight:600">BN</span>
@@ -308,7 +309,7 @@ class Component extends DCLogic {
     const plain = (c) => ({ ...c, bg: 'var(--vidro-video-btn)', fg: 'var(--ink)', hover: 'var(--vidro-video-btn-h)' });
     const trilhoS = !(window.kyonAbas ? window.kyonAbas(w) : w < 1024);
     return {
-      rootRef: this.rootRef,
+      rootRef: this.rootRef, semTopo: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? 'false' : 'true',
       isMobile, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: this.props.collapsed ?? true,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
