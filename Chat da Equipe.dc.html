@@ -246,7 +246,8 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       isEmpty: estado === 'vazio', isData: estado !== 'vazio',
-      chatPad: isMobile ? '0' : '24px 32px', gap: isMobile ? '0' : '20px', radius: isMobile ? '0' : '24px',
+      chatPad: isMobile ? '0' : (window.kyonAbas && window.kyonAbas(w)) ? '24px 20px' : '24px 32px',  // tablet/iPad e apps (barra de abas): margem lateral de 20px; computador segue com 32
+      gap: isMobile ? '0' : '20px', radius: isMobile ? '0' : '24px',
       cols: isMobile ? 'minmax(0,1fr)' : three ? '280px minmax(0,1fr) 280px' : '260px minmax(0,1fr)',
       showList: !isMobile || view === 'list', showChat: !isMobile || view === 'chat', showMembers: three,
       headPadL: isMobile ? '4px' : '20px', toList: () => this.setState({ view: 'list' }),
