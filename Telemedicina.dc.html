@@ -100,7 +100,7 @@ a:hover{color:var(--blue-h)}
           <sc-for list="{{ rooms }}" as="r" hint-placeholder-count="6">
             <article data-rv="{{ r.d }}" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
-                <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">{{ r.patient }}</span><span style="font-size:13px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{ r.id }}</span></span>
+                <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:19px;font-weight:600;line-height:26px;color:var(--ink);letter-spacing:-.02em">{{ r.patient }}</span><span style="font-size:13px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{ r.id }}</span></span>
                 <span data-badge="" style="flex:none;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ r.bg }};color:{{ r.fg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ r.status }}</span>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4)">
