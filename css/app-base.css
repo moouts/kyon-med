@@ -562,3 +562,6 @@ html:not([data-theme="dark"]):has([data-tele-sala]) [data-kyon-shell="sidebar"] 
 [data-pront="entra"] > :nth-child(2){animation-delay:.1s}
 [data-pront="entra"] > :nth-child(3){animation-delay:.15s}
 @media (prefers-reduced-motion:reduce){[data-pront],[data-pront] > *{animation:none!important}}
+
+/* Sala de Telemedicina: com o menu aberto sobre o vídeo, o X do topo em tinta translúcida (os botões do vídeo), não o --ice chapado */
+html:has([data-tele-sala]) header[data-kyon-shell="topbar"] button[aria-label="Fechar menu"]{--ice:var(--vidro-video-btn);--ice-2:var(--vidro-video-btn-h);color:var(--ink)!important}
