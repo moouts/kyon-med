@@ -362,7 +362,8 @@ class Component extends DCLogic {
       prontAnim: panel ? 'entra' : 'sai', prontLado: floating && touch ? 'baixo' : 'dir',
       wake: () => { if (this.state.idle) this.setState({ idle: false }); this.armIdle(); },
       stopProp: e => { e.stopPropagation(); this.armIdle(); },
-      ctrlOp: touch && idle && !(floating) ? 0 : 1, ctrlT: touch && idle && !floating ? 'translate(-50%,12px)' : 'translate(-50%,0)', ctrlPe: touch && idle && !floating ? 'none' : 'auto',
+      // a barra de controles (com o Encerrar) fica sempre à vista, também no celular (antes sumia depois de 3s sem toque)
+      ctrlOp: 1, ctrlT: 'translate(-50%,0)', ctrlPe: 'auto',
       togglePanel: () => this.alternaPront(),
       meds: MEDS.map(([name, how]) => ({ name, how })),
       ...(() => {
