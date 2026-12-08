@@ -88,11 +88,14 @@ a:hover{color:var(--blue-h)}
               <sc-if value="{{ sharing }}" hint-placeholder-val="{{ false }}">
                 <span style="display:inline-flex;align-items:center;height:36px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);font-size:13px;font-weight:500">Compartilhando sua tela</span>
               </sc-if>
+              <!-- tempo e conexão somem com o prontuário aberto -->
+              <sc-if value="{{ conexao }}" hint-placeholder-val="{{ true }}">
               <span data-tele-vidro="" style="display:inline-flex;align-items:center;gap:var(--s3);height:36px;padding:0 var(--s4);border-radius:var(--r-pill);font-size:13px;color:var(--vidro-video-muted)">
                 <span data-pisca="" style="width:8px;height:8px;border-radius:var(--r-pill);background:var(--danger)"></span>
                 <span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ elapsed }}</span>
                 <span>Conexão boa</span>
               </span>
+              </sc-if>
             </div>
           </div>
 
@@ -342,7 +345,7 @@ class Component extends DCLogic {
       ].map((c, i) => i < 2 && !(i === 0 ? mic : cam) ? { ...c, bg: 'var(--danger-bg)', fg: 'var(--danger-text)', hover: 'var(--danger-bg)' } : c),
       endCall: () => this.setState({ ended: true }),
       resume: () => this.setState({ ended: false }),
-      showPanel, panelStyle,
+      showPanel, panelStyle, conexao: !showPanel,
       wake: () => { if (this.state.idle) this.setState({ idle: false }); this.armIdle(); },
       stopProp: e => { e.stopPropagation(); this.armIdle(); },
       ctrlOp: touch && idle && !(floating) ? 0 : 1, ctrlT: touch && idle && !floating ? 'translate(-50%,12px)' : 'translate(-50%,0)', ctrlPe: touch && idle && !floating ? 'none' : 'auto',
