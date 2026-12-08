@@ -461,8 +461,10 @@ html:has([data-sem-faixa]) [data-sb-faixa]{display:none}
   /* barra de controles da chamada um pouco mais transparente que os outros vidros do vídeo, pedido do usuário */
   [data-tele-vidro="barra"]{background:var(--vidro-video-bg-barra)}
 }
-:root{--vidro-video-bg-barra:rgba(255,255,255,.48)}
-:root[data-theme="dark"]{--vidro-video-bg-barra:rgba(18,24,41,.46)}
+/* fio da barra de controles e do selo de tempo e conexão um pouco menos visível que o dos outros vidros do vídeo */
+:root{--vidro-video-bg-barra:rgba(255,255,255,.48);--tele-fio-leve:inset 0 0 0 .5px rgba(255,255,255,.42)}
+:root[data-theme="dark"]{--vidro-video-bg-barra:rgba(18,24,41,.46);--tele-fio-leve:inset 0 0 0 .5px rgba(255,255,255,.05)}
+[data-tele-vidro="barra"],[data-tele-vidro="selo"]{box-shadow:var(--tele-fio-leve),var(--vidro-sombra)}
 /* onda do registro de áudio: as barras ao vivo sobem e descem; prefers-reduced-motion desliga */
 @keyframes kyon-onda{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
 [data-onda]>span{transform-origin:center}
