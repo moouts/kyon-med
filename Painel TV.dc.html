@@ -56,7 +56,7 @@ body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
         <!-- chamada atual: nome curto (primeiro nome e inicial), sala na cor da clínica e o médico -->
         <section ref="{{ chamadaRef }}" aria-live="polite" style="position:relative;background:var(--surface);border-radius:var(--r-card);padding:72px;display:flex;flex-direction:column;justify-content:center;gap:32px;min-width:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <span ref="{{ anelRef }}" aria-hidden="true" style="position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 18px color-mix(in oklab, var(--clinica) 22%, transparent);opacity:0;pointer-events:none"></span>
-          <span style="display:flex;align-items:center;gap:var(--s4);font-size:34px;font-weight:600;color:var(--clinica)"><span data-pisca="" aria-hidden="true" style="width:18px;height:18px;flex:none;border-radius:50%;background:var(--clinica)"></span>Chamando agora</span>
+          <span style="position:relative;top:-16px;display:flex;align-items:center;gap:var(--s4);font-size:40px;font-weight:600;color:var(--clinica)"><span data-pisca="" aria-hidden="true" style="width:20px;height:20px;flex:none;border-radius:50%;background:var(--clinica)"></span>Chamando agora</span>
           <span style="font-size:176px;line-height:1;font-weight:600;color:var(--ink);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.08em">{{ atual.nome }}</span>
           <div style="display:flex;align-items:center;gap:var(--s8);flex-wrap:wrap">
             <span style="display:inline-flex;align-items:center;height:96px;padding:0 44px;border-radius:var(--r-pill);background:var(--clinica);color:var(--on-accent,#FFFFFF);font-size:56px;font-weight:600;letter-spacing:-.02em">{{ atual.sala }}</span>
@@ -85,7 +85,7 @@ body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
       <!-- rodapé: recado que alterna a cada 20s e a assinatura da Kyon Med -->
       <footer style="flex:none;height:104px;border-radius:var(--r-card);background:var(--surface);display:flex;align-items:center;gap:var(--s5);padding:0 var(--s10);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <span aria-hidden="true" style="width:36px;height:36px;flex:none;background:var(--clinica);-webkit-mask:url(icones/info.svg) center/36px 36px no-repeat;mask:url(icones/info.svg) center/36px 36px no-repeat"></span>
-        <span style="flex:1;min-width:0;font-size:32px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ recado }}</span>
+        <span style="flex:1;min-width:0;font-size:32px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ recado }}</span>
         <span style="display:flex;align-items:center;gap:var(--s4);flex:none">
           <span style="font-size:24px;color:var(--muted)">Tecnologia</span>
           <!-- logo Kyon Med original (1517 × 258), 32px de altura, proporção exata -->
