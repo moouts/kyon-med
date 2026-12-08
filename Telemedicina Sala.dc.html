@@ -76,7 +76,7 @@ a:hover{color:var(--blue-h)}
             <video ref="{{ videoRef }}" src="midia/tele-paciente.mp4" preload="auto" aria-label="Câmera da paciente" style="width:100%;height:100%;object-fit:cover;display:block"></video>
           </div>
 
-          <div style="position:absolute;top:calc(env(safe-area-inset-top) + 16px);left:{{ ovLeft }};right:{{ ovRight }};display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
+          <div style="position:absolute;top:{{ ovTop }};left:{{ ovLeft }};right:{{ ovRight }};display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
             <!-- foto de perfil da paciente em bolinha de 26px na linha do nome, antes dele (sem fotos no protótipo: iniciais na tinta fixa do nome, a mesma da Sala de Espera) -->
             <div data-tele-vidro="" style="display:flex;align-items:center;padding:var(--s3) var(--s4) var(--s3) var(--s3);border-radius:var(--r-fr);pointer-events:auto">
               <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0">
@@ -323,7 +323,7 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       cols: dock && showPanel && ended ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
-      ovRight: ovRpx + 'px', ovLeft: trilhoS ? '88px' : '16px', ctrlLeft: 'calc(' + ctrlL + ' + (100% - ' + ctrlL + ' - ' + ctrlR + ') / 2)',
+      ovRight: ovRpx + 'px', ovLeft: trilhoS ? '88px' : '16px', ovTop: trilhoS ? '8px' : 'calc(env(safe-area-inset-top) + 16px)', ctrlLeft: 'calc(' + ctrlL + ' + (100% - ' + ctrlL + ' - ' + ctrlR + ') / 2)',
       // com o trilho, a barra de controles fica a 8px do rodapé, na mesma linha de baixo da barra lateral
       ctrlBottom: trilhoS ? '8px' : 'calc(max(var(--abas, 0px), env(safe-area-inset-bottom)) + 20px)',
       mainPad: isMobile ? '0' : '20px',
