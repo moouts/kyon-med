@@ -468,7 +468,7 @@ html:has([data-sem-faixa]) [data-sb-faixa]{display:none}
 [data-tele-vidro="barra"],[data-tele-vidro="selo"]{box-shadow:var(--vidro-sombra)}
 /* Sala de Telemedicina: a barra lateral fica sobre o vídeo, então ganha o vidro da barra de controles (--vidro-video-bg-barra) e ícones em --vidro-video-muted clareado 14% (contraste sem pesar), nos dois temas; no claro o fio branco fica mais discreto */
 html:has([data-tele-sala]) [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-bg-barra:var(--vidro-video-bg-barra);--vidro-bg-barra-aberta:var(--vidro-video-bg-barra);--muted:color-mix(in oklab, var(--vidro-video-muted), var(--surface) 14%)}
-html:not([data-theme="dark"]):has([data-tele-sala]) [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.4)}
+html:not([data-theme="dark"]):has([data-tele-sala]) [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.28)}
 /* onda do registro de áudio: as barras ao vivo sobem e descem; prefers-reduced-motion desliga */
 @keyframes kyon-onda{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
 [data-onda]>span{transform-origin:center}
