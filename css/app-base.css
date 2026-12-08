@@ -420,7 +420,7 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 [data-fim-linha="1"]>:last-child::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--fim,8px);background:inherit;transition:inherit;pointer-events:auto}
 
 /* Rede Neural no computador: o painel de conversas fixo no mesmo vidro da barra lateral (fechada), com hover e item atual translúcidos */
-[data-ia-nav="true"]{--ice:var(--sb-hover);--new-bg:var(--sb-atual);background:var(--vidro-solido);box-shadow:var(--vidro-fio),var(--vidro-sombra)}
+[data-ia-nav="true"]{--ice:var(--sb-hover);--ice-2:rgba(22,34,74,.11);--new-bg:var(--sb-atual);background:var(--vidro-solido);box-shadow:var(--vidro-fio),var(--vidro-sombra)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   [data-ia-nav="true"]{background:var(--vidro-bg-barra);-webkit-backdrop-filter:var(--vidro-blur-fechado);backdrop-filter:var(--vidro-blur-fechado)}
 }
@@ -433,3 +433,5 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 :root[data-theme="dark"] [data-busca-topo]::placeholder{color:var(--muted);opacity:1}
 /* menu da conta do topo, no claro: sem o fio e com a sombra um pouco mais forte (--elev-xl) */
 :root:not([data-theme="dark"]) [role="menu"][aria-label="Conta"][data-pop]{border-color:transparent!important;box-shadow:var(--elev-xl)!important}
+/* painel da Rede Neural no escuro: hover dos botões (Nova conversa, Recolher) em tinta translúcida um pouco mais forte que o repouso */
+:root[data-theme="dark"] [data-ia-nav="true"]{--ice-2:rgba(255,255,255,.13)}
