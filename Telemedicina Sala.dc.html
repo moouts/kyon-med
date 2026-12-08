@@ -72,8 +72,18 @@ a:hover{color:var(--blue-h)}
       <sc-if value="{{ inCall }}" hint-placeholder-val="{{ true }}">
         <!-- em chamada: o vídeo vai de ponta a ponta, abaixo do topo, por baixo da barra lateral e da barra de abas (que ficam por cima dele) -->
         <section data-rv="0" onClick="{{ wake }}" style="position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;min-height:0;min-width:0;border-radius:0;background:var(--night);overflow:hidden">
-          <div style="position:absolute;inset:0">
-            <video ref="{{ videoRef }}" src="midia/tele-paciente.mp4" preload="auto" aria-label="Câmera da paciente" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+          <!-- PLACEHOLDER do vídeo da paciente (implementação): o stream remoto da teleconsulta entra no <video data-video-paciente> abaixo
+               (video.srcObject = stream remoto; trocar o display:none por display:block); ele cobre a área inteira, de ponta a ponta, e o placeholder fica por baixo,
+               aparecendo enquanto o vídeo não chega ou se a câmera da paciente estiver desligada -->
+          <div data-video-paciente-placeholder="" aria-label="Vídeo da paciente" role="img" style="position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%, color-mix(in oklab, var(--night), var(--on-accent) 7%), var(--night) 70%)">
+            <div style="position:absolute;top:0;bottom:0;left:{{ phLeft }};right:{{ phRight }};display:grid;place-items:center;transition:left .46s cubic-bezier(.32,.72,0,1),right .46s cubic-bezier(.32,.72,0,1)">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center;padding:0 var(--s6);transform:translateY({{ phY }})">
+                <span aria-hidden="true" style="width:{{ phAv }};height:{{ phAv }};border-radius:var(--r-pill);background:var(--tinta-rosa-bg);color:var(--tinta-rosa-fg);display:grid;place-items:center;font-size:{{ phAvFs }};font-weight:600;letter-spacing:-.02em;box-shadow:0 0 0 8px color-mix(in oklab, var(--on-accent) 6%, transparent),0 0 0 16px color-mix(in oklab, var(--on-accent) 3%, transparent)">BN</span>
+                <span style="margin-top:var(--s3);font-size:{{ phNomeFs }};font-weight:600;color:var(--on-accent);letter-spacing:-.02em">Beatriz Nogueira</span>
+                <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:14px;color:color-mix(in oklab, var(--on-accent) 62%, transparent)"><span aria-hidden="true" style="width:16px;height:16px;background:currentColor;-webkit-mask:url(icones/video.svg) center/16px 16px no-repeat;mask:url(icones/video.svg) center/16px 16px no-repeat"></span>O vídeo da paciente aparece aqui</span>
+              </div>
+            </div>
+            <video data-video-paciente="" autoplay="" playsinline="" aria-label="Câmera da paciente" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none"></video>
           </div>
 
           <div style="position:absolute;top:{{ ovTop }};left:{{ ovLeft }};right:{{ ovRight }};transition:right .46s cubic-bezier(.32,.72,0,1);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
@@ -221,7 +231,6 @@ const MEDS = [['Metformina 850 mg','1 comprimido após almoço e jantar'],['Glic
 
 class Component extends DCLogic {
   rootRef = React.createRef();
-  videoRef = React.createRef();
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false, secs: 742, recOn: true, recPausa: false, recSecs: 254, trI: 1, trN: 0, trHold: 0, mic: true, cam: true, share: false, panel: null, ended: false, notes: 'Glicemias de jejum entre 150 e 180 mg/dL. Nega hipoglicemias. Aderente à metformina.', saved: true };
   componentDidMount() {
     this.onResize = () => { const w = window.innerWidth, h = window.innerHeight; if (w !== this.state.w || h !== this.state.h) this.setState(s => ({ w, h, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
@@ -241,19 +250,12 @@ class Component extends DCLogic {
       else if (s.trHold < 18) this.setState({ trHold: s.trHold + 1 });
       else this.setState({ trI: (s.trI + 1) % FALAS.length, trN: 0, trHold: 0 });
     }, 90);
-    this.ligaVideo();
     import('./motion.js?v=20261122b').then(m => { this.motion = m.attach(this.rootRef.current, { reduced: !!this.props.reduceMotion }); }).catch(() => {});
   }
   // toque: controles somem após 3s sem interação e voltam ao tocar no vídeo
   armIdle() { clearTimeout(this.idleT); this.idleT = setTimeout(() => { if (!document.hidden) this.setState({ idle: true }); }, 3000); }
   // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior do menu fica em this._menuWas
-  componentDidUpdate() { this.syncMenu(this.state.menuOpen); this.ligaVideo(); }
-  // vídeo da paciente: mudo, em loop, inline; parado com movimento reduzido. Remonta ao retomar a chamada
-  ligaVideo() {
-    const v = this.videoRef.current; if (!v || v === this._v) return; this._v = v;
-    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
-    if (!this.reduzido) { const p = v.play(); p && p.catch(() => {}); }
-  }
+  componentDidUpdate() { this.syncMenu(this.state.menuOpen); }
   // menu do telefone como diálogo: Esc fecha, fundo não rola, foco entra no menu e volta ao gatilho
   onMenuKey = e => { if (e.key === 'Escape') this.setState({ menuOpen: false }); };
   syncMenu(open) {
@@ -337,7 +339,10 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       cols: dock && showPanel && ended ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
-      ovRight: ovRpx + 'px', ovLeft: trilhoS ? '88px' : '16px', ovTop: trilhoS ? '8px' : 'calc(env(safe-area-inset-top) + 16px)', ctrlLeft: 'calc(' + ctrlL + ' + (100% - ' + ctrlL + ' - ' + ctrlR + ') / 2)',
+      ovRight: ovRpx + 'px', ovLeft: trilhoS ? '88px' : '16px',
+      // placeholder do vídeo: conteúdo centrado no vão entre o trilho e o prontuário (no celular, um pouco acima do meio, longe dos controles)
+      phLeft: trilhoS ? '72px' : '0px', phRight: dockOver ? '388px' : '0px', phY: isMobile ? '-40px' : '0px',
+      phAv: isMobile ? '96px' : '120px', phAvFs: isMobile ? '30px' : '38px', phNomeFs: isMobile ? '20px' : '24px', ovTop: trilhoS ? '8px' : 'calc(env(safe-area-inset-top) + 16px)', ctrlLeft: 'calc(' + ctrlL + ' + (100% - ' + ctrlL + ' - ' + ctrlR + ') / 2)',
       // com o trilho, a barra de controles fica a 8px do rodapé, na mesma linha de baixo da barra lateral
       ctrlBottom: trilhoS ? '8px' : 'calc(max(var(--abas, 0px), env(safe-area-inset-bottom)) + 20px)',
       mainPad: isMobile ? '0' : '20px',
@@ -371,7 +376,6 @@ class Component extends DCLogic {
         const vivo = recOn && !recPausa, fala = FALAS[trI], ant = FALAS[(trI + FALAS.length - 1) % FALAS.length];
         const ic = (n, z) => `url(${kyonIcone(n)}) center/${z}px ${z}px no-repeat`;
         return {
-          videoRef: this.videoRef,
           recDot: recOn ? 'var(--danger)' : 'var(--vidro-video-muted)', recPlay: vivo ? 'running' : 'paused',
           recEstado: !recOn ? 'parado' : recPausa ? 'pausado' : 'gravando',
           recClock: `${String(Math.floor(recSecs / 60)).padStart(2, '0')}:${String(recSecs % 60).padStart(2, '0')}`,
