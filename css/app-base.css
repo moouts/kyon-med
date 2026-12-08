@@ -491,3 +491,10 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 [data-bulk-barra]>:nth-child(4){animation-delay:.13s}
 [data-bulk-barra]>:nth-child(n+5){animation-delay:.17s}
 @media (prefers-reduced-motion:reduce){[data-bulk],[data-bulk-barra],[data-bulk-barra]>*{animation:none}}
+
+/* Fio do card por cima do conteúdo: o fio de 1px do card branco (inset na sombra) fica por baixo dos filhos,
+   então o fundo do hover de uma linha cobria o fio e parecia sair do card. Uma camada ::after repete o fio
+   por cima de tudo (sem eventos), e o hover fica dentro do contorno. */
+[style*="var(--sombra-card"]:not([style^="position"]):not([style*=" position:"]){position:relative}
+[style*="var(--sombra-card"]::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--fio-card);pointer-events:none;z-index:1}
+[style*="var(--sombra-card"][style*="position: static"]::after{display:none}
