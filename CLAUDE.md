@@ -124,6 +124,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Logo depois do esqueleto, a entrada do `motion.js` só acende (opacidade), sem subir (`html.kyon-sk-entrada`).
 - Com trilho (computador), a planta não mede a barra lateral: o esqueleto desenha sempre o trilho genérico (`trilho` em `js/esqueleto.js`, posições da Sidebar real), por cima da planta, igual em todas as telas. Mudou a barra? Ajustar `Y`, os fios e subir `VERSAO`. O trilho do esqueleto é flat: uma cor só e opaca (`--ice` com 28% de `--surface`), sem sombra e sem o brilho nos ícones; a faixa branca do topo não aparece por trás dele.
 - Linha selecionada de lista (fundo `--ice`, larga e com conteúdo) sai como as outras linhas, com o conteúdo desenhado, não como um bloco cheio.
+- Tela sem topo e sem a faixa branca atrás da barra lateral (Sala de Telemedicina): `sem-faixa` no `data-casca` do esqueleto; o trilho sai sem a faixa de 64px e a genérica sem topo nem corpo.
 - Fios do esqueleto só em `--line` (as divisórias do trilho em `--sb-divisoria`), nunca `--hair`. Carregando: brilho diagonal que atravessa a tela e respiro dos blocos (1 a .7); `prefers-reduced-motion` desliga os dois.
 
 ## Logo da barra lateral

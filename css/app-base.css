@@ -242,6 +242,8 @@ input[type="checkbox"]:disabled{opacity:.5;cursor:default}
 .kyon-sk__trilho{position:absolute;left:0;top:0;bottom:0;width:72px;box-sizing:border-box;overflow:hidden;background:linear-gradient(var(--surface),var(--surface)) 0 0/100% 63px no-repeat,linear-gradient(var(--fio-casca),var(--fio-casca)) 0 63px/100% 1px no-repeat}
 /* a barra flutua: coluna de 60px com raio 16, a 8px das bordas; as peças de dentro nas mesmas coordenadas da Sidebar (itens em x 14) */
 /* esqueleto da barra: flat, uma cor só e opaca (o tom do vidro sobre o fundo), sem sombra; a faixa branca do topo e o fio dela não aparecem por trás */
+/* tela sem topo e sem faixa (Sala de Telemedicina): o trilho do esqueleto sem a faixa branca de 64px nem o fio dela */
+.kyon-sk__trilho--sem-faixa{background:none}
 .kyon-sk__trilho::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:60px;border-radius:16px;background:color-mix(in srgb, var(--ice), var(--surface) 28%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.65)}
 :root[data-theme="dark"] .kyon-sk__trilho::before{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.04)}
 /* Rede Neural, primeira visita: painel de conversas no mesmo vidro flat do trilho (272px a 8px das bordas, raio 24) e a conversa com a caixa embaixo */

@@ -25,6 +25,9 @@
   var querTop = cas.indexOf(' topbar ') > -1;
   // "sem-trilho": tela que troca a barra lateral do computador por um painel próprio (Rede Neural); o esqueleto não desenha o trilho
   var semTrilho = cas.indexOf(' sem-trilho ') > -1;
+  // "sem-faixa": tela sem topo e sem a faixa branca atrás da barra lateral (Sala de Telemedicina, vídeo até o alto): o trilho do esqueleto
+  // não pinta a faixa de 64px e a genérica não desenha topo nem corpo de Dashboard
+  var semFaixa = cas.indexOf(' sem-faixa ') > -1;
   var b = function (cls, style) { return '<i class="kyon-sk__b ' + cls + '"' + (style ? ' style="' + style + '"' : '') + '></i>'; };
   var LOGO = 'marca/kyon-simbolo-azul.png?v=20261121c';
 
@@ -40,7 +43,7 @@
 
   // uma planta por tela, casca e largura: abrir a mesma tela no computador não apaga a do celular (sem isso, a outra largura caía
   // na genérica, com a cara do Dashboard, e parecia o esqueleto de outra tela)
-  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 21;
+  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 22;
   var planta = null;
   try { localStorage.removeItem('kyon-sk:' + tela); } catch (e) {}   // chave antiga, de uma planta só por tela
   try {
@@ -135,7 +138,7 @@
     var ITEM = { 'Dashboard Clínica': 1, 'Consultas': 2, 'Pacientes': 3, 'Ficha do Paciente': 3, 'Prontuário': 3, 'Agenda': 4, 'Sala de Espera': 5, 'Telemedicina': 6, 'Telemedicina Sala': 6,
       'Análise de IA': 7, 'WhatsApp': 8, 'CRM WhatsApp': 9, 'Atendimentos': 10, 'Kyon Pay': 11, 'Faturamento': 12, 'Relatórios': 13, 'Formulários': 14, 'Chat da Equipe': 0 };
     var on = tela in ITEM ? ITEM[tela] : -1, limite = H - 68;
-    trilho = '<div class="kyon-sk__trilho"><img src="' + LOGO + '" alt="" width="31" height="22">';
+    trilho = '<div class="kyon-sk__trilho' + (semFaixa ? ' kyon-sk__trilho--sem-faixa' : '') + '"><img src="' + LOGO + '" alt="" width="31" height="22">';
     Y.forEach(function (y, k) { if (y + 44 <= limite) trilho += '<span class="kyon-sk__item' + (k === on ? ' is-atual' : '') + '" style="top:' + y + 'px">' + b('kyon-sk__ico') + '</span>'; });
     [166, 465, 626, 787].forEach(function (y) { if (y < limite) trilho += '<i class="kyon-sk__sep" style="top:' + y + 'px"></i>'; });
     trilho += '<span class="kyon-sk__item" style="top:' + (H - 56) + 'px">' + b('kyon-sk__ico') + '</span>';
@@ -147,6 +150,7 @@
     for (var t = 0; t < 5; t++) barra += '<span class="kyon-sk__aba' + (t === atual ? ' is-atual' : '') + '" style="width:' + LA[t][0] + 'px">' + b('kyon-sk__ico') + b('kyon-sk__l', 'width:' + LA[t][1] + 'px') + '</span>';
     barra += '</div>';
   }
+  if (semFaixa) { topo = ''; corpo = ''; }
   // com trilho, a barra lateral é sempre a genérica, por cima da planta: igual em todas as telas
   var html = planta ? desenharPlanta(planta) + desenharPlanta(planta.s) + desenharPlanta(planta.f) + desenharPlanta(planta.b, H) + trilho : trilho + topo + corpo + barra;
 
