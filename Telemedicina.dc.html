@@ -228,7 +228,7 @@ class Component extends DCLogic {
       cabTit: 'display:flex;flex-direction:column;gap:var(--s2)',
       cabSub: '', cabBtn: '', btnPad: isMobile ? '0 22px' : '0 26px',
       // celular: título no tamanho das outras telas (32px), com o botão na linha de baixo
-      h1Fs: isMobile ? '32px' : 'clamp(24px,2.4vw,32px)', illusSize: isMobile ? '120px' : '160px',
+      h1Fs: isMobile ? '32px' : 'clamp(28px,2.4vw,32px)', illusSize: isMobile ? '120px' : '160px',
       kpis: [['Consultas ativas', cnt('Em andamento'), 'Acontecendo agora'], ['Agendadas', cnt('Agendada'), 'Próximos 7 dias'], ['Concluídas', cnt('Concluída') + 41, 'Em novembro'], ['Minutos totais', 1286, 'Em novembro']].map(([l, v, sub], i) => ({ l, v: Math.round(v * t).toLocaleString('pt-BR'), s: sub, d: String(i), bg: KPI_COR[i][0], fg: KPI_COR[i][1], mask: 'url(' + ['icones/preenchido/video.svg?v=2', 'icones/preenchido/calendar-days.svg?v=2', 'icones/preenchido/circle-check.svg?v=2', 'icones/history.svg'][i] + ') center/16px 16px no-repeat' })),
       filterCols: s.w >= 1100 ? 'minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto' : s.w >= 640 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
       q: s.q, onQ: e => this.setState({ q: e.target.value }),
