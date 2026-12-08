@@ -53,11 +53,18 @@ a:hover{color:var(--blue-h)}
 /* vidro mais forte (72%, o dos cards do site): sobre o cinza chapado da tela a caixa e as sugestões ficam mais claras que o fundo */
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-ia-vidro]{background:var(--vidro-bg-forte);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}}
 [data-ia-sug]{box-shadow:var(--vidro-fio)}
+/* painel de conversas fixo: o conteúdo mantém a largura enquanto o painel recolhe ou abre (é cortado, não espremido) */
+[data-ia-hist="true"] > *{width:272px;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){[data-ia-hist="true"]{transition:none!important}}
 /* topo da conversa preso: degradê de 34px embaixo (a conversa some por baixo dele, como a lista acima do Sair na barra lateral), só depois de rolar */
 [data-ia-cab]::after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;background:linear-gradient(var(--ice),transparent);pointer-events:none;opacity:0;transition:opacity .16s}
 [data-ia-cab][data-rolou="1"]::after{opacity:1}
 /* lista de conversas: em vez do fio acima de Voltar e Sair, um degradê de 34px embaixo enquanto há conversas abaixo (como a lista da barra lateral) */
-[data-hist-lista][data-baixo="1"]{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+[data-hist-lista]{--hc:#000;--hb:#000}
+[data-hist-lista][data-cima="1"]{--hc:transparent}
+[data-hist-lista][data-baixo="1"]{--hb:transparent}
+/* e em cima, embaixo do bloco de Rede Neural e Nova conversa, depois que a lista rolou */
+:is([data-hist-lista][data-cima="1"],[data-hist-lista][data-baixo="1"]){-webkit-mask-image:linear-gradient(var(--hc),#000 34px,#000 calc(100% - 34px),var(--hb));mask-image:linear-gradient(var(--hc),#000 34px,#000 calc(100% - 34px),var(--hb))}
 /* "Digite / para ver os comandos" na linha de baixo a partir de 768px (tablet e computador) */
 [data-quebra]{display:none}
 @media (min-width:768px){[data-quebra]{display:block}}
@@ -87,7 +94,7 @@ a:hover{color:var(--blue-h)}
     <div style="flex:1;min-height:0;display:flex;position:relative">
 
       <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ true }}">
-        <aside data-ia-nav="{{ navVidro }}" style="{{ historyStyle }}">
+        <aside data-ia-nav="{{ navVidro }}" data-ia-hist="{{ histFixoAttr }}" style="{{ historyStyle }}">
           <div style="flex:none;padding:var(--s5) var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s3)">
             <sc-if value="{{ iaNav }}" hint-placeholder-val="{{ true }}">
               <div style="display:flex;align-items:center;gap:10px;height:24px;padding-left:8px;margin-bottom:var(--s2)">
@@ -150,7 +157,8 @@ a:hover{color:var(--blue-h)}
             <span data-tfa=".1" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
             <span style="flex:1"></span>
             <sc-if value="{{ hasPatient }}" hint-placeholder-val="{{ true }}">
-              <span data-tfa=".2" style="display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 var(--s5) 0 9px;border-radius:var(--r-md);background:var(--surface);min-width:0">
+              <!-- o paciente não fica preso com o cabeçalho: sobe junto com a conversa (--ia-cab-y, a rolagem) até sair -->
+              <span data-tfa=".2" style="display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 var(--s5) 0 9px;border-radius:var(--r-md);background:var(--surface);min-width:0;transform:translateY(calc(-1 * var(--ia-cab-y, 0px)))">
                 <span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:50%;background:{{ patientAvBg }};color:{{ patientAvFg }};display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1;letter-spacing:-.01em">{{ patientIni }}</span>
                 <span style="display:flex;flex-direction:column;min-width:0;line-height:1.25">
                   <span style="font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ patientName }}</span>
@@ -160,7 +168,7 @@ a:hover{color:var(--blue-h)}
             </sc-if>
           </div>
           <sc-if value="{{ temTitulo }}" hint-placeholder-val="{{ true }}">
-            <p style="max-width:980px;margin:6px auto 0;font-size:15px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tituloConversa }}</p>
+            <p style="max-width:980px;margin:6px auto 0;font-size:16px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tituloConversa }}</p>
           </sc-if>
           </div>
           <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s5)">
@@ -266,7 +274,7 @@ a:hover{color:var(--blue-h)}
 <span style="display:flex;flex:none"><button type="button" onClick="{{ openMention }}" aria-label="Mencionar paciente" style="width:{{ tokW }};height:40px;flex:none;display:grid;place-items:center;padding:0 0 4px;border:0;border-radius:14px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500;line-height:1;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)">@</button>
               <button type="button" onClick="{{ openPalette }}" aria-label="Comandos" style="width:{{ barraW }};height:40px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:14px;background:transparent;color:var(--muted);cursor:pointer;font-size:17px;font-weight:500;line-height:1;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)">/</button></span>
               <input data-ia-campo="" enterkeyhint="send" ref="{{ inputRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onKey }}" onFocus="{{ onFocus }}" onBlur="{{ onBlur }}" placeholder="{{ phCaixa }}" style="flex:1;min-width:0;height:40px;border:0;outline:0;background:transparent;font-size:17px;color:var(--text)"></input>
-              <button type="submit" aria-label="Enviar" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:14px;background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
+              <button type="submit" aria-label="Enviar" style="width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:16px;background:{{ sendBg }};color:var(--on-accent,#FFFFFF);cursor:pointer;transition:background var(--t-micro),transform var(--t-micro)" style-active="transform:scale(.98)">
                 <span style="width:20px;height:20px;background:currentColor;-webkit-mask:url(icones/arrow-up.svg) center/20px 20px no-repeat;mask:url(icones/arrow-up.svg) center/20px 20px no-repeat"></span>
               </button>
             </form>
@@ -399,7 +407,7 @@ class Component extends DCLogic {
       this._histEl = el;
       el && el.addEventListener('scroll', this.syncHist, { passive: true });
     }
-    if (el) { const b = el.scrollHeight - el.scrollTop - el.clientHeight > 1 ? '1' : '0'; if (el.dataset.baixo !== b) el.dataset.baixo = b; }
+    if (el) { const b = el.scrollHeight - el.scrollTop - el.clientHeight > 1 ? '1' : '0', c = el.scrollTop > 1 ? '1' : '0'; if (el.dataset.baixo !== b) el.dataset.baixo = b; if (el.dataset.cima !== c) el.dataset.cima = c; }
   };
   // topo que rola junto (tablet/iPad e apps): sobe com a conversa até sair; com o menu aberto fica no alto
   syncTopo = () => {
@@ -407,6 +415,8 @@ class Component extends DCLogic {
     const rola = w >= 768 && !!(window.kyonAbas && window.kyonAbas(w)) && !menuOpen;
     const y = rola && el ? Math.min(el.scrollTop, 72) : 0;
     const cab = this.cabRef.current; if (cab && el) { const v = el.scrollTop > 2 ? '1' : '0'; if (cab.dataset.rolou !== v) cab.dataset.rolou = v; }
+    const cy = el && w >= 768 ? Math.min(el.scrollTop, 240) : 0;
+    if (cy !== this._cabY) { this._cabY = cy; document.documentElement.style.setProperty('--ia-cab-y', cy + 'px'); }
     if (y !== this._topoY) { this._topoY = y; document.documentElement.style.setProperty('--ia-topo-y', y + 'px'); }
   };
   // o runtime chama componentDidUpdate(prevProps) sem prevState: o estado anterior fica guardado aqui
@@ -439,6 +449,7 @@ class Component extends DCLogic {
     window.visualViewport && window.visualViewport.removeEventListener('resize', this.onVV);
     window.removeEventListener('resize', this.onResize);
     document.documentElement.style.removeProperty('--ia-topo-y');
+    document.documentElement.style.removeProperty('--ia-cab-y');
     this._msgEl && this._msgEl.removeEventListener('scroll', this.syncTopo);
     this._histEl && this._histEl.removeEventListener('scroll', this.syncHist);
     this.ro && this.ro.disconnect();
@@ -523,25 +534,27 @@ class Component extends DCLogic {
       if (last < text.length) out.push({ text: text.slice(last), chip: false });
       return out.map(t => ({ text: t.text, bg: t.chip ? 'var(--new-bg)' : 'transparent', fg: t.chip ? 'var(--blue-h)' : 'inherit', pad: t.chip ? '1px 6px' : '0', weight: t.chip ? 500 : 400 }));
     };
-    const historyStyle = histDocked
-      ? { width: 272, flex: 'none', margin: '8px 8px calc(8px + var(--abas, 0px))', borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }
+    // painel fixo: fica montado e recolhe/abre animando a largura (o conteúdo mantém 272px e é cortado), com fade; recolhido some da leitura de tela
+    const ease = 'cubic-bezier(.32,.72,0,1)';
+    const historyStyle = histFixo
+      ? { width: histMin ? 0 : 272, flex: 'none', margin: histMin ? '8px 0 calc(8px + var(--abas, 0px)) 0' : '8px 8px calc(8px + var(--abas, 0px))', borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden', opacity: histMin ? 0 : 1, visibility: histMin ? 'hidden' : 'visible', transition: `width .36s ${ease}, margin .36s ${ease}, opacity ${histMin ? '.2s' : '.3s .06s'}, visibility 0s linear ${histMin ? '.36s' : '0s'}` }
       : { position: 'absolute', top: 0, left: 0, bottom: 'var(--abas, 0px)', width: 'min(320px, 88%)', zIndex: 25, background: 'var(--surface)', boxShadow: 'var(--elev-xl)', display: 'flex', flexDirection: 'column', minHeight: 0 };
     const hasPatient = msgs.some(m => m.role === 'user' && /@Antônio/.test(m.text));
     return {
       rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef, histRef: this.histRef, cabRef: this.cabRef,
       saudacao: saudacao(new Date().getHours(), this.state.saudK),
       // sem o topo no celular (menu fechado) e no computador com trilho
-      isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", iaNav: trilho && histDocked, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
+      isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", iaNav: trilho && histFixo, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      showHistory: histDocked || (!histFixo && histOpen), historyStyle, navVidro: histDocked ? 'true' : 'false', historyDocked: histDocked, historyFloating: !histFixo, historyToggle: !histDocked,
+      showHistory: histFixo || histOpen, historyStyle, navVidro: histFixo ? 'true' : 'false', historyDocked: histFixo, historyFloating: !histFixo, histFixoAttr: histFixo ? 'true' : 'false', historyToggle: !histDocked,
       histBtnLabel: histFixo ? 'Mostrar conversas' : 'Histórico',
       histBtnMask: 'url(' + kyonIcone(histFixo ? 'panel-left-open' : 'history') + ') center/18px 18px no-repeat',
       minHistory: () => { try { localStorage.setItem('kyon-ia-hist', 'min'); } catch (e) {} this.setState({ histMin: true }); },
       openHistory: () => { if (histFixo) { try { localStorage.removeItem('kyon-ia-hist'); } catch (e) {} this.setState({ histMin: false }); } else this.setState({ histOpen: true }); }, closeHistory: () => this.setState({ histOpen: false }),
       // tablet/iPad e apps: o topo flutua por cima (rola junto); com o painel de conversas fixo, só sobre a coluna da conversa
-      topoStyle: topoRola ? { position: 'absolute', top: 'calc(-1 * var(--ia-topo-y, 0px))', left: histDocked ? 288 : 0, right: 0, zIndex: 'var(--z-topbar,10)' } : { flex: 'none', zIndex: 'var(--z-topbar,10)' },
+      topoStyle: topoRola ? { position: 'absolute', top: 'calc(-1 * var(--ia-topo-y, 0px))', left: histDocked ? 288 : 0, right: 0, zIndex: 'var(--z-topbar,10)', transition: 'left .36s cubic-bezier(.32,.72,0,1)' } : { flex: 'none', zIndex: 'var(--z-topbar,10)' },
       topoRolaAttr: topoRola ? 'true' : 'false', msgPadT: topoRola ? '88px' : '16px', cabPos: isMobile ? 'relative' : 'sticky',
       ...(() => { const it = HISTORY.flatMap(g => g[1]).find(x => x[0] === chat); return { temTitulo: !!it && msgs.length > 0, tituloConversa: it ? it[1] : '' }; })(),
       sidePad: isMobile ? '16px' : '32px', bottomPad: isMobile ? '16px' : '24px',
