@@ -97,9 +97,10 @@ a:hover{color:var(--blue-h)}
         <aside data-ia-nav="{{ navVidro }}" data-ia-hist="{{ histFixoAttr }}" style="{{ historyStyle }}">
           <div style="flex:none;padding:var(--s5) var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s3)">
             <sc-if value="{{ iaNav }}" hint-placeholder-val="{{ true }}">
-              <div style="display:flex;align-items:center;gap:10px;height:24px;padding-left:8px;margin-bottom:var(--s2)">
+              <!-- "Rede Neural" no tamanho e estilo do "Kyon Med" do logo da barra lateral (mesma escala 20/221: letra de 16,8px de altura, a 6px do símbolo; primeira palavra em --ink, segunda em --blue) -->
+              <div style="display:flex;align-items:center;gap:5px;height:24px;padding-left:8px;margin-bottom:var(--s2)">
                 <img data-tema="claro" src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="width:28.416px;height:20px;flex:none"></img><img data-tema="escuro" src="marca/kyon-simbolo-branco.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="width:28.416px;height:20px;flex:none"></img>
-                <span style="font-family:Inter,system-ui,-apple-system,sans-serif;font-size:18px;font-weight:600;line-height:1;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Rede Neural</span>
+                <span style="font-family:Inter,system-ui,-apple-system,sans-serif;font-size:23px;font-weight:500;line-height:1;color:var(--ink);letter-spacing:-.01em;white-space:nowrap">Rede <span style="color:var(--blue)">Neural</span></span>
               </div>
             </sc-if>
             <div style="display:flex;gap:var(--s2)">
@@ -145,7 +146,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <section style="flex:1;min-width:0;display:flex;flex-direction:column;position:relative">
-        <div ref="{{ msgRef }}" style="flex:1;min-height:0;overflow-y:auto;padding:{{ msgPadT }} {{ sidePad }} calc({{ msgPadB }} + var(--abas, 0px))">
+        <div ref="{{ msgRef }}" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:{{ msgPadT }} {{ sidePad }} calc({{ msgPadB }} + var(--abas, 0px))">
           <!-- topo da conversa: a partir de 768px fica preso no alto (Kyon Algoritmo Clínico, paciente e o título da conversa), com um degradê
                embaixo quando a conversa já rolou (data-rolou); no celular rola junto com as mensagens -->
           <div ref="{{ cabRef }}" data-ia-cab="" style="position:{{ cabPos }};top:calc(-1 * ({{ msgPadT }} + var(--ia-topo-y, 0px)));z-index:3;margin:calc(-1 * {{ msgPadT }}) calc(-1 * {{ sidePad }}) 0;padding:{{ msgPadT }} {{ sidePad }} 16px;background:var(--ice)">
@@ -189,11 +190,12 @@ a:hover{color:var(--blue-h)}
                   <sc-if value="{{ m.showDoc }}" hint-placeholder-val="{{ false }}">
                     <!-- card dentro da conversa: só o fio, sem sombra projetada -->
                     <div data-pop="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--fio-card)">
-                      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s3)">
-                        <span style="display:inline-flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:500;color:var(--ink)">
-                          <span style="width:18px;height:18px;background:var(--muted);-webkit-mask:url(icones/file-text.svg) center/18px 18px no-repeat;mask:url(icones/file-text.svg) center/18px 18px no-repeat"></span>{{ m.doc.title }}
+                      <!-- o badge fica sempre no canto superior direito do card; no celular, se faltar espaço, o título quebra -->
+                      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
+                        <span style="display:inline-flex;align-items:center;gap:var(--s2);min-width:0;min-height:26px;font-size:15px;font-weight:500;color:var(--ink)">
+                          <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/file-text.svg) center/18px 18px no-repeat;mask:url(icones/file-text.svg) center/18px 18px no-repeat"></span>{{ m.doc.title }}
                         </span>
-                        <span data-badge="" style="display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ m.docBdgBg }};color:{{ m.docBdgFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ m.docBadge }}</span>
+                        <span data-badge="" style="flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ m.docBdgBg }};color:{{ m.docBdgFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ m.docBadge }}</span>
                       </div>
                       <div style="background:var(--ice);border-radius:var(--r-md);padding:var(--s1) var(--s4)">
                         <sc-for list="{{ m.doc.lines }}" as="ln">
@@ -275,7 +277,8 @@ a:hover{color:var(--blue-h)}
               </button>
             </form>
             <!-- sugestões abaixo da caixa: um toque põe o comando na caixa; numa linha, rolando de lado se não couber -->
-            <div style="display:flex;gap:{{ sugGap }};overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 {{ sugMargem }};padding:0 {{ sugRespiro }}">
+            <!-- contain: a faixa não alarga a coluna pela largura das sugestões; só ela rola de lado -->
+            <div style="display:flex;gap:{{ sugGap }};overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;contain:inline-size;min-width:0;touch-action:pan-x;margin:0 {{ sugMargem }};padding:0 {{ sugRespiro }}">
               <sc-for list="{{ sugestoes }}" as="sg" hint-placeholder-count="5">
                 <button type="button" data-ia-vidro="" data-ia-sug="" onClick="{{ sg.onClick }}" style="flex:{{ sugFlex }};height:40px;display:inline-flex;align-items:center;justify-content:center;gap:{{ sugIcGap }};padding:{{ sugPad }};border:0;border-radius:12px;color:color-mix(in oklab, var(--text) 66%, transparent);font-size:{{ sugFs }};font-weight:500;white-space:nowrap;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)"><span aria-hidden="true" style="width:17px;height:17px;flex:none;background:currentColor;-webkit-mask:{{ sg.mask }};mask:{{ sg.mask }}"></span>{{ sg.label }}</button>
               </sc-for>
@@ -560,8 +563,8 @@ class Component extends DCLogic {
       // sugestões: no celular a fileira vai até as bordas da tela e rola de lado
       sugMargem: isMobile ? '-16px' : '0', sugRespiro: isMobile ? '16px' : '0',
       // tablet/iPad e apps: as cinco numa linha só, da borda esquerda à direita da caixa (crescem juntas, sem cortar); com o painel de conversas aberto e a coluna estreita, rolam de lado
-      sugFlex: topoRola && w - (histDocked ? 288 : 0) - 64 >= 700 ? '1 1 auto' : 'none', sugGap: topoRola ? '6px' : 'var(--s2)', sugPad: topoRola ? '0 12px 0 10px' : '0 18px 0 14px', sugIcGap: topoRola ? '6px' : 'var(--s2)', sugFs: topoRola ? '14px' : '15px',
-      sugestoes: SUGESTOES.map(([label, cmd, icon]) => ({ label, mask: 'url(' + kyonIcone(icon) + ') center/17px 17px no-repeat', onClick: () => this.insert(cmd) })),
+      sugFlex: isMobile ? '0 0 40%' : topoRola && w - (histDocked ? 288 : 0) - 64 >= 700 ? '1 1 auto' : 'none', sugGap: topoRola ? '6px' : 'var(--s2)', sugPad: topoRola ? '0 12px 0 10px' : '0 18px 0 14px', sugIcGap: topoRola ? '6px' : 'var(--s2)', sugFs: topoRola ? '14px' : '15px',
+      sugestoes: SUGESTOES.map(([label, cmd, icon]) => ({ label: isMobile ? label.replace(' do prontuário', '') : label, mask: 'url(' + kyonIcone(icon) + ') center/17px 17px no-repeat', onClick: () => this.insert(cmd) })),
       newChat: () => this.openChat(0),
       history: HISTORY.map(([label, items]) => ({ label, items: items.map(([id, title, meta]) => {
         const on = id === chat;
