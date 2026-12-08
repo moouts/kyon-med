@@ -450,10 +450,10 @@ class Component extends DCLogic {
     }
     if (el) { const b = el.scrollHeight - el.scrollTop - el.clientHeight > 1 ? '1' : '0', c = el.scrollTop > 1 ? '1' : '0'; if (el.dataset.baixo !== b) el.dataset.baixo = b; if (el.dataset.cima !== c) el.dataset.cima = c; }
   };
-  // topo que rola junto (tablet/iPad e apps): sobe com a conversa até sair; com o menu aberto fica no alto
+  // topo que rola junto (tablet/iPad): sobe com a conversa até sair; com o menu aberto fica no alto
   syncTopo = () => {
     const el = this.msgRef.current, { w, menuOpen } = this.state;
-    const rola = w >= 768 && !!(window.kyonAbas && window.kyonAbas(w)) && !menuOpen;
+    const rola = w >= 768 && !!(window.kyonTablet && window.kyonTablet(w)) && !menuOpen;
     const y = rola && el ? Math.min(el.scrollTop, 72) : 0;
     const cab = this.cabRef.current; if (cab && el) { const v = el.scrollTop > 2 ? '1' : '0'; if (cab.dataset.rolou !== v) cab.dataset.rolou = v; }
     if (y !== this._topoY) { this._topoY = y; document.documentElement.style.setProperty('--ia-topo-y', y + 'px'); }
@@ -575,11 +575,14 @@ class Component extends DCLogic {
     // trilho (navegador do computador): o painel de conversas substitui a barra lateral e fica sempre ao lado;
     // tablet/iPad e apps do Mac e do Windows: o mesmo painel ao lado, junto com a barra de abas (só o celular fica com o histórico em gaveta)
     const trilho = !(window.kyonAbas ? window.kyonAbas(w) : w < 1024);
+    // apps do Mac e do Windows (barra de abas a partir de 1024px): os dois menus do tablet (barra de abas e painel de conversas),
+    // mas o layout do computador: sem o topo (volta com o menu aberto), cabeçalho preso e as medidas do computador
+    const app = !!(window.kyonApp && window.kyonApp(w)), desk = trilho || app;
     const histFixo = !isMobile;
     // no computador o painel fixo pode ser recolhido (fica guardado); o botão do topo da conversa abre de volta
     const histDocked = histFixo && !histMin;
-    // barra de abas com topo largo (tablet/iPad, apps do Mac e do Windows): o topo rola junto com a conversa
-    const topoRola = !isMobile && !trilho;
+    // barra de abas com topo largo (tablet/iPad): o topo rola junto com a conversa
+    const topoRola = !isMobile && !desk;
     const tail = draft.split(/\s/).pop();
     const q = popover === 'palette' ? (tail.startsWith('/') ? tail.slice(1).toLowerCase() : '') : '';
     const palette = CMDS.map(([label, items]) => ({ label, ic: 'url(' + kyonIcone(GRUPO_IC[label] || 'sparkles') + ') center/15px 15px no-repeat', items: items.filter(([c, d]) => !q || c.slice(1).startsWith(q) || d.toLowerCase().includes(q)).map(([cmd, desc]) => ({ cmd, desc, bg: 'transparent', onClick: () => this.insert(cmd) })) })).filter(g => g.items.length);
@@ -610,8 +613,8 @@ class Component extends DCLogic {
       rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef, histRef: this.histRef, cabRef: this.cabRef,
       // a partir de 768px a saudação quebra depois do nome ("Boa noite, Dra. Helena." / "Em qual caso…")
       ...(() => { const sd = saudacao(new Date().getHours(), this.state.saudK), m = sd.match(/^(.*?Dra?\. \S+?[.?!])\s(.*)$/); return { saudacao: sd, saud1: m ? m[1] : sd, saud2: m ? m[2] : '' }; })(),
-      // sem o topo no celular (menu fechado) e no computador com trilho
-      isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", iaNav: histFixo, voltarKyon: trilho, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
+      // sem o topo no celular e nos apps do Mac e do Windows (menu fechado) e no computador com trilho
+      isMobile, semTopo: ((isMobile || app) && !menuOpen) || trilho ? "true" : "false", iaNav: histFixo, voltarKyon: trilho, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),

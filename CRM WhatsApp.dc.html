@@ -392,7 +392,7 @@ class Component extends DCLogic {
     if (typing && typing.id === sel) msgs.push({ from: 'ai', text: typing.text, time: 'digitando', typing: true });
     const modeTxt = { active: ['IA ativa','var(--new-bg)','var(--blue-h)','Ativa'], paused: ['IA pausada','var(--warn-bg)','var(--warn)','Pausada'], human: ['Você assumiu','var(--ok-bg)','var(--ok-text)','Desligada'] }[mode];
     // tablet/iPad com barra de abas (768 a 1179px, uma coluna): o jeito do celular, sem cartão e com o bloco da lista em vidro, em medidas de tablet
-    const abas = window.kyonAbas ? window.kyonAbas(w) : w < 1024;
+    const abas = window.kyonTablet ? window.kyonTablet(w) : w < 1024;  // apps do Mac e do Windows: layout do computador
     const tab = w >= 768 && isMobile && abas, movel = w < 768 || tab;
     const base = { background: 'var(--surface)', minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden', borderRadius: movel ? 0 : 24 };
     const panelStyle = panelHidden

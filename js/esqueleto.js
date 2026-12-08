@@ -19,6 +19,8 @@
     var mm = function (m) { return !!(window.matchMedia && window.matchMedia(m).matches); };
     return W < 1024 || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')) || mm('(pointer: coarse)') || mm('(display-mode: standalone)') || mm('(display-mode: window-controls-overlay)');
   })();
+  // app do Mac e do Windows (barra de abas a partir de 1024px, com mouse): layout do computador (js/tema.js, kyonApp)
+  var app = window.kyonApp ? window.kyonApp(W) : (abas && W >= 1024 && !(navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')) && !(window.matchMedia && matchMedia('(pointer: coarse)').matches));
   var me = d.currentScript || d.querySelector('script[src*="esqueleto.js"]');
   // Casca declarada na tag: <script src="js/esqueleto.js" data-casca="sidebar topbar">. "sidebar" ficou da época do trilho e é ignorado.
   var cas = ' ' + ((me && me.getAttribute('data-casca')) || '') + ' ';
@@ -43,7 +45,7 @@
 
   // uma planta por tela, casca e largura: abrir a mesma tela no computador não apaga a do celular (sem isso, a outra largura caía
   // na genérica, com a cara do Dashboard, e parecia o esqueleto de outra tela)
-  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 22;
+  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 23;
   var planta = null;
   try { localStorage.removeItem('kyon-sk:' + tela); } catch (e) {}   // chave antiga, de uma planta só por tela
   try {
@@ -122,7 +124,7 @@
       '</span><span class="kyon-sk__iape">' + (abas ? '' : '<span class="kyon-sk__iarow">' + b('kyon-sk__ico') + b('kyon-sk__l', 'width:150px;height:11px') + '</span>') + '<span class="kyon-sk__iarow">' + b('kyon-sk__ico') + b('kyon-sk__l', 'width:40px;height:11px') + '</span></span></div>';
     var sug = '';
     [133, 170, 106, 124, 113].forEach(function (x) { sug += b('kyon-sk__iasug', 'width:' + x + 'px'); });
-    corpo = '<div class="kyon-sk__ia">' + iaNav + '<div class="kyon-sk__iacol">' + (abas && !mobile ? topo : '') +
+    corpo = '<div class="kyon-sk__ia">' + iaNav + '<div class="kyon-sk__iacol">' + (abas && !mobile && !app ? topo : '') +
       '<div class="kyon-sk__iain"><span class="kyon-sk__iacab">' + simb + '' + b('kyon-sk__l', 'width:' + (mobile ? 150 : 180) + 'px;height:14px') + b('kyon-sk__iabeta') + '</span>' +
       b('kyon-sk__l', 'width:' + (mobile ? 200 : 240) + 'px;height:12px;margin-top:22px') +
       '<span class="kyon-sk__iarow" style="margin-top:44px">' + b('kyon-sk__ico', 'width:18px;height:13px;border-radius:4px') + b('kyon-sk__l', 'width:130px;height:9px') + '</span>' +

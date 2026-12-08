@@ -58,6 +58,16 @@ window.kyonAbas = function (w) {
   var ipad = navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '');
   return w < 1024 || ipad || mm('(pointer: coarse)') || mm('(display-mode: standalone)') || mm('(display-mode: window-controls-overlay)');
 };
+// App do Mac e do Windows (de 1024px para cima, com mouse): barra de abas no lugar do trilho, mas o layout das telas é o do computador.
+// kyonTablet(w): barra de abas com layout de tablet (celular, tablet/iPad, tela de toque e janela do app abaixo de 1024px).
+window.kyonApp = function (w) {
+  if (w == null) w = window.innerWidth;
+  if (w < 1024 || !window.kyonAbas(w)) return false;
+  var mm = function (m) { return !!(window.matchMedia && window.matchMedia(m).matches); };
+  var ipad = navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '');
+  return !ipad && !mm('(pointer: coarse)');
+};
+window.kyonTablet = function (w) { return window.kyonAbas(w) && !window.kyonApp(w); };
 // Ícones: contorno é o padrão em toda a interface (icones/).
 // O preenchido (icones/preenchido/) é sinal de estado: ponteiro sobre o item, item ativo ou selecionado.
 // Só existe troca onde há hover ou seleção de verdade (barra lateral, abas, pílulas de filtro, ações de linha,

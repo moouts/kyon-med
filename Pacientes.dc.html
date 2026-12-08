@@ -305,9 +305,9 @@ class Component extends DCLogic {
   renderVals() {
     const { w, menuOpen, query, filter, sel, open } = this.state;
     const isMobile = w < 768;
-    // tablet/iPad e apps (barra de abas): a busca vai até a borda direita do Novo paciente e os filtros ficam numa linha só,
+    // tablet/iPad (barra de abas; os apps do Mac e do Windows ficam com o layout do computador): a busca vai até a borda direita do Novo paciente e os filtros ficam numa linha só,
     // em carrossel sem fim como no celular quando não cabem inteiros (conteúdo abaixo de 920px)
-    const abasLargo = !isMobile && !!(window.kyonAbas && window.kyonAbas(w)), conteudoW = Math.min(w, 1600) - 64;
+    const abasLargo = !isMobile && !!(window.kyonTablet && window.kyonTablet(w)), conteudoW = Math.min(w, 1600) - 64;
     const buscaCheia = abasLargo && conteudoW < 1180, filtrosCarro = isMobile || (abasLargo && conteudoW < 920);
     const docked = w >= 1320;
     // nome sem acento e sem maiúsculas; CPF/telefone só por dígitos (a partir de 3), telefone sem o DDI +55
