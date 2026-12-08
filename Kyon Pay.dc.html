@@ -67,8 +67,9 @@ a:hover{color:var(--blue-h)}
 
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
 
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
-        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+      <!-- a partir de 768px os botões ficam sempre à direita; quando o título não cabe na mesma linha, sobem para o alto (canto superior direito) e o subtítulo quebra -->
+      <div style="display:flex;flex-wrap:{{ cabWrap }};align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2);flex:{{ titFlex }};min-width:0">
           <!-- celular: o logo Kyon Pay fica no topo (Topbar marca="pay": o símbolo vira o logo) e o título é Financeiro; a partir de 768px o título é o próprio logo, 36px de altura (794 × 258, proporção exata).
                No escuro, o mesmo kyon-pay-curta.png: o símbolo com a cor original (recortado até o vão, 44,08%) e o "Pay" em branco (o arquivo como máscara, do vão para a direita); pedido do usuário -->
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
@@ -78,7 +79,7 @@ a:hover{color:var(--blue-h)}
           <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Recebimentos da clínica por Pix, <span style="white-space:nowrap">cartão e boleto.</span></p>
         </div>
         <!-- celular: os dois botões numa linha, meio a meio, como na home -->
-        <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;gap:var(--s3)">
+        <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;gap:var(--s3);align-self:{{ actAlign }}">
           <button style="display:inline-flex;align-items:center;gap:var(--s2);flex:{{ actFlexA }};min-width:0;justify-content:center;height:52px;padding:{{ actPadA }};border-radius:var(--r-pill);border:0;font-size:{{ actFs }};font-weight:500;cursor:pointer;white-space:nowrap;background:var(--surface);color:var(--ink);transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)" style-active="transform:scale(.98)">
             <span style="width:18px;height:18px;flex:none;margin-left:-5px;background:currentColor;-webkit-mask:url(icones/download.svg) center/18px 18px no-repeat;mask:url(icones/download.svg) center/18px 18px no-repeat"></span>{{ txtExtrato }}
           </button>
@@ -88,7 +89,7 @@ a:hover{color:var(--blue-h)}
         </div>
       </div>
 
-      <div data-count="" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--s5)">
+      <div data-count="" data-grade3="" style="display:grid;gap:var(--s5)">
         <div data-rv="0" style="container-type:inline-size;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);position:relative;top:{{ rotTopSaldo }}"><span style="font-size:13px;color:var(--muted)">Saldo disponível</span><a href="Kyon Pay Saque.dc.html" style="display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:500;color:var(--blue)" style-hover="color:var(--blue-h)">Sacar<span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-right.svg) center/16px 16px no-repeat;mask:url(icones/arrow-right.svg) center/16px 16px no-repeat"></span></a></div>
           <span style="font-size:min(44px, calc(100cqw / 6.5));line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k1 }}</span>
@@ -265,7 +266,9 @@ class Component extends DCLogic {
       taxasMt: isMobile ? '-12px' : '0px',
       logoPagina: !isMobile, tituloTexto: isMobile,
       txtAberto: isMobile ? '14 em aberto' : '14 cobranças em aberto',
-      actBox: isMobile ? '1 1 100%' : '0 1 auto',
+      actBox: isMobile ? '1 1 100%' : '0 0 auto',
+      cabWrap: isMobile ? 'wrap' : 'nowrap', titFlex: isMobile ? '0 1 auto' : '1 1 auto',
+      actAlign: !isMobile && Math.min(w - (window.kyonAbas && !window.kyonAbas(w) ? 72 : 0), 1600) - 64 < 806 ? 'flex-start' : 'auto',
       actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap', actFlex: isMobile && w >= 350 ? '1 1 0' : '0 0 auto', actFlexA: isMobile && w >= 350 ? '.8 1 0' : '0 0 auto',
       actPadA: isMobile ? '0 var(--s3) 0 15px' : '0 var(--s6) 0 29px', actPadB: isMobile ? '0 var(--s3)' : '0 26px',
       actFs: isMobile ? '15px' : '16px',

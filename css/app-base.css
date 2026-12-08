@@ -471,4 +471,6 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 /* grade de 4 cards (KPIs): 4 numa linha quando cabem (180px cada); se não, 2 em cima e 2 embaixo, nunca 3 + 1. --g4 é o gap da grade.
    A coluna mínima é ¼ da largura quando ¼ ≥ 180px; abaixo disso vira ½ (a conta com * 1000 escolhe um dos dois). No celular fica como era. */
 [data-grade4]{--g4:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(calc((100% - 3 * var(--g4)) / 4),min(calc((100% - var(--g4)) / 2),calc((180px - (100% - 3 * var(--g4)) / 4) * 1000)))),1fr))!important}
+/* Grade de 3 cards (Kyon Pay, saldos): os 3 numa linha quando cabem 280px cada, senão um embaixo do outro, nunca 2 + 1 */
+[data-grade3]{--g3:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(calc((100% - 2 * var(--g3)) / 3),calc((280px - (100% - 2 * var(--g3)) / 3) * 1000))),1fr))}
 @media (max-width:767px){[data-grade4]{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important}}

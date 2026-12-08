@@ -72,13 +72,13 @@ a:hover{color:var(--blue-h)}
       </sc-if>
       <div ref="{{ lockRef }}" aria-hidden="{{ locked }}" style="opacity:{{ lockOp }};pointer-events:{{ lockPe }};filter:{{ lockFilter }}">
         <sc-if value="{{ isKeys }}" hint-placeholder-val="{{ true }}">
-          <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" on-banner="{{ openDocs }}" tabs="{{ tabs }}" primary="{{ keyPrimary }}" on-primary="{{ genKey }}" columns="{{ keyCols }}" rows="{{ keyRows }}" empty="{{ keyEmpty }}" hint-size="100%,520px"></dc-import>
+          <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" on-banner="{{ openDocs }}" tabs="{{ tabs }}" primary="{{ keyPrimary }}" on-primary="{{ genKey }}" columns="{{ keyCols }}" rows="{{ keyRows }}" empty="{{ keyEmpty }}" hint-size="100%,520px"></dc-import>
         </sc-if>
         <sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;flex-direction:column;gap:var(--s6)">
             <div data-cab="8" style="display:flex;flex-direction:column;gap:var(--s2);max-width:760px">
               <h1 style="margin:0;font-size:clamp(24px,2.4vw,32px);line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">API e Integrações</h1>
-              <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação.</p>
+              <p style="margin:0;font-size:clamp(15px,1.2vw,17px);color:var(--muted);text-wrap:pretty">Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação.</p>
             </div>
             <div role="tablist" style="display:flex;gap:var(--s1);border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none">
               <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="6"><button role="tab" aria-selected="{{ tb.on }}" onClick="{{ tb.onClick }}" style="flex:none;height:48px;padding:0 var(--s4);border:0;background:transparent;cursor:pointer;font-size:16px;font-weight:500;color:{{ tb.color }};box-shadow:{{ tb.line }};transition:color var(--t-micro)">{{ tb.label }}</button></sc-for>
@@ -136,10 +136,10 @@ a:hover{color:var(--blue-h)}
           </div>
         </sc-if>
         <sc-if value="{{ isLogs }}" hint-placeholder-val="{{ false }}">
-          <dc-import name="Molde Lista" illus="busca" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" tabs="{{ tabs }}" pills="{{ logPills }}" pills-top="{{ true }}" filters="{{ logFilters }}" columns="{{ logCols }}" rows="{{ logRows }}" pagination="Mostrando 1 a 8 de 2.418 chamadas · 25 por página" dense="{{ true }}" hint-size="100%,760px"></dc-import>
+          <dc-import name="Molde Lista" illus="busca" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" tabs="{{ tabs }}" pills="{{ logPills }}" pills-top="{{ true }}" filters="{{ logFilters }}" columns="{{ logCols }}" rows="{{ logRows }}" pagination="Mostrando 1 a 8 de 2.418 chamadas · 25 por página" dense="{{ true }}" hint-size="100%,760px"></dc-import>
         </sc-if>
         <sc-if value="{{ isHooks }}" hint-placeholder-val="{{ false }}">
-          <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" on-banner="{{ openDocs }}" tabs="{{ tabs }}" primary="Novo webhook" columns="{{ hookCols }}" rows="{{ hookRows }}" empty="{{ hookEmpty }}" hint-size="100%,520px"></dc-import>
+          <dc-import name="Molde Lista" illus="arquivos" title="API e Integrações" sub="Conecte a Kyon aos sistemas da clínica pela API REST: chaves de acesso, webhooks e documentação." state="{{ estado }}" banner="{{ docs }}" on-banner="{{ openDocs }}" tabs="{{ tabs }}" primary="Novo webhook" columns="{{ hookCols }}" rows="{{ hookRows }}" empty="{{ hookEmpty }}" hint-size="100%,520px"></dc-import>
           <sc-if value="{{ showHistory }}" hint-placeholder-val="{{ true }}">
             <section style="margin-top:var(--s5);background:var(--surface);border-radius:var(--r-card);padding:var(--s6) var(--s6) 0;display:flex;flex-direction:column;gap:var(--s3);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2)"><h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Últimas entregas · laboratorio.vitta.com.br</h2><span style="font-size:14px;color:var(--muted)">{{ delCount }}</span></div>

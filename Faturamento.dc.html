@@ -67,15 +67,16 @@ a:hover{color:var(--blue-h)}
 
     <main style="width:100%;max-width:1600px;margin:0 auto;padding:{{ mainPad }};display:flex;flex-direction:column;gap:var(--s8)">
 
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)">
-        <div style="display:flex;flex-direction:column;gap:var(--s2)">
+      <!-- a partir de 768px competência e Novo lote ficam sempre à direita; quando o título não cabe na mesma linha, sobem para o alto (canto superior direito) e o subtítulo quebra -->
+      <div style="display:flex;flex-wrap:{{ cabWrap }};align-items:flex-end;justify-content:space-between;gap:var(--s5)">
+        <div style="display:flex;flex-direction:column;gap:var(--s2);flex:{{ titFlex }};min-width:0">
           <h1 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em">
             <span style="display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .12em;margin:0 -.02em -.12em"><span data-tx="0" style="display:inline-block">Faturamento</span></span>
           </h1>
           <p data-tfa="" style="margin:0;font-size:17px;color:var(--muted)">Lotes TISS, glosas e repasse por médico.</p>
         </div>
         <!-- celular: competência e Novo lote numa linha só, como os botões da home -->
-        <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;align-items:center;gap:var(--s3)">
+        <div data-tfa=".45" style="display:flex;flex-wrap:{{ actWrap }};flex:{{ actBox }};min-width:0;align-items:center;gap:var(--s3);align-self:{{ actAlign }}">
           <span style="position:relative;display:block;flex:{{ selFlex }};min-width:0">
             <select onChange="{{ onComp }}" value="{{ comp }}" style="width:{{ selW }};height:52px;padding:{{ selPad }};font-size:{{ actFs }} !important;background:var(--surface);border:0;border-radius:var(--r-pill);font-size:16px;font-weight:500;color:var(--ink);outline:0;appearance:none;-webkit-appearance:none;cursor:pointer;transition:background var(--t-micro),color var(--t-micro)" style-hover="background:var(--ice-2);color:color-mix(in oklab, var(--ink) 55%, var(--muted))">
               <option value="nov">{{ compNov }}</option>
@@ -368,7 +369,9 @@ class Component extends DCLogic {
       isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
-      actBox: isMobile ? '1 1 100%' : '0 1 auto', actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap',
+      actBox: isMobile ? '1 1 100%' : '0 0 auto', actWrap: isMobile && w >= 350 ? 'nowrap' : 'wrap',
+      cabWrap: isMobile ? 'wrap' : 'nowrap', titFlex: isMobile ? '0 1 auto' : '1 1 auto',
+      actAlign: !isMobile && Math.min(w - (window.kyonAbas && !window.kyonAbas(w) ? 72 : 0), 1600) - 64 < 801 ? 'flex-start' : 'auto',
       selFlex: isMobile ? '1 1 0' : '0 0 auto', selW: isMobile ? '100%' : 'auto', selPad: isMobile ? '0 40px 0 var(--s4)' : '0 44px 0 var(--s5)', chevR: isMobile ? '16px' : '18px',
       compNov: isMobile ? 'Novembro' : 'Competência novembro 2026', compOut: isMobile ? 'Outubro' : 'Competência outubro 2026',
       actPadB: isMobile ? '0 26px' : '0 26px', // celular: Novo lote um pouco mais largo (a competência cede o espaço) actFs: isMobile ? '15px' : '16px',
