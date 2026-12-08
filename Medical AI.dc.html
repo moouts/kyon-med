@@ -632,7 +632,7 @@ class Component extends DCLogic {
       // sugestões: no celular a fileira vai até as bordas da tela e rola de lado
       sugMargem: isMobile ? '-16px' : '0', sugRespiro: isMobile ? '16px' : '0',
       // tablet/iPad e apps: as cinco numa linha só, da borda esquerda à direita da caixa (crescem juntas, sem cortar); com o painel de conversas aberto e a coluna estreita, rolam de lado
-      sugFlex: isMobile ? '0 0 40%' : topoRola && w - (histDocked ? 288 : 0) - 64 >= 700 ? '1 1 auto' : 'none', sugGap: topoRola ? '6px' : 'var(--s2)', sugPad: topoRola ? '0 12px 0 10px' : '0 18px 0 14px', sugIcGap: topoRola ? '6px' : 'var(--s2)', sugFs: topoRola ? '14px' : '15px',
+      sugFlex: isMobile ? '0 0 auto' : topoRola && w - (histDocked ? 288 : 0) - 64 >= 700 ? '1 1 auto' : 'none', sugGap: topoRola ? '6px' : 'var(--s2)', sugPad: topoRola ? '0 12px 0 10px' : isMobile ? '0 16px 0 13px' : '0 18px 0 14px', sugIcGap: topoRola ? '6px' : 'var(--s2)', sugFs: topoRola ? '14px' : '15px',
       sugestoes: SUGESTOES.map(([label, cmd, icon]) => ({ label: isMobile ? label.replace(' do prontuário', '') : label, mask: 'url(' + kyonIcone(icon) + ') center/17px 17px no-repeat', onClick: () => this.insert(cmd) })),
       newChat: () => this.openChat(0),
       // histórico: Fixadas no alto (se houver), depois os grupos por data; arquivadas e apagadas saem da lista
