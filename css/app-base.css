@@ -450,7 +450,10 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 [data-balao="dir"]::after{right:-7px;transform:scaleX(-1)}
 
 /* Sala de Telemedicina: vidro por cima do vídeo do paciente (prontuário, barra de controles, selos); claro no claro, escuro no escuro */
-[data-tele-vidro]{background:var(--vidro-solido);box-shadow:var(--vidro-fio),var(--vidro-sombra)}
+/* fio do vidro meio pixel mais fino que o dos cards (1px → .5px), pedido do usuário; a cor segue o --vidro-fio de cada tema */
+:root{--tele-fio:inset 0 0 0 .5px rgba(255,255,255,.65)}
+:root[data-theme="dark"]{--tele-fio:inset 0 0 0 .5px rgba(255,255,255,.08)}
+[data-tele-vidro]{background:var(--vidro-solido);box-shadow:var(--tele-fio),var(--vidro-sombra)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   [data-tele-vidro]{background:var(--vidro-video-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
 }
