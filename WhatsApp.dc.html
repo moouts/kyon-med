@@ -145,8 +145,8 @@ a:hover{color:var(--blue-h)}
   </div>
 
   <sc-if value="{{ flowOpen }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeFlow }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:{{ flowPlace }};padding:{{ flowPad }}">
-      <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-label="Conectar número" style="width:100%;max-width:{{ flowMax }};max-height:{{ flowMaxH }};overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:{{ flowRadius }};padding:24px 24px {{ flowPadB }};display:flex;flex-direction:column;gap:var(--s6)">
+    <div data-vidro-veu="" onClick="{{ closeFlow }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:{{ flowPlace }};padding:{{ flowPad }}">
+      <div onClick="{{ stop }}" role="dialog" data-vidro-modal="" aria-modal="true" aria-label="Conectar número" style="width:100%;max-width:{{ flowMax }};max-height:{{ flowMaxH }};overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:{{ flowRadius }};padding:24px 24px {{ flowPadB }};display:flex;flex-direction:column;gap:var(--s6)">
         <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><span style="width:36px;height:5px;margin:-12px auto 0;border-radius:var(--r-pill);background:var(--hair)"></span></sc-if>
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s4)">
           <div style="display:flex;flex-direction:column;gap:var(--s1)">
@@ -219,8 +219,8 @@ a:hover{color:var(--blue-h)}
   </sc-if>
 
   <sc-if value="{{ exclModal }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeExcl }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4)"></div>
-    <div data-pop="" role="dialog" aria-modal="true" aria-labelledby="excl-t" style="position:fixed;z-index:61;left:{{ mL }};top:{{ mT }};right:{{ mR }};bottom:{{ mB }};transform:{{ mX }};width:{{ mW }};max-height:calc(100svh - 32px);overflow-y:auto;background:var(--surface);border-radius:{{ mRad }};box-shadow:var(--elev-xl);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
+    <div data-vidro-veu="" onClick="{{ closeExcl }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4)"></div>
+    <div data-pop="" role="dialog" data-vidro-modal="" aria-modal="true" aria-labelledby="excl-t" style="position:fixed;z-index:61;left:{{ mL }};top:{{ mT }};right:{{ mR }};bottom:{{ mB }};transform:{{ mX }};width:{{ mW }};max-height:calc(100svh - 32px);overflow-y:auto;background:var(--surface);border-radius:{{ mRad }};box-shadow:var(--elev-xl);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)">
       <div style="display:flex;flex-direction:column;gap:2px"><span id="excl-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Adicionar à lista de exclusão</span><span style="font-size:14px;color:var(--muted);text-wrap:pretty">O agente nunca responde este número. A equipe continua vendo a conversa no CRM.</span></div>
       <div style="display:grid;grid-template-columns:88px 96px minmax(0,1fr);gap:var(--s2)">
         <label style="display:flex;flex-direction:column;gap:var(--s1)"><span style="font-size:13px;color:var(--muted)">País</span><input value="+55" style="height:48px;padding:0 var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:16px;color:var(--ink);outline:0"></input></label>

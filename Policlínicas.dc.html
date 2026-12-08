@@ -70,8 +70,8 @@ a:hover{color:var(--blue-h)}
   </div>
 
   <sc-if value="{{ flow }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeFlow }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:{{ place }};padding:{{ fpad }}">
-      <div ref="{{ dlgRef }}" onClick="{{ stop }}" role="dialog" aria-modal="true" aria-labelledby="nc-titulo" style="width:100%;max-width:{{ fmax }};max-height:{{ fmaxh }};overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:{{ fradius }};display:flex;flex-direction:column">
+    <div data-vidro-veu="" onClick="{{ closeFlow }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:{{ place }};padding:{{ fpad }}">
+      <div ref="{{ dlgRef }}" onClick="{{ stop }}" role="dialog" data-vidro-modal="" aria-modal="true" aria-labelledby="nc-titulo" style="width:100%;max-width:{{ fmax }};max-height:{{ fmaxh }};overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:{{ fradius }};display:flex;flex-direction:column">
         <div style="padding:var(--s6) var(--s6) 0;display:flex;flex-direction:column;gap:var(--s4)">
           <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><span style="width:36px;height:5px;margin:-12px auto 0;border-radius:var(--r-pill);background:var(--hair)"></span></sc-if>
           <div style="display:flex;justify-content:space-between;gap:var(--s3)">
@@ -116,7 +116,7 @@ a:hover{color:var(--blue-h)}
             </div>
           </sc-if>
         </div>
-        <div style="position:sticky;bottom:0;display:flex;justify-content:space-between;gap:var(--s3);padding:14px 24px {{ footPadB }};border-top:1px solid var(--line);background:var(--surface)">
+        <div data-vidro-rodape="" style="position:sticky;bottom:0;display:flex;justify-content:space-between;gap:var(--s3);padding:14px 24px {{ footPadB }};border-top:1px solid var(--line);background:var(--surface)">
           <button onClick="{{ back }}" style="height:48px;padding:0 var(--s6);border:0;border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer;visibility:{{ backVis }}">Voltar</button>
           <sc-if value="{{ showNext }}" hint-placeholder-val="{{ true }}"><button onClick="{{ next }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--blue-h)">{{ nextLabel }}</button></sc-if>
         </div>

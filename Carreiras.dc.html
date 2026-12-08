@@ -74,8 +74,8 @@ a:hover{color:var(--blue-h)}
   </div>
 
   <sc-if value="{{ editor }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeEditor }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:flex;justify-content:flex-end">
-      <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-labelledby="vaga-t" data-editor="" style="width:min(560px,100%);height:100%;background:var(--surface);display:flex;flex-direction:column">
+    <div data-vidro-veu="" onClick="{{ closeEditor }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:flex;justify-content:flex-end">
+      <div onClick="{{ stop }}" role="dialog" data-vidro-modal="" aria-modal="true" aria-labelledby="vaga-t" data-editor="" style="width:min(560px,100%);height:100%;background:var(--surface);display:flex;flex-direction:column">
         <div style="flex:none;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--s3) 0 var(--s6);border-bottom:1px solid var(--line)">
           <span id="vaga-t" style="font-size:17px;font-weight:600;color:var(--ink)">{{ editorTitle }}</span>
           <button onClick="{{ closeEditor }}" aria-label="Fechar" style="width:44px;height:44px;border:0;border-radius:var(--r-pill);background:var(--ice);display:grid;place-items:center;cursor:pointer"><span style="width:18px;height:18px;background:var(--ink);-webkit-mask:url(icones/x.svg) center/18px 18px no-repeat;mask:url(icones/x.svg) center/18px 18px no-repeat"></span></button>

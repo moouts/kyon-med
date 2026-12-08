@@ -131,8 +131,8 @@ a:hover{color:var(--blue-h)}
   </div>
 
   <sc-if value="{{ invite }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeInvite }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:{{ place }};padding:{{ fpad }}">
-      <div onClick="{{ stop }}" role="dialog" aria-modal="true" aria-labelledby="convite-titulo" style="width:100%;max-width:{{ fmax }};background:var(--surface);border-radius:{{ fradius }};padding:24px 24px {{ footPadB }};display:flex;flex-direction:column;gap:var(--s4)">
+    <div data-vidro-veu="" onClick="{{ closeInvite }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:{{ place }};padding:{{ fpad }}">
+      <div onClick="{{ stop }}" role="dialog" data-vidro-modal="" aria-modal="true" aria-labelledby="convite-titulo" style="width:100%;max-width:{{ fmax }};background:var(--surface);border-radius:{{ fradius }};padding:24px 24px {{ footPadB }};display:flex;flex-direction:column;gap:var(--s4)">
         <span id="convite-titulo" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Convidar pessoa</span>
         <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">E-mail</span><input ref="{{ emailRef }}" type="email" inputmode="email" autocomplete="email" placeholder="nome@empresa.com.br" value="{{ email }}" onChange="{{ onEmail }}" onKeyDown="{{ onEmailKey }}" aria-invalid="{{ emailBad }}" aria-describedby="convite-erro" style="height:48px;padding:0 var(--s4);border:1px solid {{ emailBorder }};border-radius:var(--r-md);font-size:16px;outline:0" style-focus="border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,100,255,.12)"></input><span id="convite-erro" role="alert" style="font-size:13px;color:var(--danger-text)">{{ emailErr }}</span></label>
         <label style="display:flex;flex-direction:column;gap:var(--s2)"><span style="font-size:14px;font-weight:500;color:var(--muted)">Nível em todas as clínicas</span>

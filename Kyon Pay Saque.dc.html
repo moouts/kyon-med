@@ -184,8 +184,8 @@ a:hover{color:var(--blue-h)}
 
   <!-- confirmação -->
   <sc-if value="{{ confirma }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ fecharConfirma }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
-      <div data-dlg="" onClick="{{ parar }}" role="alertdialog" aria-modal="true" aria-labelledby="sq-conf-t" aria-describedby="sq-conf-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+    <div data-vidro-veu="" onClick="{{ fecharConfirma }}" style="position:fixed;inset:0;z-index:60;background:rgba(17,19,21,.4);display:grid;place-items:center;padding:var(--s4)">
+      <div data-dlg="" onClick="{{ parar }}" role="alertdialog" data-vidro-modal="" aria-modal="true" aria-labelledby="sq-conf-t" aria-describedby="sq-conf-d" style="width:100%;max-width:480px;background:var(--surface);border-radius:var(--r-card);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
         <span id="sq-conf-t" style="font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Confirmar saque de {{ valorFmt }}</span>
         <span id="sq-conf-d" style="font-size:15px;color:var(--text);text-wrap:pretty">{{ confTexto }}</span>
         <div style="display:flex;justify-content:flex-end;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s2)">
