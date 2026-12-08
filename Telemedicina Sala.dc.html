@@ -51,7 +51,7 @@ a:hover{color:var(--blue-h)}
 <link rel="stylesheet" href="css/app-responsive.css"></link>
 </helmet>
 <!-- sem o topo (data-sem-topo; volta só com o menu aberto) e sem a faixa branca atrás da barra lateral (data-sem-faixa): o vídeo vai até o alto -->
-<div ref="{{ rootRef }}" data-sem-faixa="" style="height:calc(100svh - var(--abas, 0px));display:flex;background:var(--ice);overflow:hidden">
+<div ref="{{ rootRef }}" data-sem-faixa="" data-tele-sala="" style="height:calc(100svh - var(--abas, 0px));display:flex;background:var(--ice);overflow:hidden">
   <sc-if value="{{ showSidebar }}" hint-placeholder-val="{{ true }}">
     <div style="height:100svh;position:sticky;top:0;flex:none;width:72px;z-index:var(--z-sidebar,30)">
       <dc-import name="Sidebar" active="telemedicina" collapsed="{{ collapsed }}" style="height:100%" hint-size="72px,100%"></dc-import>
@@ -76,9 +76,9 @@ a:hover{color:var(--blue-h)}
             <video ref="{{ videoRef }}" src="midia/tele-paciente.mp4" preload="auto" aria-label="Câmera da paciente" style="width:100%;height:100%;object-fit:cover;display:block"></video>
           </div>
 
-          <div style="position:absolute;top:{{ ovTop }};left:{{ ovLeft }};right:{{ ovRight }};display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
+          <div style="position:absolute;top:{{ ovTop }};left:{{ ovLeft }};right:{{ ovRight }};transition:right .46s cubic-bezier(.32,.72,0,1);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--s2);pointer-events:none">
             <!-- foto de perfil da paciente em bolinha de 26px na linha do nome, antes dele (sem fotos no protótipo: iniciais na tinta fixa do nome, a mesma da Sala de Espera) -->
-            <div data-tele-vidro="" style="display:flex;align-items:center;padding:var(--s3) var(--s4) var(--s3) var(--s3);border-radius:var(--r-fr);pointer-events:auto">
+            <div data-tele-vidro="selo" style="display:flex;align-items:center;padding:var(--s3) var(--s4) var(--s3) var(--s3);border-radius:var(--r-fr);pointer-events:auto">
               <span style="display:flex;flex-direction:column;line-height:1.35;min-width:0">
                 <span style="display:flex;align-items:center;gap:var(--s2);font-size:15px;font-weight:500;color:var(--ink)"><span aria-hidden="true" style="width:26px;height:26px;flex:none;border-radius:var(--r-pill);background:var(--tinta-rosa-bg);color:var(--tinta-rosa-fg);display:grid;place-items:center;font-size:11px;font-weight:600;line-height:1">BN</span>Beatriz Nogueira</span>
                 <span style="display:flex;align-items:center;gap:6px;margin-top:2px;font-size:13px;color:var(--vidro-video-muted);white-space:nowrap">Teleconsulta<span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r-sm);background:var(--tinta-roxo-bg);color:var(--tinta-roxo-fg);font-size:13px;font-weight:600;line-height:1">Dra. Camila Rocha</span></span>
@@ -88,18 +88,16 @@ a:hover{color:var(--blue-h)}
               <sc-if value="{{ sharing }}" hint-placeholder-val="{{ false }}">
                 <span style="display:inline-flex;align-items:center;height:36px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);font-size:13px;font-weight:500">Compartilhando sua tela</span>
               </sc-if>
-              <!-- tempo e conexão somem com o prontuário aberto -->
-              <sc-if value="{{ conexao }}" hint-placeholder-val="{{ true }}">
-              <span data-tele-vidro="selo" style="display:inline-flex;align-items:center;gap:var(--s3);height:36px;padding:0 var(--s4);border-radius:var(--r-pill);font-size:13px;color:var(--vidro-video-muted)">
+              <!-- tempo e conexão somem (fade) com o prontuário aberto -->
+              <span data-tele-vidro="selo" style="opacity:{{ conOp }};visibility:{{ conVis }};transition:opacity .24s,visibility .24s;display:inline-flex;align-items:center;gap:var(--s3);height:36px;padding:0 var(--s4);border-radius:var(--r-pill);font-size:13px;color:var(--vidro-video-muted)">
                 <span data-pisca="" style="width:8px;height:8px;border-radius:var(--r-pill);background:var(--danger)"></span>
                 <span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ elapsed }}</span>
                 <span>Conexão boa</span>
               </span>
-              </sc-if>
             </div>
           </div>
 
-          <div style="position:absolute;right:{{ ovRight }};bottom:{{ selfBottom }};width:{{ selfW }};aspect-ratio:16/10;border-radius:var(--r-fr);overflow:hidden;background:var(--night);box-shadow:0 0 0 1.5px var(--surface)">
+          <div style="position:absolute;right:{{ ovRight }};bottom:{{ selfBottom }};width:{{ selfW }};transition:right .46s cubic-bezier(.32,.72,0,1),bottom .46s cubic-bezier(.32,.72,0,1);aspect-ratio:16/10;border-radius:var(--r-fr);overflow:hidden;background:var(--night);box-shadow:0 0 0 1.5px var(--surface)">
             <sc-if value="{{ camOn }}" hint-placeholder-val="{{ true }}">
               <image-slot id="tele-voce" shape="rect" placeholder="Sua câmera"></image-slot>
             </sc-if>
@@ -109,9 +107,9 @@ a:hover{color:var(--blue-h)}
             <span data-tele-vidro="" style="position:absolute;left:8px;bottom:8px;height:24px;padding:0 var(--s3);border-radius:var(--r-pill);color:var(--ink);font-size:13px;font-weight:500;line-height:24px;pointer-events:none">Você</span>
           </div>
 
-          <div onClick="{{ stopProp }}" data-tele-vidro="barra" style="position:absolute;left:{{ ctrlLeft }};bottom:{{ ctrlBottom }};transform:{{ ctrlT }};opacity:{{ ctrlOp }};pointer-events:{{ ctrlPe }};transition:opacity .2s,transform .2s var(--e-soft);display:flex;align-items:center;gap:var(--s2);padding:var(--s2);border-radius:var(--r-pill);max-width:calc(100% - 24px)">
+          <div onClick="{{ stopProp }}" data-tele-vidro="barra" style="position:absolute;left:{{ ctrlLeft }};bottom:{{ ctrlBottom }};transform:{{ ctrlT }};opacity:{{ ctrlOp }};pointer-events:{{ ctrlPe }};transition:opacity .2s,transform .2s var(--e-soft),left .46s cubic-bezier(.32,.72,0,1);display:flex;align-items:center;gap:var(--s2);padding:var(--s2);border-radius:var(--r-pill);max-width:calc(100% - 24px)">
             <sc-for list="{{ controls }}" as="c" hint-placeholder-count="4">
-              <button onClick="{{ c.onClick }}" aria-label="{{ c.label }}" title="{{ c.label }}" style="width:{{ ctlSize }};height:{{ ctlSize }};flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro);--hov:{{ c.hover }}" style-hover="background:var(--hov)" style-active="transform:scale(.98)">
+              <button onClick="{{ c.onClick }}" aria-label="{{ c.label }}" title="{{ c.label }}" style="width:{{ ctlSize }};height:{{ ctlSize }};flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:{{ c.bg }};color:{{ c.fg }};cursor:pointer;transition:background var(--t-micro),color var(--t-micro),transform var(--t-micro);--hov:{{ c.hover }};--hovfg:{{ c.hoverFg }}" style-hover="background:var(--hov);color:var(--hovfg)" style-active="transform:scale(.98)">
                 <span style="width:20px;height:20px;background:currentColor;-webkit-mask:{{ c.mask }};mask:{{ c.mask }}"></span>
               </button>
             </sc-for>
@@ -137,7 +135,7 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <sc-if value="{{ showPanel }}" hint-placeholder-val="{{ true }}">
-        <aside data-rv=".08" data-tele-vidro="" style="{{ panelStyle }}">
+        <aside data-tele-vidro="" data-pront="{{ prontAnim }}" data-pront-lado="{{ prontLado }}" style="{{ panelStyle }}">
           <div style="flex:none;display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);padding:var(--s5) var(--s4) var(--s4) var(--s6);border-bottom:1px solid var(--vidro-video-fio)">
             <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Prontuário</h2>
@@ -279,7 +277,16 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this.onResize);
     this.ro && this.ro.disconnect();
     this.motion && this.motion.destroy();
-    clearInterval(this.clock); clearInterval(this.digita); clearTimeout(this.saveT);
+    clearInterval(this.clock); clearInterval(this.digita); clearTimeout(this.saveT); clearTimeout(this.prontT);
+  }
+  // abre e fecha o prontuário com animação: ao fechar ele fica montado até a saída terminar
+  alternaPront() {
+    const aberto = this.state.panel ?? (this.state.w >= 1180);
+    clearTimeout(this.prontT);
+    if (!aberto) { this.setState({ panel: true, prontSai: false }); return; }
+    const reduz = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.setState({ panel: false, prontSai: !reduz });
+    if (!reduz) this.prontT = setTimeout(() => this.setState({ prontSai: false }), 260);
   }
   renderVals() {
     const { w, menuOpen, secs, mic, cam, share, ended, notes, saved, idle, recOn, recPausa, recSecs, trI, trN } = this.state;
@@ -290,26 +297,32 @@ class Component extends DCLogic {
     const touch = (isMobile || landscape) && !dock;
     const panel = this.state.panel ?? dock;
     const showPanel = panel;
-    const floating = showPanel && !dock;
+    // fechando, o prontuário fica montado enquanto a animação de saída roda (prontSai)
+    const vis = panel || !!this.state.prontSai;
+    const floating = vis && !dock;
     // computador: o vídeo ocupa a tela toda e o prontuário flutua por cima, em vidro (encerrada, volta para a coluna ao lado)
     const dockOver = dock && showPanel && !ended;
-    const base = { borderRadius: 24, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' };
+    const dockVis = dock && vis && !ended;
+    const base = { borderRadius: 20, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' };
     const panelStyle = floating && touch
       // telefone deitado: prontuário em folha de 60% da altura, dentro das áreas seguras
-      ? { ...base, position: 'absolute', left: 'max(16px, env(safe-area-inset-left))', right: 'max(16px, env(safe-area-inset-right))', bottom: 0, height: '60%', borderRadius: '24px 24px 0 0', zIndex: 25 }
+      ? { ...base, position: 'absolute', left: 'max(16px, env(safe-area-inset-left))', right: 'max(16px, env(safe-area-inset-right))', bottom: 0, height: '60%', borderRadius: '20px 20px 0 0', zIndex: 25 }
       : floating
-      ? { ...base, position: 'absolute', top: isMobile ? 0 : 20, right: isMobile ? 0 : 20, bottom: isMobile ? 0 : 20, width: isMobile ? '100%' : 'min(400px, calc(100% - 40px))', borderRadius: isMobile ? 0 : 24, zIndex: 25 }
-      : dockOver
+      ? { ...base, position: 'absolute', top: isMobile ? 0 : 20, right: isMobile ? 0 : 20, bottom: isMobile ? 0 : 20, width: isMobile ? '100%' : 'min(400px, calc(100% - 40px))', borderRadius: isMobile ? 0 : 20, zIndex: 25 }
+      : dockVis
       // a 8px das bordas da tela, como a barra lateral
       ? { ...base, position: 'absolute', top: 8, right: 8, bottom: 8, width: 380, zIndex: 25 }
       : base;
+    // no hover o ícone clareia um pouco (color-mix com --muted)
+    const HOV_FG = 'color-mix(in oklab, var(--ink), var(--muted) 50%)';
     const ctl = (label, icon, on, onClick, offIcon, danger) => ({
       label, mask: I(on ? icon : offIcon || icon), onClick,
       bg: danger && !on ? 'var(--danger-bg)' : on && !danger ? 'var(--vidro-video-ativo-bg)' : 'var(--vidro-video-btn)',
       fg: danger && !on ? 'var(--danger-text)' : on && !danger ? 'var(--vidro-video-ativo-fg)' : 'var(--ink)',
-      hover: danger && !on ? 'var(--danger-bg)' : on && !danger ? 'var(--vidro-video-ativo-bg)' : 'var(--vidro-video-btn-h)'
+      hover: danger && !on ? 'var(--danger-bg)' : on && !danger ? 'var(--vidro-video-ativo-bg)' : 'var(--vidro-video-btn-h)',
+      hoverFg: danger && !on ? 'var(--danger-text)' : on && !danger ? 'var(--vidro-video-ativo-fg)' : HOV_FG
     });
-    const plain = (c) => ({ ...c, bg: 'var(--vidro-video-btn)', fg: 'var(--ink)', hover: 'var(--vidro-video-btn-h)' });
+    const plain = (c) => ({ ...c, bg: 'var(--vidro-video-btn-barra)', fg: 'var(--ink)', hover: 'var(--vidro-video-btn-h)', hoverFg: HOV_FG });
     const trilhoS = !(window.kyonAbas ? window.kyonAbas(w) : w < 1024);
     // controles centrados no vão entre o trilho e o que fica à direita (com o trilho, o vídeo "Você" desce para a mesma linha deles)
     const selfWpx = isMobile ? 120 : 260;
@@ -341,15 +354,16 @@ class Component extends DCLogic {
         plain(ctl(mic ? 'Desligar microfone' : 'Ligar microfone', 'mic', mic, () => this.setState(s => ({ mic: !s.mic })), 'mic-off', true)),
         plain(ctl(cam ? 'Desligar câmera' : 'Ligar câmera', 'video', cam, () => this.setState(s => ({ cam: !s.cam })), 'video-off', true)),
         ctl(share ? 'Parar compartilhamento' : 'Compartilhar tela', 'screen-share', share, () => this.setState(s => ({ share: !s.share }))),
-        ctl(showPanel ? 'Recolher prontuário' : 'Abrir prontuário', 'clipboard-list', showPanel, () => this.setState({ panel: !showPanel }))
+        ctl(showPanel ? 'Recolher prontuário' : 'Abrir prontuário', 'clipboard-list', showPanel, () => this.alternaPront())
       ].map((c, i) => i < 2 && !(i === 0 ? mic : cam) ? { ...c, bg: 'var(--danger-bg)', fg: 'var(--danger-text)', hover: 'var(--danger-bg)' } : c),
       endCall: () => this.setState({ ended: true }),
       resume: () => this.setState({ ended: false }),
-      showPanel, panelStyle, conexao: !showPanel,
+      showPanel: vis, panelStyle, conOp: showPanel ? '0' : '1', conVis: showPanel ? 'hidden' : 'visible',
+      prontAnim: panel ? 'entra' : 'sai', prontLado: floating && touch ? 'baixo' : 'dir',
       wake: () => { if (this.state.idle) this.setState({ idle: false }); this.armIdle(); },
       stopProp: e => { e.stopPropagation(); this.armIdle(); },
       ctrlOp: touch && idle && !(floating) ? 0 : 1, ctrlT: touch && idle && !floating ? 'translate(-50%,12px)' : 'translate(-50%,0)', ctrlPe: touch && idle && !floating ? 'none' : 'auto',
-      togglePanel: () => this.setState({ panel: !showPanel }),
+      togglePanel: () => this.alternaPront(),
       meds: MEDS.map(([name, how]) => ({ name, how })),
       ...(() => {
         const vivo = recOn && !recPausa, fala = FALAS[trI], ant = FALAS[(trI + FALAS.length - 1) % FALAS.length];

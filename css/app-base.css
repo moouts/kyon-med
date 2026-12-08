@@ -461,10 +461,14 @@ html:has([data-sem-faixa]) [data-sb-faixa]{display:none}
   /* barra de controles da chamada um pouco mais transparente que os outros vidros do vídeo, pedido do usuário */
   [data-tele-vidro="barra"]{background:var(--vidro-video-bg-barra)}
 }
-/* fio da barra de controles e do selo de tempo e conexão um pouco menos visível que o dos outros vidros do vídeo */
-:root{--vidro-video-bg-barra:rgba(255,255,255,.48);--tele-fio-leve:inset 0 0 0 .5px rgba(255,255,255,.42)}
-:root[data-theme="dark"]{--vidro-video-bg-barra:rgba(18,24,41,.46);--tele-fio-leve:inset 0 0 0 .5px rgba(255,255,255,.05)}
-[data-tele-vidro="barra"],[data-tele-vidro="selo"]{box-shadow:var(--tele-fio-leve),var(--vidro-sombra)}
+/* barra de controles, card da paciente e selo de tempo e conexão sem o fio branco, pedido do usuário (só a sombra do vidro) */
+/* botões da barra de controles um pouco mais claros que os do prontuário (--vidro-video-btn) */
+:root{--vidro-video-bg-barra:rgba(255,255,255,.48);--vidro-video-btn-barra:rgba(22,34,74,.045)}
+:root[data-theme="dark"]{--vidro-video-bg-barra:rgba(18,24,41,.46);--vidro-video-btn-barra:rgba(255,255,255,.07)}
+[data-tele-vidro="barra"],[data-tele-vidro="selo"]{box-shadow:var(--vidro-sombra)}
+/* Sala de Telemedicina: a barra lateral fica sobre o vídeo, então ganha o vidro da barra de controles (--vidro-video-bg-barra) e ícones em --vidro-video-muted clareado 14% (contraste sem pesar), nos dois temas; no claro o fio branco fica mais discreto */
+html:has([data-tele-sala]) [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-bg-barra:var(--vidro-video-bg-barra);--vidro-bg-barra-aberta:var(--vidro-video-bg-barra);--muted:color-mix(in oklab, var(--vidro-video-muted), var(--surface) 14%)}
+html:not([data-theme="dark"]):has([data-tele-sala]) [data-kyon-shell="sidebar"] [data-sb-vidro]{--vidro-fio:inset 0 0 0 .5px rgba(255,255,255,.4)}
 /* onda do registro de áudio: as barras ao vivo sobem e descem; prefers-reduced-motion desliga */
 @keyframes kyon-onda{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
 [data-onda]>span{transform-origin:center}
@@ -543,3 +547,18 @@ html:has([data-sem-faixa]) [data-sb-faixa]{display:none}
    o [data-txt-longo] dá lugar ao [data-txt-curto] (Kyon Pay, cards de saldo) */
 [data-txt-curto]{display:none}
 @container (max-width:319px){[data-txt-longo]{display:none}[data-txt-curto]{display:inline}}
+
+/* Sala de Telemedicina, prontuário: entra deslizando da direita com mola (no telefone deitado, de baixo) e o conteúdo chega em cascata; sai mais rápido pelo mesmo lado. Animação no próprio vidro (nunca opacidade num ancestral, que cortaria o desfoque) */
+@keyframes kyon-pront-entra{from{opacity:0;transform:translateX(32px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kyon-pront-sai{from{opacity:1;transform:none}to{opacity:0;transform:translateX(32px) scale(.97)}}
+@keyframes kyon-pront-entra-y{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes kyon-pront-sai-y{from{opacity:1;transform:none}to{opacity:0;transform:translateY(40px)}}
+@keyframes kyon-pront-item{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+[data-pront="entra"]{animation:kyon-pront-entra .46s cubic-bezier(.32,.72,0,1) both;transform-origin:right center}
+[data-pront="sai"]{animation:kyon-pront-sai .26s cubic-bezier(.4,0,.9,.6) both;transform-origin:right center;pointer-events:none}
+[data-pront="entra"][data-pront-lado="baixo"]{animation-name:kyon-pront-entra-y}
+[data-pront="sai"][data-pront-lado="baixo"]{animation-name:kyon-pront-sai-y}
+[data-pront="entra"] > *{animation:kyon-pront-item .42s cubic-bezier(.32,.72,0,1) .05s both}
+[data-pront="entra"] > :nth-child(2){animation-delay:.1s}
+[data-pront="entra"] > :nth-child(3){animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){[data-pront],[data-pront] > *{animation:none!important}}
