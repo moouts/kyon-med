@@ -121,8 +121,8 @@ a:hover{color:var(--blue-h)}
           <div ref="{{ histRef }}" data-hist-lista="" style="flex:1;min-height:0;overflow-y:auto;padding:0 var(--s3) var(--s4);display:flex;flex-direction:column;gap:var(--s4)">
             <sc-for list="{{ history }}" as="hg" hint-placeholder-count="3">
               <div style="display:flex;flex-direction:column;gap:2px">
-                <!-- grupo do histórico: só o texto, em azul (sem faixa branca nem fio, que ficavam chapados no vidro) -->
-                <span style="font-size:13px;font-weight:600;color:var(--blue);padding:var(--s1) var(--s3) var(--s2)">{{ hg.label }}</span>
+                <!-- grupo do histórico: só o texto, em cinza (sem faixa branca nem fio, que ficavam chapados no vidro) -->
+                <span style="font-size:13px;font-weight:600;color:var(--muted);padding:var(--s1) var(--s3) var(--s2)">{{ hg.label }}</span>
                 <sc-for list="{{ hg.items }}" as="hi" hint-placeholder-count="3">
                   <button data-hist="{{ hi.on }}" onClick="{{ hi.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ hi.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s">
                     <span style="font-size:15px;color:{{ hi.fg }};font-weight:{{ hi.weight }};max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hi.title }}</span>
@@ -136,7 +136,7 @@ a:hover{color:var(--blue-h)}
             <div style="flex:none;padding:var(--s2) var(--s3) var(--s4);display:flex;flex-direction:column;gap:2px">
               <!-- Voltar para a Kyon Med só no computador: com a barra de abas (tablet, iPad, apps) a volta é pela própria barra -->
               <sc-if value="{{ voltarKyon }}" hint-placeholder-val="{{ true }}">
-              <a href="Dashboard Clínica.dc.html" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border-radius:var(--r-md);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap;transition:background .16s" style-hover="background:var(--ice);color:var(--ink)"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/20px 20px no-repeat;mask:url(icones/arrow-left.svg) center/20px 20px no-repeat"></span>Voltar para a Kyon Med</a>
+              <a href="Dashboard Clínica.dc.html" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border-radius:var(--r-md);color:var(--blue);font-size:15px;font-weight:500;white-space:nowrap;transition:background .16s" style-hover="background:var(--ice);color:var(--blue-h)"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/20px 20px no-repeat;mask:url(icones/arrow-left.svg) center/20px 20px no-repeat"></span>Voltar para a Kyon Med</a>
               </sc-if>
               <button type="button" aria-label="Sair" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 14px;border:0;border-radius:var(--r-md);background:transparent;color:var(--muted);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .16s" style-hover="background:var(--ice)"><span aria-hidden="true" style="width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url(icones/log-out.svg) center/20px 20px no-repeat;mask:url(icones/log-out.svg) center/20px 20px no-repeat"></span>Sair</button>
             </div>
@@ -149,20 +149,23 @@ a:hover{color:var(--blue-h)}
           <!-- topo da conversa: a partir de 768px fica preso no alto (Kyon Algoritmo Clínico, paciente e o título da conversa), com um degradê
                embaixo quando a conversa já rolou (data-rolou); no celular rola junto com as mensagens -->
           <div ref="{{ cabRef }}" data-ia-cab="" style="position:{{ cabPos }};top:calc(-1 * ({{ msgPadT }} + var(--ia-topo-y, 0px)));z-index:3;margin:calc(-1 * {{ msgPadT }}) calc(-1 * {{ sidePad }}) 0;padding:{{ msgPadT }} {{ sidePad }} 16px;background:var(--ice)">
-          <div style="max-width:980px;margin:0 auto;display:flex;align-items:center;gap:var(--s3);min-height:44px">
+          <div style="max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s3);row-gap:6px;min-height:44px">
             <sc-if value="{{ historyToggle }}" hint-placeholder-val="{{ false }}">
               <button onClick="{{ openHistory }}" aria-label="{{ histBtnLabel }}" title="{{ histBtnLabel }}" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">
                 <span style="width:18px;height:18px;background:currentColor;-webkit-mask:{{ histBtnMask }};mask:{{ histBtnMask }}"></span>
               </button>
             </sc-if>
-            <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="24" height="17" style="display:block;width:24px;height:17px;flex:none;margin-right:-8px"></img>
-            <h1 data-tfa="0" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Kyon Algoritmo Clínico</h1>
-            <span data-tfa=".1" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
-            <span style="flex:1"></span>
+            <!-- com conversa aberta: o título dela à esquerda e Kyon Algoritmo Clínico (símbolo, nome e BETA) à direita, na mesma linha; no celular o título desce para a linha de baixo -->
+            <sc-if value="{{ temTitulo }}" hint-placeholder-val="{{ true }}">
+              <p style="{{ tituloCab }}min-width:0;margin:0;font-size:16px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tituloConversa }}</p>
+            </sc-if>
+            <span style="display:flex;align-items:center;gap:var(--s3);flex:none;min-width:0">
+              <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="24" height="17" style="display:block;width:24px;height:17px;flex:none;margin-right:-8px"></img>
+              <h1 data-tfa="0" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Kyon Algoritmo Clínico</h1>
+              <span data-tfa=".1" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
+            </span>
+            <sc-if value="{{ semTitulo }}" hint-placeholder-val="{{ false }}"><span style="flex:1"></span></sc-if>
           </div>
-          <sc-if value="{{ temTitulo }}" hint-placeholder-val="{{ true }}">
-            <p style="max-width:980px;margin:6px auto 0;font-size:16px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tituloConversa }}</p>
-          </sc-if>
           </div>
           <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s5)">
             <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
@@ -547,7 +550,7 @@ class Component extends DCLogic {
       // tablet/iPad e apps: o topo flutua por cima (rola junto); com o painel de conversas fixo, só sobre a coluna da conversa
       topoStyle: topoRola ? { position: 'absolute', top: 'calc(-1 * var(--ia-topo-y, 0px))', left: histDocked ? 288 : 0, right: 0, zIndex: 'var(--z-topbar,10)', transition: 'left .36s cubic-bezier(.32,.72,0,1)' } : { flex: 'none', zIndex: 'var(--z-topbar,10)' },
       topoRolaAttr: topoRola ? 'true' : 'false', msgPadT: topoRola ? '88px' : '16px', cabPos: isMobile ? 'relative' : 'sticky',
-      ...(() => { const it = HISTORY.flatMap(g => g[1]).find(x => x[0] === chat); return { temTitulo: !!it && msgs.length > 0, tituloConversa: it ? it[1] : '' }; })(),
+      ...(() => { const it = HISTORY.flatMap(g => g[1]).find(x => x[0] === chat); return { temTitulo: !!it && msgs.length > 0, semTitulo: !(it && msgs.length > 0), tituloCab: isMobile || w - (histDocked ? 288 : 0) < 860 ? 'order:3;flex:1 0 100%;' : 'flex:1 1 0;', tituloConversa: it ? it[1] : '' }; })(),
       sidePad: isMobile ? '16px' : '32px', bottomPad: isMobile ? '16px' : '24px',
       // a conversa rola por baixo da caixa e das sugestões (vidro por cima): folga para a última mensagem sair de baixo delas
       msgPadB: isMobile ? '140px' : '148px',
