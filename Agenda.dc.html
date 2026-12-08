@@ -509,7 +509,8 @@ class Component extends DCLogic {
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       cabBox: (isMobile ? 'display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--s3);row-gap:var(--s2)' : 'display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s5)') + `;margin-bottom:${isMobile ? '0' : 'var(--s2)'}`,
       cabTit: isMobile ? 'display:contents' : 'display:flex;flex-direction:column;gap:var(--s2)',
-      cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;justify-content:space-between;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;white-space:nowrap;' : '', btnPad: isMobile ? 'var(--s2) 18px' : 'var(--s2) 26px',
+      cabSub: isMobile ? 'grid-column:1 / -1;position:relative;top:6px;justify-content:space-between;' : '', cabBtn: isMobile ? 'grid-row:1;grid-column:2;white-space:nowrap;' : 'position:relative;top:-6px;',  // a partir de 768px o Novo agendamento sobe 6px, só ele (o layout não se mexe)
+       btnPad: isMobile ? 'var(--s2) 18px' : 'var(--s2) 26px',
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       // horário furado vai num badge ao lado, sem o ponto separador, tudo numa linha

@@ -90,7 +90,7 @@ a:hover{color:var(--blue-h)}
       </div>
 
       <div data-rv="" style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)">
-        <label style="flex:1 1 260px;min-width:min(100%,240px);max-width:520px;height:48px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--surface);border-radius:var(--r-md);border:1px solid transparent;cursor:text">
+        <label style="{{ buscaSt }}height:48px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);background:var(--surface);border-radius:var(--r-md);border:1px solid transparent;cursor:text">
           <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/search.svg) center/18px 18px no-repeat;mask:url(icones/search.svg) center/18px 18px no-repeat"></span>
           <input value="{{ query }}" onChange="{{ onQuery }}" placeholder="Nome, CPF ou telefone" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:16px;color:var(--text)"></input>
         </label>
@@ -257,7 +257,7 @@ class Component extends DCLogic {
     const p = this.periodo(el);
     if (!p) return;
     el.__pronto = true;
-    el.scrollLeft = p - 20;   // a cópia do meio começa alinhada ao conteúdo (20px da borda)
+    el.scrollLeft = p - (this.state.w < 768 ? 20 : 32);   // a cópia do meio começa alinhada ao conteúdo (20px da borda no celular, 32px no tablet)
   }
   loopCarrossel(el) {
     const p = this.periodo(el);
@@ -302,6 +302,10 @@ class Component extends DCLogic {
   renderVals() {
     const { w, menuOpen, query, filter, sel, open } = this.state;
     const isMobile = w < 768;
+    // tablet/iPad e apps (barra de abas): a busca vai até a borda direita do Novo paciente e os filtros ficam numa linha só,
+    // em carrossel sem fim como no celular quando não cabem inteiros (conteúdo abaixo de 920px)
+    const abasLargo = !isMobile && !!(window.kyonAbas && window.kyonAbas(w)), conteudoW = Math.min(w, 1600) - 64;
+    const buscaCheia = abasLargo && conteudoW < 1180, filtrosCarro = isMobile || (abasLargo && conteudoW < 920);
     const docked = w >= 1320;
     // nome sem acento e sem maiúsculas; CPF/telefone só por dígitos (a partir de 3), telefone sem o DDI +55
     const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -330,9 +334,9 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       query, onQuery: e => this.setState({ query: e.target.value }),
-      fCar: isMobile ? '1' : '0',
-      fRow: isMobile ? 'flex:0 0 calc(100% + 40px);min-width:0;display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : 'flex:0 1 auto;display:flex;flex-wrap:wrap;gap:var(--s2)',
-      filters: (isMobile ? [0, 1, 2] : [1]).flatMap(c => FILTERS.map(f => [c, ...f])).map(([c, k, label, icon]) => ({ label, on: String(k === filter), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1', mask: 'url(' + kyonIcone(icon) + ') center/' + (isMobile ? '21px 21px' : '18px 18px') + ' no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
+      fCar: filtrosCarro ? '1' : '0', buscaSt: buscaCheia ? 'flex:1 1 100%;min-width:0;' : 'flex:1 1 260px;min-width:min(100%,240px);max-width:520px;',
+      fRow: isMobile ? 'flex:0 0 calc(100% + 40px);min-width:0;display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px' : filtrosCarro ? 'flex:0 0 calc(100% + 64px);min-width:0;display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -32px' : 'flex:0 1 auto;display:flex;flex-wrap:wrap;gap:var(--s2)',
+      filters: (filtrosCarro ? [0, 1, 2] : [1]).flatMap(c => FILTERS.map(f => [c, ...f])).map(([c, k, label, icon]) => ({ label, on: String(k === filter), dup: c === 1 ? 'false' : 'true', tab: c === 1 ? '0' : '-1', mask: 'url(' + kyonIcone(icon) + ') center/' + (isMobile ? '21px 21px' : '18px 18px') + ' no-repeat', bg: k === filter ? 'var(--new-bg)' : 'var(--surface)', fg: k === filter ? 'var(--blue-h)' : 'var(--text)', hover: k === filter ? 'var(--new-bg)' : 'var(--ice-2)', onClick: () => this.setState({ filter: k }) })),
       layoutCols: docked ? 'minmax(0,1fr) 380px' : 'minmax(0,1fr)',
       // borda de 24px, cinco colunas no tamanho do conteúdo, folgas iguais de 1fr (no mínimo 16px) entre elas, borda de 24px
       cols: 'var(--s6) minmax(0,max-content) minmax(var(--s4),1fr) max-content minmax(var(--s4),1fr) minmax(0,max-content) minmax(var(--s4),1fr) max-content minmax(var(--s4),1fr) minmax(0,max-content) var(--s6)',

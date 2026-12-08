@@ -447,7 +447,8 @@ class Component extends DCLogic {
         const big = movel;
         return { label, count: n, hasCount: n != null, pad: n != null ? (big ? '0 14px 0 9px' : '0 12px 0 7px') : (big ? '0 14px' : '0 12px'),
           cntBg: hi ? 'var(--rh,#DC2626)' : on ? 'var(--blue)' : 'var(--surface)', cntFg: hi || on ? 'var(--on-accent,#FFFFFF)' : 'var(--ink)',
-          bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on || hi ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on || hi ? 'var(--blue-h)' : 'var(--muted)', ring: hi && !on ? 'inset 0 0 0 1px var(--blue)' : 'none', onClick: () => this.setState({ queue: k }) };
+          bg: on ? 'var(--new-bg)' : 'var(--ice)', fg: on || hi ? 'var(--blue-h)' : 'var(--text)', hover: on ? 'var(--new-bg)' : 'var(--ice-2)', countFg: on || hi ? 'var(--blue-h)' : 'var(--muted)', ring: 'none',  // Quer marcar sem contorno: o destaque fica no círculo vermelho e no texto azul
+          onClick: () => this.setState({ queue: k }) };
       }),
       convs: list.map(c => {
         const on = c.id === sel;
