@@ -46,13 +46,13 @@
 
 // Navegação do app: barra de abas (menu shell) no celular, no tablet/iPad (até 1023px ou tela de toque) e no app instalado
 // do Mac e do Windows (PWA, display-mode standalone); no navegador do computador, de 1024px para cima, o trilho lateral.
-// ?shell=abas ou ?shell=trilho força um dos dois nesta aba (para conferir o app sem instalar), só a partir de 768px.
+// ?shell=abas ou ?shell=trilho força um dos dois nesta aba (para conferir o app sem instalar), só a partir de 1024px.
 window.kyonAbas = function (w) {
   if (w == null) w = window.innerWidth;
   var f = null;
   try { var q = new URLSearchParams(location.search).get('shell'); if (q === 'abas' || q === 'trilho') sessionStorage.setItem('kyon-shell', q); f = sessionStorage.getItem('kyon-shell'); } catch (e) {}
-  // no celular (abaixo de 768px) a barra de abas vale sempre: o trilho forçado não chega lá
-  if (w < 768) return true;
+  // no celular e no tablet (abaixo de 1024px) a barra de abas vale sempre: o trilho forçado não chega lá
+  if (w < 1024) return true;
   if (f) return f === 'abas';
   var mm = function (m) { return !!(window.matchMedia && window.matchMedia(m).matches); };
   var ipad = navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '');

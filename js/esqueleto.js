@@ -14,7 +14,7 @@
   // mesma regra de js/tema.js (kyonAbas), que pode ainda não ter carregado: barra de abas no celular, tablet/iPad e app instalado; trilho no navegador do computador
   var abas = (function () {
     if (window.kyonAbas) return window.kyonAbas(W);
-    if (W < 768) return true;
+    if (W < 1024) return true;
     try { var q = new URLSearchParams(location.search).get('shell'); if (q === 'abas' || q === 'trilho') return q === 'abas'; var f = sessionStorage.getItem('kyon-shell'); if (f) return f === 'abas'; } catch (e) {}
     var mm = function (m) { return !!(window.matchMedia && window.matchMedia(m).matches); };
     return W < 1024 || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || '')) || mm('(pointer: coarse)') || mm('(display-mode: standalone)') || mm('(display-mode: window-controls-overlay)');
