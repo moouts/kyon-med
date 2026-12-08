@@ -458,7 +458,11 @@ html:has([data-sem-faixa]) [data-sb-faixa]{display:none}
 [data-tele-vidro]{background:var(--vidro-solido);box-shadow:var(--tele-fio),var(--vidro-sombra)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   [data-tele-vidro]{background:var(--vidro-video-bg);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+  /* barra de controles da chamada um pouco mais transparente que os outros vidros do vídeo, pedido do usuário */
+  [data-tele-vidro="barra"]{background:var(--vidro-video-bg-barra)}
 }
+:root{--vidro-video-bg-barra:rgba(255,255,255,.48)}
+:root[data-theme="dark"]{--vidro-video-bg-barra:rgba(18,24,41,.46)}
 /* onda do registro de áudio: as barras ao vivo sobem e descem; prefers-reduced-motion desliga */
 @keyframes kyon-onda{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
 [data-onda]>span{transform-origin:center}
