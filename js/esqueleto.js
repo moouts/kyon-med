@@ -39,7 +39,7 @@
 
   // uma planta por tela, casca e largura: abrir a mesma tela no computador não apaga a do celular (sem isso, a outra largura caía
   // na genérica, com a cara do Dashboard, e parecia o esqueleto de outra tela)
-  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 20;
+  var CHAVE = 'kyon-sk:' + tela + '|' + (abas ? 'abas' : 'trilho') + '|' + W, VERSAO = 21;
   var planta = null;
   try { localStorage.removeItem('kyon-sk:' + tela); } catch (e) {}   // chave antiga, de uma planta só por tela
   try {
@@ -84,8 +84,9 @@
   } else {
     // app (barra de abas) com topo largo: o símbolo abre o topo, antes da busca, como no Topbar
     topo = '<div class="kyon-sk__top' + (abas || semTrilho ? '' : ' kyon-sk__top--trilho') + '">' + (abas && querTop ? '<img src="' + LOGO + '" alt="" width="34" height="24" style="margin-right:4px">' : '') + b('kyon-sk__busca') + '<span class="kyon-sk__dir">' + b('kyon-sk__sino') + '<i class="kyon-sk__fio"></i>' +
-      (W >= 1000 ? b('kyon-sk__pilula') : b('kyon-sk__pilula', 'width:78px')) + '<span class="kyon-sk__conta">' + b('kyon-sk__avatar') +
-      (W >= 1180 ? '<span class="kyon-sk__nome">' + b('kyon-sk__l', 'width:81px;height:10px') + b('kyon-sk__l', 'width:186px;height:9px') + '</span>' : '') + b('kyon-sk__seta') + '</span></span></div>';
+      (W >= 1000 ? b('kyon-sk__pilula') : b('kyon-sk__pilula', 'width:171px')) + '<span class="kyon-sk__conta">' + b('kyon-sk__avatar') +
+      // tablet/iPad e apps: o topo mostra o nome curto da clínica e o nome de quem está logado (sem o CRM), como no Topbar
+      (W >= 1180 ? '<span class="kyon-sk__nome">' + b('kyon-sk__l', 'width:81px;height:10px') + b('kyon-sk__l', 'width:186px;height:9px') + '</span>' : '<span class="kyon-sk__nome">' + b('kyon-sk__l', 'width:81px;height:10px') + b('kyon-sk__l', 'width:70px;height:9px') + '</span>') + b('kyon-sk__seta') + '</span></span></div>';
   }
   // linhas de lista com larguras variadas, para não parecer carimbo
   var linhas = function (k, larg) {

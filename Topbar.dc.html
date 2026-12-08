@@ -67,7 +67,7 @@ a:hover{color:var(--blue-h)}
     </div>
   </sc-if>
   <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-    <div style="height:100%;display:grid;grid-template-columns:{{ wideCols }};align-items:center;gap:var(--s4);padding:0 var(--s6) 0 {{ widePadL }}">
+    <div ref="{{ headRef }}" style="height:100%;display:grid;grid-template-columns:{{ wideCols }};align-items:center;gap:var(--s4);padding:0 var(--s6) 0 {{ widePadL }}">
       <sc-if value="{{ wideLogo }}" hint-placeholder-val="{{ false }}">
         <a href="Dashboard Clínica.dc.html" aria-label="Kyon Med, ir para o início" data-logo-troca="{{ logoAberto }}" style="position:relative;display:block;flex:none;width:34.1px;height:24px;margin-right:var(--s1)"><img data-logo-simb="" src="marca/kyon-simbolo-azul.png?v=20261121c" alt="Kyon Med" width="34" height="24" loading="eager" fetchpriority="high" style="position:absolute;top:0;left:0;display:block;width:34.1px;height:24px;max-width:none"></img><span data-logo-caixa="" aria-hidden="true"><span data-logo-mov=""><img data-logo-nome="claro" src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="" aria-hidden="true" width="165" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:164.74px;height:28.018px;max-width:none"></img><img data-logo-nome="escuro" src="marca/kyon-med-fundo-escuro.png?v=20261121c" alt="" aria-hidden="true" width="165" height="28" loading="eager" style="position:absolute;top:0;left:0;display:block;width:164.74px;height:28.018px;max-width:none"></img></span></span></a>
       </sc-if>
@@ -89,7 +89,7 @@ a:hover{color:var(--blue-h)}
         <span style="width:1px;height:28px;background:var(--line);flex:none"></span>
         <button data-tour="clinica-seletor" title="{{ clinic }}" style="height:44px;flex:none;min-width:0;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4) 0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--ice);cursor:pointer;font:inherit;color:var(--ink);--cl-tx:var(--text);--cl-ic:var(--muted);transition:background var(--t-micro)" style-hover="background:var(--ice-2);--cl-tx:color-mix(in oklab, var(--text) 55%, var(--muted));--cl-ic:color-mix(in oklab, var(--muted) 65%, var(--ice-2))">
           <span style="width:18px;height:18px;flex:none;background:var(--cl-ic,var(--muted));transition:background var(--t-micro);-webkit-mask:url(icones/building-2.svg) center/18px 18px no-repeat;mask:url(icones/building-2.svg) center/18px 18px no-repeat"></span>
-          <sc-if value="{{ clinicLabel }}" hint-placeholder-val="{{ true }}"><span style="font-size:14.5px;font-weight:500;color:var(--cl-tx,var(--text));transition:color var(--t-micro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:{{ clinicMax }}">{{ clinic }}</span></sc-if>
+          <sc-if value="{{ clinicLabel }}" hint-placeholder-val="{{ true }}"><span style="font-size:14.5px;font-weight:500;color:var(--cl-tx,var(--text));transition:color var(--t-micro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:{{ clinicMax }}">{{ clinicTxt }}</span></sc-if>
           <span style="width:16px;height:16px;flex:none;background:var(--cl-ic,var(--muted));transition:background var(--t-micro);-webkit-mask:url(icones/chevrons-up-down.svg) center/16px 16px no-repeat;mask:url(icones/chevrons-up-down.svg) center/16px 16px no-repeat"></span>
         </button>
         <div style="position:relative;min-width:0;display:flex;align-items:center;gap:var(--s1)">
@@ -97,10 +97,10 @@ a:hover{color:var(--blue-h)}
         <span aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;-webkit-mask:{{ preIcones }};mask:{{ preIcones }};background:currentColor"></span>
         <button data-tour="ajuda" ref="{{ acctBtnRef }}" onClick="{{ toggleAcct }}" aria-label="{{ userName }}" aria-haspopup="menu" aria-expanded="{{ acctExpanded }}" style="height:48px;display:flex;align-items:center;gap:var(--s3);padding:4px var(--s3) 4px 4px;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;font:inherit;text-align:left;min-width:0;transition:background .16s" style-hover="background:var(--ice);--crm-bg:var(--ice-2)">
           <span title="Arraste uma foto de perfil" style="position:relative;width:40px;height:40px;flex:none;border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);display:grid;place-items:center;font-size:14px;font-weight:600">{{ userInitials }}<image-slot id="{{ avatarId }}" shape="circle" placeholder="Foto" style="position:absolute;inset:0;display:block;width:40px;height:40px;color:transparent"></image-slot></span>
-          <sc-if value="{{ roomy }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ nomeConta }}" hint-placeholder-val="{{ true }}">
             <span style="display:flex;flex-direction:column;min-width:0;line-height:1.25">
               <span title="{{ userName }}" style="font-size:14.5px;font-weight:500;color:var(--ink);white-space:nowrap">{{ userShort }}</span>
-              <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap">{{ metaTxt }}<sc-if value="{{ temCrm }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:4px;height:20px;margin:1px 0;padding:0 7px 0 5px;border-radius:6px;font-size:12px;font-weight:600;line-height:1;background:var(--crm-bg,var(--ice));color:var(--muted);transition:background .16s"><span aria-hidden="true" style="width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat;mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat"></span>{{ crmTxt }}</span></sc-if></span>
+              <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap">{{ metaTxt }}<sc-if value="{{ crmTemCrm }}" hint-placeholder-val="{{ true }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:4px;height:20px;margin:1px 0;padding:0 7px 0 5px;border-radius:6px;font-size:12px;font-weight:600;line-height:1;background:var(--crm-bg,var(--ice));color:var(--muted);transition:background .16s"><span aria-hidden="true" style="width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat;mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat"></span>{{ crmTxt }}</span></sc-if></span>
             </span>
           </sc-if>
           <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
@@ -191,18 +191,20 @@ const telaAtual = () => typeof window === 'undefined' ? '' : decodeURIComponent(
 const perfilDe = (tela, meta) => Object.keys(TELAS_PERFIL).find(k => TELAS_PERFIL[k].includes(tela)) || (/^gestor/i.test(meta || '') ? 'gestor' : /^admin/i.test(meta || '') ? 'admin' : /^paciente/i.test(meta || '') ? 'paciente' : 'clinica');
 class Component extends DCLogic {
   state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, acct: false, toque: null, tema: typeof window !== 'undefined' && window.kyonTema && window.kyonTema() ? window.kyonTema().modo : 'claro' };
-  menuBtnRef = React.createRef(); acctBtnRef = React.createRef(); acctMenuRef = React.createRef(); navRef = React.createRef(); indRef = React.createRef();
+  menuBtnRef = React.createRef(); acctBtnRef = React.createRef(); acctMenuRef = React.createRef(); navRef = React.createRef(); indRef = React.createRef(); headRef = React.createRef();
   // começa em false: sem abas próprias (Paciente desenha a barra dela e publica --abas), o Topbar não mexe em nada
   _abas = false;
   componentDidMount() {
     if (this.props.marca) this._marca = setTimeout(() => this.setState({ marcaOn: true }), 420);
-    this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState({ w }); };
+    // w: largura da janela (regras das telas); cw: largura do próprio topo (menor quando um painel fica ao lado, como na Rede Neural)
+    this.onResize = () => { const w = window.innerWidth, h = this.headRef.current, cw = h ? Math.round(h.getBoundingClientRect().width) : w; if (w !== this.state.w || cw !== this.state.cw) this.setState({ w, cw }); };
     window.addEventListener('resize', this.onResize);
     // ⌘K no Mac, Ctrl K no Windows: leva à busca do topo
     this.onAtalho = e => { if ((e.key === 'k' || e.key === 'K') && (MAC ? e.metaKey : e.ctrlKey) && !e.altKey && !e.shiftKey) { const i = document.querySelector('[data-busca-topo]'); if (i && i.getClientRects().length) { e.preventDefault(); i.focus(); i.select(); } } };
     window.addEventListener('keydown', this.onAtalho);
     this.ro = new ResizeObserver(this.onResize);
     this.ro.observe(document.documentElement);
+    if (this.headRef.current) this.ro.observe(this.headRef.current);
     this.onResize();
     // o logo completo fica invisível até o menu abrir: decodifica já, para a revelação não esperar a imagem
     // os ícones do menu da conta também: a máscara só busca a imagem quando o menu aparece, então busca e decodifica já
@@ -317,11 +319,15 @@ class Component extends DCLogic {
   renderVals() {
     const compact = !!this.props.compact;
     const open = !!this.props.menuOpen;
-    const roomy = this.state.w >= 1180;
+    const roomy = this.state.w >= 1180, cw = this.state.cw || this.state.w;
     return {
       compact, wide: !compact, roomy, tight: !roomy, atalho: MAC ? '⌘K' : 'Ctrl K', atalhoAria: MAC ? 'Meta+K' : 'Control+K',
-      clinicMax: this.state.w >= 1000 ? '280px' : '0px',
-      clinicLabel: this.state.w >= 1000,
+      // tablet/iPad e apps (topo de 640 a 999px): nome curto da clínica (sem "Clínica" e sem a unidade) e o nome de quem está logado, sem o CRM;
+      // a busca fica mais estreita para caber
+      clinicMax: cw >= 1000 ? '280px' : '140px',
+      clinicLabel: cw >= 640,
+      clinicTxt: cw >= 1000 ? (this.props.clinic ?? 'Clínica Vitta Cardio, Moema') : (this.props.clinic ?? 'Clínica Vitta Cardio, Moema').replace(/^Clínica\s+/, '').replace(/,.*$/, ''),
+      nomeConta: roomy || cw >= 640, crmConta: roomy,
       searchPh: this.state.w >= 1080 ? 'Buscar paciente, consulta ou documento' : 'Buscar',
       clinic: this.props.clinic ?? 'Clínica Vitta Cardio, Moema',
       temaX: this.state.tema === 'escuro' ? 'translateX(calc(100% + 2px))' : 'translateX(0)',
@@ -332,7 +338,7 @@ class Component extends DCLogic {
       }),
       acctOpen: this.state.acct, acctExpanded: this.state.acct ? 'true' : 'false', toggleAcct: () => this.setState(s => ({ acct: !s.acct })),
       navRef: this.navRef, indRef: this.indRef,
-      menuBtnRef: this.menuBtnRef, acctBtnRef: this.acctBtnRef, acctMenuRef: this.acctMenuRef, menuExpanded: open ? 'true' : 'false',
+      menuBtnRef: this.menuBtnRef, headRef: this.headRef, acctBtnRef: this.acctBtnRef, acctMenuRef: this.acctMenuRef, menuExpanded: open ? 'true' : 'false',
       // menu aberto: a barra de abas desce e sai; o X do topo fecha o menu
       menuAberto: open, abasY: open ? 'translateY(100%)' : 'none',
       // menu aberto: o topo fica no mesmo vidro da folha do menu e sem o fio de baixo (os dois viram uma peça só)
@@ -354,7 +360,7 @@ class Component extends DCLogic {
       userShort: (this.props.userName ?? 'Dra. Helena Prado').replace(/^((?:Dra?\.\s)?\S+).*$/, '$1'),
       userMeta: this.props.userMeta ?? 'Cardiologia · CRM-SP 148.392',
       // CRM num badge cinza com o caduceu, depois da especialidade
-      ...(() => { const m = String(this.props.userMeta ?? 'Cardiologia · CRM-SP 148.392'); const i = m.indexOf(' · CRM'); return i < 0 ? { metaTxt: m, temCrm: false, crmTxt: '' } : { metaTxt: m.slice(0, i), temCrm: true, crmTxt: m.slice(i + 3) }; })(),
+      ...(() => { const m = String(this.props.userMeta ?? 'Cardiologia · CRM-SP 148.392'); const i = m.indexOf(' · CRM'); return i < 0 ? { metaTxt: m, temCrm: false, crmTemCrm: false, crmTxt: '' } : { metaTxt: m.slice(0, i), temCrm: true, crmTemCrm: roomy, crmTxt: m.slice(i + 3) }; })(),
       onMenu: () => this.props.onMenu && this.props.onMenu(),
       temAbas: usaAbas(this.state.w) && !!ABAS[perfilDe(telaAtual(), this.props.userMeta)],
       // app (barra de abas) com o topo largo: sem trilho, o símbolo da Kyon abre o topo, antes da busca
