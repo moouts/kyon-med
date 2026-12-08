@@ -133,7 +133,7 @@ a:hover{color:var(--blue-h)}
               </div>
             </sc-if>
             <sc-if value="{{ a.isSlot }}" hint-placeholder-val="{{ true }}">
-              <div style="display:grid;grid-template-columns:{{ agCol }} minmax(0,1fr) auto;gap:var(--s3) {{ agGap }};align-items:center;min-height:64px;padding:var(--s3) {{ agPadR }} var(--s3) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s;--bh:{{ a.bg }};--bhh:{{ a.hoverBg }}" style-hover="background:var(--hover-linha) !important;--bh:var(--bhh) !important">
+              <div data-fio-some="" style="display:grid;grid-template-columns:{{ agCol }} minmax(0,1fr) auto;gap:var(--s3) {{ agGap }};align-items:center;min-height:64px;padding:var(--s3) {{ agPadR }} var(--s3) var(--s6);border-top:1px solid var(--line);cursor:pointer;transition:background .16s,border-color .16s;--bh:{{ a.bg }};--bhh:{{ a.hoverBg }}" style-hover="background:var(--hover-linha) !important;--bh:var(--bhh) !important">
                 <span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ a.time }}</span>
                 <div style="display:flex;flex-direction:column;min-width:0;line-height:1.35">
                   <span style="font-size:15px;color:var(--ink);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.patient }}</span>

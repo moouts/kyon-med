@@ -56,7 +56,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Com trilho, a busca do topo fica a 9,5px da borda da barra fechada (68px), a mesma folga de cima e de baixo (`widePadL` no Topbar, `.kyon-sk__top--trilho` no esqueleto).
 - Barra lateral com vidro próprio, mais transparente que o dos cards: fechada `--vidro-bg-barra` (branco 26%, escuro 30%); aberta `--vidro-bg-barra-aberta` (branco 18%, escuro 22%). Fechada, desfoque mais forte (`--vidro-blur-fechado`, 36px); aberta, `--vidro-blur` (20px).
 - Lista da barra lateral: degradê de 34px (começa transparente já na borda, para a lista chegar mais perto do Chat Interno e do Sair) embaixo quando há mais itens abaixo (por cima do rodapé) e em cima quando ela já rolou (por baixo dos fixados). Entre os fixados (Chat Interno) e a lista, a mesma folga de 2px entre os itens.
-- Divisórias entre os grupos da barra lateral (e do trilho do esqueleto): `--sb-divisoria`: no claro o próprio `--line`; no escuro o `--line` a 55%.
+- Divisórias entre os grupos da barra lateral (e do trilho do esqueleto): `--sb-divisoria`: no claro o `--line` com 16% de `--muted` (um pouco mais visível que o `--line`); no escuro o `--line` a 55%.
 - Pin da barra lateral: o do fixado é cheio e cinza a 64% (52% no escuro, `--pin-fixo-op`, definido nos dois temas; vale também para o histórico da Rede Neural; `--muted`, `--ink` no hover), nunca azul; os de contorno ficam a 60% e acendem no hover.
 - Vidro da barra lateral e do painel da Rede Neural no escuro: desfoque sem `saturate` (com zoom no navegador o saturate tingia o vidro de azul).
 - Menu da conta do topo, no claro: sem o fio e com a sombra `--elev-xl`; no escuro fica como está.
@@ -65,6 +65,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Busca do topo: no escuro o texto de exemplo fica em `--muted`, a cor da especialidade da conta. O atalho mostra ⌘K no Mac (navegador ou app) e Ctrl K no Windows e no resto (`MAC` no Topbar); a tecla leva o foco à busca.
 - Conta no topo: a especialidade em texto e o CRM num badge cinza (`--ice`, `--muted`, 20px, 12px semibold) com o caduceu (`icones/preenchido/caduceu.svg`); o Topbar separa o `userMeta` em " · CRM". No hover da conta o badge escurece para `--ice-2` (`--crm-bg`), para não sumir no fundo `--ice`.
 - Badge "Novo" do menu (quarto campo do item no `Sidebar.dc.html`): texto centrado (`line-height:1`) e opacidade .8, nos dois temas. Hoje nenhum item leva (o do Faturamento saiu).
+- Agenda de hoje (Dashboard): no hover de uma linha somem o fio de cima dela e o da linha de baixo (`data-fio-some` na linha, regra em `css/app-base.css`; no toque, no `:active`).
 - Badge cinza dentro de linha com hover (Agenda de hoje, "Finalizada"): no hover fica um pouco mais escuro que a linha (`color-mix(in oklab, var(--ice), var(--ice-2) 45%)`), nunca some no `--hover-linha`.
 - Folha do Menu no escuro (celular, tablet/iPad, apps): ícones de contorno mais finos, de `icones/fino/` (traço 1,6 no lugar de 2; estrela-médica 1,3), via `FINO`/`LINE` no `Sidebar.dc.html`. Item novo no menu precisa da cópia fina também.
 - What's New fica no menu da conta, abaixo de Ajuda e documentação, não na barra lateral.

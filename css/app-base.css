@@ -457,6 +457,10 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 [data-cursor]{animation:kyon-cursor 1s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){[data-onda]>span,[data-cursor]{animation:none!important}}
 
+/* Linha com fio de cima (data-fio-some): no hover somem o fio dela e o da linha de baixo,
+   para o fundo do hover não ficar entre dois traços (Agenda de hoje do Dashboard) */
+@media (hover:hover){[data-fio-some]:hover,[data-fio-some]:hover+[data-fio-some]{border-top-color:transparent!important}}
+@media (hover:none){[data-fio-some]:active,[data-fio-some]:active+[data-fio-some]{border-top-color:transparent!important}}
 /* card com linhas clicáveis e respiro embaixo: o hover (e a seleção) da última linha desce até a borda arredondada sem mexer no respiro.
    data-fim-linha="1" no card (ou no item da última pergunta), --fim com o respiro de baixo do card */
 [data-fim-linha="1"]>:last-child{position:relative;clip-path:inset(0 0 calc(-1 * var(--fim,8px)) 0 round 0 0 var(--r-card) var(--r-card))}
@@ -470,7 +474,7 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 :root[data-theme="dark"] [data-ia-nav="true"]{--vidro-fio:inset 0 0 0 1px rgba(255,255,255,.04)}
 
 /* divisórias entre os grupos da barra lateral (e do trilho do esqueleto): no claro o --line; no escuro mais apagado (55%) */
-:root{--sb-divisoria:var(--line)}
+:root{--sb-divisoria:color-mix(in oklab, var(--line), var(--muted) 16%)}
 :root[data-theme="dark"]{--sb-divisoria:color-mix(in oklab, var(--line) 55%, transparent)}
 /* busca do topo no escuro: o texto de exemplo na mesma cor da especialidade da conta ("Cardiologia", --muted) */
 :root[data-theme="dark"] [data-busca-topo]::placeholder{color:var(--muted);opacity:1}
