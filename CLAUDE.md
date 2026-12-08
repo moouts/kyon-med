@@ -56,7 +56,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - Com trilho, a busca do topo fica a 9,5px da borda da barra fechada (68px), a mesma folga de cima e de baixo (`widePadL` no Topbar, `.kyon-sk__top--trilho` no esqueleto).
 - Barra lateral com vidro próprio, mais transparente que o dos cards: fechada `--vidro-bg-barra` (branco 26%, escuro 30%); aberta `--vidro-bg-barra-aberta` (branco 18%, escuro 22%). Fechada, desfoque mais forte (`--vidro-blur-fechado`, 36px); aberta, `--vidro-blur` (20px).
 - Lista da barra lateral: degradê de 34px (começa transparente já na borda, para a lista chegar mais perto do Chat Interno e do Sair) embaixo quando há mais itens abaixo (por cima do rodapé) e em cima quando ela já rolou (por baixo dos fixados). Entre os fixados (Chat Interno) e a lista, a mesma folga de 2px entre os itens.
-- Divisórias entre os grupos da barra lateral (e do trilho do esqueleto): `--sb-divisoria`: no claro o `--line` com 16% de `--muted` (um pouco mais visível que o `--line`); no escuro o `--line` a 55%.
+- Divisórias entre os grupos da barra lateral (e do trilho do esqueleto): `--sb-divisoria`: no claro o `--line` com 9% de `--muted` (um pouco mais visível que o `--line`); no escuro o `--line` a 55%.
 - Pin da barra lateral: o do fixado é cheio e cinza a 64% (52% no escuro, `--pin-fixo-op`, definido nos dois temas; vale também para o histórico da Rede Neural; `--muted`, `--ink` no hover), nunca azul; os de contorno ficam a 60% e acendem no hover.
 - Vidro da barra lateral e do painel da Rede Neural no escuro: desfoque sem `saturate` (com zoom no navegador o saturate tingia o vidro de azul).
 - Menu da conta do topo, no claro: sem o fio e com a sombra `--elev-xl`; no escuro fica como está.

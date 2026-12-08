@@ -474,7 +474,7 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 :root[data-theme="dark"] [data-ia-nav="true"]{--vidro-fio:inset 0 0 0 1px rgba(255,255,255,.04)}
 
 /* divisórias entre os grupos da barra lateral (e do trilho do esqueleto): no claro o --line; no escuro mais apagado (55%) */
-:root{--sb-divisoria:color-mix(in oklab, var(--line), var(--muted) 16%)}
+:root{--sb-divisoria:color-mix(in oklab, var(--line), var(--muted) 9%)}
 :root[data-theme="dark"]{--sb-divisoria:color-mix(in oklab, var(--line) 55%, transparent)}
 /* busca do topo no escuro: o texto de exemplo na mesma cor da especialidade da conta ("Cardiologia", --muted) */
 :root[data-theme="dark"] [data-busca-topo]::placeholder{color:var(--muted);opacity:1}
