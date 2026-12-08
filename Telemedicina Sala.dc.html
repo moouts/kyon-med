@@ -88,8 +88,8 @@ a:hover{color:var(--blue-h)}
               <sc-if value="{{ sharing }}" hint-placeholder-val="{{ false }}">
                 <span style="display:inline-flex;align-items:center;height:36px;padding:0 var(--s4);border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);font-size:13px;font-weight:500">Compartilhando sua tela</span>
               </sc-if>
-              <!-- tempo e conexão somem (fade) com o prontuário aberto -->
-              <span data-tele-vidro="selo" style="opacity:{{ conOp }};visibility:{{ conVis }};transition:opacity .24s,visibility .24s;display:inline-flex;align-items:center;gap:var(--s3);height:36px;padding:0 var(--s4);border-radius:var(--r-pill);font-size:13px;color:var(--vidro-video-muted)">
+              <!-- tempo e conexão somem (fade) com o prontuário aberto; no celular não aparecem -->
+              <span data-tele-vidro="selo" style="opacity:{{ conOp }};visibility:{{ conVis }};transition:opacity .24s,visibility .24s;display:{{ conDisp }};align-items:center;gap:var(--s3);height:36px;padding:0 var(--s4);border-radius:var(--r-pill);font-size:13px;color:var(--vidro-video-muted)">
                 <span data-pisca="" style="width:8px;height:8px;border-radius:var(--r-pill);background:var(--danger)"></span>
                 <span style="font-size:15px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums">{{ elapsed }}</span>
                 <span>Conexão boa</span>
@@ -325,7 +325,7 @@ class Component extends DCLogic {
     const plain = (c) => ({ ...c, bg: 'var(--vidro-video-btn-barra)', fg: 'var(--ink)', hover: 'var(--vidro-video-btn-h)', hoverFg: HOV_FG });
     const trilhoS = !(window.kyonAbas ? window.kyonAbas(w) : w < 1024);
     // controles centrados no vão entre o trilho e o que fica à direita (com o trilho, o vídeo "Você" desce para a mesma linha deles)
-    const selfWpx = isMobile ? 120 : 260;
+    const selfWpx = isMobile ? 140 : 260;
     const ovRpx = dockOver ? 404 : 16;
     const ctrlL = trilhoS ? '72px' : '0px';
     const ctrlR = trilhoS ? (ovRpx + selfWpx + 16) + 'px' : (dockOver ? '388px' : '0px');
@@ -358,7 +358,7 @@ class Component extends DCLogic {
       ].map((c, i) => i < 2 && !(i === 0 ? mic : cam) ? { ...c, bg: 'var(--danger-bg)', fg: 'var(--danger-text)', hover: 'var(--danger-bg)' } : c),
       endCall: () => this.setState({ ended: true }),
       resume: () => this.setState({ ended: false }),
-      showPanel: vis, panelStyle, conOp: showPanel ? '0' : '1', conVis: showPanel ? 'hidden' : 'visible',
+      showPanel: vis, panelStyle, conOp: showPanel ? '0' : '1', conDisp: isMobile ? 'none' : 'inline-flex', conVis: showPanel ? 'hidden' : 'visible',
       prontAnim: panel ? 'entra' : 'sai', prontLado: floating && touch ? 'baixo' : 'dir',
       wake: () => { if (this.state.idle) this.setState({ idle: false }); this.armIdle(); },
       stopProp: e => { e.stopPropagation(); this.armIdle(); },
