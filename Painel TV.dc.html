@@ -26,7 +26,7 @@ body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 </style>
 </helmet>
 <!-- data-sempre-claro: os tokens do claro valem aqui dentro mesmo com o produto no escuro (a TV estoura o escuro chapado e o painel segue a marca da clínica) -->
-<div data-tv-root="" data-sempre-claro="" data-ocioso="{{ ocioso }}" style="position:fixed;inset:0;overflow:hidden;background:var(--ice);--clinica:{{ corClinica }}">
+<div data-tv-root="" data-sempre-claro="" data-ocioso="{{ ocioso }}" style="position:fixed;inset:0;overflow:hidden;background:var(--ice);--clinica:{{ corClinica }};--r-card:40px">
   <div style="position:absolute;left:{{ palcoX }};top:{{ palcoY }};width:1920px;height:1080px;transform:scale({{ escala }});transform-origin:0 0">
     <!-- área segura de overscan: 96px nas laterais, 54px em cima e embaixo -->
     <div style="position:absolute;top:54px;left:96px;right:96px;bottom:54px;display:flex;flex-direction:column;gap:var(--s12)">
