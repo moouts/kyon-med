@@ -321,6 +321,13 @@ html:has(#menu-movel) body,html:has([data-menu-dialog]) body{overflow:visible!im
 @keyframes kyon-folha-item{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 :is(#menu-movel,[data-menu-dialog]) [data-sb-vidro]{animation:kyon-folha-desce .42s cubic-bezier(.32,.72,0,1) both}
 :is(#menu-movel,[data-menu-dialog]) nav > *{animation:kyon-folha-item .46s cubic-bezier(.32,.72,0,1) both}
+/* Rede Neural: a folha do Menu mantém a entrada antiga (o vidro desce 14px e acende; os grupos sobem em cascata), pedido do usuário */
+@keyframes kyon-folha-desce-y{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes kyon-folha-item-y{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* :is(#kyon-x,…) iguala a especificidade de :is(#menu-movel,[data-menu-dialog]) para esta regra ganhar */
+:is(#kyon-x,[data-folha-desce]) [data-sb-vidro]{animation:kyon-folha-desce-y .36s cubic-bezier(.32,.72,0,1) both}
+:is(#kyon-x,[data-folha-desce]) nav > *{animation-name:kyon-folha-item-y;animation-duration:.42s}
+@media (prefers-reduced-motion:reduce){:is(#kyon-x,[data-folha-desce]) [data-sb-vidro],:is(#kyon-x,[data-folha-desce]) nav > *{animation:none}}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(1){animation-delay:.04s}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(2){animation-delay:.08s}
 :is(#menu-movel,[data-menu-dialog]) nav > :nth-child(3){animation-delay:.12s}
