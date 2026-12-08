@@ -28,7 +28,7 @@ Arquivo de marca é conteúdo recebido, não material de trabalho.
 - Molde Lista, barra da seleção ("1 selecionada", Confirmar, Remarcar, Cancelar): retângulo arredondado (raio 18px, botões 11px), não pílula. Entrada em `css/app-base.css` (`[data-bulk]`, `[data-bulk-barra]`): o espaço abre (grade 0fr → 1fr), a barra desce de 10px e cresce de .97 com fade, e os itens entram em cascata.
 - Consultas: Convênio some abaixo de 1240px e Tipo abaixo de 1360px de janela, para o nome do médico e o CRM caberem inteiros.
 - Pacientes, lista em cards (abaixo de 1100px): 2 cards por linha a partir de 768px (tablet, iPad, apps e computador estreito); no celular um por linha.
-- Molde Lista: `desceBotao` (px) desce só os botões do cabeçalho, sem mexer no resto (Faturamento, Convênios: 10px a partir de 768px).
+- Molde Lista: `desceBotao` (px) desce só os botões do cabeçalho, sem mexer no resto (Faturamento, Convênios: 10px a partir de 768px; Consultas, Exportar e Nova consulta: 8px a partir de 768px).
 - Molde Lista, pílulas na linha dos filtros (`pillsBaixo`): só quando cabem inteiras; o molde mede depois de desenhar (`cabePills`) e, se cortariam, elas descem para a linha de baixo até a largura passar da medida.
 - Hover da última linha em card com respiro embaixo (Molde Lista, Pacientes, Estoque, Kyon Pay, perguntas de Planos): `data-fim-linha="1"` no card (ou no item da última pergunta) e `--fim` com o respiro; a regra em `css/app-base.css` estende o fundo da linha até a borda arredondada sem mudar o respiro. Card novo com linhas clicáveis leva os dois.
 - Lotes por operadora (Faturamento, celular): código, guias e envio em badges cinza com ícone (`layers`, `file-text`, `send`; envio pendente com `clock`), sem o "·".
