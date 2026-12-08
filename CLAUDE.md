@@ -119,6 +119,7 @@ Uma receita só, a mesma dos cards do site: branco 72% com blur. Sem sombra proj
 - No celular fica como está.
 
 ## Esqueleto de carregamento
+- Cards brancos da planta (`kyon-sk__c` com `--sombra-card`) levam `position:absolute` no começo do style: a regra do fio do card (`[style*="var(--sombra-card"]` em `css/app-base.css`) põe `position:relative` em quem não começa com "position", e os cards do esqueleto empilhavam um embaixo do outro.
 - `js/esqueleto.js` mede a tela pronta ao sair (caixas, ícones, imagens, linhas de texto; em três camadas: fluxo, sticky e fixo) e guarda a planta no `localStorage` (`kyon-sk:<tela>|<casca>|<largura>`: uma por largura, para o computador não apagar a do celular). Na próxima carga, com a mesma largura, altura e casca, desenha essa planta no lugar exato: a troca para a tela não tem degrau.
 - Rede Neural: primeira visita com a forma dela (`tela === 'Medical AI'` no `js/esqueleto.js`, `.kyon-sk__ia*` no CSS): painel de conversas no vidro flat do trilho (a partir de 768px; com barra de abas, sem o Voltar), cabeçalho, resposta com card, caixa e sugestões embaixo; topo só no tablet/app; símbolo azul no claro e branco no escuro. A planta dela é medida sem exigir o topo a 72px (`sem-trilho`).
 - Primeira visita: forma genérica com as medidas do Dashboard (cabeçalho a 24px, coluna de até 1600px com 32px de margem, topo e trilho iguais aos reais). Mudou a casca ou o topo? Ajustar a genérica em `css/app-base.css` (.kyon-sk) e subir `VERSAO` no esqueleto para descartar plantas velhas.

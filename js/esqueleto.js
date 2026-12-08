@@ -65,7 +65,8 @@
       var pos = 'left:' + px(c[0]) + ';top:' + px(c[1] + dy) + ';width:' + px(c[2]) + ';height:' + px(c[3]) + ';border-radius:' + px(c[4]);
       var bd = c[6] ? ['top', 'right', 'bottom', 'left'].map(function (s, i) { return c[6] & (1 << i) ? 'border-' + s + ':1px solid var(--line);' : ''; }).join('') : '';
       // card branco com fio e sombra (--sombra-card) nasce igual
-      if (c[5] === 0) h += '<i class="kyon-sk__c" style="' + pos + ';background:var(--surface);' + bd + (c[9] ? 'box-shadow:var(--sombra-card);' : '') + '"></i>';
+      // "position" no começo do style: a regra do fio do card ([style*="var(--sombra-card"] em css/app-base.css) põe position:relative em quem não começa assim, e os cards empilhavam um embaixo do outro
+      if (c[5] === 0) h += '<i class="kyon-sk__c" style="position:absolute;' + pos + ';background:var(--surface);' + bd + (c[9] ? 'box-shadow:var(--sombra-card);' : '') + '"></i>';
       else if (c[5] === 1) h += '<i class="kyon-sk__b kyon-sk__c" style="' + pos + ';--sk-c:var(--' + (c[7] ? 'ice' : 'ice-2') + ');' + bd + '"></i>';
       else if (c[5] === 2) h += '<i class="kyon-sk__c" style="' + pos + ';' + (bd || 'border:1px solid var(--line);') + '"></i>';
       else h += '<i class="kyon-sk__c" style="' + pos + ';background:var(--line)"></i>';
