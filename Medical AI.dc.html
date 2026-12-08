@@ -196,7 +196,8 @@ a:hover{color:var(--blue-h)}
             <!-- no celular, com conversa aberta, o título dela fica no lugar da marca (Kyon Algoritmo Clínico sai do cabeçalho) -->
             <sc-if value="{{ marcaCab }}" hint-placeholder-val="{{ true }}">
             <span style="display:flex;align-items:center;gap:var(--s3);flex:none;min-width:0">
-              <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="display:block;width:calc(15px * 314 / 221);height:15px;flex:none;margin-right:-7px"></img>
+              <!-- símbolo na cor do texto ao lado (pedido do usuário): o PNG original, bytes intactos, como máscara pintada em --ink; proporção exata 314 × 221 -->
+              <span aria-hidden="true" data-simbolo-ink="" style="display:block;width:calc(15px * 314 / 221);height:15px;flex:none;margin-right:-7px;background:var(--ink);-webkit-mask:url(marca/kyon-simbolo-azul.png?v=20261121c) center/100% 100% no-repeat;mask:url(marca/kyon-simbolo-azul.png?v=20261121c) center/100% 100% no-repeat"></span>
               <h1 data-tfa="0" style="margin:0;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Kyon Algoritmo Clínico</h1>
               <span data-tfa=".1" style="display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:var(--r-sm);font-size:12px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
             </span>
