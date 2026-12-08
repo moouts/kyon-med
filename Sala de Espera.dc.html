@@ -107,7 +107,8 @@ a:hover{color:var(--blue-h)}
               </div>
               <div style="display:flex;gap:var(--s3);flex-wrap:wrap">
                 <button onClick="{{ next.onCall }}" style="height:52px;padding:0 26px;border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:16px;font-weight:500;cursor:pointer;touch-action:manipulation;transition:background var(--t-micro),transform var(--t-micro)" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Chamar no painel</button>
-                <a href="Prontuário.dc.html" style="height:52px;display:inline-flex;align-items:center;padding:0 var(--s6);border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500">Abrir prontuário</a>
+                <!-- painel da TV da sala de espera (tela cheia na smart TV, com a identidade da clínica) -->
+                <a href="Painel TV.dc.html" style="height:52px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s6) 0 var(--s5);border-radius:var(--r-pill);background:var(--ice);color:var(--ink);font-size:16px;font-weight:500;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/screen-share.svg) center/18px 18px no-repeat;mask:url(icones/screen-share.svg) center/18px 18px no-repeat"></span>Ver painel</a>
               </div>
             </sc-if>
           </div>
@@ -233,6 +234,8 @@ const ROOM = { helena: 'Sala 1', paulo: 'Sala 2', camila: 'Sala 3', ricardo: 'Sa
 const AGORA_MIN = 9 * 60 + 32;
 const agora = tick => new Date(2026, 10, 20, 9, 32 + tick);
 const minDe = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+// painel da TV (Painel TV.dc.html): cada chamada presencial entra no topo da lista em localStorage['kyon-painel'] (até 8); teleconsulta não aparece na TV
+const avisaPainel = (nome, detail, d, ch) => { if (ch === 'virtual') return; try { const l = JSON.parse(localStorage.getItem('kyon-painel') || '[]'); localStorage.setItem('kyon-painel', JSON.stringify([{ nome, sala: ROOM[d], medico: detail.split(' · ')[1] || '', t: Date.now() }, ...(Array.isArray(l) ? l : [])].slice(0, 8))); } catch (e) {} };
 // médico logado no consultório (o mesmo do Topbar): a visão "Meu consultório" mostra só a fila dele
 const MEU = 'helena';
 
@@ -345,7 +348,7 @@ class Component extends DCLogic {
           channel: ch === 'virtual' ? 'Teleconsulta' : 'Presencial',
           chMask: I(ch === 'virtual' ? 'video' : 'armchair'),
           delay: String(Math.min(j, 5) * .06),
-          onCall: () => this.setState(s => ({ called: { ...s.called, [i]: agora(s.tick) } }))
+          onCall: () => { avisaPainel(name, detail, d, ch); this.setState(s => ({ called: { ...s.called, [i]: agora(s.tick) } })); }
         };
       }),
       showViews: !isMobile, isRoom: !isMobile && view === 'room', isDesk: isMobile || view === 'desk',
@@ -353,7 +356,7 @@ class Component extends DCLogic {
       cardRef: this.cardRef,
       roomKicker: mine.length ? 'Próximo paciente na sua sala' : 'Ninguém aguardando para você agora',
       hasNext: mine.length > 0,
-      next: mine.length ? (() => { const { q: [name, detail, , , min], i } = mine[0]; return { name, detail, wait: (min + tick) + ' min', onCall: () => this.setState(s => ({ called: { ...s.called, [i]: agora(s.tick) } }), () => { const el = this.cardRef.current; if (el && el.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.75,.15,1)' }); }) }; })() : { name: '', detail: '', wait: '', onCall: () => {} },
+      next: mine.length ? (() => { const { q: [name, detail, d, ch, min], i } = mine[0]; return { name, detail, wait: (min + tick) + ' min', onCall: () => avisaPainel(name, detail, d, ch) || this.setState(s => ({ called: { ...s.called, [i]: agora(s.tick) } }), () => { const el = this.cardRef.current; if (el && el.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.75,.15,1)' }); }) }; })() : { name: '', detail: '', wait: '', onCall: () => {} },
       hasLater: mine.length > 1,
       later: mine.slice(1, 3).map(({ q: [name, detail, , , min] }, k) => ({ name, detail, wait: (min + tick) + ' min', border: k ? '1px solid var(--line)' : '0' })),
       empty: waiting.length === 0, illusSize: isMobile ? '120px' : '160px',

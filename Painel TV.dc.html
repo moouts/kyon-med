@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="js/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"></link>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""></link>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet"></link>
+<link rel="stylesheet" href="css/app-base.css"></link>
+<style>
+/* Painel da TV da sala de espera: palco de 1920 × 1080 que escala para caber na tela, sempre claro, sem rolagem e sem hover */
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ice)}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+[data-tv-ui]{transition:opacity .24s var(--e-soft),visibility .24s}
+[data-tv-ui="0"]{opacity:0;visibility:hidden}
+[data-tv-root][data-ocioso="1"]{cursor:none}
+[data-tv-btn]{transition:background var(--t-micro)}
+@media (hover:hover){[data-tv-btn]:hover{background:var(--sb-hover)}}
+@media (prefers-reduced-motion:reduce){[data-tv-ui]{transition:none}}
+</style>
+</helmet>
+<!-- data-sempre-claro: os tokens do claro valem aqui dentro mesmo com o produto no escuro (a TV estoura o escuro chapado e o painel segue a marca da clínica) -->
+<div data-tv-root="" data-sempre-claro="" data-ocioso="{{ ocioso }}" style="position:fixed;inset:0;overflow:hidden;background:var(--ice);--clinica:{{ corClinica }}">
+  <div style="position:absolute;left:{{ palcoX }};top:{{ palcoY }};width:1920px;height:1080px;transform:scale({{ escala }});transform-origin:0 0">
+    <!-- área segura de overscan: 96px nas laterais, 54px em cima e embaixo -->
+    <div style="position:absolute;top:54px;left:96px;right:96px;bottom:54px;display:flex;flex-direction:column;gap:var(--s12)">
+
+      <!-- identidade da clínica à esquerda, relógio à direita; desloca 1px por minuto (ida e volta em 10px) contra marca na tela -->
+      <header style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s10);transform:{{ desloca }}">
+        <div style="display:flex;align-items:center;gap:28px;min-width:0">
+          <sc-if value="{{ temLogo }}" hint-placeholder-val="{{ false }}">
+            <img src="{{ logoSrc }}" alt="{{ nomeClinica }}" width="{{ logoW }}" height="{{ logoH }}" style="display:block;height:96px;width:auto;flex:none"></img>
+          </sc-if>
+          <sc-if value="{{ semLogo }}" hint-placeholder-val="{{ true }}">
+            <!-- sem o logo da clínica cadastrado: monograma com as iniciais na cor dela -->
+            <span aria-hidden="true" style="width:96px;height:96px;flex:none;border-radius:28px;background:var(--clinica);color:var(--on-accent,#FFFFFF);display:grid;place-items:center;font-size:40px;font-weight:600;letter-spacing:-.02em">{{ sigla }}</span>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+            <span style="font-size:48px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.025em;white-space:nowrap">{{ nomeClinica }}</span>
+            <span style="font-size:28px;color:var(--muted);white-space:nowrap">{{ unidade }}</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none">
+          <span style="font-size:72px;line-height:1;font-weight:600;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums">{{ relogio }}</span>
+          <span style="font-size:28px;color:var(--muted);white-space:nowrap">{{ data }}</span>
+        </div>
+      </header>
+
+      <div style="flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:var(--s12)">
+        <!-- chamada atual: nome curto (primeiro nome e inicial), sala na cor da clínica e o médico -->
+        <section ref="{{ chamadaRef }}" aria-live="polite" style="position:relative;background:var(--surface);border-radius:var(--r-card);padding:72px;display:flex;flex-direction:column;justify-content:center;gap:32px;min-width:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+          <span ref="{{ anelRef }}" aria-hidden="true" style="position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 18px color-mix(in oklab, var(--clinica) 22%, transparent);opacity:0;pointer-events:none"></span>
+          <span style="display:flex;align-items:center;gap:var(--s4);font-size:34px;font-weight:600;color:var(--clinica)"><span data-pisca="" aria-hidden="true" style="width:18px;height:18px;flex:none;border-radius:50%;background:var(--clinica)"></span>Chamando agora</span>
+          <span style="font-size:176px;line-height:1;font-weight:600;color:var(--ink);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.08em">{{ atual.nome }}</span>
+          <div style="display:flex;align-items:center;gap:var(--s8);flex-wrap:wrap">
+            <span style="display:inline-flex;align-items:center;height:96px;padding:0 44px;border-radius:var(--r-pill);background:var(--clinica);color:var(--on-accent,#FFFFFF);font-size:56px;font-weight:600;letter-spacing:-.02em">{{ atual.sala }}</span>
+            <span style="font-size:40px;color:var(--text)">{{ atual.medico }}</span>
+          </div>
+        </section>
+
+        <!-- últimas chamadas: para quem se distraiu na hora do nome -->
+        <section style="background:var(--surface);border-radius:var(--r-card);padding:var(--s12);display:flex;flex-direction:column;min-width:0;box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+          <span style="font-size:40px;font-weight:600;color:var(--ink);letter-spacing:-.02em;padding-bottom:var(--s6)">Últimas chamadas</span>
+          <sc-for list="{{ anteriores }}" as="c" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--s6);padding:32px 0;border-top:2px solid var(--line)">
+              <span style="font-size:48px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">{{ c.nome }}</span>
+              <span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none">
+                <span style="font-size:34px;font-weight:500;color:var(--text);white-space:nowrap">{{ c.sala }}</span>
+                <span style="font-size:24px;color:var(--muted);font-variant-numeric:tabular-nums">{{ c.hora }}</span>
+              </span>
+            </div>
+          </sc-for>
+          <sc-if value="{{ semAnteriores }}" hint-placeholder-val="{{ false }}">
+            <span style="padding:32px 0;border-top:2px solid var(--line);font-size:32px;color:var(--muted)">As chamadas anteriores aparecem aqui.</span>
+          </sc-if>
+        </section>
+      </div>
+
+      <!-- rodapé: recado que alterna a cada 20s e a assinatura da Kyon Med -->
+      <footer style="flex:none;height:104px;border-radius:var(--r-card);background:var(--surface);display:flex;align-items:center;gap:var(--s5);padding:0 var(--s10);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
+        <span aria-hidden="true" style="width:36px;height:36px;flex:none;background:var(--clinica);-webkit-mask:url(icones/info.svg) center/36px 36px no-repeat;mask:url(icones/info.svg) center/36px 36px no-repeat"></span>
+        <span style="flex:1;min-width:0;font-size:32px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ recado }}</span>
+        <span style="display:flex;align-items:center;gap:var(--s4);flex:none">
+          <span style="font-size:24px;color:var(--muted)">Tecnologia</span>
+          <!-- logo Kyon Med original (1517 × 258), 32px de altura, proporção exata -->
+          <img src="marca/kyon-med-fundo-claro.png?v=20261121c" alt="Kyon Med" width="1517" height="258" style="display:block;width:calc(32px * 1517 / 258);height:32px;flex:none"></img>
+        </span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- controles: aparecem ao mexer o mouse ou tocar e somem depois de 3s (na TV ficam escondidos) -->
+  <div data-tv-ui="{{ ui }}" style="position:fixed;top:16px;right:16px;display:flex;gap:var(--s2);padding:6px;border-radius:var(--r-pill);background:var(--vidro-bg-forte);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur);box-shadow:var(--vidro-fio),var(--vidro-sombra)">
+    <a data-tv-btn="" href="Sala de Espera.dc.html" style="height:44px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5) 0 var(--s4);border-radius:var(--r-pill);color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/arrow-left.svg) center/18px 18px no-repeat;mask:url(icones/arrow-left.svg) center/18px 18px no-repeat"></span>Sala de Espera</a>
+    <button data-tv-btn="" type="button" onClick="{{ alternaTela }}" style="height:44px;display:inline-flex;align-items:center;gap:var(--s2);padding:0 var(--s5) 0 var(--s4);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background:var(--blue-h)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/screen-share.svg) center/18px 18px no-repeat;mask:url(icones/screen-share.svg) center/18px 18px no-repeat"></span>{{ txtTela }}</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Movimento&quot;}}">
+// Identidade da clínica (vem de Administração > Minha clínica): nome, unidade, cor e logo. Sem logo cadastrado, o monograma com a sigla na cor dela.
+const CLINICA = { nome: 'Clínica Vitta Cardio', unidade: 'Unidade Moema · Sala de espera', sigla: 'VC', cor: 'var(--blue)', logo: null, logoW: 0, logoH: 0 };
+// chamadas da Sala de Espera chegam pelo localStorage (mesmo navegador, outra aba ou janela); sem nenhuma, o painel roda a demonstração
+const CHAVE = 'kyon-painel';
+const DEMO = [
+  ['Joana Pires', 'Sala 1', 'Dra. Helena Prado'],
+  ['Thiago Moreira', 'Sala 2', 'Dr. Paulo Arantes'],
+  ['Renata Vasconcelos', 'Sala 3', 'Dra. Camila Rocha'],
+  ['Marcos Vinícius Teixeira', 'Sala 4', 'Dr. Ricardo Tanaka'],
+  ['Juliana Siqueira', 'Sala 1', 'Dra. Helena Prado'],
+  ['Antônio Carlos Ribeiro', 'Sala 2', 'Dr. Paulo Arantes']
+];
+const RECADOS = ['Atendimento por ordem de chamada, não de chegada.', 'Avisaremos pelo WhatsApp se houver atraso no seu horário.', 'Mantenha o celular no silencioso durante a espera.', 'Precisa de ajuda? Fale com a recepção.'];
+// privacidade: primeiro nome e inicial do sobrenome; nunca CPF, nascimento ou motivo da consulta
+const curto = n => { const p = n.trim().split(/\s+/); return p.length > 1 ? p[0] + ' ' + p[p.length - 1][0] + '.' : p[0]; };
+const hhmm = t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const ler = () => { try { const v = JSON.parse(localStorage.getItem(CHAVE) || '[]'); return Array.isArray(v) ? v.filter(c => c && c.nome) : []; } catch (e) { return []; } };
+
+class Component extends DCLogic {
+  chamadaRef = React.createRef();
+  anelRef = React.createRef();
+  state = (() => {
+    const reais = typeof localStorage !== 'undefined' ? ler() : [];
+    const agora = Date.now();
+    const demo = DEMO.slice(0, 4).map(([nome, sala, medico], i) => ({ nome, sala, medico, t: agora - [0, 4, 9, 15][i] * 60000 }));
+    return { chamadas: reais.length ? reais : demo, demo: !reais.length, prox: 4, agora: new Date(), recado: 0, ui: true, ocioso: false, cheia: false,
+      w: typeof window !== 'undefined' ? window.innerWidth : 1920, h: typeof window !== 'undefined' ? window.innerHeight : 1080 };
+  })();
+  componentDidMount() {
+    this.reduzido = !!this.props.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onResize = () => this.setState({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('resize', this.onResize);
+    // relógio alinhado à virada do minuto
+    const tique = () => this.setState({ agora: new Date() });
+    this.t0 = setTimeout(() => { tique(); this.t60 = setInterval(tique, 60000); }, 60000 - Date.now() % 60000 + 50);
+    this.t20 = setInterval(() => this.setState(s => ({ recado: s.recado + 1 })), 20000);
+    // demonstração: uma chamada nova a cada 30s enquanto a Sala de Espera não chamou ninguém
+    this.t30 = setInterval(() => { if (!this.state.demo) return; const [nome, sala, medico] = DEMO[this.state.prox % DEMO.length]; this.nova([{ nome, sala, medico, t: Date.now() }, ...this.state.chamadas].slice(0, 8), { prox: this.state.prox + 1 }); }, 30000);
+    // chamada real feita na Sala de Espera (outra aba ou janela do mesmo navegador)
+    this.onStorage = e => { if (e.key !== CHAVE) return; const reais = ler(); if (reais.length) this.nova(reais, { demo: false }); };
+    window.addEventListener('storage', this.onStorage);
+    // controles: aparecem ao mexer o mouse ou tocar, somem 3s depois; o primeiro toque também libera o som
+    this.onMexe = () => { this.setState({ ui: true, ocioso: false }); clearTimeout(this.tUi); this.tUi = setTimeout(() => this.setState({ ui: false, ocioso: true }), 3000); };
+    this.onToque = () => { this.onMexe(); this.liberaSom(); };
+    window.addEventListener('pointermove', this.onMexe);
+    window.addEventListener('pointerdown', this.onToque);
+    window.addEventListener('keydown', this.onMexe);
+    this.tUi = setTimeout(() => this.setState({ ui: false, ocioso: true }), 4000);
+    this.onTela = () => this.setState({ cheia: !!document.fullscreenElement });
+    document.addEventListener('fullscreenchange', this.onTela);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize); window.removeEventListener('storage', this.onStorage);
+    window.removeEventListener('pointermove', this.onMexe); window.removeEventListener('pointerdown', this.onToque); window.removeEventListener('keydown', this.onMexe);
+    document.removeEventListener('fullscreenchange', this.onTela);
+    clearTimeout(this.t0); clearInterval(this.t60); clearInterval(this.t20); clearInterval(this.t30); clearTimeout(this.tUi);
+  }
+  liberaSom() {
+    if (this.som) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) { this.som = new AC(); this.som.resume && this.som.resume(); }
+  }
+  // dois toques suaves, como um aviso de chamada (só depois de algum toque na página: o navegador bloqueia som sem gesto)
+  toca() {
+    const ac = this.som; if (!ac || ac.state !== 'running') return;
+    [[880, 0], [660, .32]].forEach(([f, d]) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + d;
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + .9);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 1);
+    });
+  }
+  nova(chamadas, extra) {
+    this.setState({ chamadas, ...extra }, () => {
+      this.toca();
+      if (this.reduzido) return;
+      const el = this.chamadaRef.current, anel = this.anelRef.current;
+      el && el.animate && el.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.75,.15,1)' });
+      anel && anel.animate && anel.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 0 }], { duration: 2000, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    });
+  }
+  alternaTela = () => {
+    this.liberaSom();
+    if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
+    else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+  };
+  renderVals() {
+    const { chamadas, agora, recado, ui, ocioso, cheia, w, h } = this.state;
+    const k = Math.min(w / 1920, h / 1080);
+    const min = agora.getMinutes();
+    const px = this.reduzido ? 0 : (Math.floor(min / 10) % 2 ? 10 - (min % 10) : min % 10);
+    const data = agora.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const [a, ...resto] = chamadas;
+    const anteriores = resto.slice(0, 3).map(c => ({ nome: curto(c.nome), sala: c.sala, hora: hhmm(c.t) }));
+    return {
+      chamadaRef: this.chamadaRef, anelRef: this.anelRef,
+      escala: k.toFixed(4), palcoX: ((w - 1920 * k) / 2).toFixed(1) + 'px', palcoY: ((h - 1080 * k) / 2).toFixed(1) + 'px',
+      corClinica: CLINICA.cor, nomeClinica: CLINICA.nome, unidade: CLINICA.unidade, sigla: CLINICA.sigla,
+      temLogo: !!CLINICA.logo, semLogo: !CLINICA.logo, logoSrc: CLINICA.logo || '', logoW: CLINICA.logoW, logoH: CLINICA.logoH,
+      relogio: String(agora.getHours()).padStart(2, '0') + ':' + String(min).padStart(2, '0'),
+      data: data.charAt(0).toUpperCase() + data.slice(1),
+      desloca: `translateX(${px}px)`,
+      atual: a ? { nome: curto(a.nome), sala: a.sala, medico: a.medico || '' } : { nome: 'Bem-vindo', sala: 'Aguarde', medico: '' },
+      anteriores, semAnteriores: anteriores.length === 0,
+      recado: RECADOS[recado % RECADOS.length],
+      ui: ui ? '1' : '0', ocioso: ocioso ? '1' : '0',
+      txtTela: cheia ? 'Sair da tela cheia' : 'Tela cheia',
+      alternaTela: this.alternaTela
+    };
+  }
+}
+</script>
+</body>
+</html>
