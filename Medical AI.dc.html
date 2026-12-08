@@ -71,7 +71,12 @@ a:hover{color:var(--blue-h)}
 @media (hover:hover){[data-ia-sug]:hover{background:var(--sb-hover);color:var(--blue-h)}}
 /* badge cinza na lista do @: no hover da linha fica um pouco mais escuro que o --ice, para não sumir */
 [data-ia-campo]::placeholder{color:color-mix(in oklab, var(--muted) 72%, transparent)}
-@media (hover:hover){[data-hist="0"]:hover{background:var(--ice)!important}[data-hist="1"]:hover{background:var(--new-bg)!important}}
+@media (hover:hover){[data-hist-item]:hover [data-hist="0"]{background:var(--ice)!important}[data-hist="1"]:hover{background:var(--new-bg)!important}}
+/* pin das conversas (como o da barra lateral): o da fixada cheio e cinza; os de contorno a 60%, só no hover da linha */
+[data-hist-pin]{opacity:0;transition:opacity .16s,background .16s,color .16s}
+[data-hist-pin="1"]{opacity:var(--pin-fixo-op,.8)}
+[data-hist-item]:hover [data-hist-pin="0"],[data-hist-pin]:focus-visible{opacity:.6}
+@media (hover:hover){[data-hist-pin]:hover{opacity:1;color:var(--ink)!important}}
 </style>
 <link rel="stylesheet" href="css/app-base.css"></link>
 <link rel="stylesheet" href="css/app-responsive.css"></link>
@@ -125,10 +130,14 @@ a:hover{color:var(--blue-h)}
                 <!-- grupo do histórico: só o texto, em cinza (sem faixa branca nem fio, que ficavam chapados no vidro) -->
                 <span style="font-size:13px;font-weight:600;color:var(--muted);padding:var(--s1) var(--s3) var(--s2)">{{ hg.label }}</span>
                 <sc-for list="{{ hg.items }}" as="hi" hint-placeholder-count="3">
-                  <button data-hist="{{ hi.on }}" onClick="{{ hi.onClick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ hi.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s">
+                  <div data-hist-item="" style="position:relative">
+                  <button data-hist="{{ hi.on }}" onClick="{{ hi.onClick }}" style="width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:var(--s3) 40px var(--s3) var(--s3);border:0;border-radius:var(--r-md);background:{{ hi.bg }};text-align:left;cursor:pointer;line-height:1.35;transition:background .16s">
                     <span style="font-size:15px;color:{{ hi.fg }};font-weight:{{ hi.weight }};max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hi.title }}</span>
                     <span style="font-size:13px;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ hi.meta }}</span>
                   </button>
+                  <!-- fixar: cheio e cinza na fixada; de contorno, aparece no hover nas outras -->
+                  <button type="button" data-hist-pin="{{ hi.pinOn }}" onClick="{{ hi.onPin }}" aria-label="{{ hi.pinLabel }}" title="{{ hi.pinLabel }}" style="position:absolute;top:9px;right:6px;width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer"><span aria-hidden="true" style="width:16px;height:16px;background:currentColor;-webkit-mask:{{ hi.pinMask }};mask:{{ hi.pinMask }}"></span></button>
+                  </div>
                 </sc-for>
               </div>
             </sc-for>
@@ -146,6 +155,9 @@ a:hover{color:var(--blue-h)}
       </sc-if>
 
       <section style="flex:1;min-width:0;display:flex;flex-direction:column;position:relative">
+        <sc-if value="{{ temAviso }}" hint-placeholder-val="{{ false }}">
+          <div role="status" data-ia-vidro="" style="position:absolute;left:50%;bottom:calc({{ avisoBaixo }} + var(--abas, 0px));transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:var(--s3);height:48px;padding:0 6px 0 18px;border-radius:14px;box-shadow:var(--vidro-fio),var(--vidro-sombra);font-size:15px;color:var(--ink);white-space:nowrap">{{ avisoTxt }}<button type="button" onClick="{{ desfazer }}" style="height:36px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--blue);font-size:15px;font-weight:600;cursor:pointer" style-hover="background:var(--sb-hover);color:var(--blue-h)">Desfazer</button></div>
+        </sc-if>
         <div ref="{{ msgRef }}" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:{{ msgPadT }} {{ sidePad }} calc({{ msgPadB }} + var(--abas, 0px))">
           <!-- topo da conversa: a partir de 768px fica preso no alto (Kyon Algoritmo Clínico, paciente e o título da conversa), com um degradê
                embaixo quando a conversa já rolou (data-rolou); no celular rola junto com as mensagens -->
@@ -158,12 +170,31 @@ a:hover{color:var(--blue-h)}
             </sc-if>
             <!-- com conversa aberta: o título dela à esquerda e Kyon Algoritmo Clínico (símbolo, nome e BETA) à direita, na mesma linha; no celular o título desce para a linha de baixo -->
             <sc-if value="{{ temTitulo }}" hint-placeholder-val="{{ true }}">
-              <p style="{{ tituloCab }}min-width:0;margin:0;font-size:16px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tituloConversa }}</p>
+              <!-- título da conversa com a seta: abre o menu (Renomear, Fixar, Duplicar, Arquivar, Apagar) -->
+              <div data-conv-menu="" style="{{ tituloCab }}min-width:0;position:relative;display:flex">
+                <sc-if value="{{ naoRenomeando }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" onClick="{{ toggleMenuConv }}" aria-haspopup="menu" aria-expanded="{{ menuConvAttr }}" title="Opções da conversa" style="max-width:100%;min-width:0;display:inline-flex;align-items:center;gap:6px;height:40px;margin-left:-10px;padding:0 8px 0 10px;border:0;border-radius:12px;background:{{ tituloBg }};color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2)">
+                    <span style="min-width:0;font-size:{{ tituloFs }};font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tituloConversa }}</span>
+                    <span aria-hidden="true" style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/18px 18px no-repeat;mask:url(icones/chevron-down.svg) center/18px 18px no-repeat;transform:{{ setaRot }};transition:transform .2s var(--e-soft)"></span>
+                  </button>
+                </sc-if>
+                <sc-if value="{{ renomeando }}" hint-placeholder-val="{{ false }}">
+                  <input ref="{{ renameRef }}" value="{{ rascunhoTitulo }}" onChange="{{ onRascunhoTitulo }}" onKeyDown="{{ onTeclaTitulo }}" onBlur="{{ salvaTitulo }}" aria-label="Nome da conversa" maxlength="80" style="width:100%;min-width:0;height:40px;margin-left:-10px;padding:0 10px;border:0;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--blue);font-size:{{ tituloFs }};font-weight:600;letter-spacing:-.02em;color:var(--ink);outline:0"></input>
+                </sc-if>
+                <sc-if value="{{ menuConvAberto }}" hint-placeholder-val="{{ false }}">
+                  <div role="menu" aria-label="Opções da conversa" data-ia-vidro="" style="position:absolute;top:calc(100% + 6px);left:-10px;z-index:20;min-width:224px;padding:6px;border-radius:16px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--vidro-fio),var(--vidro-sombra)">
+                    <sc-for list="{{ acoesConv }}" as="ac" hint-placeholder-count="5">
+                      <sc-if value="{{ ac.fio }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="height:1px;margin:4px 10px;background:var(--line)"></span></sc-if>
+                      <button role="menuitem" type="button" onClick="{{ ac.onClick }}" style="height:40px;display:flex;align-items:center;gap:10px;padding:0 14px 0 12px;border:0;border-radius:10px;background:transparent;color:{{ ac.fg }};font-size:15px;font-weight:500;cursor:pointer;text-align:left;white-space:nowrap;transition:background .16s;--hov:{{ ac.hover }}" style-hover="background:var(--hov)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:{{ ac.mask }};mask:{{ ac.mask }}"></span>{{ ac.label }}</button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
             </sc-if>
             <span style="display:flex;align-items:center;gap:var(--s3);flex:none;min-width:0">
-              <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="24" height="17" style="display:block;width:24px;height:17px;flex:none;margin-right:-8px"></img>
-              <h1 data-tfa="0" style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Kyon Algoritmo Clínico</h1>
-              <span data-tfa=".1" style="display:inline-flex;align-items:center;height:24px;padding:0 var(--s3);border-radius:var(--r-sm);font-size:13px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
+              <img src="marca/kyon-simbolo-azul.png?v=20261121c" alt="" aria-hidden="true" width="314" height="221" style="display:block;width:calc(15px * 314 / 221);height:15px;flex:none;margin-right:-7px"></img>
+              <h1 data-tfa="0" style="margin:0;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.02em;white-space:nowrap">Kyon Algoritmo Clínico</h1>
+              <span data-tfa=".1" style="display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:var(--r-sm);font-size:12px;font-weight:500;background:var(--new-bg);color:var(--blue-h)">BETA</span>
             </span>
             <sc-if value="{{ semTitulo }}" hint-placeholder-val="{{ false }}"><span style="flex:1"></span></sc-if>
           </div>
@@ -171,7 +202,7 @@ a:hover{color:var(--blue-h)}
           <div style="max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s5)">
             <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
               <div data-rv="" style="padding:var(--s12) 0 0;display:flex;flex-direction:column;gap:var(--s3);max-width:620px">
-                <h2 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ saudacao }}</h2>
+                <h2 style="margin:0;font-size:32px;line-height:1.15;font-weight:600;color:var(--ink);letter-spacing:-.025em;text-wrap:balance">{{ saud1 }}<span data-quebra=""></span> {{ saud2 }}</h2>
                 <p style="margin:0;font-size:17px;color:var(--muted);text-wrap:pretty">Mencione um paciente com @ para usar o prontuário dele. <span data-quebra=""></span>Digite / para ver os comandos. A decisão clínica é sempre sua.</p>
               </div>
             </sc-if>
@@ -190,12 +221,12 @@ a:hover{color:var(--blue-h)}
                   <sc-if value="{{ m.showDoc }}" hint-placeholder-val="{{ false }}">
                     <!-- card dentro da conversa: só o fio, sem sombra projetada -->
                     <div data-pop="" style="background:var(--surface);border-radius:var(--r-card);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s4);box-shadow:var(--fio-card)">
-                      <!-- o badge fica sempre no canto superior direito do card; no celular, se faltar espaço, o título quebra -->
+                      <!-- o badge fica sempre no canto superior direito do card; título numa linha só (no celular o badge diz só "Rascunho") -->
                       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3)">
-                        <span style="display:inline-flex;align-items:center;gap:var(--s2);min-width:0;min-height:26px;font-size:15px;font-weight:500;color:var(--ink)">
+                        <span style="display:inline-flex;align-items:center;gap:var(--s2);min-width:0;min-height:26px;font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap">
                           <span style="width:18px;height:18px;flex:none;background:var(--muted);-webkit-mask:url(icones/file-text.svg) center/18px 18px no-repeat;mask:url(icones/file-text.svg) center/18px 18px no-repeat"></span>{{ m.doc.title }}
                         </span>
-                        <span data-badge="" style="flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ m.docBdgBg }};color:{{ m.docBdgFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ m.docBadge }}</span>
+                        <span data-badge="" data-badge-ic="{{ m.docBdgIc }}" style="flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 var(--s3) 0 var(--bpl,var(--s3));border-radius:var(--r-sm);font-size:13px;font-weight:500;background:{{ m.docBdgBg }};color:{{ m.docBdgFg }}" style-before="content:'';display:var(--bd,none);width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/16px 16px no-repeat;mask:var(--bi) center/16px 16px no-repeat">{{ m.docBadge }}</span>
                       </div>
                       <div style="background:var(--ice);border-radius:var(--r-md);padding:var(--s1) var(--s4)">
                         <sc-for list="{{ m.doc.lines }}" as="ln">
@@ -374,16 +405,21 @@ class Component extends DCLogic {
   inputRef = React.createRef();
   histRef = React.createRef();
   cabRef = React.createRef();
+  renameRef = React.createRef();
   state = {
     w: typeof window !== 'undefined' ? window.innerWidth : 1440, menuOpen: false,
     saudK: Math.floor(Math.random() * 4), chat: 1, msgs: SEED.slice(), draft: '', focused: false, histOpen: false, histMin: (() => { try { return localStorage.getItem('kyon-ia-hist') === 'min'; } catch (e) { return false; } })(), popover: null, docs: {}, typing: null, fb: {}, copiado: null,
     // mensagens guardadas por conversa do histórico (só a conversa 1 tem dados neste protótipo)
-    byChat: {}
+    byChat: {},
+    // conversas do histórico: título editável, fixada, arquivada ou apagada (as fixadas ficam guardadas em kyon-ia-fixadas)
+    convs: (() => { let fx = []; try { fx = JSON.parse(localStorage.getItem('kyon-ia-fixadas') || '[]'); } catch (e) {} return HISTORY.flatMap(([grupo, items]) => items.map(([id, title, meta]) => ({ id, title, meta, grupo, fixada: fx.includes(id), arquivada: false, apagada: false }))); })(),
+    menuConv: false, renomeando: false, rascunhoTitulo: '', aviso: null
   };
   componentDidMount() {
     const vv = window.visualViewport;
     this.onVV = () => document.documentElement.style.setProperty('--vvh', vv.height + 'px');
     if (vv) { vv.addEventListener('resize', this.onVV); this.onVV(); }
+    document.addEventListener('pointerdown', this.onFora, true); document.addEventListener('keydown', this.onEscMenu);
     this.onResize = () => { const w = window.innerWidth; if (w !== this.state.w) this.setState(s => ({ w, menuOpen: s.menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024) })); };
     window.addEventListener('resize', this.onResize);
     this.ro = new ResizeObserver(this.onResize);
@@ -442,7 +478,33 @@ class Component extends DCLogic {
       btn && btn.focus();
     }
   }
+  // menu da conversa: fecha ao clicar fora ou com Esc
+  onFora = e => { if (this.state.menuConv && !(e.target.closest && e.target.closest('[data-conv-menu]'))) this.setState({ menuConv: false }); };
+  onEscMenu = e => { if (e.key === 'Escape' && this.state.menuConv) this.setState({ menuConv: false }); };
+  salvaFixadas(convs) { try { localStorage.setItem('kyon-ia-fixadas', JSON.stringify(convs.filter(c => c.fixada).map(c => c.id))); } catch (e) {} }
+  fixar(id) { this.setState(s => { const convs = s.convs.map(c => c.id === id ? { ...c, fixada: !c.fixada } : c); this.salvaFixadas(convs); return { convs, menuConv: false }; }); }
+  renomear() { const c = this.state.convs.find(x => x.id === this.state.chat); if (!c) return; this.setState({ menuConv: false, renomeando: true, rascunhoTitulo: c.title }, () => { const el = this.renameRef.current; if (el) { el.focus(); el.select(); } }); }
+  fimRenomear(salvar) {
+    if (!this.state.renomeando) return;
+    const t = this.state.rascunhoTitulo.trim();
+    this.setState(s => ({ renomeando: false, convs: salvar && t ? s.convs.map(c => c.id === s.chat ? { ...c, title: t } : c) : s.convs }));
+  }
+  duplicar() {
+    const s = this.state, c = s.convs.find(x => x.id === s.chat); if (!c) return;
+    const id = Math.max(...s.convs.map(x => x.id)) + 1;
+    this.setState({ menuConv: false, convs: [{ ...c, id, title: c.title + ' (cópia)', grupo: 'Hoje', fixada: false }, ...s.convs], byChat: { ...s.byChat, [id]: s.msgs.slice() } }, () => this.openChat(id));
+  }
+  // arquivar e apagar: some do histórico e abre uma conversa nova; o aviso embaixo deixa desfazer por 6s
+  tirar(campo, txt) {
+    const id = this.state.chat;
+    this.setState(s => ({ menuConv: false, convs: s.convs.map(c => c.id === id ? { ...c, [campo]: true } : c) }));
+    this.openChat(0);
+    clearTimeout(this.tAviso);
+    this.setState({ aviso: { txt, desfazer: () => { clearTimeout(this.tAviso); this.setState(s => ({ aviso: null, convs: s.convs.map(c => c.id === id ? { ...c, [campo]: false } : c) })); this.openChat(id); } } });
+    this.tAviso = setTimeout(() => this.setState({ aviso: null }), 6000);
+  }
   componentWillUnmount() {
+    document.removeEventListener('pointerdown', this.onFora, true); document.removeEventListener('keydown', this.onEscMenu); clearTimeout(this.tAviso);
     window.visualViewport && window.visualViewport.removeEventListener('resize', this.onVV);
     window.removeEventListener('resize', this.onResize);
     document.documentElement.style.removeProperty('--ia-topo-y');
@@ -539,7 +601,8 @@ class Component extends DCLogic {
       : { position: 'absolute', top: 0, left: 0, bottom: 'var(--abas, 0px)', width: 'min(320px, 88%)', zIndex: 25, background: 'var(--surface)', boxShadow: 'var(--elev-xl)', display: 'flex', flexDirection: 'column', minHeight: 0 };
     return {
       rootRef: this.rootRef, msgRef: this.msgRef, inputRef: this.inputRef, histRef: this.histRef, cabRef: this.cabRef,
-      saudacao: saudacao(new Date().getHours(), this.state.saudK),
+      // a partir de 768px a saudação quebra depois do nome ("Boa noite, Dra. Helena." / "Em qual caso…")
+      ...(() => { const sd = saudacao(new Date().getHours(), this.state.saudK), m = sd.match(/^(.*?Dra?\. \S+?[.?!])\s(.*)$/); return { saudacao: sd, saud1: m ? m[1] : sd, saud2: m ? m[2] : '' }; })(),
       // sem o topo no celular (menu fechado) e no computador com trilho
       isMobile, semTopo: (isMobile && !menuOpen) || !(window.kyonAbas ? window.kyonAbas(w) : w < 1024) ? "true" : "false", iaNav: histFixo, voltarKyon: trilho, menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
@@ -553,7 +616,7 @@ class Component extends DCLogic {
       // tablet/iPad e apps: o topo flutua por cima (rola junto); com o painel de conversas fixo, só sobre a coluna da conversa
       topoStyle: topoRola ? { position: 'absolute', top: 'calc(-1 * var(--ia-topo-y, 0px))', left: histDocked ? 288 : 0, right: 0, zIndex: 'var(--z-topbar,10)', transition: 'left .36s cubic-bezier(.32,.72,0,1)' } : { flex: 'none', zIndex: 'var(--z-topbar,10)' },
       topoRolaAttr: topoRola ? 'true' : 'false', msgPadT: topoRola ? '88px' : '16px', cabPos: isMobile ? 'relative' : 'sticky',
-      ...(() => { const it = HISTORY.flatMap(g => g[1]).find(x => x[0] === chat); return { temTitulo: !!it && msgs.length > 0, semTitulo: !(it && msgs.length > 0), tituloCab: isMobile || w - (histDocked ? 288 : 0) < 860 ? 'order:3;flex:1 0 100%;' : 'flex:1 1 0;', tituloConversa: it ? it[1] : '' }; })(),
+      ...(() => { const cv = this.state.convs.find(x => x.id === chat && !x.arquivada && !x.apagada), it = cv ? [cv.id, cv.title] : null; return { temTitulo: !!it && msgs.length > 0, semTitulo: !(it && msgs.length > 0), tituloCab: isMobile || w - (histDocked ? 288 : 0) < 860 ? 'order:3;flex:1 0 100%;' : 'flex:1 1 0;', tituloConversa: it ? it[1] : '' }; })(),
       sidePad: isMobile ? '16px' : '32px', bottomPad: isMobile ? '16px' : '24px',
       // a conversa rola por baixo da caixa e das sugestões (vidro por cima): folga para a última mensagem sair de baixo delas
       msgPadB: isMobile ? '140px' : '148px',
@@ -566,10 +629,39 @@ class Component extends DCLogic {
       sugFlex: isMobile ? '0 0 40%' : topoRola && w - (histDocked ? 288 : 0) - 64 >= 700 ? '1 1 auto' : 'none', sugGap: topoRola ? '6px' : 'var(--s2)', sugPad: topoRola ? '0 12px 0 10px' : '0 18px 0 14px', sugIcGap: topoRola ? '6px' : 'var(--s2)', sugFs: topoRola ? '14px' : '15px',
       sugestoes: SUGESTOES.map(([label, cmd, icon]) => ({ label: isMobile ? label.replace(' do prontuário', '') : label, mask: 'url(' + kyonIcone(icon) + ') center/17px 17px no-repeat', onClick: () => this.insert(cmd) })),
       newChat: () => this.openChat(0),
-      history: HISTORY.map(([label, items]) => ({ label, items: items.map(([id, title, meta]) => {
-        const on = id === chat;
-        return { title, meta, on: on ? '1' : '0', bg: on ? 'var(--new-bg)' : 'transparent', fg: on ? 'var(--blue-h)' : 'var(--text)', weight: on ? 500 : 400, onClick: () => this.openChat(id) };
-      }) })),
+      // histórico: Fixadas no alto (se houver), depois os grupos por data; arquivadas e apagadas saem da lista
+      history: (() => {
+        const vis = this.state.convs.filter(c => !c.arquivada && !c.apagada);
+        const grupos = [['Fixadas', vis.filter(c => c.fixada)]].concat(HISTORY.map(([g]) => [g, vis.filter(c => !c.fixada && c.grupo === g)])).filter(([, l]) => l.length);
+        return grupos.map(([label, items]) => ({ label, items: items.map(({ id, title, meta, fixada }) => {
+          const on = id === chat;
+          return { title, meta, on: on ? '1' : '0', bg: on ? 'var(--new-bg)' : 'transparent', fg: on ? 'var(--blue-h)' : 'var(--text)', weight: on ? 500 : 400, onClick: () => this.openChat(id),
+            pinOn: fixada ? '1' : '0', pinLabel: fixada ? 'Desafixar conversa' : 'Fixar conversa', pinMask: 'url(' + (fixada ? 'icones/preenchido/pin.svg' : 'icones/pin.svg') + ') center/16px 16px no-repeat',
+            onPin: e => { e && e.stopPropagation && e.stopPropagation(); this.fixar(id); } };
+        }) }));
+      })(),
+      // menu da conversa (seta ao lado do título)
+      ...(() => {
+        const { menuConv, renomeando, rascunhoTitulo, aviso, convs } = this.state, cv = convs.find(x => x.id === chat);
+        const M = n => 'url(icones/' + n + '.svg) center/18px 18px no-repeat';
+        const acoes = [
+          ['Renomear', 'pencil', () => this.renomear()],
+          [cv && cv.fixada ? 'Desafixar' : 'Fixar', cv && cv.fixada ? 'pin-off' : 'pin', () => this.fixar(chat)],
+          ['Duplicar', 'copy', () => this.duplicar()],
+          ['Arquivar', 'archive', () => this.tirar('arquivada', 'Conversa arquivada')],
+          ['Apagar', 'trash-2', () => this.tirar('apagada', 'Conversa apagada'), true]
+        ];
+        return {
+          renameRef: this.renameRef, menuConvAberto: menuConv, menuConvAttr: menuConv ? 'true' : 'false', setaRot: menuConv ? 'rotate(180deg)' : 'none', tituloBg: menuConv ? 'var(--ice-2)' : 'transparent',
+          tituloFs: isMobile ? '18px' : '20px', renomeando, naoRenomeando: !renomeando, rascunhoTitulo,
+          toggleMenuConv: () => this.setState(s => ({ menuConv: !s.menuConv })),
+          onRascunhoTitulo: e => this.setState({ rascunhoTitulo: e.target.value }),
+          onTeclaTitulo: e => { if (e.key === 'Enter') { e.preventDefault(); this.fimRenomear(true); } else if (e.key === 'Escape') this.fimRenomear(false); },
+          salvaTitulo: () => this.fimRenomear(true),
+          acoesConv: acoes.map(([label, ic, onClick, perigo], i) => ({ label, mask: M(ic), onClick, fio: !!perigo, fg: perigo ? 'var(--danger-text)' : 'var(--ink)', hover: perigo ? 'var(--danger-bg)' : 'var(--sb-hover)' })),
+          temAviso: !!aviso, avisoTxt: aviso ? aviso.txt : '', desfazer: () => aviso && aviso.desfazer(), avisoBaixo: isMobile ? '150px' : '160px'
+        };
+      })(),
       isEmpty: all.length === 0,
       msgs: all.map(m => {
         const st = m.id ? docs[m.id] : null;
@@ -580,7 +672,7 @@ class Component extends DCLogic {
           text: m.text, typing: !!m.typing,
           doc: m.doc || { lines: [] },
           showDoc: !!m.doc && !m.typing,
-          docBadge: st === 'created' ? 'Criado, aguarda assinatura' : st === 'review' ? 'Em revisão' : 'Rascunho para revisão',
+          docBdgIc: st === 'created' || st === 'review' ? '' : 'circle-alert-badge', docBadge: st === 'created' ? 'Criado, aguarda assinatura' : st === 'review' ? 'Em revisão' : isMobile ? 'Rascunho' : 'Rascunho para revisão',
           docBdgBg: st === 'created' ? 'var(--ok-bg)' : 'var(--warn-bg)', docBdgFg: st === 'created' ? 'var(--ok-text)' : 'var(--warn)',
           docOpen: st !== 'created', docCreated: st === 'created',
           onReview: () => this.setState(s => ({ docs: { ...s.docs, [m.id]: 'review' } })),
