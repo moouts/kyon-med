@@ -161,7 +161,7 @@ a:hover{color:var(--blue-h)}
         <div ref="{{ msgRef }}" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:{{ msgPadT }} {{ sidePad }} calc({{ msgPadB }} + var(--abas, 0px))">
           <!-- topo da conversa: a partir de 768px fica preso no alto (Kyon Algoritmo Clínico, paciente e o título da conversa), com um degradê
                embaixo quando a conversa já rolou (data-rolou); no celular rola junto com as mensagens -->
-          <div ref="{{ cabRef }}" data-ia-cab="" style="position:{{ cabPos }};top:calc(-1 * ({{ msgPadT }} + var(--ia-topo-y, 0px)));z-index:3;margin:calc(-1 * {{ msgPadT }}) calc(-1 * {{ sidePad }}) 0;padding:{{ msgPadT }} {{ sidePad }} 16px;background:var(--ice)">
+          <div ref="{{ cabRef }}" data-ia-cab="" style="position:{{ cabPos }};top:{{ cabTop }};z-index:3;margin:calc(-1 * {{ msgPadT }}) calc(-1 * {{ sidePad }}) 0;padding:{{ msgPadT }} {{ sidePad }} 16px;background:var(--ice)">
           <div style="max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--s3);row-gap:6px;min-height:44px">
             <sc-if value="{{ historyToggle }}" hint-placeholder-val="{{ false }}">
               <button onClick="{{ openHistory }}" aria-label="{{ histBtnLabel }}" title="{{ histBtnLabel }}" style="width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;transition:background var(--t-micro)" style-hover="background:var(--ice-2);color:var(--ink-h)">
@@ -619,7 +619,7 @@ class Component extends DCLogic {
       openHistory: () => { if (histFixo) { try { localStorage.removeItem('kyon-ia-hist'); } catch (e) {} this.setState({ histMin: false }); } else this.setState({ histOpen: true }); }, closeHistory: () => this.setState({ histOpen: false }),
       // tablet/iPad e apps: o topo flutua por cima (rola junto); com o painel de conversas fixo, só sobre a coluna da conversa
       topoStyle: topoRola ? { position: 'absolute', top: 'calc(-1 * var(--ia-topo-y, 0px))', left: histDocked ? 288 : 0, right: 0, zIndex: 'var(--z-topbar,10)', transition: 'left .36s cubic-bezier(.32,.72,0,1)' } : { flex: 'none', zIndex: 'var(--z-topbar,10)' },
-      topoRolaAttr: topoRola ? 'true' : 'false', msgPadT: topoRola ? '88px' : '16px', cabPos: isMobile ? 'relative' : 'sticky',
+      topoRolaAttr: topoRola ? 'true' : 'false', msgPadT: topoRola ? '88px' : isMobile ? '26px' : '16px', cabPos: isMobile ? 'relative' : 'sticky', cabTop: isMobile ? '0' : 'calc(-1 * (' + (topoRola ? '88px' : '16px') + ' + var(--ia-topo-y, 0px)))',
       ...(() => { const cv = this.state.convs.find(x => x.id === chat && !x.arquivada && !x.apagada), it = cv ? [cv.id, cv.title] : null; return { temTitulo: !!it && msgs.length > 0, semTitulo: !(it && msgs.length > 0), tituloCab: !isMobile && w - (histDocked ? 288 : 0) < 860 ? 'order:3;flex:1 0 100%;' : 'flex:1 1 0;', marcaCab: !(isMobile && it && msgs.length > 0), tituloConversa: it ? it[1] : '' }; })(),
       sidePad: isMobile ? '16px' : '32px', bottomPad: isMobile ? '16px' : '24px',
       // a conversa rola por baixo da caixa e das sugestões (vidro por cima): folga para a última mensagem sair de baixo delas
