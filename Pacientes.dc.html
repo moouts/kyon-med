@@ -124,6 +124,8 @@ a:hover{color:var(--blue-h)}
             </div>
           </sc-if>
           <sc-if value="{{ cardList }}" hint-placeholder-val="{{ false }}">
+            <!-- cards: 2 por linha a partir de 768px (tablet, iPad, apps e computador estreito); 1 no celular -->
+            <div style="display:grid;grid-template-columns:{{ cardCols }};gap:var(--s3);align-items:stretch">
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
               <button data-pac-row="{{ r.idx }}" onClick="{{ r.onClick }}" style="background:var(--surface);border:0;border-radius:var(--r-fr);padding:var(--s5);display:flex;align-items:flex-start;gap:var(--s4);text-align:left;cursor:pointer;box-shadow:{{ r.ring }};transition:box-shadow .16s">
                 <!-- foto do paciente em bolinha antes do nome (sem fotos no protótipo: iniciais) -->
@@ -136,6 +138,7 @@ a:hover{color:var(--blue-h)}
                 </span>
               </button>
             </sc-for>
+            </div>
           </sc-if>
           <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
             <div style="background:var(--surface);border-radius:var(--r-card);padding:var(--s10) var(--s8);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5);box-shadow:var(--sombra-card,inset 0 0 0 1px #E7EBF3,0 8px 32px rgba(22,34,74,.08))">
@@ -322,7 +325,7 @@ class Component extends DCLogic {
       : { position: 'fixed', top: 76, right: 12, bottom: 12, width: 'min(400px, calc(100vw - 24px))', zIndex: 35, overflowY: 'auto', background: 'var(--surface)', borderRadius: 24, boxShadow: 'var(--elev-xl)', display: 'flex', flexDirection: 'column' };
     return {
       rootRef: this.rootRef,
-      isMobile, wide: w >= 1100, cardList: w < 1100, showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
+      isMobile, wide: w >= 1100, cardList: w < 1100, cardCols: isMobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))', showSidebar: !(window.kyonAbas ? window.kyonAbas(w) : w < 1024), menuOpen: menuOpen && (window.kyonAbas ? window.kyonAbas(w) : w < 1024),
       collapsed: !!this.props.collapsed,
       mainPad: isMobile ? '24px 20px 48px' : '24px 32px 64px',
       // celular: filtros empilhados com o ícone na esquerda do botão e o texto na direita

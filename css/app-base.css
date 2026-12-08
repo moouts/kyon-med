@@ -477,3 +477,17 @@ html [data-sc-name="Sidebar"] .sc-placeholder{background:transparent;border:0}
 /* Grade de 3 cards (Kyon Pay, saldos): os 3 numa linha quando cabem 280px cada, senão um embaixo do outro, nunca 2 + 1 */
 [data-grade3]{--g3:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(calc((100% - 2 * var(--g3)) / 3),calc((280px - (100% - 2 * var(--g3)) / 3) * 1000))),1fr))}
 @media (max-width:767px){[data-grade4]{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important}}
+
+/* barra da seleção do Molde Lista (data-bulk): abre o próprio espaço (sem empurrar a tabela de uma vez), a barra desce e acende, os botões entram em cascata */
+@keyframes kyon-bulk-abre{from{grid-template-rows:0fr;margin-bottom:calc(-1 * var(--bulk-gap,16px))}to{grid-template-rows:1fr;margin-bottom:0}}
+@keyframes kyon-bulk-barra{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kyon-bulk-item{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+[data-bulk]{display:grid;grid-template-rows:1fr;animation:kyon-bulk-abre .38s cubic-bezier(.32,.72,0,1) both}
+[data-bulk-in]{min-height:0;overflow:hidden;padding:4px;margin:-4px}
+[data-bulk-barra]{transform-origin:50% 0;animation:kyon-bulk-barra .44s cubic-bezier(.32,.72,0,1) both}
+[data-bulk-barra]>*{animation:kyon-bulk-item .32s cubic-bezier(.2,.75,.15,1) both}
+[data-bulk-barra]>:nth-child(2){animation-delay:.05s}
+[data-bulk-barra]>:nth-child(3){animation-delay:.09s}
+[data-bulk-barra]>:nth-child(4){animation-delay:.13s}
+[data-bulk-barra]>:nth-child(n+5){animation-delay:.17s}
+@media (prefers-reduced-motion:reduce){[data-bulk],[data-bulk-barra],[data-bulk-barra]>*{animation:none}}
