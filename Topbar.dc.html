@@ -59,6 +59,38 @@ a:hover{color:var(--blue-h)}
         <span style="position:relative;width:20px;height:20px"><span style="position:absolute;inset:0;background:currentColor;opacity:calc(1 - var(--bf,0));transition:opacity .16s;-webkit-mask:url(icones/bell.svg) center/20px 20px no-repeat;mask:url(icones/bell.svg) center/20px 20px no-repeat"></span><span style="position:absolute;inset:0;background:currentColor;opacity:var(--bf);transition:opacity .16s;-webkit-mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat;mask:url(icones/preenchido/bell.svg?v=2) center/20px 20px no-repeat"></span></span>
         <span style="position:absolute;top:5px;right:4px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--r-pill);background:var(--nb,var(--blue));transition:background .16s;color:var(--on-accent,#FFFFFF);font-size:13px;font-weight:500;line-height:18px;text-align:center">3</span>
       </button>
+      <!-- conta (Dra. Helena) no canto direito; some com o menu aberto, que usa o espaço para o logo completo e o X -->
+      <sc-if value="{{ contaC }}" hint-placeholder-val="{{ true }}">
+        <div style="position:relative;min-width:0;display:flex;align-items:center;gap:var(--s1);margin-left:var(--s1)">
+        <!-- ícones do menu da conta: já carregados e decodificados com a página (uma camada de máscara por ícone num ponto invisível), para não piscarem ao abrir o menu -->
+        <span aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;-webkit-mask:{{ preIcones }};mask:{{ preIcones }};background:currentColor"></span>
+        <button data-tour="ajuda" ref="{{ acctBtnRef }}" onClick="{{ toggleAcct }}" aria-label="{{ userName }}" aria-haspopup="menu" aria-expanded="{{ acctExpanded }}" style="height:48px;display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;font:inherit;text-align:left;min-width:0;transition:background .16s" style-hover="background:var(--ice);--crm-bg:var(--ice-2)">
+          <span title="Arraste uma foto de perfil" style="position:relative;width:40px;height:40px;flex:none;border-radius:var(--r-pill);background:var(--new-bg);color:var(--blue-h);display:grid;place-items:center;font-size:14px;font-weight:600">{{ userInitials }}<image-slot id="{{ avatarId }}" shape="circle" placeholder="Foto" style="position:absolute;inset:0;display:block;width:40px;height:40px;color:transparent"></image-slot></span>
+          <sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
+            <span style="display:flex;flex-direction:column;min-width:0;line-height:1.25">
+              <span title="{{ userName }}" style="font-size:14.5px;font-weight:500;color:var(--ink);white-space:nowrap">{{ userShort }}</span>
+              <span style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap">{{ metaTxt }}<sc-if value="{{ false }}" hint-placeholder-val="{{ false }}"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:4px;height:20px;margin:1px 0;padding:0 7px 0 5px;border-radius:6px;font-size:12px;font-weight:600;line-height:1;background:var(--crm-bg,var(--ice));color:var(--muted);transition:background .16s"><span aria-hidden="true" style="width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat;mask:url(icones/preenchido/caduceu.svg) center/13px 13px no-repeat"></span>{{ crmTxt }}</span></sc-if></span>
+            </span>
+          </sc-if>
+          <span style="width:16px;height:16px;flex:none;background:var(--muted);-webkit-mask:url(icones/chevron-down.svg) center/16px 16px no-repeat;mask:url(icones/chevron-down.svg) center/16px 16px no-repeat"></span>
+        </button>
+        <sc-if value="{{ acctOpen }}" hint-placeholder-val="{{ false }}">
+          <!-- menu da conta 4px acima da borda de baixo do topo (64px): o wrapper tem 48px centrado em 63px de conteúdo + 1px de fio -->
+          <div ref="{{ acctMenuRef }}" role="menu" aria-label="Conta" data-pop="" style="position:absolute;right:0;top:calc(100% + (63px - 100%) / 2 - 4px);z-index:50;width:280px;padding:var(--s2);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-fr);box-shadow:var(--elev-lg);display:flex;flex-direction:column;gap:2px">
+            <sc-for list="{{ acctLinks }}" as="al" hint-placeholder-count="4">
+              <a role="menuitem" href="{{ al.href }}" style="height:44px;display:flex;align-items:center;gap:var(--s3);padding:0 var(--s3);border-radius:var(--r-md);color:var(--text);font-size:15px;--mi-ic:var(--muted);transition:background .16s,color .16s" style-hover="background:var(--ice);color:color-mix(in oklab, var(--text) 55%, var(--muted));--mi-ic:color-mix(in oklab, var(--muted) 65%, var(--surface))"><span style="width:18px;height:18px;background:var(--mi-ic);transition:background .16s;-webkit-mask:{{ al.mask }};mask:{{ al.mask }}"></span>{{ al.label }}</a>
+            </sc-for>
+            <!-- aparência: começa no modo do dispositivo (prefers-color-scheme) e só fica fixo depois que a pessoa escolhe (js/tema.js) -->
+            <div role="group" aria-label="Aparência" data-tema-sel="" style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:var(--s1);padding:4px;border-radius:17px;background:var(--ice)">
+              <span aria-hidden="true" style="position:absolute;top:4px;left:4px;width:calc(50% - 5px);height:40px;border-radius:13px;background:var(--surface);box-shadow:0 1px 2px rgba(16,24,40,.065),0 2px 8px rgba(16,24,40,.05);transform:{{ temaX }};transition:transform .26s cubic-bezier(.32,.72,0,1)"></span>
+              <sc-for list="{{ temas }}" as="tm" hint-placeholder-count="2">
+                <button type="button" role="menuitemradio" aria-checked="{{ tm.on }}" onClick="{{ tm.pick }}" style="position:relative;height:40px;border:0;padding:0 var(--s2);background:transparent;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap;color:{{ tm.fg }};cursor:pointer;transition:color .16s"><span aria-hidden="true" style="width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:{{ tm.mask }};mask:{{ tm.mask }}"></span>{{ tm.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        </div>
+      </sc-if>
       <sc-if value="{{ menuAberto }}" hint-placeholder-val="{{ false }}">
         <button aria-label="Fechar menu" onClick="{{ onMenu }}" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-pill);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--text);transition:background .16s" style-hover="background:var(--sb-hover, var(--ice))">
           <span style="width:22px;height:22px;background:currentColor;-webkit-mask:url(icones/x.svg) center/22px 22px no-repeat;mask:url(icones/x.svg) center/22px 22px no-repeat"></span>
@@ -341,7 +373,7 @@ class Component extends DCLogic {
       navRef: this.navRef, indRef: this.indRef,
       menuBtnRef: this.menuBtnRef, headRef: this.headRef, acctBtnRef: this.acctBtnRef, acctMenuRef: this.acctMenuRef, menuExpanded: open ? 'true' : 'false',
       // menu aberto (ou abasFora, folha de outra tela por cima, como o histórico da Rede Neural no celular): a barra de abas desce e sai; o X do topo fecha o menu
-      menuAberto: open, abasY: open || this.props.abasFora ? 'translateY(100%)' : 'none',
+      menuAberto: open, contaC: !open, abasY: open || this.props.abasFora ? 'translateY(100%)' : 'none',
       // menu aberto: o topo fica no mesmo vidro da folha do menu e sem o fio de baixo (os dois viram uma peça só)
       // o vidro fica numa camada ::before do topo (regra [data-topo-vidro] em css/app-base.css): backdrop-filter no próprio header
       // faria dele o bloco de contenção da barra de abas fixa que mora dentro dele
