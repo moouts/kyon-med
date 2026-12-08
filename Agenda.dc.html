@@ -237,6 +237,8 @@ a:hover{color:var(--blue-h)}
               <h2 style="margin:0;font-size:19px;font-weight:600;color:var(--ink);letter-spacing:-.02em">Encaixes</h2>
               <span style="font-size:13px;color:var(--muted)">{{ fitCount }}</span>
             </div>
+            <!-- celular: horários livres logo abaixo do título Encaixes, dentro do card -->
+            <sc-if value="{{ freeCard }}" hint-placeholder-val="{{ false }}"><div style="padding:0 var(--s6) var(--s4)"><span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:32px;padding:4px var(--s3) 4px 10px;border-radius:var(--r-sm);font-size:14px;font-weight:500;line-height:1.3;background:var(--warn-bg);color:var(--warn)"><span aria-hidden="true" style="width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat;mask:url(icones/preenchido/calendar-days.svg?v=2) center/18px 18px no-repeat"></span><span><b style="font-weight:600;font-variant-numeric:tabular-nums">{{ freeCount }}</b> {{ freeLabel }}</span></span></div></sc-if>
             <sc-for list="{{ fits }}" as="f" hint-placeholder-count="3">
               <div style="display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4) var(--s6);border-top:1px solid var(--line)">
                 <!-- bolinhas como na Sala de Espera: a do médico primeiro, sobrepondo de leve a do paciente (iniciais até chegarem as fotos) -->
@@ -248,12 +250,14 @@ a:hover{color:var(--blue-h)}
                 <div style="display:flex;flex-direction:column;line-height:1.4;min-width:0">
                   <span style="font-size:15px;font-weight:500;color:var(--ink)">{{ f.name }}</span>
                   <span style="font-size:15px;color:var(--text)">{{ f.want }}</span>
-                  <span style="font-size:13px;color:var(--muted)">{{ f.pref }}</span>
+                  <!-- tipo do pedido num badge colorido com ícone, antes da preferência de horário -->
+                  <span style="display:flex;flex-wrap:wrap;align-items:center;gap:4px var(--s2);margin-top:4px;font-size:13px;color:var(--muted)"><span data-badge="" data-badge-ic="{{ f.tIc }}" style="--bi:url(icones/preenchido/{{ f.tIc }}.svg?v=2);--bd:block;--bpl:8px;display:inline-flex;align-items:center;gap:5px;flex:none;height:24px;padding:0 8px 0 var(--bpl);border-radius:var(--r-sm);font-size:12px;font-weight:600;white-space:nowrap;background:{{ f.tBg }};color:{{ f.tFg }}" style-before="content:'';display:var(--bd,none);width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:var(--bi) center/14px 14px no-repeat;mask:var(--bi) center/14px 14px no-repeat">{{ f.tipo }}</span><span>{{ f.pref }}</span></span>
                 </div>
                 </div>
-                <div style="display:flex;align-items:center;gap:var(--s3)">
+                <!-- o badge do médico vai sem ícone e com o nome inteiro; se não couber ao lado do Encaixar, desce para a linha de baixo -->
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)">
                   <button onClick="{{ f.onFit }}" style="flex:none;white-space:nowrap;min-height:36px;padding:var(--s1) var(--s4);border:0;border-radius:var(--r-pill);background:var(--blue);color:var(--on-accent,#FFFFFF);font-size:14px;font-weight:500;cursor:pointer;transition:background var(--t-micro),transform var(--t-micro);line-height:1.25" style-hover="background:var(--blue-h)" style-active="transform:scale(.98)">Encaixar às {{ f.slot }}</button>
-                  <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;height:28px;padding:0 10px 0 8px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ f.docBg }};color:{{ f.docFg }}"><span aria-hidden="true" style="width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(icones/preenchido/estrela-medica.svg?v=2) center/16px 16px no-repeat;mask:url(icones/preenchido/estrela-medica.svg?v=2) center/16px 16px no-repeat"></span><span style="overflow:hidden;text-overflow:ellipsis">{{ f.doc }}</span></span>
+                  <span data-badge="" data-badge-ic="none" style="display:inline-flex;align-items:center;flex:none;height:28px;padding:0 10px;border-radius:var(--r-sm);font-size:13px;font-weight:500;white-space:nowrap;background:{{ f.docBg }};color:{{ f.docFg }}">{{ f.doc }}</span>
                 </div>
               </div>
             </sc-for>
@@ -304,10 +308,16 @@ const DAY = [
   [2,'08:30',1,'Priscila Andrade','Retorno','done'],[2,'09:30',1,'Beatriz Nogueira','Teleconsulta','wait'],[2,'10:30',2,'Renata Vasconcelos','Primeira consulta','ok'],[2,'13:30',1,'Fernanda Moura Lima','Check-up','ok'],[2,'14:00',1,'Gabriel Costa','Retorno','warn'],[2,'17:00',1,'Larissa Mota','Retorno','ok'],
   [3,'08:00',2,'Henrique Batista','Infiltração','done'],[3,'10:00',1,'Marcos Vinícius Teixeira','Retorno','ok'],[3,'11:00',1,'Pedro Lucas Ramos','Primeira consulta','ok'],[3,'14:30',1,'Natália Freitas','Retorno','warn'],[3,'16:30',2,'Osvaldo Cunha','Primeira consulta','ok']
 ];
+// tipo do pedido de encaixe: badge colorido com ícone cheio antes da preferência de horário
+const TIPO_ENC = [
+  { tipo: 'Primeira consulta', tIc: 'user-plus', tBg: 'var(--tinta-verde-bg)', tFg: 'var(--tinta-verde-fg)' },
+  { tipo: 'Retorno', tIc: 'calendar-sync', tBg: 'var(--tinta-roxo-bg)', tFg: 'var(--tinta-roxo-fg)' },
+  { tipo: 'Avaliação', tIc: 'stethoscope', tBg: 'var(--tinta-azul-bg)', tFg: 'var(--tinta-azul-fg)' }
+];
 const FITS = [
-  { name: 'Patrícia Gomes', want: 'Primeira consulta com cardiologia', pref: 'Pediu pelo WhatsApp há 12 min · prefere tarde', doc: 0, slot: '15:00', type: 'Encaixe' },
-  { name: 'Gustavo Henrique Alves', want: 'Retorno para mostrar exames', pref: 'Qualquer horário hoje', doc: 1, slot: '13:00', type: 'Encaixe · retorno' },
-  { name: 'Sônia Regina Batista', want: 'Avaliação de tireoide', pref: 'Depois das 15h', doc: 2, slot: '15:30', type: 'Encaixe' }
+  { name: 'Patrícia Gomes', want: 'Primeira consulta com cardiologia', pref: 'Pediu pelo WhatsApp há 12 min · prefere tarde', doc: 0, slot: '15:00', type: 'Encaixe', tipo: 0 },
+  { name: 'Gustavo Henrique Alves', want: 'Retorno para mostrar exames', pref: 'Qualquer horário hoje', doc: 1, slot: '13:00', type: 'Encaixe · retorno', tipo: 1 },
+  { name: 'Sônia Regina Batista', want: 'Avaliação de tireoide', pref: 'Depois das 15h', doc: 2, slot: '15:30', type: 'Encaixe', tipo: 2 }
 ];
 const WAIT = [
   ['Roberto Farias','Cardiologia · Unimed Nacional','há 9 dias',true],
@@ -552,9 +562,9 @@ class Component extends DCLogic {
       freeCount: String(free),
       freeLabel: 'horários livres hoje à tarde',
       // no computador o badge sobe para a linha da legenda, ao lado de Cancelada
-      freeLegenda: w >= 1024, freeAside: w < 1024,
+      freeLegenda: w >= 1024, freeAside: w >= 768 && w < 1024, freeCard: w < 768,
       fitCount: `${pend.length} ${pend.length === 1 ? 'pedido' : 'pedidos'}`,
-      fits: pend.map(f => ({ name: f.name, want: f.want, pref: f.pref, slot: f.slot, doc: DOCS[f.doc].name, docBg: AV[f.doc][0], docFg: AV[f.doc][1], docIni: iniciais(DOCS[f.doc].name.replace(/^Dra?\.\s*/, '')), ini: iniciais(f.name), avBg: corAvatar(f.name)[0], avFg: corAvatar(f.name)[1], onFit: () => this.setState(s => ({ fitsDone: s.fitsDone.concat(f.k), added: s.added.concat([[f.doc, f.slot, 1, f.name, f.type, 'ok']]), view: 'dia', dia: HOJE })) })),
+      fits: pend.map(f => ({ name: f.name, want: f.want, pref: f.pref, ...TIPO_ENC[f.tipo || 0], slot: f.slot, doc: DOCS[f.doc].name, docBg: AV[f.doc][0], docFg: AV[f.doc][1], docIni: iniciais(DOCS[f.doc].name.replace(/^Dra?\.\s*/, '')), ini: iniciais(f.name), avBg: corAvatar(f.name)[0], avFg: corAvatar(f.name)[1], onFit: () => this.setState(s => ({ fitsDone: s.fitsDone.concat(f.k), added: s.added.concat([[f.doc, f.slot, 1, f.name, f.type, 'ok']]), view: 'dia', dia: HOJE })) })),
       fitsEmpty: pend.length === 0,
       waitlist: WAIT.map(([name, meta, since, old]) => ({ name, meta, since, esp: meta.split(' · ')[0], conv: meta.split(' · ')[1] || '', convMask: 'url(icones/preenchido/' + (meta.split(' · ')[1] === 'Particular' ? 'carteira' : 'building-2') + '.svg?v=2) center/14px 14px no-repeat', ini: iniciais(name), avBg: corAvatar(name)[0], avFg: corAvatar(name)[1], sinceFg: old ? 'var(--warn)' : 'var(--muted)' }))
     };
